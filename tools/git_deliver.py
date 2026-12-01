@@ -42,7 +42,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 MAX_FILE_MB = 8.0
-MAX_TOTAL_MB = 60.0
+# Safety bound, not a repo budget: it stops an include glob from dragging a whole
+# multi-GB run tree in.  Raised from 60 MB to 64 MB on 2026-12-01 to carry the
+# curated supplementary_20261127 reports (P6–P10, ~0.85 MB) and the masked
+# reconstruction documents (~0.2 MB) on top of the 58.9 MB already published.
+MAX_TOTAL_MB = 64.0
 CHUNK = 200
 
 # Paths that may never be published, no matter what an include glob says.
@@ -188,6 +192,22 @@ MANIFEST = {
                         "methods/*.py", "methods/*.md",
                         "results_*/status.json", "results_*/phase.json",
                         "results_*/endpoints/*.json"),
+        },
+        {
+            "name": "supplementary_20261127",
+            "note": "P6–P10 补充实验（2026-11-27…30）：最终报告、消融复核、协议、"
+                    "逐阶段 RESULTS 与取数脚本、准入与排序预算表；原始端点/日志不入库",
+            "root": "research/paper_preparation_20261023/bottleneck_plan/supplementary_20261127",
+            "include": ("*.md", "*.py", "*.csv", "*.json",
+                        "*/RESULTS.md", "*/PROTOCOL.md", "*/ADMISSION.md",
+                        "*/FIGURE_CAPTION.md", "*/summary.csv", "*/summary*.json"),
+        },
+        {
+            "name": "masked_reconstruction_20261118",
+            "note": "MASKCO 掩码重构两轮试验（2026-11-18）：结论、目标与预算、主线说明、"
+                    "取数脚本与配对几何图；run01/run02 原始端点不入库",
+            "root": "research/paper_preparation_20261023/bottleneck_plan/maskco_masked_reconstruction_20261118",
+            "include": ("*.md", "*.py", "*.json", "*.png"),
         },
     ],
 }
