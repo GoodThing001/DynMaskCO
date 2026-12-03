@@ -1,7 +1,7 @@
 # 仓库文件索引（自动生成）
 
 本文件由 `tools/build_repo_index.py` 从 `HEAD` 生成，是 GitHub 上**唯一完整**的
-文件清单：共 23726 个文件、464.7 MB。`REPO_FILE_INDEX.csv` 每行给出
+文件清单：共 23727 个文件、464.7 MB。`REPO_FILE_INDEX.csv` 每行给出
 `path,bytes,blob_sha1,top_level`，可用于不克隆而逐文件定位与核对。
 
 ## 为什么需要它
@@ -31,8 +31,9 @@ GitHub 无法一次性交出本仓的文件树：`GET /git/trees/{sha}?recursive
 | `READING_GUIDE.md` | 1 | 0.0 MB |
 | `README.md` | 1 | 0.0 MB |
 | `REPOSITORY_MAP.md` | 1 | 0.0 MB |
-| `REPO_FILE_INDEX.csv` | 1 | 4.0 MB |
+| `REPO_FILE_INDEX.csv` | 1 | 4.1 MB |
 | `REPO_FILE_INDEX.md` | 1 | 0.0 MB |
+| `project_guide_zh_20261202` | 1 | 0.0 MB |
 | `工作区导航.md` | 1 | 0.0 MB |
 
 ## 用法
