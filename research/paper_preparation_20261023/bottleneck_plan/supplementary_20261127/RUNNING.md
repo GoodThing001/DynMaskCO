@@ -11,3 +11,5 @@
 [四臂结果](factorial_confirm01/RESULTS.md) · [完整精度统计](factorial_confirm01/summary.csv) · [图](factorial_confirm01/factorial_effects.pdf) · [完成记录](factorial_confirm01/completion.json) · [最新消融判断](ABLATION_REVIEW_20261129.md)
 
 远端保留目录：`/home/hzeng/project/MASKCO-Main/_maskco_supplementary_20261127/factorial_confirm01`。
+
+2026-11-30 用户确认方法冻结并进入论文整合。2026-12-01 整合稿完成，后续入口：[论文版本](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/manuscript_cie_20261130/README.md)、[方法冻结](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/manuscript_cie_20261130/METHOD_FREEZE.md)。

@@ -209,6 +209,19 @@ MANIFEST = {
             "root": "research/paper_preparation_20261023/bottleneck_plan/maskco_masked_reconstruction_20261118",
             "include": ("*.md", "*.py", "*.json", "*.png"),
         },
+        {
+            "name": "manuscript_cie_20261130",
+            "note": "CIE 投稿整合稿（2026-12-01）：英文匿名正文 PDF、方法冻结与整合计划、"
+                    "Overleaf 可编译源码、复现脚本与审计后端点表；预览截图与 ZIP 不入库",
+            "root": "research/paper_preparation_20261023/manuscript_cie_20261130",
+            "include": ("*.md", "*.pdf", "Graphical_abstract_preview.png",
+                        "overleaf/*.tex", "overleaf/*.bib", "overleaf/*.bst",
+                        "overleaf/*.cls", "overleaf/*.md", "overleaf/*.txt",
+                        "overleaf/figures/*.pdf", "overleaf/figures/*.md",
+                        "overleaf/figures/*.png",
+                        "reproducibility/*.py", "reproducibility/*.md",
+                        "reproducibility/data/*.csv", "reproducibility/data/*.json"),
+        },
     ],
 }
 
