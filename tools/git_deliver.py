@@ -43,10 +43,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 MAX_FILE_MB = 8.0
 # Safety bound, not a repo budget: it stops an include glob from dragging a whole
-# multi-GB run tree in.  Raised from 60 MB to 64 MB on 2026-12-01 to carry the
-# curated supplementary_20261127 reports (P6–P10, ~0.85 MB) and the masked
-# reconstruction documents (~0.2 MB) on top of the 58.9 MB already published.
-MAX_TOTAL_MB = 64.0
+# multi-GB run tree in.  Raised 60 -> 64 MB on 2026-12-01 for the curated
+# supplementary_20261127 reports (P6–P10) and masked reconstruction documents;
+# raised 64 -> 72 MB on 2026-12-03 for the 2026-12-02 Chinese project guide
+# (~7.6 MB: 36-page Markdown + PDF + Word + 29 figures + chart data), which is
+# linked from two already-published documents and had been returning 404.
+MAX_TOTAL_MB = 72.0
 CHUNK = 200
 
 # Paths that may never be published, no matter what an include glob says.
@@ -222,6 +224,25 @@ MANIFEST = {
                         "reproducibility/*.py", "reproducibility/*.md",
                         "reproducibility/data/*.csv", "reproducibility/data/*.json"),
         },
+        {
+            "name": "project_guide_zh_20261202",
+            "note": "中文项目完整说明（2026-12-02）：36 页 Markdown 源、PDF 与可编辑 Word、"
+                    "全部 29 幅图的 PNG/SVG、图表数据与生成脚本；逐页复核截图与打包 ZIP 不入库",
+            "root": "research/paper_preparation_20261023/project_guide_zh_20261202",
+            "include": ("README.md", "*.md", "*.pdf", "*.docx", "*.json", "*.csv",
+                        "*.py", "*.ps1",
+                        "figures/*.png", "figures/*.svg", "figures/*.pdf",
+                        "data/*.json", "data/*.csv",
+                        "data/**/*.json", "data/**/*.csv"),
+        },
+        {
+            "name": "nav_referenced_20261203",
+            "note": "导航文档以本地绝对路径引用、但此前未入库的目标（文档/脚本/取数 JSON）："
+                    "69 个引用中 4 个已在其他组发布，本组新发布 65 个（0.48 MB）；"
+                    "清单见 tools/nav_referenced_20261203.json",
+            "root": ".",
+            "paths_file": "tools/nav_referenced_20261203.json",
+        },
     ],
 }
 
@@ -249,7 +270,21 @@ def collect() -> tuple[dict[str, list[Path]], list[str]]:
             problems.append(f"missing root: {group['root']}")
             continue
         paths: list[Path] = []
-        for pattern in group["include"]:
+        explicit = list(group.get("paths", ()))
+        if group.get("paths_file"):
+            payload = json.loads((ROOT / group["paths_file"]).read_text(encoding="utf-8"))
+            explicit.extend(payload["paths"])
+        for rel in explicit:
+            path = ROOT / rel
+            if not path.is_file():
+                problems.append(f"missing path in {group['name']}: {rel}")
+                continue
+            relp = path.relative_to(ROOT).as_posix()
+            if relp in seen or excluded(relp):
+                continue
+            seen.add(relp)
+            paths.append(path)
+        for pattern in group.get("include", ()):
             for path in sorted(base.glob(pattern)):
                 if not path.is_file():
                     continue

@@ -50,7 +50,7 @@
 | 新XTW | NDS-Econ | +135.44 | [+51.45,+235.55] | 8/0/0 |
 | RWVRP八城 | ALNS | +9.24 | [−4.06,+30.20] | 4/0/4 |
 
-![图6 三个前瞻来源相对最强外部方法的配对效益与描述区间](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/model_documentation_20261121/figures/prospective_results.png)
+![图6 三个前瞻来源相对最强外部方法的配对效益与描述区间](../figures/prospective_results.png)
 
 “最强外部法”是在该来源内取实测均值最高的外部参照，因此三个来源可以不同。对新XTW，完整方法相对ALNS是+170.69 U，相对更强的NDS-Econ是+135.44 U。相对净效益百分比分别为荷比+0.029%、XTW+0.149%、RWVRP+0.001%；如果以可控的品质损失、里程和制冷总费用为分母，则对应减少0.90%、0.84%、0.11%。两种百分比的分母不同，不能互换。[T03–T05]
 
@@ -89,7 +89,7 @@ ORDER_SPLIT_D保留相同的掩码、经济插回、跨车顺序搜索、Split�
 | RWVRP八城 | +1.09 | [−1.10,+3.73] | 4/8 | 1/3 | 未通过 |
 | 三来源等权 | +12.11 | [−3.04,+32.74] | 分来源判断 | 2/3 | 未达到跨来源稳定 |
 
-![图7 同规则热图消融的来源差异与稳定性判断](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/model_documentation_20261121/figures/heatmap_ablation.png)
+![图7 同规则热图消融的来源差异与稳定性判断](../figures/heatmap_ablation.png)
 
 预定来源稳定条件是均值大于10⁻⁶ U、严格多数评价单位为正、至少两枚种子的来源均值为正。新XTW达到这些条件；其区间仍跨零，因为区间和联合条件衡量的并不是同一事件。荷比虽6/10日改善，但少数日的负差额抵消收益；RWVRP只有一半城市与1枚种子正向。三来源总体均值为正，区间跨零，所以+12.11 U不能表述成稳定的前瞻热图贡献。[T05][T07]
 
@@ -127,7 +127,7 @@ GH对具体边分的响应较一致；XTW第三种子为−18.87 U。该结果�
 | XTW | +437.23 | +467.42 | +67.90 | +313.74 / +560.72 |
 | GH | +334.84 | +229.96 | +2.74 | +426.95 / +242.72 |
 
-![图8 原版MASKCO与经济分车四臂的同批开发比较](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/model_documentation_20261121/figures/original_ablation.png)
+![图8 原版MASKCO与经济分车四臂的同批开发比较](../figures/original_ablation.png)
 
 XTW相对原版的95%几何簇区间为[+24.38,+1,146.44] U，GH为[+119.48,+724.41] U；C2只有一个几何。锁版相对原版的全部提升同时包括前向摊销、多算子经济重插和跨车分车机制。此实验支持组合机制的开发收益，但不是对原论文全部任务或各组件单独贡献的逐一证明。
 
@@ -337,7 +337,7 @@ XTW-n716的满品质货值为4,135.29 U，乐观损失下界为10,007.53 U，因
 | 免加载同规则距离 | 6/6 | 0.60 | −3.53 U |
 | ALNS | 6/6 | 1.97 | +37.33 U |
 
-![图9 编译复用的首次热图耗时与首60秒交付率](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/model_documentation_20261121/figures/startup_reuse.png)
+![图9 编译复用的首次热图耗时与首60秒交付率](../figures/startup_reuse.png)
 
 这项24终点复核用三个既有开发来源各一例、两种子、四种实现，所有方法都新建独立进程。13.02秒是训练例“两次热图”测量的中位数，12.36秒是三个开发案例“进入在线搜索”的中位数，二者终止事件不同。6/6是该开发面板的服务交付率，不等于62例均已验证。统一16法主排名仍采用原锁版流程，缓存开发结果单独报告。[T14]
 
@@ -351,32 +351,32 @@ XTW-n716的满品质货值为4,135.29 U，乐观损失下界为10,007.53 U，因
 
 ## 结果来源
 
-- [T01] [统一比较协议](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/统一比较与分析口径.md)。
-- [T02] [既有面板统一16法](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/benchmark01/RESULTS.md)。
-- [T03] [新配送日、新XTW与GH压力](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/prospective01/RESULTS.md)。
-- [T04] [RWVRP统一16法](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/retail01/RESULTS.md)。
-- [T05] [三个前瞻来源汇总](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/三来源前瞻结果.md)。
-- [T06] [RWVRP逐城结果](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/retail01/CITY_RESULTS.md)。
-- [T07] [三个前瞻来源判定规则](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/三来源前瞻判定.md)。
-- [T08] [原始MASKCO与机制消融](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/原始MASKCO与机制消融.md)。
-- [T09] [原版四臂同批结果](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/origin01/RESULTS.md)。
-- [T10] [固定车队价格敏感性](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/economic_sensitivity/RESULTS.md)。
-- [T11] [全体62例经济上界](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/bounds/RESULTS.md)。
-- [T12] [指派松弛与小规模枚举代码](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/economic_bound.py)。
-- [T13] [10种子轨迹与首60秒](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/trajectory01/RESULTS.md)。
-- [T14] [编译复用与首次请求开发复核](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_followup_dev_20261120/startup/RESULTS.md)。
+- [T01] [统一比较协议](../../unified_external_20261120/统一比较与分析口径.md)。
+- [T02] [既有面板统一16法](../../unified_external_20261120/results/benchmark01/RESULTS.md)。
+- [T03] [新配送日、新XTW与GH压力](../../unified_external_20261120/results/prospective01/RESULTS.md)。
+- [T04] [RWVRP统一16法](../../unified_external_20261120/results/retail01/RESULTS.md)。
+- [T05] [三个前瞻来源汇总](../../unified_external_20261120/results/三来源前瞻结果.md)。
+- [T06] [RWVRP逐城结果](../../unified_external_20261120/results/retail01/CITY_RESULTS.md)。
+- [T07] [三个前瞻来源判定规则](../../unified_external_20261120/三来源前瞻判定.md)。
+- [T08] [原始MASKCO与机制消融](../../unified_external_20261120/原始MASKCO与机制消融.md)。
+- [T09] [原版四臂同批结果](../../unified_external_20261120/results/origin01/RESULTS.md)。
+- [T10] [固定车队价格敏感性](../../unified_external_20261120/economic_sensitivity/RESULTS.md)。
+- [T11] [全体62例经济上界](../../unified_external_20261120/bounds/RESULTS.md)。
+- [T12] [指派松弛与小规模枚举代码](../../unified_external_20261120/economic_bound.py)。
+- [T13] [10种子轨迹与首60秒](../../unified_external_20261120/results/trajectory01/RESULTS.md)。
+- [T14] [编译复用与首次请求开发复核](../../maskco_followup_dev_20261120/startup/RESULTS.md)。
 
-- [R01] [reserve02十三法完整报告](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/RESULTS.md:1)。
-- [R02] [recent5六法与分批十八法报告](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/recent5_20261120/results/benchmark01/RESULTS.md:1)。
-- [R03] [sync01四法同期报告](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/RESULTS.md:1)。
-- [R04] [reserve02统计JSON](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/results/reserve02/analysis.json:1)，`sources`中的分来源净效益、排名、配对区间与几何数。
-- [R05] [历史低重叠XTW复核](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/xtw_low_overlap/RESULTS.md:1)。
-- [R06] [同期四法审计和几何统计](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/sync_report.py:51)，51–188行。
-- [R07] [相同种子下短时试选重复性](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/开发方案.md:29)，29–35行。
-- [R08] [reserve02分车机制记录](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/results/reserve02/分车机制.md:1)。
-- [R09] [真实配对路线案例及原回执路径](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/presentation_20261120/build/route_case.json:927)，927–1474行；实例身份在2–5行。
-- [R10] [固定业务费用配置](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json:60)，60–82行。
-- [R11] [sync01完整计时CSV](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/timing.csv:1)。
-- [R12] [sync01执行与资源说明](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/README.md:1)。
-- [R13] [recent5独立审计](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/recent5_20261120/results/benchmark01/independent_audit.json:1)。
-- [R14] [同期四法独立审计](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/independent_audit.json:1)。
+- [R01] [reserve02十三法完整报告](../../maskco_perishable_external_20261119/reserved_validation/RESULTS.md#L1)。
+- [R02] [recent5六法与分批十八法报告](../../recent5_20261120/results/benchmark01/RESULTS.md#L1)。
+- [R03] [sync01四法同期报告](../../supplement_sync_20261120/results/sync01/RESULTS.md#L1)。
+- [R04] [reserve02统计JSON](../../maskco_perishable_external_20261119/reserved_validation/results/reserve02/analysis.json#L1)，`sources`中的分来源净效益、排名、配对区间与几何数。
+- [R05] [历史低重叠XTW复核](../../maskco_perishable_external_20261119/xtw_low_overlap/RESULTS.md#L1)。
+- [R06] [同期四法审计和几何统计](../../supplement_sync_20261120/sync_report.py#L51)，51–188行。
+- [R07] [相同种子下短时试选重复性](../../maskco_perishable_external_20261119/开发方案.md#L29)，29–35行。
+- [R08] [reserve02分车机制记录](../../maskco_perishable_external_20261119/reserved_validation/results/reserve02/分车机制.md#L1)。
+- [R09] [真实配对路线案例及原回执路径](../../presentation_20261120/build/route_case.json#L927)，927–1474行；实例身份在2–5行。
+- [R10] [固定业务费用配置](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json#L60)，60–82行。
+- [R11] [sync01完整计时CSV](../../supplement_sync_20261120/results/sync01/timing.csv#L1)。
+- [R12] [sync01执行与资源说明](../../supplement_sync_20261120/README.md#L1)。
+- [R13] [recent5独立审计](../../recent5_20261120/results/benchmark01/independent_audit.json#L1)。
+- [R14] [同期四法独立审计](../../supplement_sync_20261120/results/sync01/independent_audit.json#L1)。

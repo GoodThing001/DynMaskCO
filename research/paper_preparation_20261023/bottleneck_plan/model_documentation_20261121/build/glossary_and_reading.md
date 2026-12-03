@@ -31,7 +31,7 @@
 | \(L_i\) | latest feasible service start | 独立逆向复算中的最晚服务开始时刻 | min | 逆向时间复算 |
 | \(D_r\) | route length | 路线的完整仓库往返总距离 | km | 路线费用 |
 
-时间窗约束作用在 \(B_i\)，品质作用在 \(C_i-t_r^0\)，制冷作用在 \(t_r^{\mathrm{return}}-t_r^0\)。这三个时间量分别回答“是否按约开始服务”“交付前货物运输了多久”“车辆制冷系统工作了多久”。[实际时间计算](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py:80)。
+时间窗约束作用在 \(B_i\)，品质作用在 \(C_i-t_r^0\)，制冷作用在 \(t_r^{\mathrm{return}}-t_r^0\)。这三个时间量分别回答“是否按约开始服务”“交付前货物运输了多久”“车辆制冷系统工作了多久”。[实际时间计算](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py#L80)。
 
 ## 2. 品质、热负荷与净效益
 
@@ -61,7 +61,7 @@
 | \(U(\mathcal R)\) | fleet net benefit | 全车队路线净效益之和 | U | 车队目标 |
 | \(\Delta U\) | delta U | 两方案或两方法的净效益差，必须同时说明相减方向 | U | 配对收益 |
 
-品质保留比例作用于价值，而非把货物重量打折；容量约束仍使用原需求质量 \(m_i\)。\(\dot Q\) 的 W 是热负荷单位，不能直接解释成实际电功率。主目标使用的参考货值、恒温品质和制冷系数来自冻结的研究模型。[主参数定义](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json:36)。
+品质保留比例作用于价值，而非把货物重量打折；容量约束仍使用原需求质量 \(m_i\)。\(\dot Q\) 的 W 是热负荷单位，不能直接解释成实际电功率。主目标使用的参考货值、恒温品质和制冷系数来自冻结的研究模型。[主参数定义](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json#L36)。
 
 ## 3. 网络、注意力与训练目标
 
@@ -106,7 +106,7 @@
 | AdamW | adaptive optimizer with weight decay | 实际使用的优化器，权重衰减 \(10^{-4}\) | 算法 | 参数更新 |
 | 梯度裁剪 | gradient clipping | 若整组梯度的全局范数超过1，按比例缩小梯度，再交给优化器更新参数 | 优化步骤 | 稳定参数更新 |
 
-注意力里的 \(V^{(h)}\) 是“值向量矩阵”，与货物的经济价值或配送节点集合 \(V\) 无关。教师邻接 \(A^*\) 上的星号也不代表已经证明全局最优。锁版只有邻接交叉熵训练；完整冷链目标用于教师路线评价和在线搜索评价。[网络与损失](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:40)。
+注意力里的 \(V^{(h)}\) 是“值向量矩阵”，与货物的经济价值或配送节点集合 \(V\) 无关。教师邻接 \(A^*\) 上的星号也不代表已经证明全局最优。锁版只有邻接交叉熵训练；完整冷链目标用于教师路线评价和在线搜索评价。[网络与损失](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py#L40)。
 
 ## 4. 热图校准与普通重构搜索
 
@@ -136,7 +136,7 @@
 | \(\theta(t)\) | theta, temperature | 接受下降解的温度，主搜索为 \(2.5\max(0.1,1-t/60)\) | U尺度 | 搜索接受 |
 | \(U_{\mathrm{new}},U_{\mathrm{current}},U_{\mathrm{best}}\) | new/current/best benefit | 接受公式所比较的新解、当前解和最好候选净效益 | U | 搜索接受 |
 
-训练掩码20客、每轮网络前向池40客、一次greedy重构移除6–17客、regret-2移除10客，分别描述不同步骤。0.04秒是一个短试选的预算，1.6秒是外层时段调度边界，60秒是整次在线求解预算；它们均使用真实计算秒数，与配送分钟数不同。[搜索时段与六项选择](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/solver/pool_search.py:139)。
+训练掩码20客、每轮网络前向池40客、一次greedy重构移除6–17客、regret-2移除10客，分别描述不同步骤。0.04秒是一个短试选的预算，1.6秒是外层时段调度边界，60秒是整次在线求解预算；它们均使用真实计算秒数，与配送分钟数不同。[搜索时段与六项选择](../../maskco_perishable_external_20261119/reserved_validation/solver/pool_search.py#L139)。
 
 ## 5. Split动态规划与FLEET_PRICE主问题
 
@@ -180,7 +180,7 @@
 | \(U_{\mathrm{chosen}}\) | adopted fleet value | 整数求解最终采用车队的净效益 | U | 整数解接纳 |
 | \(\mathrm{gap}_U\) | absolute benefit gap | \(\max(0,B-L-U_{\mathrm{chosen}})\)，只针对当前列池 | U | 列池内差距 |
 
-Split使用固定访问顺序上的连续子段，FLEET_PRICE从显式路线列池中做整数选择。两者的候选空间不同：固定顺序DP可给出该顺序内的最优分段；有限列池MIP的界只适用于该列池。启发式访问顺序和启发式列扩展都不会因此自动获得全问题最优证书。[Split实现](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/solver/split_order.cpp:3)；[FLEET_PRICE主问题](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/fleet_pricing.py:56)。
+Split使用固定访问顺序上的连续子段，FLEET_PRICE从显式路线列池中做整数选择。两者的候选空间不同：固定顺序DP可给出该顺序内的最优分段；有限列池MIP的界只适用于该列池。启发式访问顺序和启发式列扩展都不会因此自动获得全问题最优证书。[Split实现](../../maskco_perishable_external_20261119/reserved_validation/solver/split_order.cpp#L3)；[FLEET_PRICE主问题](../../maskco_perishable_external_20261119/fleet_pricing.py#L56)。
 
 ## 6. 同字母复用时怎样避免读错
 

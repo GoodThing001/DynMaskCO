@@ -19,17 +19,17 @@
 
 ## 建议按什么顺序读源码
 
-1. **先读业务参数与路线评价。** [publication_model_v1.json](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json) 保存单位、容量、温度、品质和经济参数；[publication_model_v1.py](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py) 给出路线时刻和效益计算。对照手册中的两客户演算，逐项确认输入到 U 的关系。
-2. **再读独立复算。** [preflight_publication_model_v1.py](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/tools/preflight_publication_model_v1.py) 使用独立的时间和约束计算核对路线。理解它之后，能区分“求解器声称可行”与“路线被重新验证可行”。
-3. **读网络与训练目标。** [profit_neural.py](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py) 是冷链适配入口；[CVRPModel.py](D:/PyCharm_/MASKCO-Main/MASKCO_code/models/CVRPModel.py)、[TSPModel.py](D:/PyCharm_/MASKCO-Main/MASKCO_code/models/TSPModel.py) 和 `MASKCO_code/modules/` 是主干模块。输入特征、完整教师邻接、掩码邻接和输出 H 是阅读重点。
-4. **读锁版搜索主循环。** [pool_search.py](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/solver/pool_search.py) 组织外层时段、前向、算子试选和当前状态；[masked_repair.cpp](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/solver/masked_repair.cpp) 执行密集的破坏修复与路线评价。Python 负责调度，C++ 负责频繁调用的搜索操作。
-5. **读跨车与分车。** [block_split.py](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/solver/block_split.py) 提出路线组和访问顺序；[split_order.cpp](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/solver/split_order.cpp) 按固定顺序求最优连续分段。
-6. **最后读实验统计。** [sync_report.py](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/sync_report.py) 把终点转换为逐案例、逐几何和逐来源统计，并生成同期四法报告。可用它核对平均方式、配对差额和描述区间的具体含义。
+1. **先读业务参数与路线评价。** [publication_model_v1.json](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json) 保存单位、容量、温度、品质和经济参数；[publication_model_v1.py](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py) 给出路线时刻和效益计算。对照手册中的两客户演算，逐项确认输入到 U 的关系。
+2. **再读独立复算。** [preflight_publication_model_v1.py](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/tools/preflight_publication_model_v1.py) 使用独立的时间和约束计算核对路线。理解它之后，能区分“求解器声称可行”与“路线被重新验证可行”。
+3. **读网络与训练目标。** [profit_neural.py](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py) 是冷链适配入口；[CVRPModel.py](../../../../../MASKCO_code/models/CVRPModel.py)、[TSPModel.py](../../../../../MASKCO_code/models/TSPModel.py) 和 `MASKCO_code/modules/` 是主干模块。输入特征、完整教师邻接、掩码邻接和输出 H 是阅读重点。
+4. **读锁版搜索主循环。** [pool_search.py](../../maskco_perishable_external_20261119/reserved_validation/solver/pool_search.py) 组织外层时段、前向、算子试选和当前状态；[masked_repair.cpp](../../maskco_perishable_external_20261119/reserved_validation/solver/masked_repair.cpp) 执行密集的破坏修复与路线评价。Python 负责调度，C++ 负责频繁调用的搜索操作。
+5. **读跨车与分车。** [block_split.py](../../maskco_perishable_external_20261119/reserved_validation/solver/block_split.py) 提出路线组和访问顺序；[split_order.cpp](../../maskco_perishable_external_20261119/reserved_validation/solver/split_order.cpp) 按固定顺序求最优连续分段。
+6. **最后读实验统计。** [sync_report.py](../../supplement_sync_20261120/sync_report.py) 把终点转换为逐案例、逐几何和逐来源统计，并生成同期四法报告。可用它核对平均方式、配对差额和描述区间的具体含义。
 
 ## 怎样从结论找到原始结果
 
-报告中的汇总表来自终点记录而非图像上的人工读数。同期四法的 `endpoints.csv` 是“一个方法×一个案例×一个种子”的终点表，`paired_geometries.csv` 是几何配对差额表，`sync_summary.json` 保存按来源汇总的完整数值，`independent_audit.json` 保存复算结果。它们位于 [sync01结果目录](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01)。
+报告中的汇总表来自终点记录而非图像上的人工读数。同期四法的 `endpoints.csv` 是“一个方法×一个案例×一个种子”的终点表，`paired_geometries.csv` 是几何配对差额表，`sync_summary.json` 保存按来源汇总的完整数值，`independent_audit.json` 保存复算结果。它们位于 [sync01结果目录](../../supplement_sync_20261120/results/sync01)。
 
 例如，若想理解“热图平均提高25.17 U”，先在同一区组配对 ORDER_SPLIT 与 ORDER_SPLIT_D，然后平均同案例的3个种子，再平均同几何案例，最后使丹麦、XTW、GH三来源等权。若想解释某个几何为何改善，返回相应终点路线，比较交付品质价值、里程费用和制冷费用，而不是仅比较车辆数。
 
-三个主要总报告分别是 [reserve02历史13法](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/RESULTS.md)、[benchmark01同期6法](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/recent5_20261120/results/benchmark01/RESULTS.md) 和 [sync01同期4法](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/RESULTS.md)。每个报告保留自己的面板、运行数和方法身份。
+三个主要总报告分别是 [reserve02历史13法](../../maskco_perishable_external_20261119/reserved_validation/RESULTS.md)、[benchmark01同期6法](../../recent5_20261120/results/benchmark01/RESULTS.md) 和 [sync01同期4法](../../supplement_sync_20261120/results/sync01/RESULTS.md)。每个报告保留自己的面板、运行数和方法身份。

@@ -103,3 +103,14 @@ curl -s -H "Accept: application/vnd.github.raw" \
 
 请明确说明需要哪个目录（例如 `P5_standard_vrp_v2/development_results/`），
 维护者可以从本地归档按路径导出为单个压缩包或分批上传，而不依赖 GitHub 的目录接口。
+
+## 七、链接与发布覆盖率（2026-12-03 核对）
+
+- 本仓文档原以 `D:/PyCharm_/MASKCO-Main/...` 绝对路径互链，在 GitHub 上必然 404；
+  已统一改为相对路径，共 **1,000 处**（`tools/fix_local_links.py`），并把 `path:12`
+  规范为 GitHub 能解析的 `path#L12`。
+- 同时补发了被导航文档引用但此前未入库的 65 个文件（`tools/nav_referenced_20261203.json`），
+  以及 2026-12-02《MASKCO 项目完整说明》（Markdown 源 + PDF + Word + 29 幅图 + 图表数据）。
+- 仍有约 **485** 个相对链接指向未发布的本地文件（`research` 214、`C-VRP_…` 190、
+  `CC_Compare` 71、`MASKCO_code` 6）：它们属原始运行产物或只读第三方源码树，按白名单
+  不发布，点开为 404 属预期。需要其中某一部分，请按第六节提出目录。

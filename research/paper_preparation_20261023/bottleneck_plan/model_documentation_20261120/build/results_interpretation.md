@@ -298,17 +298,17 @@ recent5中MASKCO每次独立进程准备平均64.9秒，sync01为31.88秒；PyVR
 
 ## 结果来源
 
-- [R01] [reserve02十三法完整报告](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/RESULTS.md:1)。
-- [R02] [recent5六法与分批十八法报告](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/recent5_20261120/results/benchmark01/RESULTS.md:1)。
-- [R03] [sync01四法同期报告](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/RESULTS.md:1)。
-- [R04] [reserve02统计JSON](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/results/reserve02/analysis.json:1)，`sources`中的分来源净效益、排名、配对区间与几何数。
-- [R05] [历史低重叠XTW复核](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/xtw_low_overlap/RESULTS.md:1)。
-- [R06] [同期四法审计和几何统计](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/sync_report.py:51)，51–188行。
-- [R07] [相同种子下短时试选重复性](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/开发方案.md:29)，29–35行。
-- [R08] [reserve02分车机制记录](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/results/reserve02/分车机制.md:1)。
-- [R09] [真实配对路线案例及原回执路径](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/presentation_20261120/build/route_case.json:927)，927–1474行；实例身份在2–5行。
-- [R10] [固定业务费用配置](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json:60)，60–82行。
-- [R11] [sync01完整计时CSV](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/timing.csv:1)。
-- [R12] [sync01执行与资源说明](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/README.md:1)。
-- [R13] [recent5独立审计](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/recent5_20261120/results/benchmark01/independent_audit.json:1)。
-- [R14] [同期四法独立审计](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/supplement_sync_20261120/results/sync01/independent_audit.json:1)。
+- [R01] [reserve02十三法完整报告](../../maskco_perishable_external_20261119/reserved_validation/RESULTS.md#L1)。
+- [R02] [recent5六法与分批十八法报告](../../recent5_20261120/results/benchmark01/RESULTS.md#L1)。
+- [R03] [sync01四法同期报告](../../supplement_sync_20261120/results/sync01/RESULTS.md#L1)。
+- [R04] [reserve02统计JSON](../../maskco_perishable_external_20261119/reserved_validation/results/reserve02/analysis.json#L1)，`sources`中的分来源净效益、排名、配对区间与几何数。
+- [R05] [历史低重叠XTW复核](../../maskco_perishable_external_20261119/xtw_low_overlap/RESULTS.md#L1)。
+- [R06] [同期四法审计和几何统计](../../supplement_sync_20261120/sync_report.py#L51)，51–188行。
+- [R07] [相同种子下短时试选重复性](../../maskco_perishable_external_20261119/开发方案.md#L29)，29–35行。
+- [R08] [reserve02分车机制记录](../../maskco_perishable_external_20261119/reserved_validation/results/reserve02/分车机制.md#L1)。
+- [R09] [真实配对路线案例及原回执路径](../../presentation_20261120/build/route_case.json#L927)，927–1474行；实例身份在2–5行。
+- [R10] [固定业务费用配置](../../../../../C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json#L60)，60–82行。
+- [R11] [sync01完整计时CSV](../../supplement_sync_20261120/results/sync01/timing.csv#L1)。
+- [R12] [sync01执行与资源说明](../../supplement_sync_20261120/README.md#L1)。
+- [R13] [recent5独立审计](../../recent5_20261120/results/benchmark01/independent_audit.json#L1)。
+- [R14] [同期四法独立审计](../../supplement_sync_20261120/results/sync01/independent_audit.json#L1)。

@@ -38,7 +38,7 @@ MASKCO、ORDER_SPLIT 和 FLEET_PRICE 是三个不同层次的名称。MASKCO/Mas
 
 新配送日来自同一一般货运运营商；RWVRP采用真实门店布局和作者建模的货量与收货窗口；新XTW控制客户位置重叠。另有6个GH客户块作为同母几何压力测试，单独报告。以上均投影到同一冷链业务模型，原始来源身份与映射见数据章节。历史13法、6法和4法结果保留为机制与重复评价证据，最新主排名以统一16法为准。
 
-实验结果章节还解释原版MASKCO四臂直接消融、10种子轨迹、固定车队价格敏感性、首次请求编译复用，以及同一经济目标的乐观上界。这些分析分别回答组合机制、搜索波动、费用取舍、启动成本和可能剩余空间，不与主方法的定义混合。[统一实验总览](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/论文实验总览.md) · [三来源前瞻结果](D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/unified_external_20261120/results/三来源前瞻结果.md)
+实验结果章节还解释原版MASKCO四臂直接消融、10种子轨迹、固定车队价格敏感性、首次请求编译复用，以及同一经济目标的乐观上界。这些分析分别回答组合机制、搜索波动、费用取舍、启动成本和可能剩余空间，不与主方法的定义混合。[统一实验总览](../../unified_external_20261120/论文实验总览.md) · [三来源前瞻结果](../../unified_external_20261120/results/三来源前瞻结果.md)
 
 ## 怎样阅读本手册
 
