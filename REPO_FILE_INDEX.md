@@ -1,7 +1,7 @@
 # 仓库文件索引（自动生成）
 
 本文件由 `tools/build_repo_index.py` 从 `HEAD` 生成，是 GitHub 上**唯一完整**的
-文件清单：共 23538 个文件、453.0 MB。`REPO_FILE_INDEX.csv` 每行给出
+文件清单：共 23726 个文件、464.7 MB。`REPO_FILE_INDEX.csv` 每行给出
 `path,bytes,blob_sha1,top_level`，可用于不克隆而逐文件定位与核对。
 
 ## 为什么需要它
@@ -15,11 +15,11 @@ GitHub 无法一次性交出本仓的文件树：`GET /git/trees/{sha}?recursive
 
 | 顶层 | 文件数 | 大小 |
 | --- | ---: | ---: |
-| `research` | 11058 | 60.6 MB |
-| `C-VRP_Cold-chainVehicleRoutingProblem` | 7015 | 261.7 MB |
+| `research` | 11208 | 68.1 MB |
+| `C-VRP_Cold-chainVehicleRoutingProblem` | 7047 | 261.9 MB |
 | `CC_Compare` | 5351 | 129.3 MB |
 | `MASKCO_code` | 101 | 1.2 MB |
-| `tools` | 2 | 0.0 MB |
+| `tools` | 5 | 0.1 MB |
 | `.claude` | 1 | 0.0 MB |
 | `.cursor` | 1 | 0.0 MB |
 | `.cursorignore` | 1 | 0.0 MB |
@@ -28,8 +28,11 @@ GitHub 无法一次性交出本仓的文件树：`GET /git/trees/{sha}?recursive
 | `AGENTS.md` | 1 | 0.0 MB |
 | `CLAUDE.md` | 1 | 0.0 MB |
 | `GITHUB_SYNC.md` | 1 | 0.0 MB |
+| `READING_GUIDE.md` | 1 | 0.0 MB |
 | `README.md` | 1 | 0.0 MB |
 | `REPOSITORY_MAP.md` | 1 | 0.0 MB |
+| `REPO_FILE_INDEX.csv` | 1 | 4.0 MB |
+| `REPO_FILE_INDEX.md` | 1 | 0.0 MB |
 | `工作区导航.md` | 1 | 0.0 MB |
 
 ## 用法
