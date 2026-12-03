@@ -18,6 +18,7 @@
 - [当前模型与算法阶段](C-VRP_Cold-chainVehicleRoutingProblem/docs/static_delivery_research_20261021/算法阶段_v0.md)
 - [结果分类与证据入口](C-VRP_Cold-chainVehicleRoutingProblem/results/README.md)
 - [工具分类与运行路径](C-VRP_Cold-chainVehicleRoutingProblem/tools/README.md)
+- [在 GitHub 上完整读取本仓](READING_GUIDE.md)（目录 1,000 项截断、递归树 7 MB 上限、克隆与长路径）与[全量文件清单](REPO_FILE_INDEX.md)
 - [历史阶段与恢复材料](C-VRP_Cold-chainVehicleRoutingProblem/archive/README.md)
 - [本次目录整理记录](C-VRP_Cold-chainVehicleRoutingProblem/results/workspace_organization_20261021/README.md)
 
