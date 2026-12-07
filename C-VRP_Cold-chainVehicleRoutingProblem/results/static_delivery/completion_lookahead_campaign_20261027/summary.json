@@ -1,0 +1,189 @@
+{
+  "status": "NOT_COMPLETE",
+  "decision": "NOT_COMPLETE",
+  "selected_version": null,
+  "completion": {
+    "status": "NOT_COMPLETE",
+    "phase": "R1_development",
+    "error": "RuntimeError: ALNS subprocess failed R1_dev_r101_4300_ALNS",
+    "ledger": {
+      "training": 0,
+      "fits": 0,
+      "new_labels": 0,
+      "integration_rebuilds": 8,
+      "maskco_forwards": 13102,
+      "search_units_started": 4,
+      "search_units_complete": 3,
+      "load_seconds": 8.397869657026604,
+      "post_seconds": 0.0,
+      "resource_wait_seconds": 0.15523535781539977,
+      "launch_attempts_total": 5,
+      "prior_attempt_worker_seconds": 184.99360487191007
+    },
+    "quota": {
+      "core_strict": 11945735,
+      "post_closing_strict": 125,
+      "independent": 6419,
+      "total": 11952279,
+      "forward_attempts": 13102,
+      "cell_id": null,
+      "cell_requests": 0,
+      "phase": "setup",
+      "first_failure": null
+    },
+    "worker_elapsed_s": 33.01539713307284
+  },
+  "panels": {},
+  "coverage": {
+    "R1_development": {
+      "expected_cells": 48,
+      "actual_cells": 3,
+      "complete": false
+    },
+    "R2_development": {
+      "expected_cells": 48,
+      "actual_cells": 0,
+      "complete": false
+    },
+    "final_unselected": {
+      "expected_cells": 36,
+      "actual_cells": 0,
+      "complete": false,
+      "reason": "DEVELOPMENT_NOT_COMPLETE_NO_SELECTION"
+    }
+  },
+  "resources": {
+    "cpu": 0,
+    "gpu": 1,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8455C",
+    "gpu_name": "NVIDIA GeForce RTX 5090",
+    "gpu_uuid": "GPU-2e4908ce-34eb-30fe-81e0-225de72fe8f2",
+    "sampled_tree_peak_RSS_MiB": 1199.5703125,
+    "shared_free_gpu_mib_min": 31297.0,
+    "shared_free_gpu_mib_max": 32095.0,
+    "shared_util_percent_min": 0.0,
+    "shared_util_percent_max": 0.0,
+    "own_device_peak_mib": null
+  },
+  "download": {
+    "status": "PASS",
+    "files": 30,
+    "mismatch": []
+  },
+  "payload_identity": {
+    "status": "PASS",
+    "files": 97,
+    "changed": []
+  },
+  "failure_usage": {
+    "attempt01": {
+      "status": "NOT_COMPLETE",
+      "phase": "child_scope_before_instance_IO",
+      "worker_seconds": 184.99360487191007,
+      "completed": 3,
+      "child_route_requests": 0,
+      "child_search_started": false
+    },
+    "attempt02": {
+      "status": "NOT_COMPLETE",
+      "phase": "ALNS_request_guard",
+      "worker_seconds": 33.01539713307284,
+      "completed_new": 0,
+      "child_admitted_strict_plus_independent_requests": 8000000,
+      "child_core_strict": null,
+      "child_closing_strict": null,
+      "child_independent": null,
+      "child_history": "NOT_SAVED_ON_EXCEPTION",
+      "child_valid_60s_result": false
+    },
+    "known_parent_including_inherited_requests": 11952279,
+    "combined_admitted_requests": 19952279,
+    "global_pool_split_verification": "NOT_COMPLETE_CHILD_COUNTERS_MISSING",
+    "unit_guard_basis": "strict interface requests plus independent recomputations, conservatively combined; exact strict-only amount not saved"
+  },
+  "reconciliation": "PASS_SAVED_GROUP_REPEAT_MACRO_AND_COST_IDENTITIES",
+  "end_to_end_through_report_s": 1875.566224,
+  "report_seconds": 1.0293293000004269,
+  "missing_comparator_results_are_zero": false,
+  "limits": {
+    "end_to_end_s": 28800,
+    "implementation_s": 7200,
+    "GPU_allocated_s": 14400,
+    "resource_wait_s": 1800,
+    "integration_rebuilds": 8,
+    "search_cells": 132,
+    "cell_core_s": 60,
+    "cell_outer_s": 75,
+    "load_s": 1800,
+    "post_s": 3600,
+    "training": 0,
+    "fits": 0,
+    "new_labels": 0,
+    "forwards": 200000,
+    "cell_requests": 8000000,
+    "core_strict": 400000000,
+    "post_strict": 4000000,
+    "independent": 4000000,
+    "total_requests": 408000000,
+    "memory_gib": 4,
+    "output_gib": 10
+  },
+  "base_budget": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "validation_added": 0,
+  "formal": false,
+  "monitor": "PAUSED",
+  "inference": "two seen train geometries/four window instances; not unseen-space generalization",
+  "primary_result": {
+    "status": "NOT_COMPLETE",
+    "R_minus_B_U": null,
+    "R_minus_Q_U": null,
+    "R_minus_ALNS_U": null,
+    "positive_cases": null,
+    "worst_case_U": null,
+    "version_selected": null
+  },
+  "deviations": [
+    "The unit guard counted strict requests plus independent recomputations against8m; strict-only quantity in failed child was not persisted.",
+    "Failed ALNS child did not persist history/counter pools before its closing exception; global pool split cannot be certified."
+  ],
+  "engineering_repairs": {
+    "allowed": 2,
+    "used": 1,
+    "second_repair_not_used_for_quota_expansion": true,
+    "description": "Explicit inherited task-scope file in ALNS subprocess; no numerical kernel changes"
+  },
+  "costs": {
+    "worker_attempt01_s": 184.99360487191007,
+    "worker_attempt02_s": 33.01539713307284,
+    "cumulative_loading_JIT_and_integration_s": 8.397869657026604,
+    "resource_wait_s": 0.15523535781539977,
+    "source_tests_s": 0.371,
+    "child_scope_test_s": 0.114,
+    "forwards": 13102,
+    "real_correctness_rebuilds": 8,
+    "failed_child_phase_envelope_s": 28.68807594408281,
+    "end_to_end_s": 1994.656839,
+    "independent_post_s": null,
+    "GPU_allocated_upper_bound_s": 222.0
+  },
+  "environment_and_sessions": {
+    "sessions": {
+      "completion_lookahead_20261027": false,
+      "completion_lookahead_20261027_attempt02": false
+    },
+    "versions": {
+      "numpy": "2.2.6",
+      "jax": "0.6.2",
+      "jaxlib": "0.6.2",
+      "flax": "0.10.4",
+      "optax": "0.2.4",
+      "psutil": "7.2.1"
+    },
+    "purpose": "read-only final environment/session check"
+  }
+}

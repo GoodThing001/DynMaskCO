@@ -1,0 +1,121 @@
+--- a01_snapshot/worker
++++ a02/revision/worker
+@@ -22,13 +22,13 @@
+ from removal_features import FeatureInput, topology_features, GroupProvenance, purge_overlapping_train_groups, CASES
+ 
+ HERE=Path(__file__).resolve().parent
+-ROOT=HERE.parents[3]
++ROOT=Path('D:/PyCharm_/MASKCO-Main')
+ EXT=ROOT/'C-VRP_Cold-chainVehicleRoutingProblem'
+ BATCH=EXT/'results/static_delivery/economic_destroy_region_20261025/b02'
+ DETAIL=ROOT/'research/paper_preparation_20261023/bottleneck_plan/post_ER_review_20261026/reconstruction_details.csv'
+-OUTPUT=EXT/'results/static_delivery/archival_removal_ranking_20261026/a01'
++OUTPUT=EXT/'results/static_delivery/archival_removal_ranking_20261026/a02'
+ TOL=1e-7
+-VERSION='archival-removal-ranking-v1-a01'
++VERSION='archival-removal-ranking-v1-a02'
+ 
+ class NotReady(Exception):
+     pass
+@@ -397,7 +397,7 @@
+         solver_calls=0,repair_calls=0,searches=0,new_labels=0,remote_calls=0,base_budget=[16,5,4,4],
+         monitor='PAUSED',formal_tests=False)
+     write_json(out/'result.json',result)
+-    lines=['# 归档移除候选排序：a01','',f"状态：**{result['status']}**。",'',
++    lines=['# 归档移除候选排序：a02','',f"状态：**{result['status']}**。",'',
+         f"拟合启动/完成：{progress.counts['fits_started']}/{progress.counts['fits_completed']}，原上限8次。",'',
+         f"数值工作墙钟：{elapsed:.6f}秒。",'']
+     if 'admission' in result:
+@@ -447,8 +447,9 @@
+     p.add_argument('--worker',action='store_true');return p
+ 
+ def launcher(request,out):
+-    if out.resolve()!=OUTPUT.resolve():raise RuntimeError('only the authorized a01 output is permitted')
+-    out.mkdir(parents=True,exist_ok=False)
++    if out.resolve()!=OUTPUT.resolve():raise RuntimeError('only the authorized a02 output is permitted')
++    if not out.is_dir() or (out/'execution.json').exists():
++        raise RuntimeError('a02 must be prepared once and not previously executed')
+     import psutil
+     start=time.perf_counter();affinity=bind_cpu()
+     write_json(out/'resource_record.json',dict(version=VERSION,python=sys.version,executable=sys.executable,
+@@ -458,7 +459,7 @@
+         disk_free_bytes=shutil.disk_usage(str(out)).free,working_set_cap_bytes=2*1024**3,
+         output_cap_bytes=100*1024**2,total_s=900))
+     config=json.loads(request.read_text(encoding='utf-8'))
+-    write_json(out/'execution.json',dict(version=VERSION,authorization='user one-time a01 archival validation',
++    write_json(out/'execution.json',dict(version=VERSION,authorization='user one-time a02 archival validation',
+         frozen_request=config,scope_heatmap_confirmed='frozen H_B(s,R;theta) generator, numeric H may differ',
+         actual_command=[sys.executable,'-B',str(Path(__file__).resolve()),'--request',str(request),'--output',str(out)],
+         fits_max=8,automatic_retries=0,base_budget=[16,5,4,4],validation_added=0))
+@@ -490,7 +491,7 @@
+             code=process.wait()
+         if failure or not (out/'result.json').exists():
+             write_json(out/'launcher_failure.json',dict(status='NOT_COMPLETE',reason=failure or 'worker exited without result',exit_code=code))
+-            if not (out/'RESULTS.md').exists():(out/'RESULTS.md').write_text('# 归档移除候选排序：a01\n\nNOT_COMPLETE\n\n'+str(failure or code),encoding='utf-8')
++            if not (out/'RESULTS.md').exists():(out/'RESULTS.md').write_text('# 归档移除候选排序：a02\n\nNOT_COMPLETE\n\n'+str(failure or code),encoding='utf-8')
+     except Exception:
+         if process is not None and process.poll() is None:process.kill();process.wait()
+         (out/'launcher_failure.txt').write_text(traceback.format_exc(),encoding='utf-8');code=1
+
+--- original/test_worker_integration.py
++++ a02/revision/test_worker_integration.py
+@@ -1,7 +1,6 @@
+ """Only new entry, archive-field and progress integration checks; no fits."""
+ import json
+ from pathlib import Path
+-import tempfile
+ import time
+ import unittest
+ from unittest.mock import patch
+@@ -25,20 +24,21 @@
+         with self.assertRaises(worker.NotReady):worker.check_same_input(original,dict(original,labels=[4.,2.,1.,1.]))
+ 
+     def test_03_actual_child_blocks_all_fits_and_persists_not_ready(self):
+-        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+-            out=Path(folder);request=out/'request.json';request.write_text('{}',encoding='utf-8')
+-            report=dict(status='NOT_READY',splits=[dict(heldout_case='r101',evaluation_groups=19,
+-                training_groups={'r201':20,'rc101':20,'rc201':20},pass_support=False)],
+-                qualified_observations=0,unique_candidates=0,source_groups=0,supported_groups=0,
+-                identity_money_and_duplicate_checks='PASS')
+-            with patch.object(worker,'load_admission',return_value=(report,[])),patch.object(worker,'fit_and_score',side_effect=AssertionError('fit forbidden')) as fit:
+-                self.assertEqual(worker.child(request,out),0);fit.assert_not_called()
+-            result=json.loads((out/'result.json').read_text(encoding='utf-8'))
+-            events=[json.loads(line) for line in (out/'progress.jsonl').read_text(encoding='utf-8').splitlines()]
+-            self.assertEqual(result['status'],'NOT_READY');self.assertIsNone(result['primary_U'])
+-            self.assertEqual(result['counts']['fits_started'],0)
+-            self.assertEqual(events[-1]['event'],'finished');self.assertIn('elapsed_s',events[-1])
+-            self.assertIn('NOT_READY',(out/'RESULTS.md').read_text(encoding='utf-8'))
++        out=HERE.parent/'scratch'/'test_03'
++        out.mkdir(parents=True,exist_ok=False)
++        request=out/'request.json';request.write_text('{}',encoding='utf-8')
++        report=dict(status='NOT_READY',splits=[dict(heldout_case='r101',evaluation_groups=19,
++            training_groups={'r201':20,'rc101':20,'rc201':20},pass_support=False)],
++            qualified_observations=0,unique_candidates=0,source_groups=0,supported_groups=0,
++            identity_money_and_duplicate_checks='PASS')
++        with patch.object(worker,'load_admission',return_value=(report,[])),patch.object(worker,'fit_and_score',side_effect=AssertionError('fit forbidden')) as fit:
++            self.assertEqual(worker.child(request,out),0);fit.assert_not_called()
++        result=json.loads((out/'result.json').read_text(encoding='utf-8'))
++        events=[json.loads(line) for line in (out/'progress.jsonl').read_text(encoding='utf-8').splitlines()]
++        self.assertEqual(result['status'],'NOT_READY');self.assertIsNone(result['primary_U'])
++        self.assertEqual(result['counts']['fits_started'],0)
++        self.assertEqual(events[-1]['event'],'finished');self.assertIn('elapsed_s',events[-1])
++        self.assertIn('NOT_READY',(out/'RESULTS.md').read_text(encoding='utf-8'))
+ 
+     def test_04_entry_and_reference_sections_are_explicit(self):
+         args=worker.parser().parse_args(['--request','request.json','--output','a01'])
+@@ -57,11 +57,11 @@
+ 
+ if __name__=='__main__':
+     worker.bind_cpu();started=time.perf_counter()
+-    with (HERE/'worker_integration_tests.log').open('x',encoding='utf-8') as stream:
+-        result=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(IntegrationChecks))
++    with (HERE.parent/'test_03.log').open('x',encoding='utf-8') as stream:
++        result=unittest.TextTestRunner(stream=stream,verbosity=2).run(unittest.TestSuite([IntegrationChecks('test_03_actual_child_blocks_all_fits_and_persists_not_ready')]))
+     record=dict(status='PASS' if result.wasSuccessful() else 'FAIL',tests=result.testsRun,
+         failures=len(result.failures),errors=len(result.errors),elapsed_s=time.perf_counter()-started,
+-        inherited_tests=6,inherited_tests_rerun=0,real_archival_reads=0,real_features=0,fits=0,
++        inherited_tests=10,inherited_tests_rerun=0,real_archival_reads=0,real_features=0,fits=0,
+         weights=0,neural_forwards=0,route_evaluations=0,searches=0)
+-    worker.write_json(HERE/'worker_integration_tests.json',record)
++    worker.write_json(HERE.parent/'test_03.json',record)
+     print(json.dumps(record));raise SystemExit(0 if result.wasSuccessful() else 1)

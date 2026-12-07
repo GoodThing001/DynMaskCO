@@ -1,0 +1,98 @@
+{
+  "status": "SELECTED_FOLD0_DEVELOPMENT_REFERENCE_NOT_FORMAL_METHOD_FREEZE",
+  "selected_variant": "maskco_base",
+  "selected_steps": 1440,
+  "fold": 0,
+  "development_seed": 1000,
+  "checkpoint": {
+    "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/static_profit_20261021/dev09/outputs/upgraded_teachers/train/maskco_base/checkpoint",
+    "checkpoint_json_sha256": "a47b21d94c1cb1e86ac5eb6759b28b65fc0e5d8bfd67f3f863975ba4b0445895",
+    "files": {
+      "weights.npz": "5da6e3143be8f09d1a8f8c4e652dd12a8d32e5ee193b7e495bd43b1742604a00",
+      "optimizer.npz": "5320f62f38e9645bae901c0e9d282f6dc81faf131c35892cb69c64147b19a762"
+    }
+  },
+  "scientific_freeze": {
+    "freeze_id": "publication_model_v1_scientific_freeze_20261021",
+    "sha256": "ad52f0fd475ebb22d187ce6dad3579f2f147a541fc7a82312941060d196692f9",
+    "files": 72
+  },
+  "training": {
+    "model_profile": "maskco_256",
+    "encoder_layers": 16,
+    "decoder_layers": 6,
+    "embedding_dim": 256,
+    "attention_heads": 8,
+    "parameter_count": 19127808,
+    "batch_size": 1,
+    "mask_customers": 20,
+    "teacher_count": 228,
+    "teacher_cases": 38,
+    "teacher_conditions": 6,
+    "teacher_source": "dev09 upgraded_teachers audited labels, nominal price only",
+    "teacher_sha256": "23119db7f536072606db21e540d3e86b418034a010a51acf88fbd3de1d50df00",
+    "sample_order": "shuffled",
+    "sample_order_seed": 1001,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "global_norm_clip": 1.0,
+    "learning_rate_schedule": "constant",
+    "initialization": "fresh original backbone with seed1000; author pretrained weights not loaded"
+  },
+  "inference": {
+    "search_removal_customers": 10,
+    "topk": 8,
+    "fallback_scan": false,
+    "repair": "exact-profit regret; singleton option; vectorized",
+    "predictor": "compiled",
+    "matmul_precision": "highest",
+    "validation_cpu_affinity_count": 1,
+    "GPU": "one RTX5090",
+    "prewarm_case": "r101",
+    "prewarm_role": "train",
+    "incumbent_acceptance": "full frozen hard-constraint and independent audit complete inside budget"
+  },
+  "checkpoint_selection": {
+    "candidates": {
+      "reference_1440_mask20": {
+        "steps": 1440,
+        "branch": "keep20",
+        "per_case_U": {
+          "c205": 275761.80936455773,
+          "c206": 276453.1575909484,
+          "c207": 276141.9741727789,
+          "c208": 276641.57907575014
+        },
+        "mean_U": 276249.6300510088
+      },
+      "keep20_2880": {
+        "steps": 2880,
+        "branch": "keep20",
+        "per_case_U": {
+          "c205": 275646.24791580037,
+          "c206": 276061.1791966003,
+          "c207": 276001.21057024295,
+          "c208": 276483.9873042374
+        },
+        "mean_U": 276048.15624672023
+      },
+      "switch10_2880": {
+        "steps": 2880,
+        "branch": "switch10",
+        "per_case_U": {
+          "c205": 275605.52876054816,
+          "c206": 276139.67965740006,
+          "c207": 276023.75153136306,
+          "c208": 276541.68237816065
+        },
+        "mean_U": 276077.66058186797
+      }
+    },
+    "selected": "reference_1440_mask20",
+    "rule": "Highest four-case strict10s mean net benefit; exact tie earlier checkpoint, then keep20. CE not used."
+  },
+  "D_decision": "Retain candidate; no continuation because registered fixed-work D-vs-base gate failed. Not certified effective.",
+  "budget_file": "validation_configuration_registry_v2.json",
+  "uncertainty": "Only fold0, one validation geometry and seed1000; not a global best/final all-fold recipe. No outer tests or formal seeds used."
+}

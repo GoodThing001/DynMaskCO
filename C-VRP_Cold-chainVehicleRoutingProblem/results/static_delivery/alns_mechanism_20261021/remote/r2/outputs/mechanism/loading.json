@@ -1,0 +1,68 @@
+{
+  "checkpoint_loading_s": 24.898743639932945,
+  "train_only_jit_s": 19.523361308965832,
+  "checkpoint": {
+    "path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/static_profit_20261021/dev09/outputs/upgraded_teachers/train/maskco_base/checkpoint",
+    "sha256": {
+      "checkpoint.json": "a47b21d94c1cb1e86ac5eb6759b28b65fc0e5d8bfd67f3f863975ba4b0445895",
+      "weights.npz": "5da6e3143be8f09d1a8f8c4e652dd12a8d32e5ee193b7e495bd43b1742604a00",
+      "optimizer.npz": "5320f62f38e9645bae901c0e9d282f6dc81faf131c35892cb69c64147b19a762"
+    }
+  },
+  "warmup_task": {
+    "case": "r101",
+    "source_sha256": "eae8dc2cad510ad7ee5efa3c7f11f5c3fddd71fed236ba120c9d23d034869f69",
+    "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+    "fold": 0,
+    "role": "train",
+    "condition": {
+      "profile": "main_Product1",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+  },
+  "devices": [
+    "cuda:0"
+  ],
+  "backend": "gpu",
+  "functional_train_only_compatibility": [
+    {
+      "shuffled": false,
+      "counts": {
+        "singleton_checks": 55,
+        "ranked_positions": 7168,
+        "exact_positions": 440
+      },
+      "score": {
+        "net_benefit_U": 216127.0797217262,
+        "equivalent_loss_cost_U": 26872.920278273814,
+        "quality_loss_value_U": 14541.133898395068,
+        "distance_km": 10064.91189465732,
+        "refrigeration_cost_U": 2266.874485221454,
+        "used_vehicles": 41,
+        "minimum_quality": 0.8176060249236133,
+        "independently_audited": true
+      }
+    },
+    {
+      "shuffled": true,
+      "counts": {
+        "singleton_checks": 55,
+        "ranked_positions": 7256,
+        "exact_positions": 440
+      },
+      "score": {
+        "net_benefit_U": 215671.21114613465,
+        "equivalent_loss_cost_U": 27328.78885386535,
+        "quality_loss_value_U": 14431.855368220262,
+        "distance_km": 10593.1453323182,
+        "refrigeration_cost_U": 2303.788153326907,
+        "used_vehicles": 44,
+        "minimum_quality": 0.8176060249236133,
+        "independently_audited": true
+      }
+    }
+  ]
+}

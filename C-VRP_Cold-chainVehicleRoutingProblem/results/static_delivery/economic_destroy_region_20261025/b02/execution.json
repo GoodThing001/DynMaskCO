@@ -1,0 +1,910 @@
+{
+  "authorization": "AUTHORIZED_ECONOMIC_DESTROY_ONCE",
+  "design": {
+    "status": "DRAFT_NOT_ACTIVE",
+    "execution_authorized": false,
+    "budget_registered": false,
+    "research_id": "ECONOMIC_BURDEN_RELATED_REMOVAL_V1_DRAFT_20261025",
+    "primary_change": "destroy_region_selection_only",
+    "backbone": "f0_r0_seed2000_final1440",
+    "new_training_updates": 0,
+    "arms": [
+      "U",
+      "SR",
+      "ER"
+    ],
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "search_seeds": [
+      1006,
+      1007
+    ],
+    "regimes": [
+      "fixed32",
+      "wall60"
+    ],
+    "units": 48,
+    "mix_uniform_probability": 0.5,
+    "mix_burden_probability": 0.5,
+    "burden": "current_quality_loss_plus_allocated_distance_cost_plus_demand_proportional_route_cooling_cost",
+    "related_rule": "anchor_plus_9_nearest_other_customers_euclidean_tie_customer_id",
+    "remove_count": 10,
+    "topk": 8,
+    "fallback": false,
+    "acceptance": "original_strict_improvement",
+    "new_network_or_readout": false,
+    "repair_reuse_enabled": false,
+    "gates": {
+      "complete_and_audited": true,
+      "fixed_ER_minus_U_min_U": 0,
+      "fixed_ER_minus_SR_min_U": 0,
+      "wall_ER_minus_U_strict_min_U": 25,
+      "wall_ER_minus_SR_strict_min_U": 1,
+      "wall_positive_cases_min": 3,
+      "wall_RC_mean_ER_minus_U_strict_min_U": 0,
+      "throughput_hard_gate": null
+    },
+    "resources": {
+      "datafree_tests_max": 12,
+      "full_forwards_max": 80000,
+      "warmup_forwards": 1,
+      "search_forwards_max": 79999,
+      "route_requests_unit_max": 4000000,
+      "route_requests_unit_closing": 200,
+      "route_requests_online_max": 130000000,
+      "route_requests_online_closing": 9600,
+      "route_requests_all_max": 132000000,
+      "post_requests_max": 1600000,
+      "post_states_max": 8000,
+      "independent_routes_max": 800000,
+      "per_search_forward_bound": 1535,
+      "initializer_bound": 20600,
+      "online_structural_bound": 123797065,
+      "wall_total_s": 10800,
+      "cpus": 1,
+      "numeric_threads": 1,
+      "shared_gpu_max": 1,
+      "resource_queue": false,
+      "automatic_retry": false
+    },
+    "evaluation_role": "fold0_train_seen_geometry_conditional_mechanism_only",
+    "validation_added": 0,
+    "formal_tests_added": 0,
+    "comparator_development": false,
+    "old_budget_unchanged": "16/5/4/4",
+    "method_final_replaced": false,
+    "monitoring": "PAUSED"
+  },
+  "cells": [
+    {
+      "id": "r101_1006_fixed32_U",
+      "case": "r101",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "1",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r101_1006_fixed32_SR",
+      "case": "r101",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "1",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r101_1006_fixed32_ER",
+      "case": "r101",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "1",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r101_1007_fixed32_SR",
+      "case": "r101",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "2",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r101_1007_fixed32_ER",
+      "case": "r101",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "2",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r101_1007_fixed32_U",
+      "case": "r101",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "2",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r201_1006_fixed32_ER",
+      "case": "r201",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "3",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r201_1006_fixed32_U",
+      "case": "r201",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "3",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r201_1006_fixed32_SR",
+      "case": "r201",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "3",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r201_1007_fixed32_U",
+      "case": "r201",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "4",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r201_1007_fixed32_SR",
+      "case": "r201",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "4",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r201_1007_fixed32_ER",
+      "case": "r201",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "4",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc101_1006_fixed32_SR",
+      "case": "rc101",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "5",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc101_1006_fixed32_ER",
+      "case": "rc101",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "5",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc101_1006_fixed32_U",
+      "case": "rc101",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "5",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc101_1007_fixed32_ER",
+      "case": "rc101",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "6",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc101_1007_fixed32_U",
+      "case": "rc101",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "6",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc101_1007_fixed32_SR",
+      "case": "rc101",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "6",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc201_1006_fixed32_U",
+      "case": "rc201",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "7",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc201_1006_fixed32_SR",
+      "case": "rc201",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "7",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc201_1006_fixed32_ER",
+      "case": "rc201",
+      "seed": 1006,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "7",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc201_1007_fixed32_SR",
+      "case": "rc201",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "SR",
+      "block": "8",
+      "order": 1,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc201_1007_fixed32_ER",
+      "case": "rc201",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "ER",
+      "block": "8",
+      "order": 2,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "rc201_1007_fixed32_U",
+      "case": "rc201",
+      "seed": 1007,
+      "regime": "fixed32",
+      "arm": "U",
+      "block": "8",
+      "order": 3,
+      "seconds": 180,
+      "iterations": 32
+    },
+    {
+      "id": "r101_1006_wall60_ER",
+      "case": "r101",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "9",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r101_1006_wall60_U",
+      "case": "r101",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "9",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r101_1006_wall60_SR",
+      "case": "r101",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "9",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r101_1007_wall60_U",
+      "case": "r101",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "10",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r101_1007_wall60_SR",
+      "case": "r101",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "10",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r101_1007_wall60_ER",
+      "case": "r101",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "10",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r201_1006_wall60_SR",
+      "case": "r201",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "11",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r201_1006_wall60_ER",
+      "case": "r201",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "11",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r201_1006_wall60_U",
+      "case": "r201",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "11",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r201_1007_wall60_ER",
+      "case": "r201",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "12",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r201_1007_wall60_U",
+      "case": "r201",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "12",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "r201_1007_wall60_SR",
+      "case": "r201",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "12",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc101_1006_wall60_U",
+      "case": "rc101",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "13",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc101_1006_wall60_SR",
+      "case": "rc101",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "13",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc101_1006_wall60_ER",
+      "case": "rc101",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "13",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc101_1007_wall60_SR",
+      "case": "rc101",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "14",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc101_1007_wall60_ER",
+      "case": "rc101",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "14",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc101_1007_wall60_U",
+      "case": "rc101",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "14",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc201_1006_wall60_ER",
+      "case": "rc201",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "15",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc201_1006_wall60_U",
+      "case": "rc201",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "15",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc201_1006_wall60_SR",
+      "case": "rc201",
+      "seed": 1006,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "15",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc201_1007_wall60_U",
+      "case": "rc201",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "U",
+      "block": "16",
+      "order": 1,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc201_1007_wall60_SR",
+      "case": "rc201",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "SR",
+      "block": "16",
+      "order": 2,
+      "seconds": 60,
+      "iterations": 1000000
+    },
+    {
+      "id": "rc201_1007_wall60_ER",
+      "case": "rc201",
+      "seed": 1007,
+      "regime": "wall60",
+      "arm": "ER",
+      "block": "16",
+      "order": 3,
+      "seconds": 60,
+      "iterations": 1000000
+    }
+  ],
+  "locked_order": [
+    "r101_1006_fixed32_U",
+    "r101_1006_fixed32_SR",
+    "r101_1006_fixed32_ER",
+    "r101_1007_fixed32_SR",
+    "r101_1007_fixed32_ER",
+    "r101_1007_fixed32_U",
+    "r201_1006_fixed32_ER",
+    "r201_1006_fixed32_U",
+    "r201_1006_fixed32_SR",
+    "r201_1007_fixed32_U",
+    "r201_1007_fixed32_SR",
+    "r201_1007_fixed32_ER",
+    "rc101_1006_fixed32_SR",
+    "rc101_1006_fixed32_ER",
+    "rc101_1006_fixed32_U",
+    "rc101_1007_fixed32_ER",
+    "rc101_1007_fixed32_U",
+    "rc101_1007_fixed32_SR",
+    "rc201_1006_fixed32_U",
+    "rc201_1006_fixed32_SR",
+    "rc201_1006_fixed32_ER",
+    "rc201_1007_fixed32_SR",
+    "rc201_1007_fixed32_ER",
+    "rc201_1007_fixed32_U",
+    "r101_1006_wall60_ER",
+    "r101_1006_wall60_U",
+    "r101_1006_wall60_SR",
+    "r101_1007_wall60_U",
+    "r101_1007_wall60_SR",
+    "r101_1007_wall60_ER",
+    "r201_1006_wall60_SR",
+    "r201_1006_wall60_ER",
+    "r201_1006_wall60_U",
+    "r201_1007_wall60_ER",
+    "r201_1007_wall60_U",
+    "r201_1007_wall60_SR",
+    "rc101_1006_wall60_U",
+    "rc101_1006_wall60_SR",
+    "rc101_1006_wall60_ER",
+    "rc101_1007_wall60_SR",
+    "rc101_1007_wall60_ER",
+    "rc101_1007_wall60_U",
+    "rc201_1006_wall60_ER",
+    "rc201_1006_wall60_U",
+    "rc201_1006_wall60_SR",
+    "rc201_1007_wall60_U",
+    "rc201_1007_wall60_SR",
+    "rc201_1007_wall60_ER"
+  ],
+  "checkpoint_reference": {
+    "id": "f0_r0",
+    "train_seed": 2000,
+    "steps": 1440,
+    "remote_directory": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint",
+    "metadata_sha256": "ee7b83ba1deeb89bbb77b075d187a984c21b10d8a1e6e9c3bfde6effab0f726c",
+    "files": {
+      "weights.npz": "d844bbe34d8bba0f13c69dba0d0ccbcfc3cb50dbb3f33b641fe260d8ba6f17c7",
+      "optimizer.npz": "653649ed44b983dea030809902b2f1f139b3911930df96ffb3c7503c81c9629c"
+    },
+    "teacher_sha256": "23119db7f536072606db21e540d3e86b418034a010a51acf88fbd3de1d50df00"
+  },
+  "warmup_context": {
+    "id": "r101_1000_t10",
+    "case": "r101",
+    "seed": 1000,
+    "stage_s": 10,
+    "source_path": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/wm_mechanism_20261021/remote/wm01/outputs/wm/r101_1000_wall_best_only_trained.json",
+    "source_sha256": "2f6bf7fe67a6892180304add5f118beaf2f79f4b022f018e12889858601e986b",
+    "source_trace_index": 236,
+    "source_iteration": 237,
+    "source_started_s": 10.061482103075832,
+    "before_routes": [
+      [
+        27,
+        69
+      ],
+      [
+        73,
+        22,
+        56,
+        74
+      ],
+      [
+        94,
+        96
+      ],
+      [
+        95,
+        98,
+        99,
+        6
+      ],
+      [
+        12,
+        76
+      ],
+      [
+        31,
+        88
+      ],
+      [
+        61,
+        84,
+        60
+      ],
+      [
+        87,
+        97
+      ],
+      [
+        92,
+        42,
+        15,
+        57
+      ],
+      [
+        79,
+        3
+      ],
+      [
+        72,
+        2
+      ],
+      [
+        19,
+        49
+      ],
+      [
+        30,
+        51,
+        20
+      ],
+      [
+        62,
+        11
+      ],
+      [
+        16,
+        86,
+        17
+      ],
+      [
+        5,
+        83
+      ],
+      [
+        33,
+        29
+      ],
+      [
+        44,
+        38,
+        43
+      ],
+      [
+        39,
+        75,
+        41
+      ],
+      [
+        23,
+        67,
+        55
+      ],
+      [
+        63,
+        64,
+        90
+      ],
+      [
+        65,
+        71,
+        78
+      ],
+      [
+        36,
+        47,
+        7
+      ],
+      [
+        21,
+        40
+      ],
+      [
+        9,
+        66
+      ],
+      [
+        54,
+        24,
+        80
+      ],
+      [
+        59,
+        14
+      ],
+      [
+        10,
+        32,
+        70
+      ],
+      [
+        53
+      ],
+      [
+        50,
+        1
+      ],
+      [
+        45,
+        82,
+        8,
+        46
+      ],
+      [
+        85,
+        37,
+        91
+      ],
+      [
+        13,
+        100
+      ],
+      [
+        81,
+        34,
+        35
+      ],
+      [
+        26,
+        4,
+        25
+      ],
+      [
+        48
+      ],
+      [
+        68,
+        77
+      ],
+      [
+        28
+      ],
+      [
+        89
+      ],
+      [
+        93
+      ],
+      [
+        52,
+        18
+      ],
+      [
+        58
+      ]
+    ],
+    "removed": [
+      1,
+      74,
+      11,
+      65,
+      56,
+      79,
+      64,
+      86,
+      54,
+      59
+    ]
+  },
+  "runtime": {
+    "cpu": 3,
+    "gpu_index": 0,
+    "gpu_uuid": "GPU-923b857e-1d9c-df7c-6ce1-1f4518cbcf84"
+  },
+  "base_budget_unchanged": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "validation_added": 0,
+  "limits": {
+    "total_s": 10800,
+    "load_s": 900,
+    "post_s": 900,
+    "forwards": 80000,
+    "search_forwards": 79999,
+    "cell_requests": 4000000,
+    "online_requests": 130000000,
+    "all_requests": 132000000,
+    "cell_closing": 200,
+    "online_closing": 9600,
+    "post_requests": 1600000,
+    "post_states": 8000,
+    "independent_routes": 800000
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "campaign": "contextual_removal_20261027",
+  "authorization": "AUTHORIZED_CONTINUOUS_TRAIN_ONLY",
+  "remote": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/contextual_removal_campaign_20261027/attempt01",
+  "deadline_utc": "2026-10-27T09:58:00+00:00",
+  "implementation_deadline_utc": "2026-10-27T03:58:00+00:00",
+  "checkpoint_reference": {
+    "id": "f0_r0",
+    "train_seed": 2000,
+    "steps": 1440,
+    "remote_directory": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint",
+    "metadata_sha256": "ee7b83ba1deeb89bbb77b075d187a984c21b10d8a1e6e9c3bfde6effab0f726c",
+    "files": {
+      "weights.npz": "d844bbe34d8bba0f13c69dba0d0ccbcfc3cb50dbb3f33b641fe260d8ba6f17c7",
+      "optimizer.npz": "653649ed44b983dea030809902b2f1f139b3911930df96ffb3c7503c81c9629c"
+    },
+    "teacher_sha256": "23119db7f536072606db21e540d3e86b418034a010a51acf88fbd3de1d50df00"
+  },
+  "warmup_context": {
+    "id": "r101_1000_t10",
+    "case": "r101",
+    "seed": 1000,
+    "stage_s": 10,
+    "source_path": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/wm_mechanism_20261021/remote/wm01/outputs/wm/r101_1000_wall_best_only_trained.json",
+    "source_sha256": "2f6bf7fe67a6892180304add5f118beaf2f79f4b022f018e12889858601e986b",
+    "source_trace_index": 236,
+    "source_iteration": 237,
+    "source_started_s": 10.061482103075832,
+    "before_routes": [
+      [
+        27,
+        69
+      ],
+      [
+        73,
+        22,
+        56,
+        74
+      ],
+      [
+        94,
+        96
+      ],
+      [
+        95,
+        98,
+        99,
+        6
+      ],
+      [
+        12,
+        76
+      ],
+      [
+        31,
+        88
+      ],
+      [
+        61,
+        84,
+        60
+      ],
+      [
+        87,
+        97
+      ],
+      [
+        92,
+        42,
+        15,
+        57
+      ],
+      [
+        79,
+        3
+      ],
+      [
+        72,
+        2
+      ],
+      [
+        19,
+        49
+      ],
+      [
+        30,
+        51,
+        20
+      ],
+      [
+        62,
+        11
+      ],
+      [
+        16,
+        86,
+        17
+      ],
+      [
+        5,
+        83
+      ],
+      [
+        33,
+        29
+      ],
+      [
+        44,
+        38,
+        43
+      ],
+      [
+        39,
+        75,
+        41
+      ],
+      [
+        23,
+        67,
+        55
+      ],
+      [
+        63,
+        64,
+        90
+      ],
+      [
+        65,
+        71,
+        78
+      ],
+      [
+        36,
+        47,
+        7
+      ],
+      [
+        21,
+        40
+      ],
+      [
+        9,
+        66
+      ],
+      [
+        54,
+        24,
+        80
+      ],
+      [
+        59,
+        14
+      ],
+      [
+        10,
+        32,
+        70
+      ],
+      [
+        53
+      ],
+      [
+        50,
+        1
+      ],
+      [
+        45,
+        82,
+        8,
+        46
+      ],
+      [
+        85,
+        37,
+        91
+      ],
+      [
+        13,
+        100
+      ],
+      [
+        81,
+        34,
+        35
+      ],
+      [
+        26,
+        4,
+        25
+      ],
+      [
+        48
+      ],
+      [
+        68,
+        77
+      ],
+      [
+        28
+      ],
+      [
+        89
+      ],
+      [
+        93
+      ],
+      [
+        52,
+        18
+      ],
+      [
+        58
+      ]
+    ],
+    "removed": [
+      1,
+      74,
+      11,
+      65,
+      56,
+      79,
+      64,
+      86,
+      54,
+      59
+    ]
+  },
+  "cases": [
+    "r101",
+    "r201",
+    "rc101",
+    "rc201"
+  ],
+  "runtime": {
+    "cpu": 0,
+    "gpu_index": 1,
+    "gpu_uuid": "GPU-2e4908ce-34eb-30fe-81e0-225de72fe8f2",
+    "threads": 1,
+    "shared": true
+  },
+  "limits": {
+    "end_to_end_s": 28800,
+    "implementation_s": 7200,
+    "gpu_s": 14400,
+    "resource_wait_s": 1800,
+    "fits": 48,
+    "updates": 19200,
+    "fit_s": 120,
+    "fit_total_s": 5400,
+    "labels": 512,
+    "label_s": 2,
+    "label_total_s": 1800,
+    "cells": 88,
+    "cell_core_s": 60,
+    "cell_outer_s": 75,
+    "forwards": 200000,
+    "cell_requests": 3000000,
+    "core_requests": 180000000,
+    "post_strict": 2000000,
+    "independent": 2000000,
+    "total_requests": 184000000,
+    "memory_gib": 4,
+    "output_gib": 10,
+    "load_s": 1800,
+    "post_s": 3600
+  },
+  "mathematical_choices": {
+    "dtype": "float64 for small model and features; original neural float32 highest inference",
+    "customer_margin": "completion quality minus frozen minimum, unnormalised retention units",
+    "position": "one-based source position divided by route length+1",
+    "age": "completion minus normative departure",
+    "remaining_window": "original due minus source service start",
+    "nominal": "sum original100 customer masses times frozen nominal price",
+    "initialization": "independent Gaussian Xavier sqrt(2/(fan_in+fan_out)); zero biases; each fit starts fresh",
+    "optimizer": "Adam beta1=.9 beta2=.999 eps1e-8; coupled L2 1e-4 all parameters before global clip1; lr1e-3",
+    "target_scale": "training side case/origin/group equally weighted RMS group-centred acceptable gain; zero ->1",
+    "batch": "4 iid draws: origin uniform (.5/.5 inV2), train case uniform, source uniform; retain every candidate",
+    "model_seed": [
+      6100,
+      6101
+    ],
+    "sampling_seed": "model seed+10000; paired across arms",
+    "permutation_seed": "7100+heldout case index; fixed source order; entire label/cost tuple",
+    "topology": "exact original four features, no rounding; verified against stored x",
+    "N_static_customer_columns": [
+      0,
+      13,
+      14,
+      15
+    ],
+    "N_topology_columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "online_pool": "8 distinct unordered uniform10 subsets, rejection only exact duplicates; no outcome filtering",
+    "online_streams": "B original default_rng(search_seed); pools default_rng(seed); choice default_rng(seed+100000)",
+    "v2_source_order": "concatenate U1006 then U1007 accepted histories; first occurrence unique unordered route-set; round(j*(n-1)/15)",
+    "v2_sets": "8 distinct uniform10 subsets per source; one rng5100+case_index carried across16sources",
+    "tie": "exact prediction equality, uniform among tied maxima, independent choice RNG",
+    "offline_isolation": "reuse original a02 train group IDs; V2 remove source/candidate overlaps using original route-set signatures",
+    "online_order": "case-major, seed-major; rotate B/Q/C/ALNS by block modulo4; confirmation rotate B/C/ALNS modulo3"
+  },
+  "old_base_budget": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "validation_added": 0,
+  "monitor": "PAUSED",
+  "workspace": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/contextual_removal_campaign_20261027/attempt01/workspace"
+}

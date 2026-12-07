@@ -1,0 +1,26 @@
+/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/ALNS/alns/accept/SimulatedAnnealing.py:102: RuntimeWarning: overflow encountered in exp
+  probability = np.exp(
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py", line 286, in <module>
+    if __name__=='__main__':main()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py", line 282, in main
+    request=read(a.alns);q=Quota({});result=solve_classical(request['cell'],q,a.out);result['child_usage']=q.snapshot()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/contextual_removal_worker.py", line 217, in solve_classical
+    result=timed.classical_search(task,'alns',seconds=60,iterations=1000000,seed=cell['seed'])
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py", line 158, in classical_search
+    result=clock.finish(method,completed,cpu_affinity=affinity,task=task.identity(),one_time_library_loading_s=loading_s,
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/contextual_removal_worker.py", line 215, in finish
+    def finish(self,*a,**kw):quota.phase='closing';return super().finish(*a,**kw)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py", line 52, in finish
+    final=self.task.evaluate(selected,audit=True) if selected is not None else None
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/contextual_removal_worker.py", line 112, in evaluation
+    with meter.timing('evaluation_with_audit_s' if audit else 'evaluation_s'):result=evaluate(r,audit=audit)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py", line 84, in evaluate
+    scores = [self.route(r) for r in routes]
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py", line 84, in <listcomp>
+    scores = [self.route(r) for r in routes]
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/contextual_removal_worker.py", line 104, in route
+    quota.route();meter.count['route_requests']+=1;before=cached.cache_info().misses
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py", line 34, in route
+    if self.cell_active and self.cell_requests+n>8000000:raise RuntimeError('8m per-unit request cap')
+RuntimeError: 8m per-unit request cap

@@ -1,0 +1,67 @@
+test_failed_p1_never_calls_P2 (__main__.IntegrationTests.test_failed_p1_never_calls_P2) ... ERROR
+
+======================================================================
+ERROR: test_failed_p1_never_calls_P2 (__main__.IntegrationTests.test_failed_p1_never_calls_P2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\static_profit\economic_action_study_worker.py", line 196, in run
+    save(out / 'resource_admission.json', dict(resource, passed=passed, single_admission=True))
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\static_profit\economic_action_runtime.py", line 19, in save
+    with path.open('x', encoding='utf-8') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{e5aa9526-e4fb-4498-9a31-4ad79be75429}\\AC\\Temp\\tmpksfrqokt\\resource_admission.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\tests\test_economic_action_integration.py", line 111, in test_failed_p1_never_calls_P2
+    worker.run(plan,{'P1':scope},Path(directory))
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\static_profit\economic_action_study_worker.py", line 251, in run
+    (out / 'failure.log').write_text(traceback.format_exc(), encoding='utf-8')
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{e5aa9526-e4fb-4498-9a31-4ad79be75429}\\AC\\Temp\\tmpksfrqokt\\failure.log'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{e5aa9526-e4fb-4498-9a31-4ad79be75429}\\AC\\Temp\\tmpksfrqokt'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\tests\test_economic_action_integration.py", line 106, in test_failed_p1_never_calls_P2
+    with tempfile.TemporaryDirectory() as directory,patch.object(worker,'validate'), \
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{e5aa9526-e4fb-4498-9a31-4ad79be75429}\\AC\\Temp\\tmpksfrqokt'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (errors=1)

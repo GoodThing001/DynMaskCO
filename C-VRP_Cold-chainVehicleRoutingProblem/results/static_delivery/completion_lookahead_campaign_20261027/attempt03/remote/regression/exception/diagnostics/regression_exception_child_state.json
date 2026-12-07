@@ -1,0 +1,85 @@
+{
+  "status": "FAILED",
+  "cell": {
+    "id": "regression_exception",
+    "case": "r101",
+    "seed": 4300,
+    "arm": "ALNS",
+    "version": "R1"
+  },
+  "utc": "2026-10-27T03:59:31.121897+00:00",
+  "phase": "closing",
+  "quota": {
+    "core_strict": 3,
+    "post_closing_strict": 1,
+    "independent": 2,
+    "total": 6,
+    "forward_attempts": 0,
+    "cell_id": "regression_exception",
+    "cell_requests": 10,
+    "phase": "closing",
+    "first_failure": null,
+    "cell_core_strict": 10,
+    "logical_cells": {
+      "regression_exception": 10
+    },
+    "operations": {
+      "strict_actual_computation_attempts": 1,
+      "cache_miss": 1,
+      "independent_computation_attempts": 2,
+      "cache_hit": 2
+    },
+    "failure_context": null,
+    "merged_children": []
+  },
+  "counts": {
+    "route_requests": 3,
+    "direct_model_requests": 1,
+    "cache_miss": 1,
+    "online_independent_routes": 2,
+    "cache_hit": 2
+  },
+  "phase_seconds": {
+    "direct_model_s": 5.5050477385520935e-06,
+    "route_oracle_inclusive_s": 2.9458897188305855e-05,
+    "online_independent_audit_s": 4.9639493227005005e-06,
+    "evaluation_with_audit_s": 0.0001154670026153326,
+    "evaluation_s": 4.250695928931236e-05
+  },
+  "error": "ValueError: data-free child exception",
+  "raw_error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt03/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_accounting.py\", line 160, in capture_search\n    try: return old_search(*a, **kw)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt03/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_accounting.py\", line 281, in fixture_search\n    elif mode == 'exception': raise ValueError('data-free child exception')\nValueError: data-free child exception\n",
+  "history": [
+    {
+      "elapsed_s": 0.00011051306501030922,
+      "completed_at_utc": "2026-10-27T03:59:31.119450+00:00",
+      "iteration": 0,
+      "routes": [
+        [
+          1
+        ]
+      ],
+      "score": {
+        "net_benefit_U": 1,
+        "independently_audited": true
+      }
+    }
+  ],
+  "incumbent": {
+    "elapsed_s": 0.00011051306501030922,
+    "completed_at_utc": "2026-10-27T03:59:31.119450+00:00",
+    "iteration": 0,
+    "routes": [
+      [
+        1
+      ]
+    ],
+    "score": {
+      "net_benefit_U": 1,
+      "independently_audited": true
+    }
+  },
+  "clock_failure": "ValueError: data-free child exception",
+  "elapsed_s": 0.00162132503464818,
+  "exit_status": 1,
+  "outer_error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt03/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_accounting.py\", line 207, in child_main\n    result = regression_search(request, quota, out)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt03/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_accounting.py\", line 289, in regression_search\n    return solve_classical(cell, quota, out)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt03/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_accounting.py\", line 186, in solve_classical\n    raise RuntimeError('failed ALNS unit '+cell['id']+': '+str(result['failure']))\nRuntimeError: failed ALNS unit regression_exception: ValueError: data-free child exception\n"
+}

@@ -1,0 +1,64 @@
+test_01_internal_and_depot_conservation (__main__.Contracts.test_01_internal_and_depot_conservation) ... ok
+test_02_singleton_two_depot_arcs (__main__.Contracts.test_02_singleton_two_depot_arcs) ... ok
+test_03_invalid_current_fields_stop (__main__.Contracts.test_03_invalid_current_fields_stop) ... ok
+test_04_fixed_half_mixture (__main__.Contracts.test_04_fixed_half_mixture) ... ok
+test_05_unique_related_and_stable_tie (__main__.Contracts.test_05_unique_related_and_stable_tie) ... ok
+test_06_shared_u_not_shared_mask (__main__.Contracts.test_06_shared_u_not_shared_mask) ... ok
+test_07_original_U_choice_prefix (__main__.Contracts.test_07_original_U_choice_prefix) ... ok
+test_08_scope_before_instance_read (__main__.Contracts.test_08_scope_before_instance_read) ... ok
+test_09_pool_conservation_and_oneway_closing (__main__.Contracts.test_09_pool_conservation_and_oneway_closing) ... ok
+test_10_cutoff_record_before_no_candidate (__main__.Contracts.test_10_cutoff_record_before_no_candidate) ... ok
+test_11_real_logger_child_environment (__main__.Contracts.test_11_real_logger_child_environment) ... ERROR
+test_12_original_repair_and_request_envelope (__main__.Contracts.test_12_original_repair_and_request_envelope) ... ok
+
+======================================================================
+ERROR: test_11_real_logger_child_environment (__main__.Contracts.test_11_real_logger_child_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\tests\test_economic_destroy.py", line 93, in test_11_real_logger_child_environment
+    out=Path(directory);progress_recorder(out,time.perf_counter())('selection',selection_s=.125)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\static_profit\economic_destroy_worker.py", line 224, in progress
+    with (out / 'progress.jsonl').open('a', encoding='utf-8') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{5b32a7f7-15c8-4d6d-8fbc-7d817e03f12a}\\AC\\Temp\\tmpdaxnvskg\\progress.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{5b32a7f7-15c8-4d6d-8fbc-7d817e03f12a}\\AC\\Temp\\tmpdaxnvskg'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\tests\test_economic_destroy.py", line 92, in test_11_real_logger_child_environment
+    with tempfile.TemporaryDirectory() as directory:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{5b32a7f7-15c8-4d6d-8fbc-7d817e03f12a}\\AC\\Temp\\tmpdaxnvskg'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.343s
+
+FAILED (errors=1)

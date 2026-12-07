@@ -1,0 +1,79 @@
+{
+  "status": "DRAFT_NOT_ACTIVE",
+  "execution_authorized": false,
+  "budget_registered": false,
+  "research_id": "ECONOMIC_BURDEN_RELATED_REMOVAL_V1_DRAFT_20261025",
+  "primary_change": "destroy_region_selection_only",
+  "backbone": "f0_r0_seed2000_final1440",
+  "new_training_updates": 0,
+  "arms": [
+    "U",
+    "SR",
+    "ER"
+  ],
+  "cases": [
+    "r101",
+    "r201",
+    "rc101",
+    "rc201"
+  ],
+  "search_seeds": [
+    1006,
+    1007
+  ],
+  "regimes": [
+    "fixed32",
+    "wall60"
+  ],
+  "units": 48,
+  "mix_uniform_probability": 0.5,
+  "mix_burden_probability": 0.5,
+  "burden": "current_quality_loss_plus_allocated_distance_cost_plus_demand_proportional_route_cooling_cost",
+  "related_rule": "anchor_plus_9_nearest_other_customers_euclidean_tie_customer_id",
+  "remove_count": 10,
+  "topk": 8,
+  "fallback": false,
+  "acceptance": "original_strict_improvement",
+  "new_network_or_readout": false,
+  "repair_reuse_enabled": false,
+  "gates": {
+    "complete_and_audited": true,
+    "fixed_ER_minus_U_min_U": 0,
+    "fixed_ER_minus_SR_min_U": 0,
+    "wall_ER_minus_U_strict_min_U": 25,
+    "wall_ER_minus_SR_strict_min_U": 1,
+    "wall_positive_cases_min": 3,
+    "wall_RC_mean_ER_minus_U_strict_min_U": 0,
+    "throughput_hard_gate": null
+  },
+  "resources": {
+    "datafree_tests_max": 12,
+    "full_forwards_max": 80000,
+    "warmup_forwards": 1,
+    "search_forwards_max": 79999,
+    "route_requests_unit_max": 4000000,
+    "route_requests_unit_closing": 200,
+    "route_requests_online_max": 130000000,
+    "route_requests_online_closing": 9600,
+    "route_requests_all_max": 132000000,
+    "post_requests_max": 1600000,
+    "post_states_max": 8000,
+    "independent_routes_max": 800000,
+    "per_search_forward_bound": 1535,
+    "initializer_bound": 20600,
+    "online_structural_bound": 123797065,
+    "wall_total_s": 10800,
+    "cpus": 1,
+    "numeric_threads": 1,
+    "shared_gpu_max": 1,
+    "resource_queue": false,
+    "automatic_retry": false
+  },
+  "evaluation_role": "fold0_train_seen_geometry_conditional_mechanism_only",
+  "validation_added": 0,
+  "formal_tests_added": 0,
+  "comparator_development": false,
+  "old_budget_unchanged": "16/5/4/4",
+  "method_final_replaced": false,
+  "monitoring": "PAUSED"
+}

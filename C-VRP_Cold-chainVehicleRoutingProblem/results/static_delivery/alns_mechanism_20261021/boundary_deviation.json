@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-10-21T12:20:56.858493+00:00",
+  "status": "INCIDENTAL_FUNCTIONAL_TEST_SCOPE_DEVIATION",
+  "source": "Old generic unittest discovery included test_static_profit_crossfold.py and test_static_profit_teachers.py",
+  "cases": [
+    {
+      "case": "c105",
+      "fold0_role": "test",
+      "functional_initializer_calls": 2,
+      "actual_declared_roles": [
+        "fold1 train",
+        "fold2 train"
+      ]
+    },
+    {
+      "case": "c205",
+      "fold0_role": "validation",
+      "functional_initializer_calls": 2,
+      "actual_declared_roles": [
+        "fold3 train",
+        "fold0 validation"
+      ]
+    }
+  ],
+  "candidate_solver_runs_on_these_cases": 0,
+  "checkpoint_updates": 0,
+  "formal_seed_runs": 0,
+  "formal_test_role_execution": 0,
+  "new_validation_configurations": 0,
+  "budget_reason": "Repeat of the same frozen deterministic online initializer in pre-existing functional tests, not a new neural/base/ALNS parameter configuration; base12/12 unchanged. Boundary deviation remains recorded and is not erased by role labels.",
+  "effects": "No outputs fed into candidate, no data/seed/parameter selection; only main R/RC train comparisons are reported. Cannot claim entire turn obeyed zero outside-role data access.",
+  "remedy": "Stop generic crossfold/validation fixtures; only explicitly train-scoped mechanism/timing/repair tests thereafter; no repeat performance search.",
+  "admission": "Strict scope cleanliness is false; even positive mechanism effects do not automatically authorize next validation."
+}

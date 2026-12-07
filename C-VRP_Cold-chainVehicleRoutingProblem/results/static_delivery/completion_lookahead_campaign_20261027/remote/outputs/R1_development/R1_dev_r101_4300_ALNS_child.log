@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py", line 255, in <module>
+    if __name__=='__main__':main()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py", line 251, in main
+    request=read(a.alns);q=Quota({});result=solve_classical(request['cell'],q,a.out);result['child_usage']=q.snapshot()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/contextual_removal_worker.py", line 210, in solve_classical
+    task=ProfitTask(cell['case'],fold=0,role='train');meter=Meter();quota.begin_cell(cell['id'])
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py", line 58, in __init__
+    require_case(case,fold,role)  # Task allowlist BEFORE fold/config/instance I/O.
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py", line 84, in require_case
+    if item not in current_scope().allowed:raise ScopeViolation('task-scope rejected before data read: '+str(item))
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py", line 63, in current_scope
+    if not name:raise ScopeViolation('No task allowlist: use the scoped launcher or explicit restricted_scope')
+experiment_scope.ScopeViolation: No task allowlist: use the scoped launcher or explicit restricted_scope

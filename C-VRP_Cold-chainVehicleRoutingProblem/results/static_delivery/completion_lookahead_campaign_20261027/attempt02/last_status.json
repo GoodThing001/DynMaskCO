@@ -1,0 +1,64 @@
+{
+  "exit": "1\n",
+  "completion": {
+    "status": "NOT_COMPLETE",
+    "phase": "R1_development",
+    "error": "RuntimeError: ALNS subprocess failed R1_dev_r101_4300_ALNS",
+    "ledger": {
+      "training": 0,
+      "fits": 0,
+      "new_labels": 0,
+      "integration_rebuilds": 8,
+      "maskco_forwards": 13102,
+      "search_units_started": 4,
+      "search_units_complete": 3,
+      "load_seconds": 8.397869657026604,
+      "post_seconds": 0.0,
+      "resource_wait_seconds": 0.15523535781539977,
+      "launch_attempts_total": 5,
+      "prior_attempt_worker_seconds": 184.99360487191007
+    },
+    "quota": {
+      "core_strict": 11945735,
+      "post_closing_strict": 125,
+      "independent": 6419,
+      "total": 11952279,
+      "forward_attempts": 13102,
+      "cell_id": null,
+      "cell_requests": 0,
+      "phase": "setup",
+      "first_failure": null
+    },
+    "worker_elapsed_s": 33.01539713307284
+  },
+  "last": [
+    {
+      "phase": "cell_inherited",
+      "elapsed_s": 4.327238203026354,
+      "utc": "2026-10-27T03:09:00.081522+00:00",
+      "id": "R1_dev_r101_4300_R",
+      "origin": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt01/outputs/R1_development"
+    },
+    {
+      "phase": "cell_begin",
+      "elapsed_s": 4.327321188990027,
+      "utc": "2026-10-27T03:09:00.081603+00:00",
+      "id": "R1_dev_r101_4300_ALNS",
+      "ledger": {
+        "training": 0,
+        "fits": 0,
+        "new_labels": 0,
+        "integration_rebuilds": 8,
+        "maskco_forwards": 13102,
+        "search_units_started": 4,
+        "search_units_complete": 3,
+        "load_seconds": 8.397869657026604,
+        "post_seconds": 0.0,
+        "resource_wait_seconds": 0.15523535781539977,
+        "launch_attempts_total": 5,
+        "prior_attempt_worker_seconds": 184.99360487191007
+      }
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py\", line 255, in run\n    stage=version+'_development';development[version]=panel(plan,version,False,predictor,quota,out,ledger,deadline,progress,telemetry)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/completion_lookahead_campaign_20261027/attempt02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/completion_lookahead_worker.py\", line 183, in panel\n    if code:raise RuntimeError('ALNS subprocess failed '+cell['id'])\nRuntimeError: ALNS subprocess failed R1_dev_r101_4300_ALNS\n"
+}

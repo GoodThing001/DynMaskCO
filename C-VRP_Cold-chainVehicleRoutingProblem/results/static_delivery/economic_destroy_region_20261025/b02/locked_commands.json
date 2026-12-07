@@ -1,0 +1,21 @@
+{
+  "local_prepare": "python -B C-VRP_Cold-chainVehicleRoutingProblem/tools/economic_destroy_b02.py prepare",
+  "local_execute": "python -B C-VRP_Cold-chainVehicleRoutingProblem/tools/economic_destroy_b02.py execute",
+  "worker": [
+    "/home/hzeng/envs/MASKCO_env/bin/python",
+    "-B",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/economic_destroy_worker.py",
+    "--execution",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/workspace/execution.json",
+    "--scope",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/workspace/scope.json",
+    "--out",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/outputs"
+  ],
+  "start": "tmux new-session -d -s maskco_economic_destroy_20261025_b02 'exec taskset -c 3 bash /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/job.sh'",
+  "target": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02",
+  "gpu_index": 0,
+  "gpu_uuid": "GPU-923b857e-1d9c-df7c-6ce1-1f4518cbcf84",
+  "cpu": 3,
+  "total_protection_seconds": 10800
+}

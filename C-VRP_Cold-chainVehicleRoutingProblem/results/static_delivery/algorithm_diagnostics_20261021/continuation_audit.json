@@ -1,0 +1,691 @@
+{
+  "status": "PASS_REGISTERED_TRAINING_AND_CHECKPOINT_SELECTION",
+  "scientific_freeze": {
+    "freeze_id": "publication_model_v1_scientific_freeze_20261021",
+    "sha256": "ad52f0fd475ebb22d187ce6dad3579f2f147a541fc7a82312941060d196692f9",
+    "files": 72
+  },
+  "training_variants": [
+    "maskco_base"
+  ],
+  "teachers_reaudited": 228,
+  "final_routes_reaudited": 8,
+  "fixed_routes_reaudited": 64,
+  "incumbents_reaudited": 428,
+  "selection": {
+    "maskco_base": {
+      "candidates": {
+        "reference_1440_mask20": {
+          "steps": 1440,
+          "branch": "keep20",
+          "per_case_U": {
+            "c205": 275761.80936455773,
+            "c206": 276453.1575909484,
+            "c207": 276141.9741727789,
+            "c208": 276641.57907575014
+          },
+          "mean_U": 276249.6300510088
+        },
+        "keep20_2880": {
+          "steps": 2880,
+          "branch": "keep20",
+          "per_case_U": {
+            "c205": 275646.24791580037,
+            "c206": 276061.1791966003,
+            "c207": 276001.21057024295,
+            "c208": 276483.9873042374
+          },
+          "mean_U": 276048.15624672023
+        },
+        "switch10_2880": {
+          "steps": 2880,
+          "branch": "switch10",
+          "per_case_U": {
+            "c205": 275605.52876054816,
+            "c206": 276139.67965740006,
+            "c207": 276023.75153136306,
+            "c208": 276541.68237816065
+          },
+          "mean_U": 276077.66058186797
+        }
+      },
+      "selected": "reference_1440_mask20",
+      "rule": "Highest four-case strict10s mean net benefit; exact tie earlier checkpoint, then keep20. CE not used."
+    }
+  },
+  "wall_rows": [
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "net_benefit_U": 275646.24791580037,
+      "iterations": 256,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.07847983203828335,
+        "search_finished_s": 10.00083074113354,
+        "closing_audit_s": 0.0019066149834543467,
+        "total_measured_s": 10.002746195998043,
+        "search_overrun_s": 0.0008307411335408688,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "net_benefit_U": 276061.1791966003,
+      "iterations": 258,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.062274094205349684,
+        "search_finished_s": 10.000557895982638,
+        "closing_audit_s": 0.004170544212684035,
+        "total_measured_s": 10.004738412098959,
+        "search_overrun_s": 0.0005578959826380014,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "net_benefit_U": 276001.21057024295,
+      "iterations": 256,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.0525510951410979,
+        "search_finished_s": 10.000468350946903,
+        "closing_audit_s": 0.0040931981056928635,
+        "total_measured_s": 10.004569916054606,
+        "search_overrun_s": 0.00046835094690322876,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "net_benefit_U": 276483.9873042374,
+      "iterations": 259,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.03353797807358205,
+        "search_finished_s": 10.001170689007267,
+        "closing_audit_s": 0.004045878071337938,
+        "total_measured_s": 10.0052318230737,
+        "search_overrun_s": 0.001170689007267356,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "net_benefit_U": 275605.52876054816,
+      "iterations": 296,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.0849358078557998,
+        "search_finished_s": 10.002725468017161,
+        "closing_audit_s": 0.0034921469632536173,
+        "total_measured_s": 10.006228002952412,
+        "search_overrun_s": 0.0027254680171608925,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "net_benefit_U": 276139.67965740006,
+      "iterations": 306,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.06637042690999806,
+        "search_finished_s": 10.002820771886036,
+        "closing_audit_s": 0.0011636060662567616,
+        "total_measured_s": 10.003989360062405,
+        "search_overrun_s": 0.0028207718860358,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "net_benefit_U": 276023.75153136306,
+      "iterations": 278,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.07386599504388869,
+        "search_finished_s": 10.000532081117854,
+        "closing_audit_s": 0.002321976935490966,
+        "total_measured_s": 10.002864385023713,
+        "search_overrun_s": 0.0005320811178535223,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "net_benefit_U": 276541.68237816065,
+      "iterations": 306,
+      "timing": {
+        "budget_s": 10.0,
+        "initialization_s": 0.03618044103495777,
+        "search_finished_s": 10.000434935092926,
+        "closing_audit_s": 0.0010913668666034937,
+        "total_measured_s": 10.001530724111944,
+        "search_overrun_s": 0.0004349350929260254,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": true
+      }
+    }
+  ],
+  "fixed_rows": [
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 0,
+      "net_benefit_U": 263904.841743358
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 1,
+      "net_benefit_U": 264147.6257212927
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 2,
+      "net_benefit_U": 263699.612506369
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 3,
+      "net_benefit_U": 264766.0233797977
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 4,
+      "net_benefit_U": 264243.5841917485
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 5,
+      "net_benefit_U": 264766.80159948324
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 6,
+      "net_benefit_U": 263293.8867765063
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c205",
+      "repetition": 7,
+      "net_benefit_U": 263939.35902112647
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 0,
+      "net_benefit_U": 266446.1969733614
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 1,
+      "net_benefit_U": 265512.36348858767
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 2,
+      "net_benefit_U": 265145.94561270764
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 3,
+      "net_benefit_U": 265458.79159210564
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 4,
+      "net_benefit_U": 265028.88348158984
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 5,
+      "net_benefit_U": 266097.0080355806
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 6,
+      "net_benefit_U": 265054.1839850147
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c206",
+      "repetition": 7,
+      "net_benefit_U": 265380.115939438
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 0,
+      "net_benefit_U": 264539.745521762
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 1,
+      "net_benefit_U": 265907.12103895756
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 2,
+      "net_benefit_U": 266319.2093170923
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 3,
+      "net_benefit_U": 265232.23891764856
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 4,
+      "net_benefit_U": 265373.2851416918
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 5,
+      "net_benefit_U": 265243.90706336143
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 6,
+      "net_benefit_U": 264842.41768930794
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c207",
+      "repetition": 7,
+      "net_benefit_U": 264664.9276805402
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 0,
+      "net_benefit_U": 266334.30651345506
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 1,
+      "net_benefit_U": 266839.28846016346
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 2,
+      "net_benefit_U": 265779.57452566415
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 3,
+      "net_benefit_U": 267039.68350191845
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 4,
+      "net_benefit_U": 265693.087201939
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 5,
+      "net_benefit_U": 265348.23505423235
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 6,
+      "net_benefit_U": 265445.53489763214
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "keep20",
+      "case": "c208",
+      "repetition": 7,
+      "net_benefit_U": 265585.77801500313
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 0,
+      "net_benefit_U": 263904.841743358
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 1,
+      "net_benefit_U": 264188.8636267861
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 2,
+      "net_benefit_U": 263663.5758551693
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 3,
+      "net_benefit_U": 264766.0233797977
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 4,
+      "net_benefit_U": 264243.5841917485
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 5,
+      "net_benefit_U": 265159.99100684957
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 6,
+      "net_benefit_U": 263293.8867765063
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c205",
+      "repetition": 7,
+      "net_benefit_U": 263785.84461528796
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 0,
+      "net_benefit_U": 266446.1969733614
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 1,
+      "net_benefit_U": 265694.3961286534
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 2,
+      "net_benefit_U": 265092.52910066163
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 3,
+      "net_benefit_U": 265499.36081633705
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 4,
+      "net_benefit_U": 265236.6211514491
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 5,
+      "net_benefit_U": 266192.65277414804
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 6,
+      "net_benefit_U": 265030.49260883644
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c206",
+      "repetition": 7,
+      "net_benefit_U": 265380.115939438
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 0,
+      "net_benefit_U": 264471.5419630763
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 1,
+      "net_benefit_U": 265752.0784796708
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 2,
+      "net_benefit_U": 266319.2093170923
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 3,
+      "net_benefit_U": 265164.82737166603
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 4,
+      "net_benefit_U": 265280.05406550947
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 5,
+      "net_benefit_U": 265290.9908798876
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 6,
+      "net_benefit_U": 264813.1419350254
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c207",
+      "repetition": 7,
+      "net_benefit_U": 264712.51596113935
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 0,
+      "net_benefit_U": 266159.77506458067
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 1,
+      "net_benefit_U": 266606.8320272558
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 2,
+      "net_benefit_U": 265779.57452566415
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 3,
+      "net_benefit_U": 267101.7836834526
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 4,
+      "net_benefit_U": 265484.1452199465
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 5,
+      "net_benefit_U": 265304.7312379382
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 6,
+      "net_benefit_U": 265223.3101223155
+    },
+    {
+      "variant": "maskco_base",
+      "branch": "switch10",
+      "case": "c208",
+      "repetition": 7,
+      "net_benefit_U": 265631.07393532165
+    }
+  ],
+  "failures": [],
+  "classical_recheck": [
+    {
+      "method": "alns",
+      "status": "BUDGET_EXHAUSTED",
+      "timing": {
+        "budget_s": 60.0,
+        "initialization_s": 0.07771256403066218,
+        "search_finished_s": 60.05997071112506,
+        "closing_audit_s": 0.0018050400540232658,
+        "total_measured_s": 60.06178291095421,
+        "search_overrun_s": 0.059970711125060916,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": false
+      },
+      "one_time_library_loading_s": 1.51138712791726,
+      "end_to_end_including_library_loading_s": 61.57317003887147
+    },
+    {
+      "method": "vns",
+      "status": "BUDGET_EXHAUSTED",
+      "timing": {
+        "budget_s": 60.0,
+        "initialization_s": 0.07158654602244496,
+        "search_finished_s": 60.00481877103448,
+        "closing_audit_s": 0.0014605058822780848,
+        "total_measured_s": 60.00628621713258,
+        "search_overrun_s": 0.004818771034479141,
+        "rejected_late_candidates": 0,
+        "clock": "perf_counter; independent validation completion timestamps",
+        "gpu_sync_before_start": false
+      },
+      "one_time_library_loading_s": 1.5920959413051605e-06,
+      "end_to_end_including_library_loading_s": 60.006287809228525
+    }
+  ],
+  "outer_test_cases_used": 0,
+  "limitation": "One validation geometry/seed. Only2880 endpoint added; switch10 affects last1440 steps. Shared hardware noise remains; selected recipe is a development choice, not formal method freeze."
+}
