@@ -30,7 +30,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIR_PARTS = {
     ".git", "site-packages", "node_modules", "mingw64", "mingw32",
     "_bverify_pinned", "__pycache__", ".mypy_cache", ".pytest_cache",
+    "snapshot_workspace",
 }
+# Byte-identical copies of the whole repository or of earlier work trees:
+# they carry no information the published files do not already carry.
+SKIP_REL_PREFIXES = (
+    "archive/project_baseline_20261203/tree",
+    "archive/project_baseline_20261203/current-branch.bundle",
+)
 SKIP_EXT = {
     ".pt", ".pth", ".ckpt", ".bin", ".pkl", ".pickle", ".npz", ".npy", ".h5",
     ".hdf5", ".onnx", ".so", ".dll", ".exe", ".lib", ".a", ".o", ".obj",
@@ -45,8 +52,8 @@ SECRET_NAMES = {"sftp.json", "sftp.3080.json", ".env", "id_rsa", "id_ed25519",
 RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL"} | {"COM%d" % i for i in range(1, 10)} \
     | {"LPT%d" % i for i in range(1, 10)}
 MAX_FILE = 20 * 1024 * 1024
-CHUNK_BYTES = 5 * 1024**3
-CHUNK_FILES = 200_000
+CHUNK_BYTES = 1228 * 1024**2
+CHUNK_FILES = 60_000
 TOP_ORDER = ["C-VRP_Cold-chainVehicleRoutingProblem", "research", "CC_Compare",
              "MASKCO_code", "archive", "tools", "results", "tmp",
              "project_guide_zh_20261202", ".claude", ".cursor", ".vscode", "."]
@@ -62,6 +69,10 @@ def candidates() -> dict[str, list[tuple[str, int]]]:
             keep.append(d)
         dirnames[:] = keep
         rel_dir = os.path.relpath(dirpath, ROOT)
+        rel_posix = rel_dir.replace(os.sep, "/")
+        if any(rel_posix == pre or rel_posix.startswith(pre + "/") for pre in SKIP_REL_PREFIXES):
+            dirnames[:] = []
+            continue
         top = "." if rel_dir == "." else rel_dir.split(os.sep)[0]
         for fn in filenames:
             low = fn.lower()
@@ -122,6 +133,13 @@ def main() -> int:
     args = ap.parse_args()
 
     groups = candidates()
+    tracked = set()
+    tree = git(["ls-tree", "-r", "--name-only", "-z", "HEAD"])
+    if tree.returncode == 0:
+        tracked = {x for x in tree.stdout.split("\0") if x}
+    if tracked:
+        groups = {t: [(r, s) for r, s in v if r not in tracked] for t, v in groups.items()}
+        groups = {t: v for t, v in groups.items() if v}
     ordered_groups = ordered(groups)
     total_n = sum(len(v) for _, v in ordered_groups)
     total_b = sum(s for _, v in ordered_groups for _, s in v)
