@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\action_calibration_study.py", line 213, in <module>
+    {'execute':execute,'status':status,'pull':lambda:status(True)}[action]()
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\action_calibration_study.py", line 59, in execute
+    state = json.loads(base.ssh.execute(client, 'exec taskset -c 3 ' + base.PYTHON + ' -B -c ' + shlex.quote(inventory)))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\static_rrp_remote.py", line 42, in execute
+    _, stdout, stderr = client.exec_command(command, timeout=30)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\client.py", line 510, in exec_command
+    chan = self._transport.open_session(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\transport.py", line 875, in open_session
+    return self.open_channel(
+           ^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\transport.py", line 1010, in open_channel
+    raise SSHException("Timeout opening channel.")
+paramiko.ssh_exception.SSHException: Timeout opening channel.

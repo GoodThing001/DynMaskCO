@@ -1,0 +1,56 @@
+== subproblem: node_ids=(0, 1, 2, 3, 4) anchor_idx=1 ready=10.0 load=5.0 pool=(2, 3, 4)
+== B2-1 load checkpoint ==
+/home/hzeng/envs/cc_compare/lib/python3.11/site-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'policy' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['policy'])`.
+/home/hzeng/envs/cc_compare/lib/python3.11/site-packages/lightning/pytorch/utilities/parsing.py:213: Attribute 'env' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['env'])`.
+  [PASS] load_once
+  [PASS] policy_eval
+  [PASS] device_cuda
+  [PASS] sample_size_measured
+  [PASS] normalize_true
+  [PASS] num_loc_100
+    checkpoint_sha256=b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3
+== B2-2 reset (pre/post shape + injection) ==
+  [PASS] pre_locs_n
+  [PASS] pre_demand_nm1
+  [PASS] post_locs_n
+  [PASS] post_demand_n
+  [PASS] post_visited_n
+  [PASS] post_mask_n
+  [PASS] inject_current_node_anchor
+  [PASS] inject_current_time
+  [PASS] inject_backhaul_load
+  [PASS] inject_visited_anchor
+== B2-3 first step ==
+  [PASS] step_prev_is_anchor
+  [PASS] step_curr_is_first
+  [PASS] step_time_ok
+  [PASS] step_load_ok
+  [PASS] step_anchor_still_visited
+== B2-4 decoder context (first-step state into decoder) ==
+  [PASS] ctx_batch_is_num_starts
+  [PASS] ctx_node_is_pool_starts
+  [PASS] ctx_time_ok
+  [PASS] ctx_load_ok
+  [PASS] ctx_anchor_visited
+    actions shape=(3, 4) (num_starts x seq_len)
+== B2-5 mask parity (RRNCO action_mask vs pickup_certificate) ==
+    [base] c=2 local=2 cert=True rrnco=True MATCH
+    [base] c=3 local=3 cert=True rrnco=True MATCH
+    [base] c=4 local=4 cert=False rrnco=False MATCH
+  [PASS] mask_parity_base
+  -- boundary cases --
+    [exact-capacity] c=1 local=1 cert=True rrnco=True MATCH
+    [capacity+eps] c=1 local=1 cert=False rrnco=False MATCH
+    [exact-TW] c=1 local=1 cert=True rrnco=True MATCH
+    [TW+eps] c=1 local=1 cert=False rrnco=False MATCH
+    [exact-return] c=1 local=1 cert=True rrnco=True MATCH
+    [return+eps] c=1 local=1 cert=False rrnco=False MATCH
+  [PASS] mask_parity_boundary_documented
+== bonus: backend.order() end-to-end ==
+    ordering=(3, 2, 4)
+    audit_keys=['checkpoint_sha256', 'device', 'distance_sample_size', 'evaluation_distance', 'inference_time_s', 'injected_state_hash', 'model_distance_normalized', 'ordering', 'ordering_hash', 'pool_local_ids', 'raw_actions', 'reward', 'sampling_policy', 'sampling_replacement', 'sampling_seed', 'selected_start', 'start_selection_distance', 'starts', 'subproblem_hash', 'subproblem_node_count', 'tensor_hash']
+    sampling_policy=visible_prob_sampling_v1 replacement=True seed=494783738
+  [PASS] order_completes
+
+== RESULT: PASS=29 FAIL=0 ==
+B2 INJECTION + MASK-PARITY GATE: ALL PASS

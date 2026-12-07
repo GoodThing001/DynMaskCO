@@ -1,0 +1,1576 @@
+PAGE 1
+Article
+Extending and Solving the Refrigerated
+Routing Problem
+
+Sara Ceschia *,†     , Luca Di Gaspero †        and Antonella Meneghetti †
+ DPIA—Polytechnic Department of Engineering and Architecture, University ofUdine, Via delle Scienze 206,
+ 33100 Udine, Italy; luca.digaspero@uniud.it (L.D.G.); antonella.meneghetti@uniud.it (A.M.)
+ *  Correspondence: sara.ceschia@uniud.it
+ † All the authors contributed equally to this work.
+
+ Received: 15 September 2020; Accepted: 20 November 2020; Published: 26 November 2020
+
+ Abstract:  In recent years, cold food chains have shown an impressive growth, mainly due to
+ customers life style changes.  Consequently, the transportation of refrigerated food is becoming
+ a crucial aspect of the chain, aiming at ensuring efﬁciency and sustainability of the process while
+ keepingahighlevelofproductquality. TherecentlydeﬁnedRefrigeratedRoutingProblem(RRP)
+ consistsofﬁndingtheoptimaldeliverytourthatminimisesthefuelconsumptionforboththetraction
+ and the refrigeration components. The total fuel consumption is related, in a complex way, to the
+ distancetravelled,thevehicleloadandspeed,andtheoutdoortemperature. Allthesefactorsdepend,
+ inturn,onthetrafﬁcandtheclimateconditionsoftheregionwheredeliveriestakeplaceandthey
+ changeduring thedayand theyear. The originalRRPhas beenextendedto takeinto accountalso
+ thetotaldrivingcostandtoaddthepossibilitytoslowdownthedeliveriesbyallowingarbitrarily
+ long waiting times when this is beneﬁcial for the objective function. The new RRP is formulated
+ and solved as both a Mixed Integer Programming and a novel Constraint Programming model.
+ Moreover, a Local Search metaheuristic technique (namely Late Acceptance Hill Climbing), based on
+ a combination of different neighborhood structures, is also proposed. The results obtained by the
+ different solution methods on a set of benchmarks scenarios are compared and discussed.
+
+ Keywords: energyefﬁciency; sustainabletransports;cold foodchain;rich vehicleroutingproblem;
+ mixed integer programming; constraint programming; local search
+
+
+
+
+1. Introduction
+
+     In the last decade, cold chains have recorded an impressive growth due to both urbanization and
+lifestyle changes, which have produced an increasing demand of ready-to-use refrigerated and frozen
+food. Inthenearfuture,theglobalrefrigeratedtransportmarketisprojectedtoreachUSD21.6billion
+by 2025 at CAGR (Compound Annual Growth Rate) of 5.8 %, with the frozen food segment recording
+the fastest growth [1] .
+     However, the transport sector is known to be one of the major contributor to global energy
+consumption and related greenhouse gas (GHG) emissions. Therefore,  the transition towards
+sustainabletransport,which canbedeﬁnedasaway ofthetransportsectortoembrace theconcept
+of sustainable development, has attracted great attention of academics, industry practitioners and
+governments in the last two decades, as highlighted in the recent review by Zhao et al. [2].
+     In the cold chain, sustainability has an even greater role due to additional energy required to
+assure the proper control of food temperature [3]. Since a temperature raise might be harmful for
+both the safety and the quality of the delivered products, the refrigeration needs adds additional
+energy requirements to vehicle traction, thus increasing fuel consumption and greenhouse GHG
+emissions. Indeed, increasing the efﬁciency of refrigerated transport is ranked as the third energy
+
+
+Energies2020,13, 6214; doi:10.3390/en13236214                                          www.mdpi.com/journal/energies
+
+PAGE 2
+Energies2020,13, 6214                                                                                                                                                                           2 of 24
+
+
+saving potential among cold chain processes (James et al. [4]). Furthermore, even if the cold chain
+logisticsmarketisprosperous,coldchainlogisticscompaniesareusuallysmallinscaleandnumerous
+in quantity, thus leading to high costs and high carbon emissions during transportation [5]. Therefore,
+reducing the total delivery cost and energy consumption becomes crucial to guide the transition
+towards sustainable transports and making cold chain logistics companies both competitive and
+compliant to environment preservation.
+     The problem of planning the route for a refrigerated vehicle (Refrigerated Routing Problem,
+RRP) has received attention only recently [6]. Differently from traditional routing problems, both the
+tractionand refrigeration fuelconsumptionshould betakeninto account[7]. Thelatterdepend onthe
+outdoor temperature, which varies along a day and also in the different seasons of a year, so that a
+multi-period model has to be considered. The route with minimum total fuel consumption will be
+selecteddependingonboth thedeliverytourandthehourly proﬁleof temperaturealong ayearofthe
+speciﬁc region where the delivery tour takes place.
+     In  order  to  better  embrace  the  sustainable  transport  concept  both  in  its  economic  and
+environmental dimensions, the routing problem for a refrigerated vehicle should take into account
+alsothedriverwagepolicy,sincethedriverwageisarelevantcomponentoftravelcostsasunderlined
+byStellingwerfetal.[7]. However,themulti-periodmodellingproposedin[6]shouldbepreservedin
+ordertobetterestimatefuelconsumptionduringarealdeliveryprocess. Furthermore,toadhereto
+typicaldrivers’behaviour,whichispronetoavoidtrafﬁccongestion,arbitrarywaitingtimesatclients
+shouldbeallowed,slowingdownthedeliveryplanifitturnsouttobebeneﬁcialfortheoverallcost
+function, which involves both the fuel cost for refrigeration and traction and the wage cost. Since the
+latterisassumedproportionaltothedeliverydurationinmostroutingliterature(seealsotherecent
+JRC (Research Centre of the European Commission) Report on road transports costs in Europe [8]),
+then the opportunity of delaying departure from clients should be investigated.
+     Therefore,inthispaperanewformulationoftheRRPisprovided,byintroducingthewagecost
+and arbitrary waiting times to complete the delivery tour, taking into account the hourly proﬁle of
+temperature of the region along the year, as well as hourly speed pattern due to congestion. A new
+mathematicalformulationisproposedintermsofbothaMixedIntegerProgramming(MIP)model
+and a novel Constraint Programming (CP) model. A metaheuristic solution technique based on the
+LocalSearchparadigm,whichusesacompositionoftwoneighborhoodrelations,isalsoprovidedin
+order to solve larger test cases in shorter computational time. Two datasets of instances have been
+generated by means of a parametrised instance generator that uses real data about climate conditions
+andtraveltimes. Theproposedsolutionmethodsarecomparedonbenchmarkinstances,bothinterms
+of solutionquality andrunningtimes. All instances,along with ourbest solutions,have been made
+available on the web to encourage future comparisons.
+     Theremainderofthepaperisorganisedasfollows. Section2presentsanoverviewoftheliterature
+aboutsustainableroutingproblems. TheextendedRRPisformallydescribedinSection3alongwith
+the MIP model, while the CP model and the LS metaheuristic are presented in Section4. Section5
+reports results.  In particular, the reference scenario is described in Section5.1, while the solution
+methodsareempiricallycomparedinSection5.2,whichreportstheoutcomesofthecomputational
+experiments. Theanalysis ofcostand energy performanceforthe basicreferencescenario are reported
+in Section5.3and in Section5.4a further performance analysis on a trafﬁc-congested scenario is
+provided. Section5.5reports the sensitivity analysis on the driver wage costs, whereas Section5.6
+discusses the adoption of different policies for the driver wage cost. Finally, some conclusions are
+derived in Section6.
+
+2. Sustainable Routing: A Literature Overview
+
+     The growing attention to sustainability issues in logistics has attracted the interest of the research
+community that introduced the concept of Green Logistics [9]. The class of Green Vehicle Routing
+
+PAGE 3
+Energies2020,13, 6214                                                                                                                                                                           3 of 24
+
+
+Problems(GVRP),inparticular,ischaracterisedbythecommitmentofbalancingtheenvironmental
+and economic costs by implementing effective vehicle routes and schedules.
+     Inthiscontext,thePollutionRoutingProblem(PRP)wasfirstlypresentedbyBekta¸sandLaporte[10]  as
+a variant of the classical Capacitated Vehicle Routing Problem, in which the goal is to minimise a more
+comprehensiveobjectivefunctionthataccountsforGHGemissions,fuelconsumption,anddrivercosts.
+Theauthorsproposeddifferentmathematicalmodelsandreportedcomputationalexperimentsonrealistic
+instances up to 20 nodes.  For the solution of the PRP, Demir et al. [11]    devised an Adaptive Large
+NeighborhoodSearch(ALNS)heuristiccombinedwithaspeedoptimisationprocedure. Thesameauthors
+improvedandadaptedtheALNSalgorithmtosolveaBi-ObjectivePRP[12],wherethefuelconsumption
+anddrivingtimeobjectiveareconsideredseparately.
+     Franceschetti et al. [13]       tackled the PRP with trafﬁc congestion (Time-Dependent PRP) by
+considering  a  two-level  speed  function:   the  peak-period,  when  the  vehicle  must  travel  at  a
+congestion speed, and the following period, when the vehicle runs at free ﬂow speed, respecting
+legal limits only. They provided an Integer Linear Programming formulation (ILP) for this problem
+and investigated in which cases the travel costs can be reduced by allowing vehicles to wait at
+nodes, depending on driver wage policies and modelling trafﬁc congestion. In a subsequent work,
+Franceschetti etal. [14]      presentedan ALNS heuristicfor the solution ofthe Time-Dependent PRPwith
+several insertion and removal operators speciﬁcally tailored to the problem with trafﬁc congestion.
+WhileintheTime-DependentPRPthefreeﬂowspeedisoptimised,Ehmkeetal.  [15 ,16]    studiedthe
+problemofroutingaﬂeetofvehiclesminimisinggasemissionsinurbanareas,wherevehiclestravelat
+speed of trafﬁc and no waiting time is allowed at customer locations. A detailed sensitivity analysis
+is performed on real-world and generated test instances, analysing varying geographies, departure
+times, demand quantities and vehicle types.
+     The problem of modeling time-varying trafﬁc conditions has been widely discussed also by
+Xiao and Konak [17]       in the context of GVRP. The GVRP proposed by Xu et al. [18]       considers a
+non-linear time-varying vehicle speed and soft time windows.  The problem is formulated as a
+Mixed Integer Non-Linear Programming model and solved by a Genetic Algorithm embedding
+adaptive greedy strategies. Xiao et al. [19]      proposed a fuel consumption optimisation model for the
+Capacitated Vehicle Routing Problem, where the objective function depends both on the distance
+travelled and the carried load. As a solution technique, they implemented a Simulated Annealing
+algorithm which uses a combination of three neighborhood structures (Swap, Relocation and 2-Opt).
+AfurtherextensiontothePRPhasbeenproposedbyKoçetal.[20]     ,whointroducedtheFleetSizeand
+MixPRPwhereaheterogenousﬂeetofvehiclesisconsidered. Theproblemissolvedbymeansofa
+hybrid evolutionary metaheuristic and extensive computational experiments on realistic and artiﬁcial
+instances demonstrated the beneﬁts of using a heterogenous ﬂeet over a homogenous one.
+     Besidesthespeciﬁcdomainofroadlogistics,thereareotherattemptstoinvestigatetheapplication
+ofmetaheuristicoptimisationmethodsforsustainabilityinthecontextofmaritimetransportations.
+Among others, De et al. [21] studied sustainability aspects in the context of maritime transportation by
+considering a model that employs a non-linear fuel consumption function depending on the speed
+ofthe vesseland solveit througha ParticleSwam Optimisationalgorithm. In[22],the authorsdeal
+with the more complex problem of the deﬁnition of strategies for the optimisation, in a sustainability
+perspective,offuelbunkermanagementandtheirimpactincontainershippingoperation,inparticular
+considering disruption and recovery policies.
+     Coming back to road logistics, the literature about transportation for cold chains is rather limited
+andfocusedmainlyatsupplychainlevel(e.g.,[23–27]). Atoperationallevel,Hsuetal.[28]      investigated
+thevehicleroutingproblemforthedeliveryofperishablefoodfromadistributioncenterbyconsidering
+lossoffoodduringtransport,energyconsumedbystorageequipmentduetoaﬁxeddifferencebetween
+indoor and outdoor temperature, and time-window constraints. Novaes et al. [29]      introduced the
+ProcessCapabilityIndices(PCI)basedonsimulationsofthermalcharacteristicofpotentialjourneys
+
+PAGE 4
+Energies2020,13, 6214                                                                                                                                                                           4 of 24
+
+
+and product thermal properties in order to identify the route with the minimum travel distance,
+while respecting a minimum PCI value.
+     MeneghettiandCeschia[6]    addressedtheroutingproblemofarefrigeratedvehicleforpalletized
+frozenfoodbydeﬁningtheRefrigeratedRoutingProblem(RRP).Theobjectiveistoﬁndtheroutewith
+minimum fuel consumption, taking into account thermal loads depending on outdoor temperature,
+service times at each client based on the quantity to be unloaded, as well as different speeds
+depending on the hourly trafﬁc situation.  In this setting, traction and refrigeration requirements
+canvarythroughoutthedayandalsothedifferentseasonsoftheyear,soamulti-periodmodelwas
+developed. Fortherefrigerationload,inparticular,thetransmissionandtheinﬁltrationcomponents
+wereconsidered,whilethetractionfuelrequirementsweremodeledfollowingtheCMEMapproach,
+dividing them into the weight, engine and speed module [14]. The problem was formulated by a
+Constraint Programming extended vehicle routing model and solved thorough the Gecode solver
+available in the MiniZinc suite [30]. Real-world test scenarios came from a company that supplies
+frozen bread dough to a local network of supermarkets. In addition, a sensitivity analysis on typical
+tour attributes such as customers’ demand, start time of the delivery tour, seasonality, network
+complexity, and different climate conditions was performed.
+     Stellingwerf et al. [7] propose an extension of the GVRP model whose objective is to minimise
+emissions in temperature-controlled transportation systems. Similarly toMeneghetti and Ceschia [6]   ,
+the objective function takes into account the fuel consumption for motive energy and for thermal
+energyandrefrigerantleakage; inaddition,theauthorsconsideralsothewagecostsandalimitonthe
+maximum driving time. Differently from Meneghettiand Ceschia [6]   , the model is notmulti-period,
+such that a single value (30◦C) is considered for the outdoor temperature independently from the
+hour the day and the month of the year. In addition, it does not considered trafﬁc condition varying
+during the day (speed valuesare ﬁxedfor eacharc). Themodel istested ona casestudy regardingthe
+distribution of frozen food from a central distribution center to nine supermarkets in Netherlands.
+     This work aims to ﬁll the gaps in existing literature by extending the model proposed in [6],
+embeddingalsothecostduetodrivers,andproposingandcomparingnewsolutionapproacheson
+different test cases.
+
+3. Problem Description and Formulation
+
+     In the following, a detailed description and a mathematical formulation of the problem are
+proposed. The formulation is expressed in terms of a Mixed Integer Problem.
+     LetG = (N,A) be a graph whereN ={0,...,n,n+1} is the set of nodes andA is the set of
+arcs. Thecustomers correspond to thenodesC ={1,...,n}, whereas thestarting depot isidentiﬁed
+by the vertex 0 and the ending depot by n+1 (usually they coincide, however, for more generality,
+it is convenient to consider them separately for an easier formulation). There are no arcs ending at
+vertex 0 or originating from vertex n+1, but the subgraph induced by the set of customer nodesC,
+is a complete graph. The distance between two nodes i and j is denoted by dij and it is expressed
+in kilometres.
+     Each customer i∈C has anon-negative demand qi of palletizedunits, eachof them havingthe
+weightµ. Wedenotewith Q=∑i∈C qi thetotalquantityrequested,andby D = µQ thetotaldemand.
+In addition, we assume that the total demand D is always less or equal than the total vehicle capacity,
+so that all the customers can be served by just a single vehicle.
+     Inordertodealwiththerealsituationfacedbythevehicleduringthedifferenttimesoftheday
+we represent the variation of traveling speed during the day by means of a discrete function in the
+following way: there are|S| time intervals[tmins    ,      tmaxs   ), each one corresponding to a trafﬁc time slot
+s∈ S and to a speed level      vs.
+     On  the  basis  of  the  previous  input  data,  the  main  decision  variables  of  the  problem
+are  xij,  which  assume  value  1  if  the  arc  (i,j)  is  included  in  the  route  and  0  otherwise
+(where i̸= j,i̸= n+1,j̸= 0).  We also introduce a set of integer decision variables uij≥  0 that
+
+PAGE 5
+                    Energies2020,13, 6214                                                                                                                                                                           5 of 24
+
+
+                    represent the loadof thevehicle on arc(i,j) and theset of binaryvariables zsij that takevalue 1 ifthe
+                    arc(i,j)istraversedduringtimeslots∈ Scorrespondingtospeedlevel                                    vs. Moreover, ti≥ 0represents
+                    thearrivaltimeatcustomeri and si itsserviceduration(bothinseconds),whereasthebinaryvariables
+                     wkij areequalto1ifthetemperatureslot(i.e.,thetimewindow) k isactiveonarc(i,j) (where K isthe
+                    set of temperature slots ina day). Finally, rij are binary variables thatassume value 1 if the ﬁrst pallet
+                    of customer i to be unloaded is in the j-th position in the vehicle.
+                           We adopt the fuel consumption non-linear formulation proposed in [6].  In the following we
+                    providethe detailsof the formulation,but werefer theinterested reader to thatpaper forthe detailed
+                    explanation of how it is derived.  The objective function (Equation (1)) accounts for the total fuel
+                    consumption as the aggregation of three main components: the traction fuel consumption (Ftrac),
+                    which according to the CMEM model [31] is in turn the sum of three modules (weight, engine
+                    and speed), the refrigeration fuel consumption (Frefr), which can also be further decomposed into
+                    transmissionandinﬁltrationconsumption,andthedriverwage(Fdriver),whichistheproductofthe
+                    driver cost by the total delivery time (travel and stops).
+
+                                                        minz= ff×Ftrac+ ff×Frefr+Fdriver             [e]                                       (1)
+
+                                                              Fdriver = fd×ν×(tn+1−t0)             [e]                                                (2)
+
+                           InEquation(2),giventhattheRRPisamulti-periodproblem,weaggregatethedrivercostsalong
+                    thewholeplanning horizon,sothatthesingle-routevaluehas tobemultipliedbythe total numberof
+                    delivery toursν.
+                           Thetractionfuelconsumption Ftrac componentismodelledinEquation(3),where   α,β,andγ are
+                    parametersdependingonthevehiclespeciﬁcationsreportedinTable1. TheﬁrstterminEquation(3)
+                    correspondstotheweightmodule,sinceitdependsonthecurbweigh                                           w andtheload uij carriedby
+                    the vehicle on this arc; the second term isknown as the engine module and it is linear ontravel time;
+                    the third term is the speed module which grows with the square of the vehicle speed. Similarly to
+                    Equation(2),thesingletourtractionfuelconsumptionismultipliedbythetotalnumberofdelivery
+                    toursν.
+
+                                                       Ftrac = ν×   (∑(i,j)∈Aα×dij×(w×xij+uij)+
+                                                                                                              zsij
+                                                                              ∑(i,j)∈Aβ×dij×∑s∈S              vs +
+                                                                         ∑(i,j)∈Aγ×dij∑s∈Szsij(vs)2)     [l]                                           (3)
+
+
+                                                                      Table 1. Main input parameters.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                           Constraints (4) and (5) impose that each customer must be visited exactly once in a route.
+                                                                      ∑       xij = 1∀i∈N\{n+1}                                                     (4)
+                                                                  j∈N\0,j̸=i
+
+
+     Description                                      Value                             Description                               Value
+
+α      Weightmoduleconst.           1.494×10−5           lkgkm    φ          Fixtimeatcustomer                  300    s
+β      Enginemoduleconst.                         5.54       lh         µ          Palletizedunitload                   600    kg
+γ     Speedmoduleconst.            3.962×10−5       lh2km3      δ           Timetoopen/closedoors           12    s
+ξ      Exchangesurface                                 150    m2       χ          Movementtimeofforklift           36    s
+υ      Globalheattransfercoeff.                   0.44        Wm2K      ψ          Movementtimeinarow              3    s
+w     Weightofemptyvehicle                    7450    kg       ϵ           Unitsperrow                                3
+σ      Speciﬁcfuelconsumption                  0.30         lkWh       fd         Drivercost                            0.0022    es
+ff     Fuelcost                                               1.4    el           Tmax    Maxtourduration                        9    h
+ϑ      Indoortemperature      −20 ◦C       ν          Numberofyearlytours             329
+
+PAGE 6
+Energies2020,13, 6214                                                                                                                                                                           6 of 24
+
+                                                    ∑          xij = 1∀j∈N\0                                                      (5)
+                                             i∈N\{n+1},j̸=i
+      Constraints(6)and(7)forcetheloadofthevehicleatthedepot: thevehicleisfullyloadedwhen
+the tour starts and empty when it returns to the depot.
+                                                            ∑   u0j = D                                                                         (6)
+                                                            j∈C
+                                                          ∑   ui,n+1 = 0                                                                        (7)
+                                                          i∈C
+      Constraints (8) and (9) set the vehicle load for the other arcs of the graph.
+                                            ∑        uji− ∑         uij = µ×qi ∀i∈C                                               (8)
+                                       j∈N\{n+1}            j∈N\0
+
+                                xij×(µ×qj)≤ uij≤ xij×(D−µ×qi)∀(i,j)∈A                                     (9)
+
+      Constraints (10) establish that exactly one speed level must be assigned to each arc of the route.
+                                                   ∑   zsij = xij ∀(i,j)∈A                                                            (10)
+                                                   s∈S
+
+      Constraints (11) and (12) deﬁne the relation between           ti and zsij variables: if the vehicle departs
+fromnode i withinthetimeinterval[tmins    ,            tmaxs   ),the zsij isactivatedandthevehiclewilltravelatspeed
+level  vs on arc(ij).
+                                       ti+si≥∑          tmins  ∑ zsij ∀i∈N\{n+1}                                             (11)
+                                                   s∈S         j
+
+                                       ti+si<∑          tmaxs  ∑ zsij ∀i∈N\{n+1}                                             (12)
+                                                   s∈S         j
+      The refrigeration fuel consumption is reported in Equation (13).   It depends on both the
+transmission andinﬁltration energy, whichare affected bythe outdoor temperature. The variationof
+thetemperatureduringeachdayofthehorizonismodelledsimilarlytothespeedfunctionwith|K|
+time slots[τmink   , τmaxk   ) in a day.
+      Since the outdoor temperature within the same hour of the day varies seasonally, we consider
+m∈ M months in the planning horizon. Therefore, for each day timeslot k and each month of the
+horizon m, there are several corresponding parameter values: an outdoor temperature level                                       θm,k,
+aspeciﬁccoefﬁcientofperformanceρm,k,aninﬁltrationenergyvalueιm,k,aninﬁltrationpowervalue
+ζm,k, and a number of occurrences             ηm,k during the horizon.
+
+                                        Frefr = ∑        (Etransij    +Einfij )/σ             [l]                                              (13)
+                                                 (i,j)∈A
+                                              )× ∑            (                                           )
+                         Etrans                                  ηmwkij× ξ×υ×(θm·|K|+k−ϑ)                                        (14)
+                           ij     =(tj−ti          m∈M∑                               ρm·|K|+k
+                                                         k∈K
+
+      According to [32], the inﬁltration power converges to a value                          ζm,k 40 s after the doors have
+been opened. Consequently, the inﬁltration energy when the doors remain open for more than 40 s
+(whichistheusualcasewhenpalletizedunitshavetoberemoved)canbemodelledasinEquation(15),
+where    ιm,k is the inﬁltration contribution of the ﬁrst 40 s.
+                                                 (                                                    )
+                             Einfij  = ∑           ηmwkij×     ιm·|K|+k+    ζm·|K|+k×(si−40)                                     (15)
+                                      m∈M∑k∈K                                ρm·|K|+k
+
+PAGE 7
+Energies2020,13, 6214                                                                                                                                                                           7 of 24
+
+
+      Noticethat      ηm isthenumberofworkingdaysofmonthm,whileιm,k,ζm,k,and                                      ρm,k arethespeciﬁc
+parametervaluesofthetimeslot k ofmonth m (e.g.,9:00–10:00,May). Constraints (16)and(17)deﬁne
+the relation between ti and wkij variables.
+
+                                           ti≥∑        τmink  ∑  wkij ∀i∈N\{n+1}                                                (16)
+                                                  k∈K          j
+
+                                           ti<∑        τmaxk  ∑wkij ∀i∈N\{n+1}                                                (17)
+                                                  k∈K          j
+      Constraints(18)establishthatexactlyoneoutdoortemperaturetimeslotmustbeselectedforeach
+arc of the route.
+                                                     ∑    wkij = xij ∀(i,j)∈A                                                           (18)
+                                                     k∈K
+      The service duration si is the time needed for unloading operations, which depends on the
+positionofeachpalletizedunitinthevehicle(forthedepottheservicedurationisnull),whichcanbe
+estimated as in Equation (19).
+
+                                                                   Q−qi∑      qi∑
+                                         si =    φ+2×δ+                   rij    rj+k ∀i∈C                                             (19)
+                                                                      j       k
+
+      Foreachcustomer i,thebinaryvariable rij ispositiveiftheﬁrstpalletizedunittobeunloadedis
+in the j-th position within the vehicle (pallets are numbered consecutively from the rear to the front of
+the vehicle), while       rk is the time needed to drop off a unit in position k.
+
+                                          rk = χ+2ψ×⌊k−1ϵ⌋    k ={1,...,Q}                                               (20)
+
+      Constraints (21) and (22) establish the relation between the           rij and the main variables xij; for the
+depot we ﬁxr00 = 1.
+                                                          Q∑
+                                                             rik = 1∀i∈C                                                                  (21)
+                                                           k
+                                             ( Q∑                       )
+                                         xij       k(rjk−rik)−qi            = 0∀(i,j)∈A                                             (22)
+                                                 k
+      Constraints (22) can be easily linearised as follows:
+
+                                       Q∑
+                                          k(rjk−rik)−qi≥−M(1−xij)∀(i,j)∈A                                        (23)
+                                       k
+
+                                        Q∑
+                                           k(rjk−rik)−qi≤ M(1−xij)∀(i,j)∈A                                          (24)
+                                        k
+      Constraints (25) and (26) deﬁne the arrival times at depot and customer nodes: for the starting
+depot the tour conventionally begins at time                  t0.
+
+                                                                 t0 =   t0                                                                            (25)
+
+
+                                  ti+si+∑          dij× zsijvs−tj≤ M(1−xij)∀(i,j)∈A                                     (26)
+                                              s∈S
+
+PAGE 8
+                  Energies2020,13, 6214                                                                                                                                                                           8 of 24
+
+
+                        The arrival time variable ti impose a unique route direction, thereby eliminating any sub-tours,
+                  consequently theclassical sub-tour eliminationconstraints become redundant. Finally,the domains of
+                  the variables are:
+                                                           xij∈{0,1}  ∀(i,j)∈A
+                                                          uij≥ 0   ∀(i,j)∈A
+                                                          zsij∈{0,1}  ∀(i,j)∈A,∀s∈ S
+                                                          wkij∈{0,1} ∀(i,j)∈A,∀k∈ K
+                                                          rij∈{0,1}  ∀(i,j)∈A
+                                                          ti≥ 0    ∀i∈N
+                                                          si≥ 0    ∀i∈N
+
+
+                        It should be noticed that this formulation implicitly allows pre-service waiting times at customer
+                  nodes,i.e.,thevehicleisallowedtowaitidlyatthecustomernodebeforestartingtoservethecustomer.
+                  Thisisnecessarytoguaranteethe“non-passing”(orFIFO)[ 33]propertywhichrequiresthatifavehicle
+                  departs from node i to travel to node j, an earlier departure time produces an earlier arrival time,
+                  and vice versa.
+
+                  Example
+                        Anexemplary instancewiththreecustomernodes andadepot isshownin Figure1, wherethe
+                  value reported on each arch refers to its length in km.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                      Figure 1. Example instance with 3 customers.
+
+                        Figure2shows the independent decision variables of the mathematical model for the sample
+                  instanceinFigure1, i.e.,thearcs    xij thathaveto beincludedinthe route andthearrivaltime ti ateach40
+   D              node. Conventionally, thedepot has been duplicated into the startingdepot (node 0)and the ending1
+
+                  depot (node n+1).
+                        The mathematical model counts(n2+n)independent binary variables xij,(n+2) independent
+                  integer-valued variables ti, and 7n2+15n+11 constraints,such that forthis exampleinstance with
+                  threecustomersand24speedandtemperaturetimeslots,thetotalnumberofindependentvariablesis50
+                  12 and the number of constraints is 119.
+30                                                                30
+                                  50
+
+
+    3                            40                            2
+
+PAGE 9
+                    Energies2020,13, 6214                                                                                                                                                                           9 of 24
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                           Figure2. IndependentdecisionvariablesofthemathematicalmodelforthesamplegraphofFigure1.
+
+                           Figure3adepictstheoptimalroutefortheinstanceinFigure1,asmappedinthegraphofFigure2
+                    (x03 = 1,x32 = 1,x21 = 1,x1,n+1 = 1, t0 = 25,200, t3 = 28,922, t2 = 32,567, t1 = 34,995, tn+1 = 38,880).
+                           We report on each arc the travel speed (in km/h).  For each node, we show in brackets the
+                    pre-service waiting time (in seconds), the arrival time (hh:mm), and the service time (in seconds).
+                    We do not report data about temperature, because for the same time slots the outdoor temperature
+                    varies based on the month of the year.
+                           Inthisexamplethevehicledepartsfromthedepotat7:00a.m.,andtravelstonode3for30km
+                    with a speed of 30 km/h. Before starting the service, the driver has to wait for 122 s, such that the
+                    actual arrival time is 8:02, and the unloading activity lasts 765 seconds. Then the vehicle leaves node
+                    3 towards node 2, traveling for 40 km at 50 km/h. The pre-service waiting times for node 2 is null,
+                    such that the unloading service can startimmediately at 9:02 and it takes 885 seconds. Subsequently,
+                    thevehiclemovestonode1,travelingfor30kmat70/km;thereisnotwaitingtimeandthevehicle
+                    arrives at 9:43, while the service time is equal to 1005. Finally, the vehicle goes back to the depot,
+                    which is 40 km far, traveling with a speed of 50 km, and it arrives there at 10:48.
+                           Given the cost parameters reported on Table1,  the (yearly) total costs of this solution is
+                    z = 45,066.7e,whereasthedetailedcostsofthedifferentcomponentsare: Ftrac =30,814, Ftrans = 2684.7,
+                     Finf = 1666.4, Fdriver = 9901.6.
+
+
+                               (a) Optimal solution with driver costs.                         (b) Optimal solution without driver costs.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              [0,10:36,1005][0,9:43,1005]t1
+
+                    111
+
+
+        x01     x12    x21  5050x1,n+1
+
+
+7:007:00t0     [0,9:45,885][0,9:02,885]t210:4811:40tn+1
+ 00       x02       22      x2,n+1    n+1n+1      Figure 3. Optimal solutions for the example graph of Figure1.
+ 0                  2                 n+1
+
+
+
+        x033030 x23    x32     x3,n+1
+
+
+
+                    33
+                    3
+
+             [2670,8:44,765][122,8:02,765]t3
+
+PAGE 10
+                   Energies2020,13, 6214                                                                                                                                                                         10 of 24
+
+
+                         Withthepurposetoprovetheimportanceofthedrivingcostcomponent Fdriver anditsimpacton
+                   theselectionofthebestsolution,inFigure3bitisreportedtheoptimalrouteplanif    Fdriver isneglected.
+                   It can be noticed that thesequence of visited customers is the same as in Figure3a, however arrival
+                   times,andconsequentlyspeedvaluesandwaitingtimesaredifferent. Inparticular,itisrequestthat
+                   the driver waits about 45 minutes at node 3 before starting unloading, so that all also the arrival
+                   time to thesubsequent node is delayed of43 min (9:45 instead of 9:02). Themost evident implication
+                   is that arc (2, 1) is traversed with a speed of 50 km/h which is slower than the value of 70 km/h
+                   reported in the optimal solution of Figure3a, with a consequent reduction of traction consumption
+                   ofabout3%(Ftrac =29,937.4). Conversely,theconsumptionforrefrigerationrequirementsisgreater
+                   (Ftrans = 3289.7, Finf = 1686.7) given that the route duration is increased and the vehicle travels in
+                   hotter hours. The total cost (not considering the driver wage) is equal to 34,913.8e, compared to to
+                   35,165.1e of solution in Figure3a.
+
+                   4. Solution Methods
+
+                         Our solution methods are based on a Constraint Programming model described in Section4.1
+                   and a local search technique presented in Section4.2.
+
+                   4.1. Constraint Programming Model
+
+                         Analogouslyto[6],aConstraintProgrammingmodelisproposedfortheproblem,althoughfrom
+                   a different perspective.  Indeed, in [6] the problem was formulated in a routing perspective as an
+                   extendedVRP,thatisthemaindecisionvariablesarethearcsofthegraphtobefollowedintheroute
+                   visiting all the customers (see Figure4). In this work, instead, similarly to the approach followed
+                   in[34]foradifferentlogisticsproblem,aplanningperspectiveisadopted. Indeed,inthecaseathand,
+                   theroute hastoserve allthe n customersand thereforetheproblem consistsofdetermining aplanof
+                    n+2 steps s∈{0,1,...,n+1} where at each step the relevant decision variables are the customer
+                   to be served and the arrival times at that step (Figure5). This planning perspective allows to avoid
+                   someof theconstraintsthat werepartof theroutingmodel andwereneeded formaintaininga dual
+                   viewontheoperationsateachcustomer,thussimplifyingthemodel. Anotherfeatureoftheproposed
+                   planning model is the possibility of arbitrarily long waiting times whereas the previous routing model
+                   used waiting times which were multiples of a speciﬁed time granularity (i.e., 5 min up to 30 min).
+
+
+
+
+
+
+
+
+
+
+
+
+
+                       twaiting1
+
+                          1
+
+                       succ(1)
+
+
+twaiting0              twaiting2
+
+   0                      2                    n+1
+
+succ(0)                succ(2)Figure 4. Independentdecisionvariables oftheCP modelproposedin [6],where succ(i) and twaitingi
+                         denote respectively the node successor of i and the time the vehicle waits at i.
+
+                       twaiting3
+
+                          3
+
+                       succ(3)
+
+PAGE 11
+Energies2020,13, 6214                                                                                                                                                                         11 of 24
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      Figure5. IndependentdecisionvariablesofthenewCPmodel,wheretouri andarrival_timei denote
+      respectively the node visited in thei-th step of the route plan and the corresponding arrival time.
+
+      In detail, more precisely, the Constraint Programming model consists of the following sets of
+variables and constraints.
+      The main decision variables tours∈{0,...,n+1}, for s∈{0,...,n+1}, specify who is the
+customerservedatstep s oftheplan. Theﬁrststeptour0 isﬁxedtobethedepot0soalsothelaststep
+tourn+1, for which the depot is n+1. The hamiltonian circuit property and sub-tour elimination is
+implicit in the model, just requiring that the values of the variablestours must be distinct, i.e.,:
+
+                                                  alldifferent(tour)                                                               (27)
+
+      The other set of integer decision variables arrival_times∈{0,..., 86,400}, for s∈{0,...,n}
+determinethearrivaltime(measuredinseconds)atthenodeservedatstep s. Thesevariablesdonot
+simply functionally depend on the traveling times because of the possibility for the driver to wait
+before serving the customer.
+      Other  time-related  variables  are  processing_times,  departure_times,  and  travel_times,
+s∈{0,...,n}, which account for the time needed to service the customer at step s and characterise
+the travel leaving the customer at step s and reaching the customer at step s+1. Notice that these
+variablesarenotneededforthelaststepoftheplan(thereforetheyarejust n+1andnot n+2). Inthe
+following, to simplify the notation, the index s will refer to the right set of values depending on the
+considered variables.
+      The latter time-related variables functionally depend on the setting of the decision variables.
+For example,processing_times depends ontours, the customer at step s, and thestart_pallets the
+indexoftheﬁrstpallettobedischargedfromthetruckafterallthecustomers0,...,s−1havebeen
+served. Sincethisinformationcanbecomputedbeforehand,thepossibleprocessingtimesarestored
+in a matrixcalledunload_time_fromlogically indexed bythese two information throughanelement
+constraint, i.e.,
+
+                       processing_times = unload_time_from[tours,start_pallets]                         (28)
+
+      Similarly,travel_times dependsboth onthe customersserved atstep s and s+1(actuallytheir
+distance) and on the travel speed associated to the speciﬁcdeparture_times, therefore:
+
+                 travel_times = travel_speed[departure_times/|K|]·d[tours,tours+1]                 (29)
+
+      Moreover, the departure time for the travel from step s to s+ 1 is determined as follows
+(departure_time0 is set to the departure time from the depot):
+
+                                      departure_time0 = start_time_from_depot                                   (30)
+                        departure_times = arrival_times+processing_times                                   (31)
+
+PAGE 12
+Energies2020,13, 6214                                                                                                                                                                         12 of 24
+
+
+      Finally, the relation for thearrival_times variables is the following:
+
+                                                  arrival_time0 = departure_time0                                      (32)
+                          arrival_times+1≥ departure_times+travel_times                                      (33)
+
+      Oncethevaluesofthetime-relatedvariablesareset,thetime-dependentcostfunctioncomponents
+(i.e.,inﬁltrationandtransmissioncosts)canbeexpressedasformulaeusinglookups,usingtheelement
+constraint,insomespeciﬁctableswherethevaluesarepartiallyprecomputedforagiventemperature
+and month.  For example, the transmission energy at step s (corresponding to Equation (14)) is
+determined as:
+
+                  transm_consumptions = ∑                transm_temps[temperature_slotsm]                           (34)
+                                                   m∈M
+                                                       ·(processing_times+travel_times)
+
+      The formula for the inﬁltration energy is similar to the one reported in Equation (15) in the
+MIP model.
+      As for the load-related variables, also those variables are determined in terms of the plan,
+for example thevehicle_loads andstart_pallets sets of variables are constrained as followed:
+
+                                 vehicle_load0   =    Q                                                                                  (35)
+                              vehicle_loads+1   =   vehicle_loads−q[tours+1]                                    (36)
+
+and
+
+                              start_pallet0   =    0                                                                                     (37)
+                              start_pallets   =   start_pallets−1−q[tours−1]                                    (38)
+
+      Analogously with the time-dependent cost components, also the load-dependent cost component
+is determined in a similar way as in the MIP model (Equation (3)).
+      The implementedmodel uses bothInt andFloat variables (theselatter for the costcomponents)
+andextendsGecodewiththeimplementationoftheelementconstraintoverarraysofFloatvalues,
+which was not available in the system.
+      Finally, as the variable/value branching heuristics, from a set of preliminary experiments the best
+strategy has been determined as follows:
+
+1.     Branch on thetour variables, selecting the one having the maximum value for the Accumulated
+      Failure Count and the values in increasing order;
+2.     Branchonthearrival_timevariables,similarlyselectingtheonehavingthemaximumvaluefor
+      the Accumulated Failure Count contribution and the values in increasing order;
+3.     Branchonthecost_valuevariable,splittingthedomainintwohalvesaroundthemedianvalue
+      (i.e., min+max2       ).
+
+      Overall,   the  constraint  programming  model  accounts  for  n  decision  variables  tours,
+whose domain is{0,...,n}, and n decision variablesarrival_times, whose domain is{0,86,400}.
+      Themodelismoresuccinctthantheoneusedinanearlierwork[6]. Inparticular,theuseofthe
+decision variablesfor thecustomers visits insteadof theroute successor variables of [6] (i.e.,which is
+the next customer to be visited) allows to avoid the indirect indexing of the array of temporal CP
+variables (arrival/processing/waiting time) through theelement constraint. The indirect reference
+would have required a considerable amount of constraint propagation at each solution search step
+which is avoided by the direct indexing of those variables (as in a regular array) in the new model.
+      Moreover, thenovelmodelsaves n decisionvariables(i.e., thoseaccountingforthe waitingtimes,
+which are implicitly modelled by using a set of departure times) and allows to express constraints
+
+PAGE 13
+Energies2020,13, 6214                                                                                                                                                                         13 of 24
+
+
+more naturally. Indeed, for a more precise comparison, the number of constraints involved in the
+two models is reported in Table2, where only the relevant constraints are considered (i.e., equality
+constraintsaredisregarded). Inparticular,withrespectto[6],themodelisabletoavoidmanyelement
+constraints, thus considerably reducing the constraint propagation effort during the search.
+
+          Table 2. Comparison of the number of constraints in the CP model with respect to those of [6].
+
+                       Global Constraints                     New CP Model                  CP Model [6]
+                       alldifferent                                                         1                                        1
+                       circuit                                                                 —                                        1
+                       sorted                                                                   —                                        1
+                       element                               4(n−1)+m·(n−1)     6(n−1)+7m(n−1)
+                       Arithmetic constraints
+                       Inequality                                                         n−1                                      —
+
+
+      As for the example instance reported in Figure1, with     n = 4 nodes and m = 24 speed and
+temperaturetime slots,the totalnumber ofdecision variablesis 8and thenumber ofconstraints is88,
+whereas the routing CP model of [6] uses 12 decision variables and 525 constraints.
+
+4.2. Local Search
+
+      In this section we outline the main problem-speciﬁc components of the local search algorithm
+employed in this study.
+
+4.2.1. Search Space, Initial Solution and Cost Function
+
+      Looking at the mathematical and CP models deﬁned in Sections3and4.1, it could be noticed
+that the only independent decision variables are those related to the sequence of customers and the
+arrival times. Analogously, forthe LS algorithm wechoose a representation of asolution wherea state
+inthesearchspaceisconstitutedonlybytwovectorsofsize n. Theﬁrstone,similarlytotheCPmodel,
+represents the permutationof nodesin the route, thatis the order of customer to visit. The secondone
+isaboolean-valuedvectorthatstatesforeachnode i∈C,ifthevehiclehastowaitatthenodeupto
+the start of the next speed time slot or not. Thereby, LS works on a reduced solution space whereas
+exact modelsconsider any possiblevalue for waiting times. Theonly practical reasonfor idle waiting
+atanodeistocontrolthevehiclespeedthatdependsontrafﬁccongestioncharacterisedbysomepeaks
+during the day, while temperature variations are smoother.
+      AdoptingsuchsolutionrepresentationgivestheadvantagethatConstraints(4),(5)and(26)are
+automaticallysatisﬁed,thusalwaysworkingwithfeasiblesolutions. Indeed,alltheotherconstraints
+are only necessary to set the values of the dependent variables, which are used by the cost function.
+      The initial solution is a random permutation of the n nodes, without any waiting time. The cost
+functionincludesthecostcomponentsoftheRRPdeﬁnedinEquation(1),asdetailedinEquations(2),
+(3) and (13).
+
+4.2.2. Neighborhood Relations
+      Theneighborhoodusedisacombinationoftwobasicmoves. Theﬁrstone(calledCN,forChange
+Node) changes the position of a node in a route, while the other one adds a waiting time to a node
+(WT, for Waiting Time). The waiting time for a node is computed as the difference between the start of
+the subsequent speed time slot and itscurrent departure time. When aCNmove is performed, all the
+waiting times of the nodes visited after the minimum between the old and the new position of the
+node,aresetto0. GiventhatthecompleteneighborhoodusedisthesetunionoftheCNandWTbasic
+relations,weuseaprobabilitytoselectﬁrsttheneighborhoodused,andthenthespeciﬁcmovewithin
+the neighborhood (with uniform probability). In detail,WT is selected with probability pWT andCN
+
+PAGE 14
+Energies2020,13, 6214                                                                                                                                                                         14 of 24
+
+
+with probability 1− pWT. The value pWT has been subject to tuning, along with the other parameters
+of the LAHC metaheuristic.
+
+4.2.3. Late Acceptance Hill Climbing Metaheuristic
+
+      Inordertoguidethelocalsearch,weimplementedtheLateAcceptanceHill-Climbing(LAHC)
+algorithmhasoriginallyproposedbyBurkeandBykov[35]     ,whichhasbeenproventobeveryeffective
+in the context of routing problems.
+      Ateach stepof thesearch, LAHCselectsrandomly onemove fromtheneighborhood. The move
+isthenacceptedifthecandidatesolutionimprovesorequalsthecostfunctionvalueofthesolution
+whichwas thecurrent severaliterations before. Asa consequence,theonly control parameter isthe
+length Lh of the list that records the previous values of the current cost function (history length).
+      As a stopcriteria for LAHC, weused the number of iterations without improvementof the value
+of the cost function (stagnation detection), which has been set to 50,000 according to the results of
+preliminary experiments.
+
+5. Results
+
+      The proposed model has been tested by referring to a basic scenario, which is described in details
+inthefollowingSection5.1. InSection5.2,acomparativeanalysisofcomputationalperformancefor
+theproposedsolutionmethodsisprovided. Energyandcostperformanceofsolutionsforthereference
+scenario are analysed in Section5.3. In Section5.4, a more congested scenario is also analysed in order
+to derivethe impactof a differentspeed proﬁle onroutes and waitingtimes. Sensitivity analysis has
+been performed on the time-dependent wage cost parameter and reported in Section5.5.
+      Finally, different structures of the driver’s wage cost are investigated in Section5.6. Besides the
+costproportionaltothedeliveryprocessdurationasinEquation(2),aﬁxedsalaryaswellasadriver’s
+paymentproportionalto thetotal travelleddistanceareconsidered,so thattheirimpact onwaiting
+times and sustainability performance achieved for the same delivery process can be derived.
+
+5.1. The Reference Scenario
+      A parametrized instance generator has been developed in order to reproduce realistic data for
+different sizes of the delivery tour. The user speciﬁes the desired number of nodes, the demand for
+each node, the vehicle parameters (see Table1), the speed proﬁle and the outdoor climate pattern.
+The position of each node is then randomly generated inside an area of 60×60 km2.
+      For thereference scenario, theaverage outdoor temperaturesin hourly/monthly timeslotshave
+beenretrievedfromthemeteorologicalagencyARPAFVGOSMER,whichcollectstheweatherdatafor
+the Friuli-Venezia Giulia Region in North-Eastern Italy. As for the speed proﬁle and travel distances,
+real data related to the investigated region have been collected from Google Maps.  The resulting
+hourlyspeedvaluesarereportedinTable3,describingtherealistictrafﬁcsituationsofasuburbanarea.
+
+                           Table 3. Daily speed time slots for the basic scenario datasetD1.
+
+                                         Slot             Speed             Slot             Speed
+                                    Start      End      [km/h]     Start      End      [km/h]
+                                    00:00     06:00         70         13:00     14:00         45
+                                    06:00     07:00         60         14:00     15:00         50
+                                    07:00     08:00         40         15:00     16:00         55
+                                    08:00     09:00         45         16:00     17:00         50
+                                    09:00     10:00         50         17:00     18:00         45
+                                    10:00     11:00         50         18:00     19:00         40
+                                    11:00     12:00         45         19:00     20:00         50
+                                    12:00     13:00         40         20:00     24:00         60
+
+PAGE 15
+Energies2020,13, 6214                                                                                                                                                                         15 of 24
+
+
+     Wegenerated thedatasetD1of 14test instanceseach with anumber ofnodes up to17, and with
+a maximum total amount of palletized unit loads per delivery tour equal to the maximum vehicle
+capacity, which is 33 units for the adopted semi-trailer.
+     Indeed, this type of refrigerated transportation involves typically food delivered to supermarkets,
+thus the number of customers visited in a route is usually rather limited (see also [7]).  Another
+restriction on the total number of nodes is given by the law regulation about the maximum number
+of consecutive driving hours, which in Italy is set to 9 h.  However, in order to show how the
+different solution approaches scale on larger cases as reported in the following Section5.2, we also
+generatedaninstancewith34nodes(themaximumpossibletheoreticaldimensionforthisscenario),
+which corresponds to 33 customers each having a demand of one unit, plus the depot.
+     For these instances, the demand is homogeneous, i.e., each node requires the same delivered
+quantity. Actually, cases with heterogeneous demand have been already investigated in [6], reaching
+theconclusionthatcustomerswiththelargerdemandareservedatﬁrst,inordertoobtainsavingson
+the traction consumption related to the weight module of the CMEM model.
+     The name of each instance follows this pattern: Di-nj-npk, where i refers to the dataset, j is the
+numberofnodes(depotincluded)andkisthetotaldemand(palletizedunitloads). Alltheinstances
+employed in the paper and the best solutions obtained are available on the web for future inspection
+and comparison athttps://bitbucket.org/sceschia/the-refrigerated-routing-problem/.
+
+5.2. Computational Analysis
+
+     Theresultsoftheproposedsolutiontechniqueshavebeencomparedintermsofsolutionquality
+andcomputationaltimes. FortheMIPsolverweusethedefaultCPLEXconﬁguration(v.12.7.1). TheCP
+model has been implemented in C++ using Gecode (v. 6.2.0) [36]. In addition we extended the CP
+modelproposed in[6],which hasbeencoded inMiniZinc(v.2.0.14),by includingalsothe drivercost.
+WeranCPLEX,GecodeandMiniZincsequentiallyindeterministicmode,withacommontimelimit
+ofonehour. TheLAHCalgorithmhasbeenwritteninC++,usingtheEasyLocal++framework[37],
+andcompiled usingtheGNUC/C++ compiler (v.4.4.3)underUbuntu Linux. All experimentswere
+run on an Intel R⃝ i7-7700 (3.60 GHz) machine.
+     The tuningphase for theLAHC metaheuristichas been performedusing the tool JSON2RUN [38],
+whichimplementstheF-Raceprocedure[39](p-value=0.02)forcomparingthedifferentparameter
+conﬁgurations. The resulting best conﬁguration was:pWT = 0.1 and Lh = 25,000.
+     The results for the RRP obtained by the different solution methods are shown on Table4and
+Figure6. The LAHC metaheuristic was run 30 times on each instance, collecting the average, the best
+value and the running time. As for the MIP and the CP models, instead, only the results of a single
+run arereported, since they haveno stochastic component. Proven optimal solutions are marked by∗
+whereasbestvaluesarehighlightedinbold;thedashsymbolisusedwheneverthesolverwasnotable
+to ﬁnd any solution in the granted time.
+     From the results reported in Table4, it can be noticed that LAHC is able to ﬁnd all the proven
+optimal solutions (cases up to 12 nodes) and the best solutions for all the other cases; in addition the
+metaheuristictechniqueexhibitsahighrobustnessgiventhataveragevaluesareequaltominimum
+ones on 11of 15 instances. For larger instances, the exactapproaches are clearly outperformedby the
+LAHC in shorter computational times. In particular, for instanceD1-n34-np33 they have not been able
+to ﬁnd any feasible solution within one hour.
+     AsforthecomparisonbetweenthetwoCPmodels,theplanningmodelproposedinthispaperis
+abletoconsistentlyﬁndsolutions (althoughnotoptimal)forallproblemsizeswithinthegrantedtime
+bound. On the contrary, the routing model proposed in [6] scales up to 10 nodes but is not able to ﬁnd
+any solution for bigger problem sizes in the allowed running time.
+
+PAGE 16
+                        Energies2020,13, 6214                                                                                                                                                                         16 of 24
+
+
+                                            Table 4. Results on datasetD1: objective function values [e] and running times [s].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                        Figure 6. Comparative performance of different solution methods.
+
+                                Figure6shows  the  performance of  the different solution  methods,  grouped  by instance
+                        (excludinginstanceD1-n34-np33,giventhattheonlyresultsavailablearethoseofLAHC).Itispossible
+                        tonoticethatLAHCconsistentlyoutperformstheotherapproaches,exhibiting,ingeneral,lowercosts
+                        anda reasonably compactrangeofvariation (shownbytheorangedeviation barswithrespecttothe
+                        averagecostfoundbythemethod);indeedtheothermethodseitherﬁndasolutionwithaconsiderably
+                        higher cost or are not able to ﬁnd any feasible solution at all.
+                                The main motivation for the poor performance of the exact methods is the complexity of the
+                        problemformulation,inparticularEquations(14)and(15),thatrefertothetransmissionandinﬁltration
+                        energy, introduce non linear terms, which are not naturally handled by the solvers.
+
+
+
+
+Instance             CPRouting[6]               CPLEX                 CPPlanning                          LAHCz    Time               z    Time               z      Time         Avgz       Minz    Time
+
+D1-n4-np33      *45,033.7        0.3    *45,033.7        0.6    *45,033.7          7.6      45,033.7    45,033.7        3.7
+D1-n5-np32      *37,771.5        0.9    *37,771.5        1.8    *37,771.5          2.2      37,771.5    37,771.5        3.8
+D1-n6-np30      *54,125.7       164    *54,125.7        9.6    *54,125.7         415      54,186.4    54,125.7        4.3
+D1-n7-np30      *45,605.8       193    *45,605.8         63    *45,605.8        17.8      45,605.8    45,605.8        4.7
+D1-n8-np28      *51,347.7      1516    *51,347.7       117    *51,347.7        94.9      51,347.7    51,347.7        5.6
+D1-n9-np32        71,357.6      3600       43,591.1      3600    *43,591.1        26.3      43,591.1    43,591.1        8.2
+D1-n10-np27       78,744.8      3600       72,433.9      3600    *66,982.9      364.6      67,114.6    66,982.9        9.7
+D1-n11-np30     115,664.9      3600       71,620.9      3600    *53,828.5      271.5      54,175.5    53,828.5        9.9
+D1-n12-np33     109,173.7      3600     108,015.0      3600    *59,091.2    1597.4      59,091.2    59,091.2      10.3
+D1-n13-np24     124,985.2      3600       98,232.4      3600       56,692.2       3600      56,692.2    56,692.2      13.6
+D1-n14-np26     140,885.5      3600     109,270.0      3600       95,558.0       3600      64,561.4    64,561.4      14.3
+D1-n15-np28     148,593.2      3600     134,534.0      3600       75,444.8       3600      56,639.3    56,639.3      16.5
+D1-n16-np30     169,970.0      3600     163,666.0      3600     119,894.0       3600      66,987.7    66,987.7      20.5
+D1-n17-np32     165,214.5      3600     156,708.0      3600     102,083.0       3600      61,256.5    61,256.5      22.4
+D1-n34-np33                 –           –                 –           –                 –            –    100,906.6    98,228.5      67.4
+
+PAGE 17
+                     Energies2020,13, 6214                                                                                                                                                                         17 of 24
+
+
+                     5.3. Cost and Energy Performance for the Basic Reference Scenario
+
+                            Table5reportsthevaluesofthedifferentcomponentsoftheobjectivefunction(Equation(1))for
+                     the best solutions found during the whole experimentation for the basic scenario, and the possible
+                     pre-service waiting times at customer nodes also.
+
+                                             Table 5. Values of the best solutions of datasetD1: F[e], waiting times [s].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            In detail, Ftrans represents the monetary cost due to fuel consumption for transmission energy,
+                     Finf the cost of inﬁltration energy,Ftrac is the cost for traction (Equation (3)), and    Fdriver represents the
+                     driver wage (Equation (2)). The driver wage sums up to about the 24% of the total cost on average.
+                     The remaining cost is due to fuel consumption, which is dominated by the traction component (83%),
+                     whiletheconsumptionforrefrigerationisalmostequallydividedbetweentheinﬁltration(9%)andthe
+                     transmission(8%)components. ThisisalsoevidentfromFigure7thatdisplaysthedistributionofthe
+                     values of the cost components obtained by the LAHC.
+                            Coherentlywithprevious results aboutRRP[6],inﬁltration fuelconsumption,andconsequently
+                     therelatedfuelcost,growswiththenumberofdooropenings(seeEquation(17))andthereforewiththe
+                     numberofclientsinvolvedinthedeliveryprocess(seeFigure7). Transmissionenergyrequirementsare
+                     proportionaltothetimethevehicleisexposedtooutdoortemperatureandthereforestrictlydepends
+                     on the trip duration, which increases with the size of the instance.  Traction energy requirements
+                     dependontheonboardloadalongeachroutesegmentofthedeliveryprocess,relatedspeedvalues
+                     and distance, so they are more variable among the different instances of dataset D1, but still accounts
+                     for the most part of total fuel consumption.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Instance           Ftrans          Finf         Ftrac      Fdriver             z    WaitingTimesFigure7. Distributionofthevaluesofthedifferentcostcomponents,scaleissemi-logarithmictoallow
+D1-n4-np33      2791.5       1630.5    30,228.8    10,382.9    45,033.7     [000]the analysis of the trends for all cost components.
+D1-n5-np32      2467.9       1818.0    24,260.8       9224.8    37,771.5     [0000]
+D1-n6-np30      3428.3       2102.3    36,095.8    12,499.3    54,125.7     [00000]
+D1-n7-np30      2907.0       2300.8    29,495.4    10,902.6    45,605.8     [000000]
+D1-n8-np28      3436.2       2537.8    32,842.6    12,531.1    51,347.7     [0000000]
+D1-n9-np32      2999.6       2868.5    26,746.6    10,976.4    43,591.1     [00000000]
+D1-n10-np27    4466.2       3094.0    43,420.9    16,001.8    66,982.9     [000000000]
+D1-n11-np30    3599.3       3470.2    33,805.1    12,953.9    53,828.5     [0000000000]
+D1-n12-np33    3956.7       3860.2    37,169.6    14,104.7    59,091.2     [00000000000]
+D1-n13-np24    3934.3       3833.4    34,847.3    14,077.2    56,692.2     [0015000000000]
+D1-n14-np26    4599.4       4145.9    39,585.6    16,230.5    64,561.4     [0000000000000]
+D1-n15-np28    4055.0       4481.2    33,710.3    14,392.8    56,639.3     [00000000000000]
+D1-n16-np30    4722.7       4852.8    40,766.9    16,645.3    66,987.7     [000000000000000]
+D1-n17-np32    4387.5       5202.6    36,186.5    15,479.9    61,256.5     [0000000000000000]
+D1-n34-np33    6922.3    10,045.0    57,047.2    24,214.0    98,228.5     [0000000000000000000000
+                                                                             000000000000]
+
+PAGE 18
+Energies2020,13, 6214                                                                                                                                                                         18 of 24
+
+
+      All the best solutions but one (instance D1-n13-np24) are obtained without triggering waiting
+times at clients. This happens because waiting times usually increase the total tour duration,
+and consequently the driver wage which is a relevant part of the total cost.   For the adopted
+speed proﬁle this cannot be compensated by more favourable trafﬁc or outdoor climate conditions.
+Speciﬁcally,areallyshortwaitingtimeisconvenientonlyforinstanceD1-n13-np24justinthecaseof
+one customer. Indeed, because of the modeling characteristics, delaying the departure allowed the
+vehicletotravelatagreaterspeed(45km/hwithrespectto40km/hwithoutwaiting). Thatreduces
+the travel time and consequently the transmission consumption and the driver wage, which are
+proportional to the tour duration.
+
+5.4. Analysis of a Trafﬁc-Congested Scenario
+      Inthissubsection,atrafﬁc-congestedscenarioistakenintoaccountbygeneratingadatasetD2.
+With respect to the basic conﬁguration analysed in the previous subsections, this scenario depicts the
+situation where there are fast and signiﬁcant variations of the speed values also between adjacent
+timeslots, as typical for trafﬁc congestion in rush hours (see Figure8).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      Figure 8.  Daily speed time slots for the trafﬁc-congested datasetD2 and its comparison with the
+      reference scenarioD1.
+
+      First of all, similarly to the previous analyses, we report in Table6the comparative results of the
+differentsolution methods onthisdatasetinthesame settingemployedinSection5.2. Evenforthis
+dataset the results conﬁrm that the LAHC method is the most effective one. In this case, however,
+onsmallerinstancessomeoptimalsolutionsfound byexactmethodsarebeyondthereachability of
+LAHC (instancesD2-n4-np33,D2-n5-np32,D2-n7-np30, Table6), althoughthe worst gapw.r.t. tothe
+average values of LAHC is still within 1%.
+      Concerningtheothersolutionmethods,itshouldbenoticedthatonthisdataset,theCPmodel
+proposedin[6]isnotabletoﬁndtheoptimalsolutionsevenforsmallcasessincethedomainofthe
+waitingtimevariablesisreducedtovaluesrangingfrom0to6,whichrepresenttimeintervalsof5min
+each(i.e.,maximum30min). Inaddition,forinstanceswithmorethan10nodes,itwasnotabletoﬁnd
+any feasible solution within 1 h.
+
+PAGE 19
+                     Energies2020,13, 6214                                                                                                                                                                         19 of 24
+
+
+                                        Table 6. Results on datasetD2: objective function values [e] and running times [s].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            Moving to a speciﬁc analysis of the waiting times, results in Table7a highlight how a more
+                      signiﬁcant speed variation between adjacent time slots triggers waiting times in order to avoid trafﬁc
+                      congestion and beneﬁt from related faster travel times, which impact both on transmission energy
+                      requirements(seeEquation(14))andtractionfuelconsumption(asinEquation(3)). Duetowagecost
+                      minimisation, which is proportional to the delivery process duration, waiting times are limited to just
+                      theamountneeded toactivateamoreconvenientspeed value. Ontheone hand,thisunderlinesthat
+                      modellingarbitrarywaitingtimesasdescribedinSection3,insteadofdiscretewaitingperiodsof300s
+                      each as in [6], allows to identify optimal driver’s behaviours. On the other hand, this suggests the
+                      opportunity to increase the accuracy of the model by also introducing the wage cost component to
+                      limit excessive stop times at clients.
+                            The latterhypothesis is conﬁrmedby the solutionsobtained for thesame datasetD2, when the
+                     wage cost isneglected (see Table7b) and anupper bound on theoverall delivery process durationis
+                      set to not exceed the maximum driving time imposed by law (e.g., 9 h for Italy). In comparison to the
+                      solutionsreportedinTable7a,thesameroutesareobtained,but longerwaitingtimesareselectedin
+                      order to gain the most favourable speed values and reduce travel time consequently. The increased
+                      refrigerationrequirementsneededtocounterbalancetransmissionload,whichdependontheelapsed
+                      time the vehicle is exposed to outdoor temperature (see Equation (14)), cannot overcome, in facts,
+                      fuel savings for traction. Thus, if the driver wage cost component is neglected, more globally energy
+                      efﬁcient behaviours are selected. For the analysed instances, the improvement on fuel consumption
+                      and therefore on related GHG emissions does not exceed 3%. Therefore, such a greener approach
+                      shouldbeadoptedbasingonthegoalstobepursuedbythecompanyinchargeofthedeliveryprocess,
+                     which should manage potential driver and vehicle capacity underutilisation.
+
+                      5.5. Sensitivity Analysis
+                            To furtherinvestigatetheroleofthewagecomponent,a sensitivity analysisontherelatedcost
+                     parameter fd (see Equation(2) and Table1) hasbeen performed. For thereferencecase, solutions in
+                      terms of both route and waiting times remain unchanged for different fd values.
+                            Therefore,itcanbederivedthatforaspeedproﬁlewithslightlydifferentvaluesbetweenadjacent
+                      time slots, waiting times are seldom convenient even for very low values of fd.  Table7suggests,
+                      instead,thatfora more variablespeedpatternasthatofdatasetD2,thewagecost parametercanplay
+                      a more signiﬁcant role.
+
+
+
+
+Instance           CPRouting[6]             CPLEX               CPPlanning                       LAHCz    Time               z    Time             z    Time        Avgz       Minz    Time
+
+D2-n4-np33      36,146.9        1.2    *35,960.5     0.439    35,960.5      3600    36,063.6    35,980.6        4.1
+D2-n5-np32      31,141.4        1.4    *29,706.4      2.12    29,716.1      3600    29,716.5    29,707.7        5.2
+D2-n6-np30      42,573.2        4.7    *42,573.2     14.84    42,573.2      3600    42,573.2    42,573.2        4.3
+D2-n7-np30      38,312.7         60    *36,130.1       135    36,233.0      3600    36,190.3    36,138.5        8.9
+D2-n8-np28      39,805.6       112    *39,805.7       946    40,593.0      3600    39,968.3    39,805.7        5.8
+D2-n9-np32      37,370.4      3600       33,439.5      3600    44,667.1      3600    33,480.6    33,450.7      10.9
+D2-n10-np27    64,977.3      3600       54,517.2      3600    73,189.5      3600    52,986.5    52,779.5      12.3
+D2-n11-np30               –      3600       45,305.4      3600    71,452.4      3600       42,600    42,147.9      15.7
+D2-n12-np33               –      3600       75,671.5      3600    81,994.9      3600    46,248.1    46,221.1      16.4
+D2-n13-np24               –      3600       81,188.4      3600    76,844.7      3600    44,156.3    44,118.4      20.2
+D2-n14-np26               –      3600       87,372.7      3600    79,720.2      3600    49,790.9    49,778.6      25.2
+D2-n15-np28               –      3600       79,524.3      3600    81,212.1      3600    43,838.1    43,800.1      24.5
+D2-n16-np30               –      3600       73,351.4      3600    83,858.7      3600    52,053.0    51,926.4      31.4
+D2-n17-np32               –      3600       89,769.6      3600    85,098.6      3600    47,016.5    46,985.5         36
+D2-n34-np33               –           –                 –           –               –           –    81,491.9    77,451.3      73.4
+
+PAGE 20
+                        Energies2020,13, 6214                                                                                                                                                                         20 of 24
+
+
+                               Table 7. Valuesof thebestsolutionsfoundondatasetD2bytheproblemmodelwithand withouttime
+                               dependent wage costs: F[e], waiting times [s].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                               InFigure9resultsofthesensitivityanalysisfordifferentvaluesof     fd,expressedasapercentage
+                        of the basic wage value of 7.92e/h,  on instances for the scenario D2 are reported.   In detail,
+                        fd = ω·7.92e/h for∈{0.0,0.1,0.2,0.4,0.8,1.0}.
+                               Theresponseintotalwaitingtimes toanychangeofthehourlywageisquitecompositeamong
+                        the differenty instances of datasetD2. Therefore, in Figure9the most representative instance for each
+                        identiﬁedclusterofsimilarbehaviourinthewholedatasethasbeenreported. Speciﬁcally,forafew
+                        instances (see Figure9a), there is a sudden drop to solutions that are not using waiting times at all,
+                        assoonasthetimedependentdriverwageisintroduced. Forotherinstances(Figure9b),thetransition
+                        towards the adoption of waiting times is either smoother or associated with higher hourly wages.
+                        Finally, some instances are completely insensitive to the hourly wage (Figure9c).
+                               In general, we can derive that, since lower hourly wage costs reduce progressively the weight of
+Instance               Ftrans           Finf           Ftrac           Fdriver                  z    WaitingTimesthe wage component in the objective function, waiting times result to be less and less bounded.
+                    (a)Bestsolutionsofthemodelwithtimedependentwagecost.Therefore,  when  the  speed  proﬁle  allows  potential  beneﬁts  on  activating  different  time  slots,
+D2-n4-np33            2779.3         1630.5      31,793.2         10,422.7         46,625.7     [0006]then waiting times are triggered and sized in order to gain the most favourable speed values.
+
+D2-n5-np32            2222.3         1818.0      26,605.8            8402.6         39,048.7     [087000]
+D2-n6-np30            3257.8         2087.8      37,227.6         12,010.0         54,583.2     [000000]
+D2-n7-np30            2744.1         2287.2      31,202.2         10,359.7         46,593.2     [090000250]
+D2-n8-np28            3123.4         2525.4      35,303.9         11,483.1         52,435.8     [01290054000]
+D2-n9-np32            2827.6         2868.5      28,378.8         10,419.1         44,494.0     [000000000]
+D2-n10-np27          4423.4         3123.6      45,321.4         15,640.6         68,509.0     [0000000000]
+D2-n11-np30          3620.5         3458.6      35,329.0         13,076.9         55,485.0     [0032700000000]
+D2-n12-np33          3949.9         3889.4      38,611.6         14,056.2         60,507.1     [000000000000]
+D2-n13-np24          4142.9         3881.1      36,322.2         14,748.1         59,094.3     [03240000000000230]
+D2-n14-np26          4685.4         4166.3      40,934.5         16,528.7         66,314.9     [0000000093002870700]
+D2-n15-np28          4000.6         4481.2      35,629.0         14,253.1         58,363.9     [00048300000000000]
+D2-n16-np30          4827.0         4900.7      42,455.1         16,938.4         69,121.2     [0000000000000000]
+D2-n17-np32          4391.0         5192.0      37,487.7         15,529.9         62,600.6     [000000000290000000]
+D2-n34-np33          6552.4      10,094.9      60,959.5         22,865.6        100,472.4     [0000000000000000000000000000000000]
+
+                                 (b)Bestsolutionsofthemodelneglectingwagecost.
+D2-n4-np33            3532.0         1686.7      30,741.7                    –         35,960.5    [0151413480]
+D2-n5-np32            3220.2           1867      24,619.2                    –         29,706.4    [0719111917620]
+D2-n6-np30            3257.8         2087.9      37,227.6                    –         42,573.2    [000000]
+D2-n7-np30            3882.5         2336.4      29,911.1                    –         36,130.1    [00034130150319]
+D2-n8-np28            3703.9         2537.8      33,564.0                    –         39,805.7    [00000000]
+D2-n9-np32            3039.3         2868.5      27,531.9                    –         33,439.5    [00000004940]
+D2-n10-np27          4740.3         3132.3      44,906.9                    –         52,779.5    [0006210430000]
+D2-n11-np30          4382.3         3498.5      34,267.1                    –         42,147.9    [0032783701851000450]
+D2-n12-np33          4069.7         3890.2      38,261.2                    –         46,221.1    [028800000790000]
+D2-n13-np24          4797.7         3928.2      35,392.5                    –         44,118.4    [03240002580000035700]
+D2-n14-np26          4677.8         4166.3      40,934.5                    –         49,778.6    [00000064702830003570]
+D2-n15-np28          4651.5         4507.8      34,640.8                    –         43,800.1    [000483000216300069417200]
+D2-n16-np30          4899.7         4911.2      42,115.5                    –         51,926.4    [00000083800000075300]
+D2-n17-np32          4870.1         5222.0      36,893.4                    –         46,985.5    [0045000016152500000000]
+D2-34-np33            6588.7      10,078.8      60,783.8                    –         77,451.3    [000000135000000000000000000000000000]
+
+PAGE 21
+Energies2020,13, 6214                                                                                                                                                                         21 of 24
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+             (a) Sudden change.                       (b) Smooth change.                       (c) No change.
+
+      Figure 9.   Sensitivity analysis on total waiting time per delivery route for different values of
+      fd = ω·7.92e/h on dataset D2, ω∈{0.0,0.1,0.2,0.4,0.8,1.0}.  Representative instances for each
+      of the three types of response are reported.
+
+5.6. Modelling Different Wage Structures
+      The wage costcomponent for the extended RRPhas been modelled, commonly tomost routing
+literature, as proportional to thedelivery process duration (see Equation (2)). The sensitivity analysis
+in the previous Section5.5has highlighted how, whenever the speed proﬁle allows signiﬁcant
+improvement of travel times, adding the wage to fuel consumption cost lead to control waiting
+times at clients.
+      Toinvestigatewhetheradifferentcoststructurecanleadtodifferentsolutions,furtherexperiments
+and analyses have been performed.
+      A ﬁxed wage for the driver is equivalent toneglect the wage cost componentfromthe objective
+function, since a constant cannot change the optimal route and related waiting times.  Therefore,
+insights of the impact of this cost structure can be derived by analysing the time-dependent wage
+when fd is set to a null value.  As already observed by comparing Table7, in this case the route
+doesn’t change, but more waiting times are triggered to achieve the best overall fuel consumption
+alongthewholedelivery tour,withoutlimits imposed bytheneedofnotexcessively prolongingthe
+processduetothedriver’swage. Fromanenvironmentalpointofview,asunderlinedintheprevious
+Section5.5, thesolutionsarerelatedto lowerfuel consumption andtherefore lowerGHG emissions,
+but they should be adopted by a company when energy efﬁciency is the primary goal and potential
+underutilisation of drivers and vehicles can be faced.
+      If a wage proportional to the travelled distanceis taken into account, thenEquation (2) should be
+replaced by the following Equation (39), where      gd is the cost per unit distance:
+
+                                   Fdriver = gd×ν× ∑             dij×xij             [e]                                           (39)
+                                                         (i,j)∈A
+
+      ExperimentsondatasetD1for gd equalto0.22e/kmhaveledtothesameresultsintermsofroute
+and waiting times obtained for the time dependent wage. As concerns instead datasetD2, where more
+signiﬁcant speed value variations between adjacent time slots have been considered, this different
+wagestructureleadsto triggerwaitingtimesgreaterthan thetime-dependentwage ones(seeTable8),
+but lower than the ﬁxed wage values. Since distance affects not only the driver wage, but also the
+fuel consumption for traction, as shown in the CMEM model (Equation (3)), when it is introduced in
+another signiﬁcant cost component of the objective function as in the distance-based wage, then its
+overalleffectisreducingtheweightofthetimedependentcostcomponentandpotentialbeneﬁtsof
+later departures from clients consequently. As concernsthe selectedroutes, they remainunchanged in
+comparison to the time-dependent and ﬁxed wage circuits in 13 out of 15 cases. Analysing the two
+involvedinstances,thepermutationofclientsinthedistance-basedwagerouteallowstogetbotha
+
+PAGE 22
+                    Energies2020,13, 6214                                                                                                                                                                         22 of 24
+
+
+                    loweroveralldistanceand greaterspeedvalues,whichcounterbalancethecost componentsaffected
+                    by prolonged delivery duration due to waiting times.
+
+                          Table 8. Values of the best solution of datasetD2 with driver wage cost proportional to the travelled
+                          distance: F[e], waiting times [s].
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    6. Conclusions
+                          In this study, an extension and different solution methods are proposed for the Refrigerated
+                    Routing Problem (RRP) [6], a generalization of the Traveling Salesman Problem in which fuel
+                    consumption should be minimized.
+                          Differently from the literature on the Pollution Routing Problem, a refrigerated vehicle is
+                    consideredsuchthatthefuelconsumptiondependsonbothtractionandrefrigerationrequirements.
+                    For  the  refrigeration  load,  the  transmission  and  the  inﬁltration  components  are  considered,
+                    which depend on outdoor climate conditions, so that a multi-period model is required to tackle
+                    different temperatures along a day and different seasons. Traction fuel requirements are modelled
+                    following the CMEM approach, dividing them into the weight, engine and speed modules and
+                    considering a multi-period speed proﬁle to account for congestion. In our extension, arbitrary waiting
+                    timesatclientsareallowed,inordertodelaydeparturewheneverbeneﬁcialtogainmorefavourable
+                    trafﬁcconditions. Thedriverwageisalsoaddedtorefuellingcostasamaincomponentoftheobjective
+                    function to be minimised.
+                          For the extended RRP, a mathematical formulation and a new constraint programming model
+                    are proposed, together with simple but effective local search based metaheuristics, namely Late
+                    Acceptance HillClimbing. We implemented aparametrised instancegenerator which usesrealdata
+                    about weather conditions and we tested our solution approaches on two datasets of instances up
+                    to 34 customers. To evaluate the performance of the LAHC algorithm, we compared it with exact
+                    methods that implement the MIP and CP models. The obtained results show that LAHC is able to
+                    derive the optimal or best solution on all instances in short computational time.
+                          Comparisonof differenttrafﬁcscenarios hasshownhow thespeedproﬁle playsamajor roleon
+                    activating waitingtime atclients, independently ofthe wagecost structure adopted. Departure delays,
+                    in facts, are triggered only for sensible variations in speed values between consecutive time slots,
+                    as typical ofurbanised areas in rush hours. In this case, the time-dependentwage, which is the most
+                    adopted in literature, limits waiting times at clients, since beneﬁts on traction fuel requirements are
+                    smoothedbydrivercostincrease. Foraﬁxedwagecostpolicy,instead,waitingtimesgrowinorderto
+                    gainthebestoverallenergyefﬁciency,sinceimprovementontractionrequirementsexceedsworsening
+                    onrefrigerationonesduetolongerdeliverydurations. Finally,awagecostbasedontravelleddistance
+Instance           Ftrans        Finf         Ftrac      Fdriver             z    WaitingTimesleadstobalancetheneedofreducingtheroutelengthwiththeopportunityofdelaysatclientstoavoid
+
+D2-n4-np33      3294.3    1686.7    31,158.9    10,350.3    46,490.2     [031511790]
+D2-n5-np32      3221.5    1867.0    24,619.2       8902.7    38,610.4     [087168018330]
+D2-n6-np30      3257.8    2087.8    37,227.6    12,738.9    55,312.1     [000000]
+D2-n7-np30      3891.0    2336.4    29,911.1    10,639.9    46,778.4     [00012630150534]
+D2-n8-np28      3703.9    2537.8    33,564.0    12,304.6    52,110.3     [00000000]
+D2-n9-np32      3055.2    2868.5    27,531.9    10,205.6    43,661.2     [00300004910]
+D2-n10-np27    4740.3    3132.3    44,906.9    16,213.1    68,992.6     [0006210430000]
+D2-n11-np30    4385.9    3498.5    34,267.1    12,159.8    54,311.3     [00327837017100001860]
+D2-n12-np33    4069.7    3890.2    38,261.2    13,028.4    59,249.5     [028800000790000]
+D2-n13-np24    4802.7    3928.2    35,392.5    13,317.9    57,441.3     [00000290400023112600]
+D2-n14-np26    4684.9    4166.3    40,934.5    15,344.6    65,130.3     [000000089931159001980]
+D2-n15-np28    4653.2    4507.8    34,640.8    12,666.5    56,468.3     [000483000216300033353300]
+D2-n16-np30    4909.3    4911.2    42,115.5    14,982.7    66,918.7     [0000000076600057924600]
+D2-n17-np32    4871.0    5222.0    36,893.4    13,317.9    60,304.3     [000000016602500000000]
+D2-n34-np33    8940.6    9375.2    57,978.7    19,759.7    96,054.2     [0013200002871000000176400
+                                                                      002667270800000000000000]
+
+PAGE 23
+Energies2020,13, 6214                                                                                                                                                                         23 of 24
+
+
+trafﬁccongestion,becauseoftheimpactonfuelconsumptionfortraction,thusleadingtointermediate
+behaviour in terms of delaying departures from clients.
+      Future work will be devoted to extend the problem formulation to the multi-vehicle case and
+develophybrid approachesthat integrateslocalsearchwithCP orMIPtechniques, inorder tosolve
+instances with a ﬂeet of vehicles and a larger number of customers.
+
+Author Contributions: Conceptualization, S.C., L.D.G. and A.M.; software, S.C., L.D.G. and A.M.; investigation,
+S.C.,L.D.G.andA.M.;datacuration,S.C.,L.D.G.andA.M.;visualization,S.C.,L.D.G.andA.M.;writing—review
+and editing, S.C., L.D.G. and A.M. All authors have read and agreed to the published version of the manuscript.
+Funding: This research received no external funding.
+Conﬂicts of Interest: The authors declare no conﬂict of interest.
+
+References
+
+1.      Refrigerated Transport Market by Application (Chilled Food and Frozen Food), Mode of Transportation (Road, Sea,
+      Rail, and Air), Vehicle Type (LCV, MHCV, and HCV), Temperature (Single and Multi-Temperature), Technology,
+      and Region—Global Forecast to 2025;   Technical Report; Refrigerated Transport Market, 2019. Available
+      online:https://www.marketsandmarkets.com/Market-Reports/refrigerated-transport-market-779494.html
+      (accessed on 15 July 2020).
+2.      Zhao, X.; Ke, Y.; Zuo, J.; Xiong, W.; Wu, P.  Evaluation of sustainable transport research in 2000–2019.
+      J. Clean. Prod. 2020,256. [CrossRef]
+3.      Meneghetti, A.;Monti, L. Greeningthe food supplychain: Anoptimisation modelfor sustainable designof
+      refrigerated automated warehouses. Int. J. Prod. Res. 2015,53, 6567–6587. [CrossRef]
+4.      James, S.J.; Swain, M.J.; Brown, T.; Evans, J.A.; Tassou, S.A.; Ge, Y.T.; Eames, I.; Missenden, J.; Maidment,
+      G.; Baglee,D. Improvingthe EnergyEfﬁciency ofFood RefrigerationOperations; Technical Report;The Institute
+      of Refrigeration: London, UK, 2009.
+5.      Liu,G.;Hu,J.;Yang,Y.;Xia,S.;Lim,M.K. VehicleroutingproblemincoldChainlogistics: Ajointdistribution
+      model with carbon trading mechanisms. Resour. Conserv. Recycl. 2020,156, 104715. [CrossRef]
+6.      Meneghetti,A.;Ceschia,S. Energy-efﬁcientfrozenfoodtransports: TheRefrigeratedRoutingProblem. Int.J.
+      Prod. Res. 2019. [CrossRef]
+7.      Stellingwerf, H.M.; Kanellopoulos, A.; van der Vorst, J.G.; Bloemhof, J.M.  Reducing CO2 emissions in
+      temperature-controlled road transportation using the LDVRP model. Transp. Res. Part D Transp. Environ.
+      2018,58, 80–93. [CrossRef]
+8.      Persyn,D.;Díaz-Lanchas,J.;Barbero,J. EstimatingRoadTransportCostsBetweenEURegions; TechnicalReport
+      JRC114409; European Commission Joint Research Center: Seville, Spain, 2019.
+9.      Demir, E.; Bekta¸s, T.; Laporte, G. A review of recent research on green road freight transportation.Eur. J.
+      Oper. Res. 2014,237, 775–793. [CrossRef]
+10.    Bekta¸s, T.; Laporte, G. The Pollution-Routing Problem.Transp. Res. Part B Methodol. 2011, 45, 1232–1250.
+      [CrossRef]
+11.    Demir,E.;Bekta¸s,T.;Laporte,G. AnadaptivelargeneighborhoodsearchheuristicforthePollution-Routing
+      Problem. Eur. J. Oper. Res. 2012, 223, 346–359. [CrossRef]
+12.    Demir, E.; Bekta¸s, T.; Laporte, G.  The bi-objective Pollution-Routing Problem.  Eur.  J. Oper.  Res.  2014,
+      232, 464–478. [CrossRef]
+13.    Franceschetti,A.;Honhon,D.;VanWoensel,T.;Bekta¸s,T.;Laporte,G. Thetime-dependentpollution-routing
+      problem. Transp. Res. Part B Methodol. 2013,56, 265–293. [CrossRef]
+14.    Franceschetti,A.;Demir,E.;Honhon,D.;VanWoensel,T.;Laporte,G.;Stobbe,M. Ametaheuristicforthe
+      time-dependent pollution-routing problem. Eur. J. Oper. Res. 2017, 259, 972–991. [CrossRef]
+15.    Ehmke, J.; Campbell, A.; Thomas, B. Vehicle routing to minimize time-dependent emissions in urban areas.
+      Eur. J. Oper. Res. 2016,251, 478–494. [CrossRef]
+16.    Ehmke, J.; Campbell, A.; Thomas, B. Optimizing for total costs in vehicle routing in urban areas. Transp. Res.
+      Part E Logist. Transp. Rev. 2018,116, 242–265. [CrossRef]
+17.    Xiao, Y.; Konak, A. The heterogeneous green vehicle routing and scheduling problem with time-varying
+      trafﬁc congestion. Transp. Res. Part E Logist. Transp. Rev. 2016,88, 146–166. [CrossRef]
+
+PAGE 24
+Energies2020,13, 6214                                                                                                                                                                         24 of 24
+
+
+18.    Xu,Z.; Elomri,A.;Pokharel, S.;Mutlu,F. A modelforcapacitatedgreen vehicleroutingproblemwiththe
+      time-varying vehicle speed and soft time windows. Comput. Ind. Eng. 2019,137, 106011. [CrossRef]
+19.    Xiao,Y.;Zhao,Q.;Kaku,I.;Xu,Y. Developmentofafuelconsumptionoptimizationmodelforthecapacitated
+      vehicle routing problem. Comput. Oper. Res. 2012,39, 1419–1431. [CrossRef]
+20.    Koç, Ç.; Bekta¸s, T.; Jabali, O.; Laporte, G. The ﬂeet size and mix pollution-routing problem. Transp. Res. Part
+      B Methodol. 2014,70, 239–254. [CrossRef]
+21.    De,A.;Kumar,S.K.;Gunasekaran,A.; Tiwari,M.K. Sustainable maritimeinventoryroutingproblemwith
+      time window constraints. Eng. Appl. Artif. Intell. 2017,61, 77–95. [CrossRef]
+22.    De, A.; Wang, J.; Tiwari, M. Fuel Bunker Management Strategies Within Sustainable Container Shipping
+      Operation Considering Disruption and Recovery Policies. IEEE Trans. Eng. Manag. 2019. [CrossRef]
+23.    Zhang,G.;Habenicht,W.;Spieß,W. Improvingthestructureofdeepfrozenandchilledfoodchainwithtabu
+      search procedure. J. Food Eng. 2003, 60, 67–79. [CrossRef]
+24.    Rong,A.;Akkerman,R.;Grunow,M. Anoptimizationapproachformanagingfreshfoodqualitythroughout
+      the supply chain. Int. J. Prod. Econ. 2011, 131, 421–429. [CrossRef]
+25.    Zanoni, S.; Zavanella, L. Chilled or frozen? Decision strategies for sustainable food supply chains. Int. J.
+      Prod. Econ. 2012,140, 731–736. [CrossRef]
+26.    Aiello,G.;LaScalia,G.;Micale,R. Simulationanalysisofcoldchainperformancebasedontime-temperature
+      data. Prod. Plan. Control2012,23, 468–476. [CrossRef]
+27.    Accorsi,R.;Gallo,A.;Manzini,R. Aclimatedrivendecision-supportmodelforthedistributionofperishable
+      products. J. Clean. Prod. 2017,165, 917–929. [CrossRef]
+28.    Hsu, C.I.; Hung, S.F.; Li, H.C. Vehicle routing problem with time-windows for perishable food delivery.
+      J. Food Eng. 2007,80, 465–475. [CrossRef]
+29.    Novaes, A.; Lima, O.F., Jr.; De Carvalho, C.; Bez, E. Thermal performance of refrigerated vehicles in the
+      distribution of perishable food. Pesqui. Oper. 2015,35, 251–284. [CrossRef]
+30.    Nethercote,N.;Stuckey,P.J.;Becket,R.;Brand,S.;Duck,G.J.;Tack,G. MiniZinc: TowardsAStandardCP
+      ModellingLanguage. InInternationalConferenceonPrinciplesandPracticeofConstraintProgramming(CP2007);
+      Springer: Berlin/Heidelberg, Germany, 2007; pp. 529–543.
+31.    Barth, M.; Scora, G.; Younglove, T. Modal emissions model for heavy-duty diesel vehicles. Transp. Res. Rec.
+      2004,1, 10–20. [CrossRef]
+32.    Lafaye De Micheaux, T.; Ducoulombier, M.; Moureh, J.; Sartre, V.; Bonjour, J. Experimental and numerical
+      investigationof theinﬁltration heatload duringthe openingof arefrigeratedtruck body. Int. J.Refrig. 2015,
+      54, 170–189. [CrossRef]
+33.    Kuo, Y. Using simulated annealing to minimize fuel consumptionfor the time-dependent vehicle routing
+      problem. Comput. Ind. Eng. 2010,59, 157–165. [CrossRef]
+34.    DiGaspero,L.;Rendl,A.;Urli,T. BalancingBikeSharingSystemswithConstraintProgramming. Constraints
+      2016,21, 318–348. [CrossRef]
+35.    Burke, E.K.; Bykov, Y.  The late acceptance Hill-Climbing heuristic.   Eur.  J. Oper.  Res.  2017, 258, 70–78.
+      [CrossRef]
+36.Schulte, C.; Tack, G.; Lagerkvist, M.Z.      Modeling and Programming with Gecode; Corresponds to Gecode 6.2.0;
+      2019. Available online:https://www.gecode.org/doc-latest/MPG.pdf(accessed on 15 July 2020).
+37.    Di Gaspero, L.; Schaerf,A. EASYLOCAL++: Anobject-oriented frameworkfor ﬂexible design of localsearch
+      algorithms. Softw. Exp. 2003,33, 733–765. [CrossRef]
+38.Urli, T. json2run: A tool for experiment design & analysis.      arXiv2013, arXiv:1305.1112.
+39.    Birattari, M.;Yuan, Z.;Balaprakash, P.; Stützle,T. F-raceand iteratedF-race: Anoverview. In Experimental
+      Methods for the Analysis of Optimization Algorithms; Springer: Berlin, Germany, 2010; pp. 311–336.
+
+Publisher’s Note: MDPI stays neutral with regard to jurisdictional claims in published maps and institutional
+afﬁliations.
+
+                             c⃝ 2020 bythe authors. Licensee MDPI,Basel, Switzerland. This articleis an openaccess
+                             articledistributedunderthetermsandconditionsoftheCreativeCommonsAttribution
+                            (CC BY) license (http://creativecommons.org/licenses/by/4.0/).

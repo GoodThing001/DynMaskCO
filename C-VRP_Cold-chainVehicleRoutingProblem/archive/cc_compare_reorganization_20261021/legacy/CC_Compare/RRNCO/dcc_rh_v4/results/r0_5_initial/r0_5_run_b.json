@@ -1,0 +1,164 @@
+{
+  "gates": {
+    "B3_determinism": {
+      "detail": {
+        "injected_state_hash": true,
+        "ordering": true,
+        "raw_actions": true,
+        "sampling_seed": true,
+        "selected_start": true,
+        "tensor_hash": true
+      },
+      "pass": true,
+      "runtime_s": 18.103076219558716
+    },
+    "B4_snapshots": {
+      "detail": {
+        "snapshot1_initial_partial": {
+          "deferred": [
+            1
+          ],
+          "fallback": null,
+          "suffixes": {
+            "1": [
+              2,
+              3,
+              0
+            ]
+          }
+        },
+        "snapshot2_mid_trip": {
+          "deferred": [
+            3
+          ],
+          "fallback": null,
+          "suffixes": {
+            "1": [
+              1,
+              0
+            ]
+          }
+        },
+        "snapshot3_frozen_prefix": {
+          "deferred": [],
+          "fallback": null,
+          "suffixes": {
+            "2": [
+              4,
+              2,
+              0
+            ]
+          }
+        }
+      },
+      "pass": true,
+      "runtime_s": 0.21490049362182617
+    },
+    "B5_variable_size": {
+      "detail": {
+        "1": {
+          "complete": true,
+          "ordering_len": 1,
+          "replacement": true
+        },
+        "10": {
+          "complete": true,
+          "ordering_len": 10,
+          "replacement": true
+        },
+        "2": {
+          "complete": true,
+          "ordering_len": 2,
+          "replacement": true
+        },
+        "25": {
+          "complete": true,
+          "ordering_len": 25,
+          "replacement": false
+        },
+        "5": {
+          "complete": true,
+          "ordering_len": 5,
+          "replacement": true
+        },
+        "50": {
+          "complete": true,
+          "ordering_len": 50,
+          "replacement": false
+        },
+        "anchor_only": {
+          "ordering": []
+        },
+        "empty_pool": {
+          "ordering": []
+        }
+      },
+      "pass": true,
+      "runtime_s": 1.1785030364990234
+    },
+    "B6_future_perturbation": {
+      "detail": {
+        "coord_change": {
+          "ordering_same": true,
+          "subproblem_hash_same": true
+        },
+        "count_change": {
+          "ordering_same": true,
+          "subproblem_hash_same": true
+        },
+        "demand_change": {
+          "ordering_same": true,
+          "subproblem_hash_same": true
+        }
+      },
+      "pass": true,
+      "runtime_s": 0.5109174251556396
+    },
+    "B7_model_contribution": {
+      "detail": {
+        "controls": {
+          "edd": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "nearest": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "shuffle": [
+            5,
+            3,
+            2,
+            4
+          ]
+        },
+        "decision_changed_vs_edd": true,
+        "differs": {
+          "edd": true,
+          "nearest": true,
+          "shuffle": true
+        },
+        "real_ordering": [
+          2,
+          5,
+          4,
+          3
+        ]
+      },
+      "pass": true,
+      "runtime_s": 0.13839936256408691
+    }
+  },
+  "preflight": {
+    "checkpoint_sha256": "b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3",
+    "ckpt_hash_match": true,
+    "server_env_ckpt_sha256": "b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3",
+    "server_env_loaded": true
+  },
+  "run_id": "20260912-165940",
+  "verdict": "PASS"
+}

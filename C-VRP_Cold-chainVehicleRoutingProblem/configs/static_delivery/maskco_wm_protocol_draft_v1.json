@@ -1,0 +1,104 @@
+{
+  "protocol_id": "MASKCO-WM-MECHANISM-PROPOSAL-v1",
+  "status": "DRAFT_NOT_ACTIVE",
+  "execute": false,
+  "purpose": "Audit whether restoring a separate nonmonotone WORKING trajectory improves the fixed base adaptation; not a new-module innovation claim.",
+  "parent_protocol": "publication_model_v1_scientific_freeze_20261021",
+  "parent_budget_sha256": "eb7bcdcd471054cf936f5e0f53fa4cac4218ae95a4b494a98ac48905f106c56c",
+  "supersedes_m1": false,
+  "m1_status": "STOP",
+  "old_budgets_reset": false,
+  "existing_evidence": "Author Alg1/current sols update vs greedy base; m1 ordering contribution positive but m1 60s inferior to base.",
+  "one_new_direction": "separate current working solution from audited best; commit each complete feasible reconstruction to current regardless of benefit; best only improves",
+  "cases": [
+    "r101",
+    "r201",
+    "rc101",
+    "rc201"
+  ],
+  "fold": 0,
+  "role": "train",
+  "seeds": [
+    1000,
+    1001
+  ],
+  "formal_seeds": false,
+  "checkpoint": "reuse sealed fold0 base1440 mask20 identity from m1; no training or weight change",
+  "factors": {
+    "working_policy": [
+      "best_only",
+      "unconditional_feasible"
+    ],
+    "ranking": [
+      "trained",
+      "shuffled",
+      "distance_top8"
+    ]
+  },
+  "regimes": [
+    {
+      "name": "fixed",
+      "completed_repairs": 32,
+      "safety_cap_s": 180
+    },
+    {
+      "name": "wall",
+      "seconds": 60,
+      "anytime": [
+        1,
+        10,
+        60
+      ]
+    }
+  ],
+  "expected_cells": 96,
+  "core_budget_s": 11520,
+  "job_cap_s": 12600,
+  "primary_retries": 0,
+  "resources": {
+    "logical_cpu_per_solve": 1,
+    "gpu_per_solve": 1,
+    "training_updates": 0,
+    "threads": 1
+  },
+  "confounding_controls": [
+    "same online initializer; paired mask stream; exact regret2 remove10/top8; all arms independently audit EVERY complete reconstruction before work-state admission",
+    "all six arms compute both neural and distance rankings; only selected ranking and working admission differ; not production no-network timing",
+    "fixed candidate requests matched, cache misses and elapsed time separately disclosed; no equal FLOPs claim",
+    "seeded balanced order within case/seed blocks; role policy checked before I/O; no candidate-specific favorable case/seed choice"
+  ],
+  "primary_gate": {
+    "complete_audited": true,
+    "no_scope_violations": true,
+    "fixed_trained_WM_minus_best_mean_U_min": 0,
+    "wall_trained_WM_minus_best_mean_U_strictly_greater": 1,
+    "wall_positive_case_means_min": 3,
+    "interaction_trained_WM_gain_minus_distance_WM_gain_U_strictly_greater": 1
+  },
+  "stopping": "Any missing/failure/invalid gate stops; no seed/step/module/case or threshold additions; artifacts retained. Even pass does not open validation.",
+  "validation": {
+    "status": "BLOCKED_BY_INHERITED_BUDGET_NOT_AUTHORIZED",
+    "parent_method": "maskco_base",
+    "fold0_used": 12,
+    "fold0_remaining": 0,
+    "new_configurations_this_round": 0,
+    "rule": "All six future controls inherit base lineage; no reset, no transfer to D/ALNS, no skipping to other folds to choose architecture. Review a new explicit protocol first; preserve consumed12. No extra slots proposed here."
+  },
+  "inference": "Already visible geometries and one checkpoint; descriptive train mechanism only; search seeds not fresh-training repeats; no unseen spatial or formal superiority claim.",
+  "fallback": "If no lawful independent validation route or performance gate fails, retain current base and narrow manuscript to fixed-benchmark adaptation/mechanism evidence including negative results.",
+  "checkpoint_identity": {
+    "path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/static_profit_20261021/dev09/outputs/upgraded_teachers/train/maskco_base/checkpoint",
+    "sha256": {
+      "checkpoint.json": "a47b21d94c1cb1e86ac5eb6759b28b65fc0e5d8bfd67f3f863975ba4b0445895",
+      "weights.npz": "5da6e3143be8f09d1a8f8c4e652dd12a8d32e5ee193b7e495bd43b1742604a00",
+      "optimizer.npz": "5320f62f38e9645bae901c0e9d282f6dc81faf131c35892cb69c64147b19a762"
+    }
+  },
+  "scientific_freeze_lock_sha256": "ad52f0fd475ebb22d187ce6dad3579f2f147a541fc7a82312941060d196692f9",
+  "condition": {
+    "profile": "main_Product1",
+    "minimum_quality": 0.8,
+    "value_multiplier": 1
+  },
+  "changed_hypothesis": "Conditional policy restoration effect, not an automatically novel module or formal superiority claim"
+}

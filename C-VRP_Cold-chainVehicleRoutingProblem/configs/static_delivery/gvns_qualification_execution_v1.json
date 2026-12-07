@@ -1,0 +1,320 @@
+{
+  "protocol_id": "GVNS-TRAIN-QUALIFICATION-v1",
+  "created_utc": "2026-10-22T01:59:23.491947+00:00",
+  "status": "ACTIVE_TRAIN_QUALIFICATION_ONLY",
+  "cases": [
+    "r101",
+    "r201",
+    "rc101",
+    "rc201"
+  ],
+  "seeds": [
+    1000,
+    1001
+  ],
+  "methods": [
+    "gvns",
+    "vns",
+    "alns"
+  ],
+  "runs": [
+    {
+      "case": "r101",
+      "seed": 1000,
+      "method": "alns",
+      "block": 0,
+      "lane": 0
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "method": "gvns",
+      "block": 0,
+      "lane": 1
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "method": "vns",
+      "block": 0,
+      "lane": 2
+    },
+    {
+      "case": "r101",
+      "seed": 1001,
+      "method": "gvns",
+      "block": 1,
+      "lane": 0
+    },
+    {
+      "case": "r101",
+      "seed": 1001,
+      "method": "vns",
+      "block": 1,
+      "lane": 1
+    },
+    {
+      "case": "r101",
+      "seed": 1001,
+      "method": "alns",
+      "block": 1,
+      "lane": 2
+    },
+    {
+      "case": "r201",
+      "seed": 1000,
+      "method": "vns",
+      "block": 2,
+      "lane": 0
+    },
+    {
+      "case": "r201",
+      "seed": 1000,
+      "method": "alns",
+      "block": 2,
+      "lane": 1
+    },
+    {
+      "case": "r201",
+      "seed": 1000,
+      "method": "gvns",
+      "block": 2,
+      "lane": 2
+    },
+    {
+      "case": "r201",
+      "seed": 1001,
+      "method": "alns",
+      "block": 3,
+      "lane": 0
+    },
+    {
+      "case": "r201",
+      "seed": 1001,
+      "method": "gvns",
+      "block": 3,
+      "lane": 1
+    },
+    {
+      "case": "r201",
+      "seed": 1001,
+      "method": "vns",
+      "block": 3,
+      "lane": 2
+    },
+    {
+      "case": "rc101",
+      "seed": 1000,
+      "method": "gvns",
+      "block": 4,
+      "lane": 0
+    },
+    {
+      "case": "rc101",
+      "seed": 1000,
+      "method": "vns",
+      "block": 4,
+      "lane": 1
+    },
+    {
+      "case": "rc101",
+      "seed": 1000,
+      "method": "alns",
+      "block": 4,
+      "lane": 2
+    },
+    {
+      "case": "rc101",
+      "seed": 1001,
+      "method": "vns",
+      "block": 5,
+      "lane": 0
+    },
+    {
+      "case": "rc101",
+      "seed": 1001,
+      "method": "alns",
+      "block": 5,
+      "lane": 1
+    },
+    {
+      "case": "rc101",
+      "seed": 1001,
+      "method": "gvns",
+      "block": 5,
+      "lane": 2
+    },
+    {
+      "case": "rc201",
+      "seed": 1000,
+      "method": "alns",
+      "block": 6,
+      "lane": 0
+    },
+    {
+      "case": "rc201",
+      "seed": 1000,
+      "method": "gvns",
+      "block": 6,
+      "lane": 1
+    },
+    {
+      "case": "rc201",
+      "seed": 1000,
+      "method": "vns",
+      "block": 6,
+      "lane": 2
+    },
+    {
+      "case": "rc201",
+      "seed": 1001,
+      "method": "gvns",
+      "block": 7,
+      "lane": 0
+    },
+    {
+      "case": "rc201",
+      "seed": 1001,
+      "method": "vns",
+      "block": 7,
+      "lane": 1
+    },
+    {
+      "case": "rc201",
+      "seed": 1001,
+      "method": "alns",
+      "block": 7,
+      "lane": 2
+    }
+  ],
+  "blocks": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      10,
+      11
+    ],
+    [
+      12,
+      13,
+      14
+    ],
+    [
+      15,
+      16,
+      17
+    ],
+    [
+      18,
+      19,
+      20
+    ],
+    [
+      21,
+      22,
+      23
+    ]
+  ],
+  "expected_cells": 24,
+  "fold": 0,
+  "role": "train",
+  "seconds": 60,
+  "gvns": {
+    "neighborhoods": [
+      "relocate",
+      "swap",
+      "two_opt",
+      "two_opt_star"
+    ],
+    "best_improvement": true,
+    "epsilon_U": 1e-07,
+    "k_max": 4,
+    "rvns_initial_proposals": 16,
+    "shake_retries_per_step": 64,
+    "outer_safety_limit": 100000,
+    "canonical": "sort vehicle list only; never reverse a route"
+  },
+  "legacy": {
+    "source": "profit_search.py:vns_search/alns_search via unchanged timed_search.classical_search",
+    "iterations": 1000000,
+    "remove_count_alns": 10
+  },
+  "runtime": {
+    "max_workers": 3,
+    "logical_cpus_per_cell": 1,
+    "threads": 1,
+    "gpu": false,
+    "job_cap_s": 900,
+    "cell_guard_s": 90,
+    "primary_retries": 0,
+    "scheduling": "8 sequential case/seed blocks; 3 concurrent single-core fresh-process cells per block; method-to-core Latin rotation; same server",
+    "cpu_admission": "3 idle cores below logical92, each usage<10%, distinct physical cores if available; RAM>=8GiB,disk>=10GiB; no task preemption"
+  },
+  "failure_rule": "Any cell nonzero/missing invalidates completeness; finish its already running siblings then stop future blocks; preserve failure and no automatic rerun.",
+  "qualification": "Source/spec + data-free tests + independent money/constraints/incumbent/scan/cutoff audits. Complete scans required for any local optimum declaration.",
+  "performance": "All paired differences vs fixed VNS/ALNS at case/seed level, no gate chosen from performance, no automatic validation admission.",
+  "budget": {
+    "parent": "vns",
+    "fold0_used": 4,
+    "fold0_remaining": 8,
+    "new_validation": 0,
+    "no_reset": true,
+    "sources": {
+      "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/algorithm_crossfold_20261021/validation_configuration_registry_v4.json": "eb7bcdcd471054cf936f5e0f53fa4cac4218ae95a4b494a98ac48905f106c56c",
+      "CC_Compare/results/validation_baselines_20261021/validation_configuration_charge.json": "9dc057d018d0074b1cdb2dfa8f4f67f0acc607c9e6686bbc1ec7be52aac29869"
+    },
+    "merge": "union of same historical configurations, not sum of ledger totals; future GVNS inherits vns"
+  },
+  "specification": {
+    "path": "docs/static_delivery_research_20261021/强GVNS实现规格_v1.md",
+    "sha256": "c289f928d8b2d61c3e6316aadea23df2f09322e11f85471df911ab03c059964f"
+  },
+  "access_policy": "configs/static_delivery/gvns_qualification_access_v1.json",
+  "access_sha256": "6c034069f6105717fc46527b50449c3633b5348390b58b3d9e7572558bd7f666",
+  "native_sha256": {
+    "alns_guided_mechanism.py": "47d349db2bf74e4377d3e91834ce3d2cf5eabdafc8043ac5b6faddac4718a5df",
+    "continue_training.py": "d55f203e40ce1c6b3e0405118203c4df012355a27cf8349dbf3c9b900aaa1f6d",
+    "crossfold.py": "57f9ee5a075ce963ca5eb3bc0367197c592c427299c692bb4d9c1ddd569aa381",
+    "diagnostics.py": "6740bccea72ecd655a30fd35a53c67b3ab6f170a973cabb98c5e0dd7cd1ea7c3",
+    "experiment_scope.py": "1ad0ea0205b16fe3c418fa1d773e39728fdbfdaa85ba335cc9fb2901905fa153",
+    "gvns_framework.py": "d593855f43eec9feff773dfa51d52fb0865c5e12e8ccc87c28b7ff7576d2874f",
+    "profile_runtime.py": "ffd8c52aa6fac75f952126d2448ffff12b8669381b3d126952c686f31d2772f3",
+    "profit_core.py": "429b83de92b0a6463776cdbe2b90e5f4d2c0badf486425f699d5457f6ec4578c",
+    "profit_neural.py": "56a6c9ed6cfc4ef28550bc1640f2497e5186854980c9d61c777a49b57991199c",
+    "profit_search.py": "4e82b3ac8fb379d03221b3ed482ef5d8826817ff844c1067c1af8cb08a0d4dbd",
+    "recipe_guard.py": "71cff53daac2a1caa7fb3e972dcaeaee89c7609b08749d7a8e5cd73f3fd43daa",
+    "recover_validation.py": "712e64b307f0e4067b205153274e8d26cdf2030b7bf8afdabfbbf8f32c5a14ca",
+    "run.py": "baf03e5e62120a0aefba10eb3e8c879d3c8610842ddc96df3ea0b17fa5d2c6f0",
+    "run_alns_mechanism.py": "c8fdb1bf33c5c717074705b1b32ca69aad2d1ccd3aed099ef7953f43be81b721",
+    "run_gvns_qualification.py": "0f480137b8e2ba80f08d641ea756ac7e46bbaa8e59251a105b4e3b96126a51cd",
+    "run_validation_benchmarks.py": "5f895b60b2bab77f2f25e41db15690b8d32028d681db917f3618e46a06bb2899",
+    "run_wm_mechanism.py": "63cbbdcbc144517b799c620a71f4d27f890347433abb070ae17a9fe678c7dee7",
+    "teacher_upgrade.py": "c85890eff60b14199de94c5abdbdb1981f22901c74f8e8bbfddb9b7ef23fffee",
+    "timed_search.py": "825cd95d38545efa18a3b1f1b793baff71a9ab30465aa3e6fe83e1111c10aa64",
+    "training_data.py": "ff83360807fd53368272b3352e3aeba172c87d70d1e132306076cde126f75dfe",
+    "wm_mechanism.py": "e520bf258a8938f7915d11cfb53f71a1525f00392c2fa27c75539097c48d4228"
+  },
+  "tests_sha256": "39f9aaf028a1df72938d71122f9068aafaf683a05febc8479594fd162935d6dd",
+  "implementation_identity": "Self-implemented GVNS generic-framework cold-chain adaptation; no claim of author routing-code reproduction; existing VNS unchanged.",
+  "project_native_license": "No repository-level license found; no new distribution license granted or author-code license imputed.",
+  "m1": "STOP",
+  "WM": "STOP",
+  "outer_test": false,
+  "formal_seeds": false,
+  "training_steps": 0,
+  "periodic_monitor": "PAUSED"
+}

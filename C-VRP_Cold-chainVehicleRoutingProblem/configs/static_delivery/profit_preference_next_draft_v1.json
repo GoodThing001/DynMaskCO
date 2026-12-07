@@ -1,0 +1,141 @@
+{
+  "protocol": "MASKCO-PROFIT-PREFERENCE-NEXT-DRAFT-v1",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "parent_method": "maskco_base",
+  "parent_fold0_validation_used": 12,
+  "parent_fold0_validation_limit": 12,
+  "validation_added": 0,
+  "scope": {
+    "fold": 0,
+    "role": "train",
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "profile": "main_Product1",
+    "minimum_quality": 0.8,
+    "value_multiplier": 1
+  },
+  "method": {
+    "score": "mean over 100 customer rows of normalized symmetric candidate targets times logsoftmax base heatmap",
+    "loss": "original_CE + softplus(-(score_preferred-score_other))",
+    "preference_coefficient": 1,
+    "label": "sign of independently audited frozen net benefit difference; EPS 1e-7U",
+    "same_context": [
+      "original case",
+      "condition",
+      "compact partial directed routes",
+      "removed customer set",
+      "retained visible base adjacency"
+    ],
+    "pair_filter": [
+      "two distinct complete feasible reconstructions",
+      "equal vehicle count",
+      "nonzero U difference",
+      "no structural energy collision"
+    ],
+    "backbone_change": false,
+    "extra_score_head": false,
+    "full_route_policy_probability_claim": false
+  },
+  "collection": {
+    "enabled": false,
+    "contexts": 26,
+    "masks": "the exact26 existing mask20 batches at indices2/74/140/188 in the pinned1440-step common CE stream; contexts draft file",
+    "source_routes": "corresponding original upgraded teacher from that diagnostic; not the best of historical searches",
+    "checkpoint": "algorithm_diagnostics_20261021/selected_recipe.json: original upgraded1440 maskco_base checkpoint",
+    "weights_sha256": "5da6e3143be8f09d1a8f8c4e652dd12a8d32e5ee193b7e495bd43b1742604a00",
+    "per_context_candidates": {
+      "deterministic_trained_top8": 1,
+      "gumbel_trained_without_replacement_top8_temperature1": 6,
+      "distance_top8": 1
+    },
+    "rng_root": 1000,
+    "rng_derivation": "context and candidate counters; not extra solver seeds",
+    "max_complete_repairs": 208,
+    "max_model_forwards": 26,
+    "max_seconds_per_repair": 10,
+    "max_exact_candidate_requests_per_repair": 4096,
+    "max_all_route_evaluation_requests_including_cache_hits_and_audits": 1100000,
+    "total_cap_s": 3600,
+    "search_feedback": false,
+    "retries": 0,
+    "admission": {
+      "contexts_with_nonzero_distinct_sameK_nonshuffled_pair_per_case_at_least": 6,
+      "contexts_with_pair_both_within10U_of_observed_pool_best_at_least": 8,
+      "all_retained_pairs_independently_audited": true
+    },
+    "stop": "any cap/failure or insufficient coverage: preserve and stop; no extra collection",
+    "context_list": "configs/static_delivery/profit_preference_collection_contexts_draft_v1.json"
+  },
+  "paired_training": {
+    "enabled": false,
+    "prerequisite": "user approval and collection/data admission",
+    "arms": [
+      "original_CE",
+      "original_CE_plus_preference"
+    ],
+    "fresh_initialization_seed_each": 1000,
+    "steps_each": 1440,
+    "checkpoint_selection": "final1440 only",
+    "common": [
+      "original228 six-condition teacher CE labels",
+      "sample schedule",
+      "mask20 random stream",
+      "backbone",
+      "AdamW",
+      "learning rate",
+      "default training precision"
+    ],
+    "preference_schedule": "only at the exact26 registered CE steps; same CE logits reused for auxiliary loss; rotate eligible candidate-index pairs without gap weighting",
+    "extra_candidate_forward_reported": false,
+    "max_seconds_each": 2400,
+    "total_study_cap_s": 7200,
+    "search": {
+      "cells": 16,
+      "seconds_each": 60,
+      "seeds": [
+        1000,
+        1001
+      ],
+      "remove": 10,
+      "topk": 8,
+      "order": "AB/BA",
+      "policy": "original strict-improvement base search",
+      "precision": "highest"
+    },
+    "single_primary_metric": "mean of eight paired final60s net_benefit_U(candidate-control)",
+    "retain_if": {
+      "mean_delta_U_strictly_greater_than": 1,
+      "positive_case_means_at_least": 3
+    },
+    "retries": 0,
+    "stop": "failure or gate unmet: STOP; no added seeds/steps/losses",
+    "same_neural_inputs_and_forward_count_each": 1440,
+    "preference_active_steps_at_most": 26,
+    "missing_eligible_pair": "no auxiliary loss at that registered step; no change to CE inputs/order/exposure; data admission still required"
+  },
+  "resource": {
+    "cpu": 1,
+    "gpu": 1,
+    "threads": 1,
+    "host_priority": [
+      "5090",
+      "3080",
+      "local"
+    ],
+    "backend_change_requires_preregistration": true
+  },
+  "formal_seeds": [],
+  "outer_test": false,
+  "validation_open": false,
+  "monitor": "PAUSED",
+  "teacher4": "STOP",
+  "refresh": "STOP",
+  "WM": "STOP",
+  "m1": "STOP",
+  "GVNS": "NO_MORE_PERFORMANCE_ITERATION",
+  "inference": "seen train contexts only; all historical geometries have development visibility; new identifier does not grant validation budget"
+}

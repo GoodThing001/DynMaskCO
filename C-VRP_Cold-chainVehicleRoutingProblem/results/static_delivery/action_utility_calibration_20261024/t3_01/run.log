@@ -1,0 +1,41 @@
+{"phase": "load_JIT_one_warmup_begin", "elapsed_s": 0.14399089803919196, "utc": "2026-10-24T07:39:20.288515+00:00"}
+{"phase": "load_JIT_one_warmup_complete", "elapsed_s": 15.09284288296476, "utc": "2026-10-24T07:39:35.237372+00:00"}
+{"phase": "cell_begin", "elapsed_s": 15.093305296031758, "utc": "2026-10-24T07:39:35.237828+00:00", "id": "r101_1002_fixed32_B"}
+{"phase": "cell_end", "elapsed_s": 16.347107587149367, "utc": "2026-10-24T07:39:36.491633+00:00", "id": "r101_1002_fixed32_B", "status": "WORK_LIMIT_COMPLETE", "completed": 32, "U": 220913.2115008056}
+{"phase": "cell_begin", "elapsed_s": 16.347336613107473, "utc": "2026-10-24T07:39:36.491859+00:00", "id": "r101_1002_fixed32_C"}
+{"phase": "cell_end", "elapsed_s": 19.32158577395603, "utc": "2026-10-24T07:39:39.466120+00:00", "id": "r101_1002_fixed32_C", "status": "WORK_LIMIT_COMPLETE", "completed": 32, "U": 221027.0929895648}
+{"phase": "cell_begin", "elapsed_s": 19.322346965083852, "utc": "2026-10-24T07:39:39.466875+00:00", "id": "r101_1002_fixed32_N"}
+{"phase": "cell_end", "elapsed_s": 23.148045401088893, "utc": "2026-10-24T07:39:43.292576+00:00", "id": "r101_1002_fixed32_N", "status": "WORK_LIMIT_COMPLETE", "completed": 32, "U": 216528.40814336415}
+{"phase": "cell_begin", "elapsed_s": 23.148558128159493, "utc": "2026-10-24T07:39:43.293082+00:00", "id": "r101_1002_fixed32_A"}
+{"phase": "cell_end", "elapsed_s": 26.413972666021436, "utc": "2026-10-24T07:39:46.558498+00:00", "id": "r101_1002_fixed32_A", "status": "WORK_LIMIT_COMPLETE", "completed": 32, "U": 220794.14527137598}
+{"phase": "cell_begin", "elapsed_s": 26.41411811998114, "utc": "2026-10-24T07:39:46.558640+00:00", "id": "r101_1002_wall60_C"}
+{"phase": "cell_end", "elapsed_s": 86.44950762018561, "utc": "2026-10-24T07:40:46.594033+00:00", "id": "r101_1002_wall60_C", "status": "BUDGET_EXHAUSTED", "completed": 637, "U": 221565.93425635152}
+{"phase": "cell_begin", "elapsed_s": 86.44967092107981, "utc": "2026-10-24T07:40:46.594193+00:00", "id": "r101_1002_wall60_N"}
+{"phase": "cell_end", "elapsed_s": 146.53627286106348, "utc": "2026-10-24T07:41:46.680800+00:00", "id": "r101_1002_wall60_N", "status": "BUDGET_EXHAUSTED", "completed": 502, "U": 216687.55715624755}
+{"phase": "cell_begin", "elapsed_s": 146.5366128620226, "utc": "2026-10-24T07:41:46.681136+00:00", "id": "r101_1002_wall60_A"}
+{"phase": "cell_end", "elapsed_s": 206.62324944115244, "utc": "2026-10-24T07:42:46.767778+00:00", "id": "r101_1002_wall60_A", "status": "BUDGET_EXHAUSTED", "completed": 566, "U": 221509.50722263215}
+{"phase": "cell_begin", "elapsed_s": 206.62351459800266, "utc": "2026-10-24T07:42:46.768037+00:00", "id": "r101_1002_wall60_B"}
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism.py", line 346, in <module>
+    main()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism.py", line 342, in main
+    run(plan, policy, args.out)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism.py", line 297, in run
+    result = solve(cell, predictor, parameters.get((cell['case'], cell['arm'])), quota, out)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism.py", line 151, in solve
+    result = timed.guided_search(task, provider, 'maskco_base', seconds=cell['seconds'],
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py", line 97, in guided_search
+    return clock.finish(provider.arm,completed,operator_counts=stats,task=task.identity(),
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py", line 52, in finish
+    final=self.task.evaluate(selected,audit=True) if selected is not None else None
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism.py", line 66, in evaluation
+    result = evaluate(routes, audit=audit)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py", line 84, in evaluate
+    scores = [self.route(r) for r in routes]
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py", line 84, in <listcomp>
+    scores = [self.route(r) for r in routes]
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism.py", line 51, in route
+    quota.route()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/action_utility_calibration_20261024/t3_01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_search.py", line 75, in route
+    raise RuntimeError('cell route-request protection reached')
+RuntimeError: cell route-request protection reached

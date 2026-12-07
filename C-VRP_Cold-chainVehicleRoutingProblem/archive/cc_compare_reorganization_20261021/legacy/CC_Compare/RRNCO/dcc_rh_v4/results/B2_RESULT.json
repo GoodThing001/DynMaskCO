@@ -1,0 +1,218 @@
+{
+  "checkpoint_sha256": "b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3",
+  "checks": [
+    {
+      "detail": "",
+      "name": "load_once",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "policy_eval",
+      "pass": true
+    },
+    {
+      "detail": "device=cuda",
+      "name": "device_cuda",
+      "pass": true
+    },
+    {
+      "detail": "sample_size=25",
+      "name": "sample_size_measured",
+      "pass": true
+    },
+    {
+      "detail": "normalize=True",
+      "name": "normalize_true",
+      "pass": true
+    },
+    {
+      "detail": "generator.num_loc=100",
+      "name": "num_loc_100",
+      "pass": true
+    },
+    {
+      "detail": "locs=torch.Size([1, 5, 2])",
+      "name": "pre_locs_n",
+      "pass": true
+    },
+    {
+      "detail": "linehaul=torch.Size([1, 4]) backhaul=torch.Size([1, 4])",
+      "name": "pre_demand_nm1",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "post_locs_n",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "post_demand_n",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "post_visited_n",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "post_mask_n",
+      "pass": true
+    },
+    {
+      "detail": "current_node=1",
+      "name": "inject_current_node_anchor",
+      "pass": true
+    },
+    {
+      "detail": "current_time=1.9166666269302368 expect=1.9166666666666665",
+      "name": "inject_current_time",
+      "pass": true
+    },
+    {
+      "detail": "ub=0.10000000149011612 expect=0.1",
+      "name": "inject_backhaul_load",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "inject_visited_anchor",
+      "pass": true
+    },
+    {
+      "detail": "prev=1",
+      "name": "step_prev_is_anchor",
+      "pass": true
+    },
+    {
+      "detail": "curr=2 first=2",
+      "name": "step_curr_is_first",
+      "pass": true
+    },
+    {
+      "detail": "got=2.441079616546631 expect=2.4410796956874594",
+      "name": "step_time_ok",
+      "pass": true
+    },
+    {
+      "detail": "got=0.1599999964237213 expect=0.16",
+      "name": "step_load_ok",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "step_anchor_still_visited",
+      "pass": true
+    },
+    {
+      "detail": "batch=3 expect=3",
+      "name": "ctx_batch_is_num_starts",
+      "pass": true
+    },
+    {
+      "detail": "cn=[2, 3, 4]",
+      "name": "ctx_node_is_pool_starts",
+      "pass": true
+    },
+    {
+      "detail": "times=[2.441079616546631, 2.7791666984558105, 3.1783628463745117]",
+      "name": "ctx_time_ok",
+      "pass": true
+    },
+    {
+      "detail": "loads=[0.1599999964237213, 0.18000000715255737, 0.20000000298023224]",
+      "name": "ctx_load_ok",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "ctx_anchor_visited",
+      "pass": true
+    },
+    {
+      "detail": "mismatches=[]",
+      "name": "mask_parity_base",
+      "pass": true
+    },
+    {
+      "detail": "\u8fb9\u754c\u5dee\u5f02\u5df2\u5728\u4e0a\u9762\u9010\u884c\u6253\u5370\uff08exact-TW/exact-return \u9884\u671f RRNCO \u4e25\u683c<\u66f4\u4e25\uff09",
+      "name": "mask_parity_boundary_documented",
+      "pass": true
+    },
+    {
+      "detail": "ordering=(3, 2, 4)",
+      "name": "order_completes",
+      "pass": true
+    }
+  ],
+  "mask_parity_boundary": [
+    {
+      "cert_ok": true,
+      "customer": 2,
+      "label": "base",
+      "match": true,
+      "rrnco_ok": true
+    },
+    {
+      "cert_ok": true,
+      "customer": 3,
+      "label": "base",
+      "match": true,
+      "rrnco_ok": true
+    },
+    {
+      "cert_ok": false,
+      "customer": 4,
+      "label": "base",
+      "match": true,
+      "rrnco_ok": false
+    },
+    {
+      "cert_ok": true,
+      "customer": 1,
+      "label": "exact-capacity",
+      "match": true,
+      "rrnco_ok": true
+    },
+    {
+      "cert_ok": false,
+      "customer": 1,
+      "label": "capacity+eps",
+      "match": true,
+      "rrnco_ok": false
+    },
+    {
+      "cert_ok": true,
+      "customer": 1,
+      "label": "exact-TW",
+      "match": true,
+      "rrnco_ok": true
+    },
+    {
+      "cert_ok": false,
+      "customer": 1,
+      "label": "TW+eps",
+      "match": true,
+      "rrnco_ok": false
+    },
+    {
+      "cert_ok": true,
+      "customer": 1,
+      "label": "exact-return",
+      "match": true,
+      "rrnco_ok": true
+    },
+    {
+      "cert_ok": false,
+      "customer": 1,
+      "label": "return+eps",
+      "match": true,
+      "rrnco_ok": false
+    }
+  ],
+  "n_fail": 0,
+  "n_pass": 29,
+  "verdict": "PASS"
+}

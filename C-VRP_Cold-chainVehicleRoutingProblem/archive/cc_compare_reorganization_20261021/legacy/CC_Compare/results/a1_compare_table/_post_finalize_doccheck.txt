@@ -1,0 +1,125 @@
+=== _post_finalize_check 启动 2026-10-14 11:45:09（等 30 h）===
+SkipWait：直接对现有收口产物跑门禁（D:\PyCharm_\MASKCO-Main\CC_Compare\results\a1_compare_table\README_SECTION2_paste.md）
+检测到新收口产物：D:\PyCharm_\MASKCO-Main\CC_Compare\results\a1_compare_table\README_SECTION2_paste.md (10/14/2026 04:06:50)
+
+=== 方法覆盖度 ===
+方法目录 19 个（非基础设施）| 结果行 method key 19 个 | 未适配 2 项 | 内部臂 9 个
+  结果行: attention, cada, coenrich_nopchgs, coenrich_pchgs, deepaco, lih, mapt, mvmoe, myopic, omnivrp, ortools, pomo, pyvrp, routefinder, rrnco, sgbs, symnco, valuee20, valuee30
+  未适配: Learning-to-Delegate, PIP-constraint
+  正式臂(需配对身份) 34 个 → 缺 identity_verified 0 个；纯规则臂豁免 6 个
+  学习型方法参与度产物 13/13 份在位；专用 C2 齐备
+PASS 方法覆盖完整（无静默丢弃、无自相矛盾、19 key 齐、内部三臂在位、学习型参与度产物齐备）
+rc=0
+
+=== README 数字 ===
+条目                                 数据        §2 期望 一致
+C1 cond_hist p_c=0            1703.74      1703.70 OK
+C1 cond_hist main              631.41       631.40 OK
+RouteFinder p_c=0             1266.19      1266.20 OK
+RouteFinder main               -26.06       -26.10 OK
+OR-Tools p_c=0                1300.65      1300.70 OK
+OR-Tools main                   20.90        20.90 OK
+PyVRP p_c=0                    909.22       909.20 OK
+rule l2 p_c=0                 1403.27      1403.30 OK
+rule l2 main                   180.64       180.60 OK
+CaDA p_c=0                    1157.00      1157.00 OK
+MVMoE p_c=0                   1257.67      1257.70 OK
+rule myopic p_c=0             1305.24      1305.20 OK
+rule myopic main                30.49        30.50 OK
+rule l3 p_c=0                    0.00         0.00 OK
+rule l3 main                 -1943.12     -1943.10 OK
+POMO p_c=0                    1238.81      1238.80 OK
+POMO main                      -68.07       -68.10 OK
+SGBS p_c=0                    1266.49      1266.50 OK
+SGBS main                      -52.81       -52.80 OK
+AttentionModel p_c=0          1236.21      1236.20 OK
+AttentionModel main            -72.92       -72.90 OK
+RRNCO p_c=0                   1235.43      1235.40 OK
+RRNCO main                     -73.19       -73.20 OK
+CO-enriched nopchgs p_c=0      1234.49      1234.50 OK
+CO-enriched nopchgs main       -74.26       -74.30 OK
+CO-enriched pchgs p_c=0       1230.51      1230.50 OK
+CO-enriched pchgs main         -80.49       -80.50 OK
+MAPT p_c=0                    1215.40      1215.40 OK
+MAPT main                     -102.22      -102.20 OK
+Sym-NCO p_c=0                 1229.28      1229.30 OK
+Sym-NCO main                   -76.05       -76.10 OK
+Omni-VRP p_c=0                1226.91      1226.90 OK
+Omni-VRP main                  -85.72       -85.70 OK
+DeepACO p_c=0                 1213.55      1213.60 OK
+DeepACO main                   -99.97      -100.00 OK
+LIH p_c=0                     1215.00      1215.00 OK
+LIH main                      -335.15      -335.10 OK
+CaDA main                     -190.25      -190.30 OK
+MVMoE main                     -38.58       -38.60 OK
+PyVRP main                    -569.78      -569.80 OK
+Ours MaskCO A3-B p_c=0        1577.91      1577.90 OK
+
+不一致条目: 0
+README 是否出现 1577.9: True
+README 是否出现 1266.2: True
+README 是否出现 1703.7: True
+README 是否出现 1403.3: True
+README 是否出现 909.2: True
+rc=0
+
+=== 散文/个数口径 ===
+== 权威生成器给出的数（print_readme_section2.py）==
+  n_external           16
+  n_rule               3
+  best_learned_method  sgbs
+  best_learned         1266.5
+  ours0                1577.9
+  d_learned            311.4
+  d_classic            277.3
+  d_rule               174.6
+  d_c1_gate            -116.7
+
+OK   「N 个外部方法」：README 中的全部取值 [16] == 生成器 16
+OK   「最好学习型外部」= SGBS accept 1266.5 在 README 中出现
+OK   「Ours − 最好学习型外部」= +311.4 在 README 中出现
+
+WARN README 里没找到 Ours − 该 gate 内 cond_hist = -116.7（若该口径未被引用可忽略）
+WARN README 里没找到 Ours − 最好外部（含 classic） = +277.3（若该口径未被引用可忽略）
+DOC_PROSE_CHECK_PASS（有 warning）
+rc=0
+
+=== 文档路径引用 ===
+检查了 36 个本地应存在的 CC_Compare 路径引用
+全部存在 ✅
+rc=0
+
+=== 配对身份恒等式 ===
+A. 数据层恒等式：检查 52 个配对块 → 0 条失败
+B. 跨协议护栏：隐含对照值已逐个核对（52 个）；外部协议另有 9 个基线值
+   I3 侧隐含对照（应 = 600.997）：{'results/i3_online_recovery_1009_v1/online_20260926/gate.json|p_c=(5,10,15)|maskco': 600.997}
+C. 文档层混用扫描（启发式，已声明行豁免）：0 条
+D. 日级证据：①相同 day_id / ②均值重算 / ③CI 排零方向 / ④CI 数值精确复现
+   核对 28 个配对块 → 硬失败 0、CI 数值未复现 0、SKIP 24
+   每块所用 gate 种子来源（确定性优先级，未做事后择优）：results_key=28
+   ✅ ④ CI_exact_reproduction=True
+   ⚠️ SKIP 24 个块（**不得**当作 PASS）：
+      · results/a1_a1_formal_40_1004_171907/gate.json p_c=(10,20,30)/a1_consensus：原始 gate 不可得（D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\a1_a1_formal_40_1004_171907\gate.json）
+      · results/a1_a1_formal_40_1004_171907/gate.json p_c=(10,20,30)/a1_rollout：原始 gate 不可得（D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\a1_a1_formal_40_1004_171907\gate.json）
+      · results/a1_a1_formal_40_1004_171907/gate.json p_c=(10,20,30)/explicit_feat：原始 gate 不可得（D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\a1_a1_formal_40_1004_171907\gate.json）
+      · results/a1_a1_formal_40_1004_171907/gate.json p_c=(10,20,30)/uncond_hist：原始 gate 不可得（D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\a1_a1_formal_40_1004_171907\gate.json）
+PAIRING_IDENTITY_PARTIAL: A/B/C 通过，但 D 段有 24 个块因 gate 不可得而 SKIP ⇒ **不构成完整通过**（请在持有原始 gate 的机器上重跑）
+rc=3
+
+=== 归档清单完整性 ===
+⚠️ source_commit == HEAD：本清单**尚未提交**（清单自身所在提交还不存在），提交后会出现预期的 `source_commit != HEAD`
+   ⚠️ source_commit 时刻 CC_Compare/docs/a1_development_comparison 下有 1 个已跟踪文件未提交（快照来源不干净）：['M CC_Compare/docs/a1_development_comparison/README.md']
+   ⚠️ ⇒ 快照内容 = `source_commit` **加上**清单所在提交携带的改动，**不等于** `source_commit` 的树；定位内容请看**清单所在提交**（发布时即 `release_commit`），最终以清单 `sha256` 为准
+   ⚠️ 未生成独立 Release 元数据（尚未发布）⇒ release_commit **未记录**；发布时跑 `--release-metadata`
+ARTIFACT_MANIFEST_VERIFY_PASS（入库快照 3 份 + Release 附件 6 份；source_commit=cfdf37a113d0；release_commit=未记录；告警 4 条）
+rc=0
+
+=== 汇总 ===
+  coverage     rc=0
+  docprose     rc=0
+  docrefs      rc=0
+  manifest     rc=0
+  pairing      rc=3
+  readme       rc=0
+⚠️ 部分通过（非硬失败）：pairing —— 该项需在持有原始 gate 的机器上重跑才能判 PASS
+POST_FINALIZE_CHECKS_PASS_WITH_PARTIAL

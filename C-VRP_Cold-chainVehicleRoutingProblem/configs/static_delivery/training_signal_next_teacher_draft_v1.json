@@ -1,0 +1,145 @@
+{
+  "protocol": "MASKCO-TEACHER4-PAIRED-DRAFT-v1",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "executable": false,
+  "selected_factor": "teacher_route_quality",
+  "root_cause_identified": false,
+  "hypothesis": "Replacing only four main/nominal teacher labels by fixed m1 original-ALNS seed1000 routes improves final1440-step paired train-search mean U by >1 and at least3/4 case means.",
+  "teacher_control": {
+    "source": "results/static_delivery/algorithm_dev_20261021/remote/dev09/outputs/upgraded_teachers/train/teachers.json",
+    "sha256": "23119db7f536072606db21e540d3e86b418034a010a51acf88fbd3de1d50df00",
+    "rows": 228
+  },
+  "teacher_candidate": {
+    "rows": 228,
+    "replace_only_indices": [
+      2,
+      74,
+      140,
+      188
+    ],
+    "replacements": [
+      {
+        "case": "r101",
+        "seed": 1000,
+        "method": "original_alns",
+        "source": "results/static_delivery/alns_mechanism_20261021/remote/cpu/outputs/mechanism/r101_1000_wall_original_alns.json",
+        "sha256": "b2ecb5c999bd7204fb2cb51679940c026d76ca6a1a494e217a95f0aa98fa702a"
+      },
+      {
+        "case": "r201",
+        "seed": 1000,
+        "method": "original_alns",
+        "source": "results/static_delivery/alns_mechanism_20261021/remote/cpu/outputs/mechanism/r201_1000_wall_original_alns.json",
+        "sha256": "47b9ed5cbc381f4f583a1c91772feedac82f2b301602718943ff19c12d77d8d7"
+      },
+      {
+        "case": "rc101",
+        "seed": 1000,
+        "method": "original_alns",
+        "source": "results/static_delivery/alns_mechanism_20261021/remote/cpu/outputs/mechanism/rc101_1000_wall_original_alns.json",
+        "sha256": "4280ed0ef09fdb612f214933197bc498dfaf5bc5015ea7c2f0037b874edee242"
+      },
+      {
+        "case": "rc201",
+        "seed": 1000,
+        "method": "original_alns",
+        "source": "results/static_delivery/alns_mechanism_20261021/remote/cpu/outputs/mechanism/rc201_1000_wall_original_alns.json",
+        "sha256": "a267c28e438a6ba7d2199799ee6197154b9b637a7d166c4f073f9996d609c6ee"
+      }
+    ],
+    "selection": "fixed original_alns seed1000 for all four; no cross-method/seed maximization",
+    "other224rows_unchanged": true
+  },
+  "paired_training": {
+    "from_scratch": true,
+    "models": 2,
+    "steps_each": 1440,
+    "total_optimizer_updates": 2880,
+    "model": "maskco_base/maskco_256",
+    "initialization_seed": 1000,
+    "train_matmul_precision": "default",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "clip_global_norm": 1,
+    "optimizer": "AdamW",
+    "mask_customers": 20,
+    "row_weights": "all customer rows1, depot0",
+    "loss": "original symmetric teacher-neighbor cross entropy",
+    "original_sample_schedule": "results/static_delivery/algorithm_dev_20261021/remote/dev09/outputs/upgraded_teachers/train/training_plan.json",
+    "schedule_sha256": "c73b081d8a94bada2dd417ecf2377834cb13b037d29bcaead84aeed350814b75",
+    "exact_same_1440_sample_indices": true,
+    "mask_rng": "np.random.default_rng(1000), choice(1..100,20,replace=False) per step",
+    "checkpoint_selection": "only final step1440, no intermediate checkpoint selection",
+    "expected_epochs": 6.315789473684211,
+    "replaced_record_visits": {
+      "r101": 6,
+      "r201": 7,
+      "rc101": 6,
+      "rc201": 7
+    }
+  },
+  "diagnostic": {
+    "frozen_forward_calls_after_training": 128,
+    "definition": "same registered64 masks for each final checkpoint; not checkpoint selection"
+  },
+  "proposed_train_search": {
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "seeds": [
+      1000,
+      1001
+    ],
+    "models": 2,
+    "cells": 16,
+    "seconds_each": 60,
+    "total_solve_cap_s": 960,
+    "recipe": "same current base remove10/top8/vectorized exact regret2/strict best-only/compiled highest; no extra fallback",
+    "endpoints": [
+      1,
+      10,
+      60
+    ],
+    "common_initial": true,
+    "independent_caches": true,
+    "accept_only_predeadline_audited": true
+  },
+  "compute": {
+    "gpu": "one idle5090",
+    "cpu": "one logical CPU, threads1",
+    "training_cap_s_each": 1800,
+    "total_training_cap_s": 3600,
+    "total_job_cap_s": 5400,
+    "automatic_retries": 0
+  },
+  "gates": {
+    "integrity_required": true,
+    "mean_paired_train_U_delta_greater_than": 1,
+    "positive_case_means_at_least": 3,
+    "failure_or_gate_miss": "STOP without additional seeds, lengths or label choices",
+    "on_pass": "train mechanism candidate only; no validation admission"
+  },
+  "authorization_required": [
+    "full original228-row fold0/train teacher access for the two matched training runs; current scope only four raw tasks",
+    "one paired training and the16 train-search cells; this draft is not execution permission"
+  ],
+  "validation_budget_parent": "maskco_base",
+  "fold0_validation_used": 12,
+  "fold0_validation_remaining": 0,
+  "new_validation": 0,
+  "validation_open": false,
+  "formal_test_open": false,
+  "formal_seeds": [],
+  "historical_visibility": "four cases and all current geometries have development visibility; no unseen/generalization claim",
+  "scope_limit": "only four of228 labels change; negative result does not exclude broader teacher improvements",
+  "changes_to_frozen_protocol": false,
+  "WM": "STOP",
+  "m1": "STOP",
+  "refresh5": "STOP",
+  "GVNS": "ENGINEERING_CANDIDATE_NO_PERFORMANCE_ITERATION",
+  "monitor": "PAUSED"
+}

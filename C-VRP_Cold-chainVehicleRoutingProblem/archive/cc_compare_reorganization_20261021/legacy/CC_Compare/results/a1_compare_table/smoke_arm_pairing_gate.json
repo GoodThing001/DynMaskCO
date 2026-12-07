@@ -1,0 +1,285 @@
+{
+  "config": {
+    "solver": "ordering",
+    "rrnco_ckpt": null,
+    "rrnco_device": "cuda",
+    "provider": "attention",
+    "provider_ckpt": "../CC_Compare/AttentionModel/pretrained/cvrp_100/epoch-99.pt",
+    "provider_device": "cpu",
+    "baseline_from": "results/a1_c1smoke2_reveal/gate.json",
+    "dev_instances": 2,
+    "final_test": false,
+    "n_orders": 200,
+    "capacity": 50.0,
+    "num_vehicles": 15,
+    "time_limit": 10.0,
+    "solution_limit": 30,
+    "pyvrp_max_iterations": 1000,
+    "penalty": "p_c=0",
+    "workers": 2
+  },
+  "seeds": {
+    "train": 20260925,
+    "dev": 20260926,
+    "final_test_reserved": [
+      20260927,
+      20260928
+    ],
+    "ran": [
+      20260926
+    ]
+  },
+  "budget": {
+    "B": 831.0139442668908,
+    "cooling_share": 3.8160000000000007
+  },
+  "results": {
+    "20260926": {
+      "p_c=0": {
+        "arms": {
+          "ordering_accept": {
+            "n_days": 2,
+            "expected_n": 2,
+            "finite_n": 2,
+            "missing_day_ids": [],
+            "day_ids_complete": true,
+            "adjudicable": true,
+            "hard_feasible_rate": 1.0,
+            "utility_all_days": {
+              "mean": 1505.3940829043277,
+              "ci_lo": 1442.9387791808695,
+              "ci_hi": 1567.8493866277859,
+              "n": 2
+            },
+            "utility_finite_diagnostic_only": {
+              "mean": 1505.3940829043277,
+              "ci_lo": 1442.9387791808695,
+              "ci_hi": 1567.8493866277859,
+              "n": 2
+            },
+            "fail_counts": {},
+            "mean_timeouts": 0.0,
+            "timeout_days": 0,
+            "elapsed_total_s": 42.71379494667053
+          },
+          "cond_hist": {
+            "n_days": 2,
+            "expected_n": 2,
+            "finite_n": 2,
+            "missing_day_ids": [],
+            "day_ids_complete": true,
+            "adjudicable": true,
+            "hard_feasible_rate": 1.0,
+            "utility_all_days": {
+              "mean": 1972.388432154432,
+              "ci_lo": 1959.4380207434297,
+              "ci_hi": 1985.3388435654342,
+              "n": 2
+            },
+            "utility_finite_diagnostic_only": {
+              "mean": 1972.388432154432,
+              "ci_lo": 1959.4380207434297,
+              "ci_hi": 1985.3388435654342,
+              "n": 2
+            },
+            "fail_counts": {},
+            "mean_timeouts": 0.0,
+            "timeout_days": 0,
+            "elapsed_total_s": 1259.2490475177765
+          },
+          "uncond_hist": {
+            "n_days": 2,
+            "expected_n": 2,
+            "finite_n": 2,
+            "missing_day_ids": [],
+            "day_ids_complete": true,
+            "adjudicable": true,
+            "hard_feasible_rate": 1.0,
+            "utility_all_days": {
+              "mean": 1913.5123611958697,
+              "ci_lo": 1824.6548823658377,
+              "ci_hi": 2002.3698400259018,
+              "n": 2
+            },
+            "utility_finite_diagnostic_only": {
+              "mean": 1913.5123611958697,
+              "ci_lo": 1824.6548823658377,
+              "ci_hi": 2002.3698400259018,
+              "n": 2
+            },
+            "fail_counts": {},
+            "mean_timeouts": 0.0,
+            "timeout_days": 0,
+            "elapsed_total_s": 1312.279039144516
+          },
+          "explicit_feat": {
+            "n_days": 2,
+            "expected_n": 2,
+            "finite_n": 2,
+            "missing_day_ids": [],
+            "day_ids_complete": true,
+            "adjudicable": true,
+            "hard_feasible_rate": 1.0,
+            "utility_all_days": {
+              "mean": 2025.9261741479859,
+              "ci_lo": 2000.7189805433154,
+              "ci_hi": 2051.1333677526563,
+              "n": 2
+            },
+            "utility_finite_diagnostic_only": {
+              "mean": 2025.9261741479859,
+              "ci_lo": 2000.7189805433154,
+              "ci_hi": 2051.1333677526563,
+              "n": 2
+            },
+            "fail_counts": {},
+            "mean_timeouts": 0.0,
+            "timeout_days": 0,
+            "elapsed_total_s": 1180.400988817215
+          }
+        },
+        "per_day": [
+          {
+            "i": 0,
+            "utility": 1442.9387791808695,
+            "hard_feasible": true,
+            "failures": [],
+            "n_served": 64,
+            "n_rejected": 136,
+            "energy_kwh": 830.7786788672227,
+            "budget_violated": false,
+            "timeouts": 0,
+            "elapsed_s": 20.904086589813232
+          },
+          {
+            "i": 1,
+            "utility": 1567.8493866277859,
+            "hard_feasible": true,
+            "failures": [],
+            "n_served": 91,
+            "n_rejected": 109,
+            "energy_kwh": 830.9313125304908,
+            "budget_violated": false,
+            "timeouts": 0,
+            "elapsed_s": 21.8097083568573
+          }
+        ],
+        "ordering_accept_minus_cond_hist": {
+          "mean": -466.9943492501043,
+          "ci_lo": -542.4000643845648,
+          "ci_hi": -391.5886341156438,
+          "n": 2,
+          "adjudicable": true,
+          "n_paired": 2,
+          "missing": [],
+          "formal_adjudication": true,
+          "identity_verified": true
+        },
+        "ordering_accept_minus_uncond_hist": {
+          "mean": -408.1182782915421,
+          "ci_lo": -559.4310608450323,
+          "ci_hi": -256.80549573805183,
+          "n": 2,
+          "adjudicable": true,
+          "n_paired": 2,
+          "missing": [],
+          "formal_adjudication": true,
+          "identity_verified": true
+        },
+        "ordering_accept_minus_explicit_feat": {
+          "mean": -520.5320912436582,
+          "ci_lo": -608.1945885717869,
+          "ci_hi": -432.86959391552955,
+          "n": 2,
+          "adjudicable": true,
+          "n_paired": 2,
+          "missing": [],
+          "formal_adjudication": true,
+          "identity_verified": true
+        },
+        "solver_meta": {
+          "n_solves": 400,
+          "n_fail": 0,
+          "solve_time_s": 6.745438197045587,
+          "max_decide_s": 0.25207187701016665,
+          "reject_reasons": {
+            "certify_budget": 245
+          },
+          "mean_solve_time_s": 0.01686359549261397
+        }
+      },
+      "_solver": "ordering",
+      "_baseline_from": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/results/a1_c1smoke2_reveal/gate.json",
+      "_identity": {
+        "solver": "ordering",
+        "time_limit": 10.0,
+        "solution_limit": 30,
+        "pyvrp_max_iterations": 1000,
+        "shared_config": {
+          "time_limit": 10.0,
+          "capacity": 50.0,
+          "num_vehicles": 15,
+          "n_orders": 200
+        },
+        "budget_B": 831.0139442668908,
+        "cooling_share": 3.8160000000000007,
+        "source_sha256": {
+          "../CC_Compare/AttentionModel/a1_accept_v1/am_provider.py": "5b7e79a19c22e1622f70c33bf56a4d624dd697e2dcddb53524daf9b53fe6e312",
+          "scripts/coldchain/coldchain_contract.py": "0fb9e6e8fcff11c538e5ee41d6b0f4fb5c7db64fb5d528ceac5b46a130a268d2",
+          "scripts/coldchain/coldchain_state.py": "a2ee98dcb7290f527e5f93ce4f21d094a1a706bc662ca1a897d234708e56e43e",
+          "scripts/evaluation/coldchain_evaluator_a1.py": "15510fa70f69e8ec80c5a89104068115a54189e91e089e2974626b41d0db3c7c",
+          "scripts/evaluation/ordering_providers.py": "5d0da99848495a2792252bcc8a6d44e483bf931d1a815f3b322a923ccaa751d2",
+          "scripts/evaluation/rrnco_accept_replanner.py": "774dfaf42341d6ba31e51b8da92a245ad30345902d593c3f94f54bda53b27ab8",
+          "scripts/evaluation/run_a1_external_accept.py": "102341cd0db5704f66de391056351638d691605ab6d69571a01ec4850798d260",
+          "scripts/evaluation/run_exp_energy_c0.py": "9f0e9dd321abebe05a549dc98c14778251eb2583b71749adb9b39ba13a877bbf",
+          "scripts/evaluation/run_exp_reserve.py": "60d032f772738ca953d62956e46f5d1fb8d171a939df716c94ed039e2b8e5d55",
+          "scripts/evaluation/run_identity.py": "ce56bc7718d7cc84abda97fc0a2ed021a1820acf7a209f04cac39291c815e28d",
+          "scripts/evaluation/scenario_saa.py": "36e08e06ce7b8e44eee2e6ff778904c1f26bd3145eb7d2072fb7360f33732318",
+          "scripts/evaluation/solver_accept_replanner.py": "d6277139583d1512ca74acc9739cf9310275c1c4fe63869ec57e306198970fd3",
+          "scripts/simulation/strict_online_env.py": "fd17fe77f83754635d898d4ae60f218ee5a9e6f4a33b48415d0dbeed4c7c8ff6"
+        },
+        "source_end_sha256": {
+          "../CC_Compare/AttentionModel/a1_accept_v1/am_provider.py": "5b7e79a19c22e1622f70c33bf56a4d624dd697e2dcddb53524daf9b53fe6e312",
+          "scripts/coldchain/coldchain_contract.py": "0fb9e6e8fcff11c538e5ee41d6b0f4fb5c7db64fb5d528ceac5b46a130a268d2",
+          "scripts/coldchain/coldchain_state.py": "a2ee98dcb7290f527e5f93ce4f21d094a1a706bc662ca1a897d234708e56e43e",
+          "scripts/evaluation/coldchain_evaluator_a1.py": "15510fa70f69e8ec80c5a89104068115a54189e91e089e2974626b41d0db3c7c",
+          "scripts/evaluation/ordering_providers.py": "5d0da99848495a2792252bcc8a6d44e483bf931d1a815f3b322a923ccaa751d2",
+          "scripts/evaluation/rrnco_accept_replanner.py": "774dfaf42341d6ba31e51b8da92a245ad30345902d593c3f94f54bda53b27ab8",
+          "scripts/evaluation/run_a1_external_accept.py": "102341cd0db5704f66de391056351638d691605ab6d69571a01ec4850798d260",
+          "scripts/evaluation/run_exp_energy_c0.py": "9f0e9dd321abebe05a549dc98c14778251eb2583b71749adb9b39ba13a877bbf",
+          "scripts/evaluation/run_exp_reserve.py": "60d032f772738ca953d62956e46f5d1fb8d171a939df716c94ed039e2b8e5d55",
+          "scripts/evaluation/run_identity.py": "ce56bc7718d7cc84abda97fc0a2ed021a1820acf7a209f04cac39291c815e28d",
+          "scripts/evaluation/scenario_saa.py": "36e08e06ce7b8e44eee2e6ff778904c1f26bd3145eb7d2072fb7360f33732318",
+          "scripts/evaluation/solver_accept_replanner.py": "d6277139583d1512ca74acc9739cf9310275c1c4fe63869ec57e306198970fd3",
+          "scripts/simulation/strict_online_env.py": "fd17fe77f83754635d898d4ae60f218ee5a9e6f4a33b48415d0dbeed4c7c8ff6"
+        },
+        "source_stable": true,
+        "shared_source_sha256": {
+          "scripts/evaluation/scenario_saa.py": "36e08e06ce7b8e44eee2e6ff778904c1f26bd3145eb7d2072fb7360f33732318",
+          "scripts/evaluation/run_exp_energy_c0.py": "9f0e9dd321abebe05a549dc98c14778251eb2583b71749adb9b39ba13a877bbf",
+          "scripts/evaluation/coldchain_evaluator_a1.py": "15510fa70f69e8ec80c5a89104068115a54189e91e089e2974626b41d0db3c7c",
+          "scripts/evaluation/run_exp_reserve.py": "60d032f772738ca953d62956e46f5d1fb8d171a939df716c94ed039e2b8e5d55",
+          "scripts/simulation/strict_online_env.py": "fd17fe77f83754635d898d4ae60f218ee5a9e6f4a33b48415d0dbeed4c7c8ff6",
+          "scripts/coldchain/coldchain_state.py": "a2ee98dcb7290f527e5f93ce4f21d094a1a706bc662ca1a897d234708e56e43e",
+          "scripts/coldchain/coldchain_contract.py": "0fb9e6e8fcff11c538e5ee41d6b0f4fb5c7db64fb5d528ceac5b46a130a268d2"
+        },
+        "contract_sha256": "e25a12104b20c3ea99cb4033f6d3bf32adecf2974de6b5168dbfa0d5a058a41b",
+        "data_sha256": "938666a10136fc38a4f946b32b7c83f3248467db6b9d8223c1ef0984a9bdfe72",
+        "data_meta_sha256": "33af5280a3122ef63bfa54942aae7fcd824c6194e3010d50768939cac03785bc",
+        "seeds": {
+          "train": 20260925,
+          "gate": 20260926,
+          "final_test_reserved": [
+            20260927,
+            20260928
+          ]
+        }
+      },
+      "_pairing_identity": {
+        "identity_verified": true,
+        "problems": []
+      }
+    }
+  },
+  "note": "A-v1 \u5916\u90e8\u5f3a\u6c42\u89e3\u5668\u63a5\u5355\u81c2\uff08myopic feasibility + \u5f3a\u8def\u7531\uff09vs \u6b65\u9aa4 2 \u4e09\u81c2\uff08\u540c\u4fe1\u606f\u8fb9\u754c/\u540c C0 \u8ba4\u8bc1/A-v1 \u6548\u7528\u53e3\u5f84\u3001\u6309\u5929\u914d\u5bf9\uff09\u3002\u4e3b\u8bfb\u70b9 = solver_accept \u2212 cond_hist \u7b49\u914d\u5bf9\u5dee\uff1a\u8def\u7531\u5f3a\u5ea6\u5bf9\u51b3\u7b56\u8d28\u91cf\u7684\u8d21\u732e\u3002\u5f00\u53d1\u96c6\uff08seed 20260926\uff09\u7ed3\u679c = \u5f00\u53d1\u8bc1\u636e\uff0c\u975e\u8bba\u6587\u6d4b\u8bd5\u3002"
+}

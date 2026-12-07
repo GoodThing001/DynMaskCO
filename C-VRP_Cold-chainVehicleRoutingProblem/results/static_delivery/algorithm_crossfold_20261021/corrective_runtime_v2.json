@@ -1,0 +1,65 @@
+{
+  "created_utc": "2026-10-21T10:34:47.532516+00:00",
+  "original_prereg_sha256": "44c1b2a2eb1ee39fabf73a102759e9d30ce2b7e66572269a14f03d8b9e6d8211",
+  "original_prereg_unchanged": true,
+  "jobs": [
+    {
+      "label": "dev13",
+      "fold": 0,
+      "phase": "classical",
+      "timeout_s": 1080
+    },
+    {
+      "label": "dev14",
+      "fold": 1,
+      "phase": "classical",
+      "timeout_s": 3360
+    },
+    {
+      "label": "dev15",
+      "fold": 2,
+      "phase": "classical",
+      "timeout_s": 2400
+    },
+    {
+      "label": "dev16",
+      "fold": 3,
+      "phase": "classical",
+      "timeout_s": 1200
+    },
+    {
+      "label": "dev20",
+      "fold": 1,
+      "phase": "pipeline",
+      "timeout_s": 3780
+    },
+    {
+      "label": "dev18",
+      "fold": 2,
+      "phase": "pipeline",
+      "timeout_s": 3300
+    },
+    {
+      "label": "dev19",
+      "fold": 3,
+      "phase": "pipeline",
+      "timeout_s": 2700
+    }
+  ],
+  "excluded_jobs": [
+    "dev17"
+  ],
+  "registry": "validation_configuration_registry_v4.json",
+  "registry_sha256": "eb7bcdcd471054cf936f5e0f53fa4cac4218ae95a4b494a98ac48905f106c56c",
+  "selected_training_precision": "default",
+  "inference_precision": "highest",
+  "original_evidence": {
+    "path": "results\\static_delivery\\algorithm_dev_20261021\\remote\\dev09\\outputs\\upgraded_teachers\\train\\run_identity.json",
+    "sha256": "1f448a42a30af9a182f06d7feb6759fcd3e2eaf24f8972fa310a484608fd0feb"
+  },
+  "correction": "Restore original historical training precision explicitly; no neural validation in dev17; same teachers/order/masks/optimizer/1440 steps. Do not use dev17 weights.",
+  "no_result_based_selection": true,
+  "no_frozen_model_or_data_change": true,
+  "crossfold_source_sha256": "3aa979e521abcbc30ed32560b362140203193323b4a9582f858a0fc3bf422351",
+  "limitation": "Original prereg did not state training precision; original source was checked too late. Preserve the deviation and extra cost, do not claim a flawless first attempt."
+}

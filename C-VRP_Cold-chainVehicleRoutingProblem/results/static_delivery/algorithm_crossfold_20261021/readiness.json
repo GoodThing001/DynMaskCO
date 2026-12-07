@@ -1,0 +1,136 @@
+{
+  "status": "COMPLETED_DEVELOPMENT_REFERENCE_NOT_FORMAL_METHOD_FREEZE",
+  "contrasts": [
+    {
+      "fold": 0,
+      "contrast": "base-minus-alns",
+      "n": 4,
+      "mean_U": 96.66313425480621,
+      "wins": 3,
+      "ties": 0,
+      "losses": 1
+    },
+    {
+      "fold": 0,
+      "contrast": "base-minus-vns",
+      "n": 4,
+      "mean_U": 304.3288074386219,
+      "wins": 4,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "fold": 1,
+      "contrast": "base-minus-alns",
+      "n": 23,
+      "mean_U": -21.042933130112942,
+      "wins": 7,
+      "ties": 0,
+      "losses": 16
+    },
+    {
+      "fold": 1,
+      "contrast": "base-minus-vns",
+      "n": 23,
+      "mean_U": 201.68544671331588,
+      "wins": 23,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "fold": 2,
+      "contrast": "base-minus-alns",
+      "n": 15,
+      "mean_U": -357.73075335112514,
+      "wins": 0,
+      "ties": 0,
+      "losses": 15
+    },
+    {
+      "fold": 2,
+      "contrast": "base-minus-vns",
+      "n": 15,
+      "mean_U": -107.84354116130854,
+      "wins": 5,
+      "ties": 0,
+      "losses": 10
+    },
+    {
+      "fold": 3,
+      "contrast": "base-minus-alns",
+      "n": 5,
+      "mean_U": 8.691925449296832,
+      "wins": 2,
+      "ties": 0,
+      "losses": 3
+    },
+    {
+      "fold": 3,
+      "contrast": "base-minus-vns",
+      "n": 5,
+      "mean_U": 320.1138337640441,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0
+    }
+  ],
+  "independent_proposed_method": null,
+  "formal_ready": false,
+  "readiness": [
+    {
+      "item": "72项冻结与780项只读源码",
+      "status": "PASS",
+      "detail": "独立SHA核验；不改模型、原数据、几何、物理参数和评价器"
+    },
+    {
+      "item": "本轮固定配方与折内角色",
+      "status": "PASS_WITH_EXCLUDED_DEVIATION",
+      "detail": "dev17训练精度偏差已排除；新dev20恢复default训练/highest推理，旧失败及额外预算不退款"
+    },
+    {
+      "item": "141次开发求解和独立审计",
+      "status": "PASS",
+      "detail": "47个本折validation实例×3方法，包含复用折0基础版4例；非正式外层测试"
+    },
+    {
+      "item": "独立于基础适配版的改进方法",
+      "status": "MISSING",
+      "detail": "当前拟提出方法与基础适配版相同，尚无独立改进方法；D未被证实有效"
+    },
+    {
+      "item": "冻结假设/方法清单差异",
+      "status": "UNRESOLVED",
+      "detail": "原计划拟提出方法优于基础适配版的假设目前缺少独立处理，正式测试前须具体修订并另行锁定"
+    },
+    {
+      "item": "历史数据可见性与推断身份",
+      "status": "UNRESOLVED",
+      "detail": "四组几何均已开发可见；重新训练和角色门禁不能恢复未见数据身份；需要明确条件性推断范围或真实独立外部验证的新协议"
+    },
+    {
+      "item": "ALNS基线资格",
+      "status": "SAME_OBJECTIVE_FIXED_FRAMEWORK_ONLY",
+      "detail": "固定官方框架、原生同目标算子和60秒有效incumbent；单配置不证明最优调参或SOTA强度"
+    },
+    {
+      "item": "VNS强基线资格",
+      "status": "NOT_ESTABLISHED",
+      "detail": "当前实现为随机四邻域严格改进，未具备文献对应完整VND/扰动复现证据；保留历史vns身份与负结果"
+    },
+    {
+      "item": "资源与总实测时间",
+      "status": "PASS_WITH_LIMITATIONS",
+      "detail": "单逻辑CPU求解，神经单GPU，原始资源/计时记录；共用服务器，采样峰值为下界；折0历史神经完整加载及峰值缺失，不能补造"
+    },
+    {
+      "item": "正式方法与检查点锁",
+      "status": "NOT_READY",
+      "detail": "需要独立改进方法、全部消融清单、实际源码/依赖/精度/教师规则与每折检查点清单在正式测试前封存"
+    },
+    {
+      "item": "正式10次训练与测试矩阵",
+      "status": "NOT_STARTED",
+      "detail": "正式101—110种子及outer-test仍关闭；不能把本轮单开发种子成绩充当正式结果"
+    }
+  ]
+}
