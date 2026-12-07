@@ -40,9 +40,13 @@ SKIP_EXT = {
 }
 SECRET_NAMES = {"sftp.json", "sftp.3080.json", ".env", "id_rsa", "id_ed25519",
                 "credentials", "secrets.json", ".netrc", ".npmrc", ".pypirc"}
+# Windows reserved device names cannot be staged (`git add` fails with
+# "unable to stat 'CON'"): one stray 0-byte file named CON sits in the root.
+RESERVED_NAMES = {"CON", "PRN", "AUX", "NUL"} | {"COM%d" % i for i in range(1, 10)} \
+    | {"LPT%d" % i for i in range(1, 10)}
 MAX_FILE = 20 * 1024 * 1024
 CHUNK_BYTES = 5 * 1024**3
-CHUNK_FILES = 120_000
+CHUNK_FILES = 200_000
 TOP_ORDER = ["C-VRP_Cold-chainVehicleRoutingProblem", "research", "CC_Compare",
              "MASKCO_code", "archive", "tools", "results", "tmp",
              "project_guide_zh_20261202", ".claude", ".cursor", ".vscode", "."]
@@ -61,7 +65,9 @@ def candidates() -> dict[str, list[tuple[str, int]]]:
         top = "." if rel_dir == "." else rel_dir.split(os.sep)[0]
         for fn in filenames:
             low = fn.lower()
-            if low in SECRET_NAMES:
+            if low in SECRET_NAMES or low == "_publish_list.txt":
+                continue
+            if fn.split(".")[0].upper() in RESERVED_NAMES or fn != fn.rstrip(" ."):
                 continue
             if os.path.splitext(low)[1] in SKIP_EXT:
                 continue
@@ -85,7 +91,11 @@ def ordered(groups: dict[str, list[tuple[str, int]]]) -> list[tuple[str, list]]:
 
 def git(args: list[str], check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-c", "core.quotepath=false",
-                           "-c", "core.longpaths=true"] + args,
+                           "-c", "core.longpaths=true",
+                           "-c", "core.compression=1",
+                           "-c", "core.fsync=none",
+                           "-c", "core.fsyncObjectFiles=false",
+                           "-c", "core.preloadindex=true"] + args,
                           cwd=ROOT, capture_output=True, text=True,
                           encoding="utf-8", errors="replace", check=False)
 
