@@ -1,0 +1,47 @@
+{
+  "schema": "run08-preregistered-paired-rf-v1",
+  "utc": "2026-10-23T06:39:25.354940+00:00",
+  "parent_cursor": 4685,
+  "target_cursor": 5244,
+  "new_updates_per_branch": 559,
+  "complete_epochs": [
+    22,
+    23
+  ],
+  "recipes": {
+    "A": "encoding_unit_rms",
+    "B": "encoding_unit_rms_plus_legal_logit_rms"
+  },
+  "B_identity": "new recipe warm-start; parent model/Adam/RNG retained; parent updates not B updates",
+  "cases": [
+    "r101",
+    "r201",
+    "rc101",
+    "rc201"
+  ],
+  "seeds": [
+    73001,
+    73002,
+    73003
+  ],
+  "conditions": 6,
+  "starts": 4,
+  "weighting": "within case-condition: four-start then three-seed mean; 24 equal cells",
+  "gate": [
+    "B epoch22 six-condition learning gate",
+    "B epoch23 six-condition learning gate",
+    "B endpoint panel mean > A endpoint",
+    "B endpoint panel mean > B start"
+  ],
+  "branch_seconds": 7200,
+  "total_cpu_seconds": 14400,
+  "maximum_physical_cores": 2,
+  "admission_seconds": 1800,
+  "single_attempt_per_branch": true,
+  "automatic_retry": false,
+  "validation_allowed": false,
+  "formal_test_enabled": false,
+  "subsequent_training_or_validation_authorized": false,
+  "CaDA_additions": false,
+  "other_methods_rerun": false
+}

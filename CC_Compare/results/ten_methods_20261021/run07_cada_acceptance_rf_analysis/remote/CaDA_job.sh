@@ -1,0 +1,8 @@
+#!/bin/bash
+ulimit -c 0
+export CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cd /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run07_cada_acceptance_rf_analysis/workspace
+timeout --signal=INT --kill-after=20s 7180s taskset -c 91 /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/CaDA/bin/python -B /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run07_cada_acceptance_rf_analysis/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/resume_cada_run07.py --resume /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/outputs/CaDA/acceptance/interrupt_step1.pt --prior /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/outputs/CaDA/acceptance --out /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run07_cada_acceptance_rf_analysis/outputs/CaDA/acceptance --cpu 91 --seconds 7200 --absolute-deadline 2026-10-23T03:59:33.721517+00:00 > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run07_cada_acceptance_rf_analysis/CaDA.log 2>&1
+code=$?
+printf "%s\n" "$code" > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run07_cada_acceptance_rf_analysis/CaDA.exit
+exit "$code"

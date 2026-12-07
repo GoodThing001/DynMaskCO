@@ -1,0 +1,19 @@
+# 恢复核验异常与CaDA梯度证据
+
+两个分支于2026-10-22 13:53 UTC获得空闲物理核后启动：RouteFinder CPU94、CaDA CPU95。均已退出，未进行开发验证，未预约新验证额度。原39件结果、日志和检查点已回传并核对，见verified_download_manifest.json。
+
+RouteFinder正式cursor仍为456，本轮正式新增更新0；两次探测的路线、loss、分组梯度和RNG一致，但优化器及更新后模型不一致，恢复核验未通过。原epoch2检查点不变，没有新epoch20或epoch50。
+
+CaDA原分支的真实定位更新：优势绝对均值1.64794921875，策略梯度为0。非强制动作的原始logits梯度全零，tanh输出仍收到反向梯度，合法动作tanh导数全部精确为0，梯度链各阶段requires_grad为真，强制首动作排除成立。证据支持float32 tanh完全饱和导致有效策略梯度不能到达原始logits，不能解释为零优势或整条计算图被detach。
+
+两种预登记修复均完成12次真实pilot更新，末六条件均6/6活跃，encoder、decoder、prompt均有非零策略梯度，并存在不同有向路线集。legal_center的pilot平均净效益214867.89948 U，legal_center_rms为214075.47335 U；按原筛选规则选定legal_center。pilot不是性能结果或两轮验收。
+
+legal_center随后完成1次正式验收更新并保存interrupt_step1.pt，在下一次恢复核验处以同样异常退出。尚未完成456任务，不标为验收通过，不长训、不验证。
+
+核验器的恢复实现直接把保存字典传给Optimizer.load_state_dict。当前隔离环境的实际源码对step直接返回原张量，对同CPU/同dtype的矩张量使用不强制复制的to操作，因此首个探测更新可能改写供第二次恢复使用的保存状态。独立r2仅对传入优化器状态做deepcopy；网络、Adam/AdamW配方、目标、采样及掩码语义不变。零更新的张量共享检查入口已准备，因当前没有空闲物理核尚未执行，不宣称r2恢复核验已通过。
+
+收尾另有独立错误：隔离快照中已有current_validation_scope.py与current_validation_ledger.py，上传使用排他创建时退出。两文件与当前活动源码逐字节相同，可直接复用，不应覆盖，也不属于算法负结果。
+
+恢复计划见recovery_r2_plan.json：RF接续原cursor456；CaDA接续真实验收step1，不重跑定位或pilot，不增加修复配方。保留原截止时间和资源限制。当前状态为等待明确接续授权；没有启动r2数值进程。依据本条跟进指令“分别单次启动，禁止重复启动”，退出后的数值接续须由用户确认。
+
+AM、POMO、DeepACO、CaR历史50轮结果及v4未改动；正式测试关闭，未提交或推送。

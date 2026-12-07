@@ -1,0 +1,40 @@
+{
+  "workspace": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run08_rf_paired_diagnostic/workspace",
+  "probe_python": "/home/hzeng/envs/MASKCO_env/bin/python",
+  "resource_code": "import os,pathlib,psutil,json,subprocess,shutil,time\nsamples=[psutil.cpu_percent(interval=1,percpu=True) for _ in range(3)]\nu=[max(s[i] for s in samples) for i in range(len(samples[0]))]\ngroups={};blocked=set();resident=[]\nfor p in psutil.process_iter(['pid','name']):\n try:\n  if not p.exe():continue  # Per-CPU kernel workers do not reserve user compute cores.\n  af=p.cpu_affinity()\n  if len(af)<=4:\n   blocked.update(af);resident.append(dict(pid=p.pid,name=p.info['name'],affinity=af))\n except (psutil.AccessDenied,psutil.NoSuchProcess):pass\nfor i in sorted(os.sched_getaffinity(0)):\n t=pathlib.Path('/sys/devices/system/cpu/cpu'+str(i)+'/topology')\n groups.setdefault(((t/'physical_package_id').read_text().strip(),(t/'core_id').read_text().strip()),[]).append(i)\nidle=[max(x) for x in groups.values() if all(u[i]<5 and i not in blocked for i in x)]\ngpu=subprocess.run(['nvidia-smi','--query-gpu=index,uuid,name,memory.used,utilization.gpu','--format=csv,noheader'],capture_output=True,text=True).stdout\nprint(json.dumps(dict(utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),physical_cores=len(groups),logical_cores=len(u),idle_candidates=idle,selected_cores=idle[-4:],usage=u,narrow_affinity_processes=resident,memory_available=psutil.virtual_memory().available,disk_free=shutil.disk_usage('/home/hzeng').free,gpu=gpu)))",
+  "admission_deadline": "2026-10-23T07:09:36.093718+00:00",
+  "commands": {
+    "A": [
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/RouteFinder/bin/python",
+      "-B",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run08_rf_paired_diagnostic/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/paired_routefinder_run08.py",
+      "--parent",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/recovery_r2/outputs/RouteFinder/timeout.pt",
+      "--out",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run08_rf_paired_diagnostic/outputs/A",
+      "--branch",
+      "A",
+      "--cpu",
+      "{cpu}",
+      "--absolute-deadline",
+      "{deadline}"
+    ],
+    "B": [
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/RouteFinder/bin/python",
+      "-B",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run08_rf_paired_diagnostic/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/paired_routefinder_run08.py",
+      "--parent",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/recovery_r2/outputs/RouteFinder/timeout.pt",
+      "--out",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run08_rf_paired_diagnostic/outputs/B",
+      "--branch",
+      "B",
+      "--cpu",
+      "{cpu}",
+      "--absolute-deadline",
+      "{deadline}"
+    ]
+  },
+  "maximum_physical_cores": 2,
+  "total_cpu_seconds_at_most": 14400
+}

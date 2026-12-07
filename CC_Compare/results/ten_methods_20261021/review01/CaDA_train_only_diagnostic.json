@@ -1,0 +1,51 @@
+{
+  "method": "CaDA",
+  "controlled_attention_fixture_not_customers": true,
+  "bool_mask_output": [
+    [
+      [
+        0.5761169195175171,
+        -190.74742126464844
+      ]
+    ]
+  ],
+  "additive_mask_output": [
+    [
+      [
+        1.0,
+        0.0
+      ]
+    ]
+  ],
+  "actual_decoder_mask_calls": [
+    {
+      "dtype": "torch.bool",
+      "shape": [
+        1,
+        4,
+        101
+      ],
+      "false_entries": 380
+    }
+  ],
+  "train_case": "r101",
+  "role": "train",
+  "after_customer_1_depot_probabilities": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "after_customer_1_entropy": [
+    5.23152095865953e-07,
+    5.23152095865953e-07,
+    5.23152095865953e-07,
+    5.23152095865953e-07
+  ],
+  "finding": "Boolean allowed mask adds 1/0 to scores, rather than excluding forbidden keys. Final action mask still enforces legal choices.",
+  "causality": "This proves mask semantics, not that it alone caused the training collapse.",
+  "new_training_steps": 0,
+  "new_validation_configurations": 0,
+  "checkpoint_sha256": "d8d1ab2b04a7f9f2e1ac7a21b05ac0a22f1c5a1e38159d7c7f6a9ab87750047f",
+  "checkpoint_unchanged": true
+}

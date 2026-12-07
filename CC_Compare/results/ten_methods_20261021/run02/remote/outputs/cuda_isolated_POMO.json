@@ -1,0 +1,154 @@
+[
+  {
+    "method": "POMO",
+    "backend": "cpu",
+    "parent_checkpoint_sha256": "d6b0e7390b154111c98ce06973feb6b3fa277a61dab288cd52854e7772cacc06",
+    "parent_cursor": 456,
+    "exact_cpu_to_cuda_resume_claimed": false,
+    "torch": "2.9.1+cu130",
+    "condition": {
+      "case": "r101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "physical_gpu": "1",
+    "samples": [
+      {
+        "warmup": true,
+        "elapsed_s": 1.9176910549867898,
+        "gradient": 144.16600036621094,
+        "vehicles": [
+          79,
+          79,
+          77,
+          81
+        ],
+        "net_benefit_U": [
+          219280.20705952818,
+          219226.30971761284,
+          219424.60954921672,
+          218747.34717501872
+        ],
+        "strict_full_original_routes_audited": 4
+      },
+      {
+        "warmup": false,
+        "elapsed_s": 1.6426239779684693,
+        "gradient": 47.63174057006836,
+        "vehicles": [
+          77,
+          77,
+          76,
+          76
+        ],
+        "net_benefit_U": [
+          219311.02384772277,
+          219363.93045995905,
+          219283.2450301673,
+          219716.66286537028
+        ],
+        "strict_full_original_routes_audited": 4
+      },
+      {
+        "warmup": false,
+        "elapsed_s": 1.9738267781212926,
+        "gradient": 28.600811004638672,
+        "vehicles": [
+          79,
+          74,
+          78,
+          73
+        ],
+        "net_benefit_U": [
+          219257.12614641024,
+          219233.5818359332,
+          219029.21916012274,
+          219287.73955371094
+        ],
+        "strict_full_original_routes_audited": 4
+      }
+    ],
+    "measured_mean_s": 1.808225378044881,
+    "passed": true
+  },
+  {
+    "method": "POMO",
+    "backend": "cuda",
+    "parent_checkpoint_sha256": "d6b0e7390b154111c98ce06973feb6b3fa277a61dab288cd52854e7772cacc06",
+    "parent_cursor": 456,
+    "exact_cpu_to_cuda_resume_claimed": false,
+    "torch": "2.9.1+cu130",
+    "condition": {
+      "case": "r101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "physical_gpu": "1",
+    "samples": [
+      {
+        "warmup": true,
+        "elapsed_s": 5.858016214100644,
+        "gradient": 110.53317260742188,
+        "vehicles": [
+          82,
+          77,
+          80,
+          78
+        ],
+        "net_benefit_U": [
+          219073.3388524138,
+          219453.7452221856,
+          218985.15981066856,
+          219600.37753233113
+        ],
+        "strict_full_original_routes_audited": 4
+      },
+      {
+        "warmup": false,
+        "elapsed_s": 2.5949133238755167,
+        "gradient": 54.911319732666016,
+        "vehicles": [
+          77,
+          78,
+          82,
+          78
+        ],
+        "net_benefit_U": [
+          219224.92086509912,
+          218931.8313969701,
+          219189.6782758947,
+          219098.061840193
+        ],
+        "strict_full_original_routes_audited": 4
+      },
+      {
+        "warmup": false,
+        "elapsed_s": 2.5737015591003,
+        "gradient": 80.25413513183594,
+        "vehicles": [
+          75,
+          75,
+          75,
+          77
+        ],
+        "net_benefit_U": [
+          219499.4118128531,
+          219028.21772851585,
+          219272.33783125714,
+          218687.25110638436
+        ],
+        "strict_full_original_routes_audited": 4
+      }
+    ],
+    "measured_mean_s": 2.5843074414879084,
+    "passed": true
+  }
+]

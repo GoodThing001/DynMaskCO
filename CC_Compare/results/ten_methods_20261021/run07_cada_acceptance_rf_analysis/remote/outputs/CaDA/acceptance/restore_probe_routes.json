@@ -1,0 +1,3768 @@
+{
+  "case": {
+    "case": "r201",
+    "source_sha256": "6f482f0d361e8759b4582a0da5e81a7e739634131c4ae8b0a8cca302a92b0ce6",
+    "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+    "fold": 0,
+    "role": "train",
+    "condition": {
+      "profile": "fast_Product2",
+      "minimum_quality": 0.85,
+      "value_multiplier": 1
+    },
+    "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+  },
+  "diagnostic": {
+    "forced_first_customers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "forced_first_excluded_from_gradient": true,
+    "distinct_solutions": 4,
+    "vehicles": [
+      43,
+      44,
+      42,
+      44
+    ],
+    "net_benefits": [
+      209741.07424869496,
+      207679.9279789737,
+      209284.9835888924,
+      209103.3811492821
+    ],
+    "reward_std": 770.4867377690892,
+    "mean_entropy": 1.9038328526320156,
+    "multi_choice_states": 418,
+    "mean_depot_probability": 0.45416619565470945,
+    "legal_action_mean": 21.552447552447553,
+    "tanh_saturation_mean": 0.0,
+    "advantage_std": 0.7704899907112122,
+    "advantage_abs_mean": 0.6362070441246033,
+    "baseline_identity": "within_instance_four_start_mean",
+    "policy_grad_norm_before_clipping_and_weight_decay": 69.83181762695312,
+    "gradient_groups": {
+      "business_features": {
+        "tensors": 1,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 12.719560623168945
+      },
+      "dynamic_features": {
+        "tensors": 1,
+        "none": 1,
+        "zero": 0,
+        "norm_before_weight_decay": 0.0
+      },
+      "encoder_or_gnn": {
+        "tensors": 146,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 44.924117172723285
+      },
+      "decoder": {
+        "tensors": 5,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 51.92780843280675
+      },
+      "prompt": {
+        "tensors": 11,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 0.1492873132534739
+      }
+    },
+    "loss": -5.370757102966309,
+    "elapsed_s": 4.823347375961021,
+    "reward_tensor_precision": "float32 policy gradient; float64 strict business audit retained",
+    "diagnostic_steps": [
+      {
+        "step": 0,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 100.0,
+        "entropy_mean": 4.251626491546631,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 3.5404136180877686,
+        "forced_first_action": true,
+        "decoder": {
+          "raw_abs_mean": 16.06222152709961,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 1,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 28.5,
+        "entropy_mean": 2.931913137435913,
+        "depot_probability_mean": 0.009800862520933151,
+        "depot_probability_max": 0.014787450432777405,
+        "log_probability_span": 2.8426828384399414,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.13251304626465,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 2,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 4.5,
+        "entropy_mean": 0.6391857862472534,
+        "depot_probability_mean": 0.7528795599937439,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.6801503896713257,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.124523162841797,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 3,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 73.75,
+        "entropy_mean": 3.170901298522949,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.6554532051086426,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.073402404785156,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 4,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 43.5,
+        "entropy_mean": 2.801950693130493,
+        "depot_probability_mean": 0.0547272264957428,
+        "depot_probability_max": 0.15207818150520325,
+        "log_probability_span": 2.8123340606689453,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.099618911743164,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 5,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 16.0,
+        "entropy_mean": 1.499116063117981,
+        "depot_probability_mean": 0.29843416810035706,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.8544762134552002,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.10953712463379,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 6,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 31.5,
+        "entropy_mean": 1.8003020286560059,
+        "depot_probability_mean": 0.6695892810821533,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.625572919845581,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.085620880126953,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 7,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 62.0,
+        "entropy_mean": 3.0025382041931152,
+        "depot_probability_mean": 0.5021054744720459,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.6561038494110107,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.06798553466797,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 8,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 41.0,
+        "entropy_mean": 2.6601638793945312,
+        "depot_probability_mean": 0.3381721079349518,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.2854385375976562,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08300018310547,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 9,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 41.25,
+        "entropy_mean": 2.3911526203155518,
+        "depot_probability_mean": 0.3438453674316406,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.371799945831299,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.074068069458008,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 10,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 32.25,
+        "entropy_mean": 1.8469581604003906,
+        "depot_probability_mean": 0.6690263748168945,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.6264395713806152,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.086820602416992,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 11,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 48.5,
+        "entropy_mean": 2.6096529960632324,
+        "depot_probability_mean": 0.5142019987106323,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.2329015731811523,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.098583221435547,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 12,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 38.25,
+        "entropy_mean": 2.3581972122192383,
+        "depot_probability_mean": 0.3476461172103882,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.141376495361328,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.091739654541016,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 13,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 39.25,
+        "entropy_mean": 2.6492061614990234,
+        "depot_probability_mean": 0.3389451801776886,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.2292981147766113,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.079999923706055,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 14,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 26.25,
+        "entropy_mean": 1.648125171661377,
+        "depot_probability_mean": 0.6736226677894592,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3492600917816162,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.107501983642578,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 15,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 48.0,
+        "entropy_mean": 2.899049758911133,
+        "depot_probability_mean": 0.04299098625779152,
+        "depot_probability_max": 0.06344183534383774,
+        "log_probability_span": 2.7424371242523193,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.113149642944336,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 16,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 15.0,
+        "entropy_mean": 1.3475805521011353,
+        "depot_probability_mean": 0.5072776079177856,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.4861820936203003,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.108598709106445,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 17,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 44.5,
+        "entropy_mean": 2.0540974140167236,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.769862174987793,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.081836700439453,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 18,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 59.5,
+        "entropy_mean": 3.6442229747772217,
+        "depot_probability_mean": 0.009074823930859566,
+        "depot_probability_max": 0.010816635563969612,
+        "log_probability_span": 3.006819248199463,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.078149795532227,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 19,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 14.5,
+        "entropy_mean": 1.6224008798599243,
+        "depot_probability_mean": 0.30026882886886597,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.4702831506729126,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.101478576660156,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 20,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 43.75,
+        "entropy_mean": 2.214859962463379,
+        "depot_probability_mean": 0.763231635093689,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.7960714101791382,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.074678421020508,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 21,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 42.5,
+        "entropy_mean": 2.6639630794525146,
+        "depot_probability_mean": 0.3378867208957672,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.5122570991516113,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.074371337890625,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 22,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 37.25,
+        "entropy_mean": 2.756362199783325,
+        "depot_probability_mean": 0.01939922571182251,
+        "depot_probability_max": 0.03813295438885689,
+        "log_probability_span": 3.0034656524658203,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.080337524414062,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 23,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 4.25,
+        "entropy_mean": 0.7249767780303955,
+        "depot_probability_mean": 0.5470224618911743,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.8200548887252808,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.104534149169922,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 24,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 42.0,
+        "entropy_mean": 2.0258376598358154,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.7692062854766846,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.082944869995117,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 25,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 50.25,
+        "entropy_mean": 3.390303134918213,
+        "depot_probability_mean": 0.013141064904630184,
+        "depot_probability_max": 0.015236128121614456,
+        "log_probability_span": 2.947847366333008,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.10028839111328,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 26,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 16.5,
+        "entropy_mean": 1.6062641143798828,
+        "depot_probability_mean": 0.29268693923950195,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9122951030731201,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.11881446838379,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 27,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 22.25,
+        "entropy_mean": 1.4605481624603271,
+        "depot_probability_mean": 0.38545358180999756,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.8521695137023926,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.111421585083008,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 28,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 32.5,
+        "entropy_mean": 1.8702152967453003,
+        "depot_probability_mean": 0.6682546138763428,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.7682403326034546,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.083831787109375,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 29,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 40.25,
+        "entropy_mean": 2.025071620941162,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.6884558200836182,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.081743240356445,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 30,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 50.5,
+        "entropy_mean": 3.413614273071289,
+        "depot_probability_mean": 0.010933703742921352,
+        "depot_probability_max": 0.01200829353183508,
+        "log_probability_span": 3.0461297035217285,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08846664428711,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 31,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 20.25,
+        "entropy_mean": 1.6067845821380615,
+        "depot_probability_mean": 0.5035340785980225,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.7679897546768188,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.080732345581055,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 32,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 41.0,
+        "entropy_mean": 2.4814453125,
+        "depot_probability_mean": 0.5172944664955139,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.242727756500244,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.071691513061523,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 33,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 28.0,
+        "entropy_mean": 2.2396161556243896,
+        "depot_probability_mean": 0.34402695298194885,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.1635849475860596,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.109909057617188,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 34,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 36.5,
+        "entropy_mean": 2.424752712249756,
+        "depot_probability_mean": 0.33996260166168213,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.446284055709839,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.087594985961914,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 35,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.5,
+        "entropy_mean": 2.7863807678222656,
+        "depot_probability_mean": 0.029508085921406746,
+        "depot_probability_max": 0.0673455223441124,
+        "log_probability_span": 2.607377052307129,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09311294555664,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 36,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 5.75,
+        "entropy_mean": 1.2159374952316284,
+        "depot_probability_mean": 0.3179798424243927,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.277188777923584,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.116952896118164,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 37,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 19.5,
+        "entropy_mean": 1.1407952308654785,
+        "depot_probability_mean": 0.7644164562225342,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.0241888761520386,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.095516204833984,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 38,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 41.5,
+        "entropy_mean": 2.579909324645996,
+        "depot_probability_mean": 0.5051771402359009,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.512688398361206,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.080324172973633,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 39,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.5,
+        "entropy_mean": 2.091632604598999,
+        "depot_probability_mean": 0.04465814307332039,
+        "depot_probability_max": 0.07139606028795242,
+        "log_probability_span": 2.5596747398376465,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.12742042541504,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 40,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 9.5,
+        "entropy_mean": 0.7778152823448181,
+        "depot_probability_mean": 0.7521473169326782,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.8838547468185425,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.092384338378906,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 41,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 53.5,
+        "entropy_mean": 2.911708354949951,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.5739283561706543,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.061513900756836,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 42,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 36.5,
+        "entropy_mean": 3.019822597503662,
+        "depot_probability_mean": 0.029953399673104286,
+        "depot_probability_max": 0.07173196971416473,
+        "log_probability_span": 2.5399632453918457,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.078584671020508,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 43,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 14.25,
+        "entropy_mean": 1.865939736366272,
+        "depot_probability_mean": 0.2689763307571411,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.7273695468902588,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.094114303588867,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 44,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 22.25,
+        "entropy_mean": 1.6306421756744385,
+        "depot_probability_mean": 0.6725615859031677,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3642451763153076,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09596061706543,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 45,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 35.25,
+        "entropy_mean": 2.3437631130218506,
+        "depot_probability_mean": 0.26071232557296753,
+        "depot_probability_max": 0.4009840488433838,
+        "log_probability_span": 2.143148422241211,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08836555480957,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 46,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 13.5,
+        "entropy_mean": 1.3483983278274536,
+        "depot_probability_mean": 0.5055873394012451,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.5597714185714722,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09910011291504,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 47,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.5,
+        "entropy_mean": 2.271237373352051,
+        "depot_probability_mean": 0.28853458166122437,
+        "depot_probability_max": 0.5264633297920227,
+        "log_probability_span": 2.4348185062408447,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.07942771911621,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 48,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 13.0,
+        "entropy_mean": 1.4076467752456665,
+        "depot_probability_mean": 0.5063307881355286,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3484411239624023,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.103416442871094,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 49,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 33.5,
+        "entropy_mean": 2.1612675189971924,
+        "depot_probability_mean": 0.5529972910881042,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.0148916244506836,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.089149475097656,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 50,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 24.5,
+        "entropy_mean": 2.061514139175415,
+        "depot_probability_mean": 0.3507361114025116,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.128638744354248,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.094655990600586,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 51,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 18.25,
+        "entropy_mean": 1.4081718921661377,
+        "depot_probability_mean": 0.6752722859382629,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.4581201076507568,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.100116729736328,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 52,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 38.0,
+        "entropy_mean": 2.677011013031006,
+        "depot_probability_mean": 0.5074262619018555,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.1659398078918457,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.064950942993164,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 53,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.25,
+        "entropy_mean": 2.941551923751831,
+        "depot_probability_mean": 0.022676080465316772,
+        "depot_probability_max": 0.04073455184698105,
+        "log_probability_span": 2.912904739379883,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.067230224609375,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 54,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 12.5,
+        "entropy_mean": 1.9122105836868286,
+        "depot_probability_mean": 0.2697846591472626,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.561082363128662,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.090431213378906,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 55,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 15.75,
+        "entropy_mean": 0.932218611240387,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.8823754787445068,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.094444274902344,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 56,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 46.0,
+        "entropy_mean": 3.0567479133605957,
+        "depot_probability_mean": 0.10957413166761398,
+        "depot_probability_max": 0.10957413166761398,
+        "log_probability_span": 2.896669387817383,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.066024780273438,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 57,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 25.5,
+        "entropy_mean": 2.289219379425049,
+        "depot_probability_mean": 0.26397505402565,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9574122428894043,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.071487426757812,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 58,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.5,
+        "entropy_mean": 2.2347397804260254,
+        "depot_probability_mean": 0.07218287140130997,
+        "depot_probability_max": 0.14571444690227509,
+        "log_probability_span": 2.419374465942383,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.081466674804688,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 59,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 6.0,
+        "entropy_mean": 0.8730068206787109,
+        "depot_probability_mean": 0.5937376022338867,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.6228134632110596,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.106836318969727,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 60,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 29.75,
+        "entropy_mean": 2.1333532333374023,
+        "depot_probability_mean": 0.568385660648346,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.7186341285705566,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.0739803314209,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 61,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 16.25,
+        "entropy_mean": 1.3293581008911133,
+        "depot_probability_mean": 0.6760398745536804,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.557314157485962,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.103181838989258,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 62,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.5,
+        "entropy_mean": 3.361185312271118,
+        "depot_probability_mean": 0.041782788932323456,
+        "depot_probability_max": 0.041782788932323456,
+        "log_probability_span": 2.5528295040130615,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.055763244628906,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 63,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 12.75,
+        "entropy_mean": 1.8356678485870361,
+        "depot_probability_mean": 0.275525838136673,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.5472227334976196,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.094993591308594,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 64,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 14.25,
+        "entropy_mean": 0.9052924513816833,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.8836948871612549,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09039306640625,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 65,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 45.25,
+        "entropy_mean": 3.4871480464935303,
+        "depot_probability_mean": 0.019081037491559982,
+        "depot_probability_max": 0.019081037491559982,
+        "log_probability_span": 2.657952070236206,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.04336166381836,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 66,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 27.25,
+        "entropy_mean": 2.504412889480591,
+        "depot_probability_mean": 0.25838902592658997,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9029333591461182,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.047147750854492,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 67,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 22.5,
+        "entropy_mean": 2.290482997894287,
+        "depot_probability_mean": 0.3566971719264984,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3766294717788696,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.055217742919922,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 68,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 16.0,
+        "entropy_mean": 1.5947728157043457,
+        "depot_probability_mean": 0.5038357377052307,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.0530563592910767,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.082487106323242,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 69,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 13.75,
+        "entropy_mean": 1.1840864419937134,
+        "depot_probability_mean": 0.7269196510314941,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.8102836608886719,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09499168395996,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 70,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 25.5,
+        "entropy_mean": 1.8547617197036743,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.2651642560958862,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.071523666381836,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 71,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.25,
+        "entropy_mean": 3.0725698471069336,
+        "depot_probability_mean": 0.02087276801466942,
+        "depot_probability_max": 0.02767476625740528,
+        "log_probability_span": 2.3705756664276123,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.066749572753906,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 72,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.75,
+        "entropy_mean": 2.323953151702881,
+        "depot_probability_mean": 0.028695592656731606,
+        "depot_probability_max": 0.04621002450585365,
+        "log_probability_span": 2.19618821144104,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.100067138671875,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 73,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 2.25,
+        "entropy_mean": 0.4050983190536499,
+        "depot_probability_mean": 0.7601907849311829,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.47357240319252014,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.11803436279297,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 74,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 36.0,
+        "entropy_mean": 2.739366054534912,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9419705867767334,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.048297882080078,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 75,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 36.75,
+        "entropy_mean": 3.3944544792175293,
+        "depot_probability_mean": 0.012407208792865276,
+        "depot_probability_max": 0.014984529465436935,
+        "log_probability_span": 2.185084342956543,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.034042358398438,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 76,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 13.0,
+        "entropy_mean": 2.183699607849121,
+        "depot_probability_mean": 0.0595337375998497,
+        "depot_probability_max": 0.13668665289878845,
+        "log_probability_span": 1.6593676805496216,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08644676208496,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 77,
+        "active": 4,
+        "multi_choice": 0,
+        "legal_action_mean": 1.0,
+        "entropy_mean": 0.0,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.0,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.11058235168457,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 78,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.5,
+        "entropy_mean": 3.5965375900268555,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 2.459317207336426,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.027217864990234,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 79,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 28.0,
+        "entropy_mean": 3.127241373062134,
+        "depot_probability_mean": 0.01614837348461151,
+        "depot_probability_max": 0.019916698336601257,
+        "log_probability_span": 2.0542678833007812,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.038679122924805,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 80,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 6.5,
+        "entropy_mean": 1.5739556550979614,
+        "depot_probability_mean": 0.13325032591819763,
+        "depot_probability_max": 0.31138333678245544,
+        "log_probability_span": 1.1847386360168457,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.07048797607422,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 81,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 21.5,
+        "entropy_mean": 1.7865222692489624,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.0765886306762695,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.06814193725586,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 82,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.75,
+        "entropy_mean": 3.3473947048187256,
+        "depot_probability_mean": 0.01806534454226494,
+        "depot_probability_max": 0.02204255759716034,
+        "log_probability_span": 2.1694376468658447,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.030750274658203,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 83,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 11.25,
+        "entropy_mean": 1.4560363292694092,
+        "depot_probability_mean": 0.30211251974105835,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.4429636001586914,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08165740966797,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 84,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 13.75,
+        "entropy_mean": 1.454885721206665,
+        "depot_probability_mean": 0.6773949265480042,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.08742094039917,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.072362899780273,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 85,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 27.25,
+        "entropy_mean": 2.5626184940338135,
+        "depot_probability_mean": 0.5067127346992493,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.5653996467590332,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.046276092529297,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 86,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.25,
+        "entropy_mean": 2.473140239715576,
+        "depot_probability_mean": 0.048892248421907425,
+        "depot_probability_max": 0.06680921465158463,
+        "log_probability_span": 1.90924072265625,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.065441131591797,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 87,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 5.75,
+        "entropy_mean": 0.9406924247741699,
+        "depot_probability_mean": 0.5449399948120117,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.7492021322250366,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09856605529785,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 88,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 19.5,
+        "entropy_mean": 1.7237296104431152,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1588144302368164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.06821060180664,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 89,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 29.75,
+        "entropy_mean": 3.1735458374023438,
+        "depot_probability_mean": 0.018578369170427322,
+        "depot_probability_max": 0.021025344729423523,
+        "log_probability_span": 2.1844706535339355,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.029855728149414,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 90,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 8.25,
+        "entropy_mean": 1.9110403060913086,
+        "depot_probability_mean": 0.048488520085811615,
+        "depot_probability_max": 0.07245273143053055,
+        "log_probability_span": 1.7550137042999268,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08302879333496,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 91,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 2.25,
+        "entropy_mean": 0.4326155483722687,
+        "depot_probability_mean": 0.7699769735336304,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.3090072274208069,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.108835220336914,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 92,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 26.25,
+        "entropy_mean": 2.5264899730682373,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.672407865524292,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.043920516967773,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 93,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 17.75,
+        "entropy_mean": 2.2430806159973145,
+        "depot_probability_mean": 0.13112549483776093,
+        "depot_probability_max": 0.29159116744995117,
+        "log_probability_span": 1.602279782295227,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.06620216369629,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 94,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 7.0,
+        "entropy_mean": 1.4666695594787598,
+        "depot_probability_mean": 0.307030588388443,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1512603759765625,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.088092803955078,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 95,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 8.75,
+        "entropy_mean": 0.8252020478248596,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.513468325138092,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.085636138916016,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 96,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 24.0,
+        "entropy_mean": 2.4502334594726562,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.6971603631973267,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.042652130126953,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 97,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 12.75,
+        "entropy_mean": 2.0660743713378906,
+        "depot_probability_mean": 0.08609112352132797,
+        "depot_probability_max": 0.1419753134250641,
+        "log_probability_span": 1.6877294778823853,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.061988830566406,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 98,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 2.75,
+        "entropy_mean": 0.7152910232543945,
+        "depot_probability_mean": 0.5699267387390137,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.45287567377090454,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09947967529297,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 99,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 15.25,
+        "entropy_mean": 1.7567766904830933,
+        "depot_probability_mean": 0.6765613555908203,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.229034662246704,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.064022064208984,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 100,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.0,
+        "entropy_mean": 2.482100009918213,
+        "depot_probability_mean": 0.19766367971897125,
+        "depot_probability_max": 0.3741685450077057,
+        "log_probability_span": 1.6276843547821045,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.036405563354492,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 101,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 8.25,
+        "entropy_mean": 1.3382492065429688,
+        "depot_probability_mean": 0.31836575269699097,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1362929344177246,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.07568359375,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 102,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 10.0,
+        "entropy_mean": 1.4976301193237305,
+        "depot_probability_mean": 0.471474289894104,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.9389899373054504,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.071977615356445,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 103,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 13.0,
+        "entropy_mean": 1.831376314163208,
+        "depot_probability_mean": 0.3973290026187897,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.144545555114746,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.058094024658203,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 104,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 11.75,
+        "entropy_mean": 1.8340556621551514,
+        "depot_probability_mean": 0.3811379373073578,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1795284748077393,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.05516815185547,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 105,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 14.25,
+        "entropy_mean": 2.1393303871154785,
+        "depot_probability_mean": 0.15132148563861847,
+        "depot_probability_max": 0.23293955624103546,
+        "log_probability_span": 1.2807660102844238,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.046720504760742,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 106,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 16.5,
+        "entropy_mean": 2.1760153770446777,
+        "depot_probability_mean": 0.35528722405433655,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.4295926094055176,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.040424346923828,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 107,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 13.25,
+        "entropy_mean": 2.3385515213012695,
+        "depot_probability_mean": 0.0873790979385376,
+        "depot_probability_max": 0.16368255019187927,
+        "log_probability_span": 1.4061813354492188,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.031883239746094,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 108,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 3.75,
+        "entropy_mean": 0.5812904834747314,
+        "depot_probability_mean": 0.7625188827514648,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.47033050656318665,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.08930778503418,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 109,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 17.25,
+        "entropy_mean": 2.3918490409851074,
+        "depot_probability_mean": 0.3113752007484436,
+        "depot_probability_max": 0.3113752007484436,
+        "log_probability_span": 1.4981815814971924,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.02846908569336,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 110,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 6.0,
+        "entropy_mean": 0.8793575763702393,
+        "depot_probability_mean": 0.6079126000404358,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.5892109870910645,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.085308074951172,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 111,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 16.0,
+        "entropy_mean": 2.167485475540161,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3518304824829102,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.032554626464844,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 112,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 10.75,
+        "entropy_mean": 1.8110519647598267,
+        "depot_probability_mean": 0.38949596881866455,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.0413767099380493,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.0443172454834,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 113,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 10.5,
+        "entropy_mean": 1.6023341417312622,
+        "depot_probability_mean": 0.49333930015563965,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.9102920889854431,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.0483455657959,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 114,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.5,
+        "entropy_mean": 2.655400276184082,
+        "depot_probability_mean": 0.046138130128383636,
+        "depot_probability_max": 0.056122418493032455,
+        "log_probability_span": 1.7333898544311523,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.0075740814209,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 115,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 7.75,
+        "entropy_mean": 1.5284409523010254,
+        "depot_probability_mean": 0.4507218599319458,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.74155193567276,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.05031967163086,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 116,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 6.5,
+        "entropy_mean": 1.421410322189331,
+        "depot_probability_mean": 0.37211552262306213,
+        "depot_probability_max": 0.5264490246772766,
+        "log_probability_span": 0.6426524519920349,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.053630828857422,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 117,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 13.25,
+        "entropy_mean": 2.0666937828063965,
+        "depot_probability_mean": 0.5224320292472839,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1930861473083496,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.029813766479492,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 118,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 8.5,
+        "entropy_mean": 1.855832576751709,
+        "depot_probability_mean": 0.15008310973644257,
+        "depot_probability_max": 0.20000433921813965,
+        "log_probability_span": 1.2809984683990479,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.028488159179688,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 119,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 4.75,
+        "entropy_mean": 0.9493888020515442,
+        "depot_probability_mean": 0.5490764379501343,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.7277368903160095,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.066913604736328,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 120,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 8.25,
+        "entropy_mean": 1.4803977012634277,
+        "depot_probability_mean": 0.7113450169563293,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.7812416553497314,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.039691925048828,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 121,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 10.25,
+        "entropy_mean": 1.8398247957229614,
+        "depot_probability_mean": 0.5338572859764099,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.2569258213043213,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.031890869140625,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 122,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 7.0,
+        "entropy_mean": 1.5313866138458252,
+        "depot_probability_mean": 0.41418734192848206,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.931614100933075,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.047700881958008,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 123,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 6.5,
+        "entropy_mean": 1.318935751914978,
+        "depot_probability_mean": 0.4720139503479004,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.8669117093086243,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.047548294067383,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 124,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 6.0,
+        "entropy_mean": 1.4158132076263428,
+        "depot_probability_mean": 0.46974214911460876,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.6119191646575928,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.037904739379883,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 125,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 5.25,
+        "entropy_mean": 1.0693237781524658,
+        "depot_probability_mean": 0.7057874202728271,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.6112643480300903,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.06372833251953,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 126,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 10.25,
+        "entropy_mean": 2.1995396614074707,
+        "depot_probability_mean": 0.0750332623720169,
+        "depot_probability_max": 0.0750332623720169,
+        "log_probability_span": 1.482223391532898,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 15.995121955871582,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 127,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 6.75,
+        "entropy_mean": 1.4587469100952148,
+        "depot_probability_mean": 0.4860868453979492,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.7303429841995239,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.04006004333496,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 128,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 7.0,
+        "entropy_mean": 1.780944585800171,
+        "depot_probability_mean": 0.17548790574073792,
+        "depot_probability_max": 0.21257026493549347,
+        "log_probability_span": 1.1727994680404663,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.02279281616211,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 129,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 5.25,
+        "entropy_mean": 1.490480661392212,
+        "depot_probability_mean": 0.3117606043815613,
+        "depot_probability_max": 0.4071357250213623,
+        "log_probability_span": 0.6655566692352295,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.029891967773438,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 130,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 4.5,
+        "entropy_mean": 0.9855448007583618,
+        "depot_probability_mean": 0.6946945190429688,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.7124291658401489,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.05402374267578,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 131,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 5.25,
+        "entropy_mean": 1.3222742080688477,
+        "depot_probability_mean": 0.6007883548736572,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.9559152126312256,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.02724838256836,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 132,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 4.0,
+        "entropy_mean": 1.034713625907898,
+        "depot_probability_mean": 0.5078555941581726,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.7826966047286987,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.05559730529785,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 133,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 4.75,
+        "entropy_mean": 1.255367398262024,
+        "depot_probability_mean": 0.5653529763221741,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.9385467171669006,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.021879196166992,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 134,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 4.25,
+        "entropy_mean": 1.3036797046661377,
+        "depot_probability_mean": 0.345684677362442,
+        "depot_probability_max": 0.591653048992157,
+        "log_probability_span": 0.7161830067634583,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.02154541015625,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 135,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 1.5,
+        "entropy_mean": 0.27264881134033203,
+        "depot_probability_mean": 0.8404906392097473,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.07003182172775269,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.09391975402832,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 136,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 3.75,
+        "entropy_mean": 1.2080336809158325,
+        "depot_probability_mean": 0.5031327605247498,
+        "depot_probability_max": 0.5031327605247498,
+        "log_probability_span": 0.7442455291748047,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.011266708374023,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 137,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 3.0,
+        "entropy_mean": 1.044154167175293,
+        "depot_probability_mean": 0.41460883617401123,
+        "depot_probability_max": 0.5744829773902893,
+        "log_probability_span": 0.48422810435295105,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.02098274230957,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 138,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 2.0,
+        "entropy_mean": 0.5715899467468262,
+        "depot_probability_mean": 0.692529022693634,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.4262066185474396,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.053329467773438,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 139,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 2.0,
+        "entropy_mean": 0.6159128546714783,
+        "depot_probability_mean": 0.7872333526611328,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.18157683312892914,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.029163360595703,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 140,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 2.0,
+        "entropy_mean": 0.6192586421966553,
+        "depot_probability_mean": 0.6164324879646301,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.09514735639095306,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.070125579833984,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 141,
+        "active": 3,
+        "multi_choice": 0,
+        "legal_action_mean": 1.0,
+        "entropy_mean": 0.0,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.0,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.071352005004883,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      },
+      {
+        "step": 142,
+        "active": 2,
+        "multi_choice": 0,
+        "legal_action_mean": 1.0,
+        "entropy_mean": 0.0,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 0.0,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 16.06870460510254,
+          "tanh_saturation_fraction": 0.0,
+          "tanh_derivative_zero_fraction": 0.0,
+          "glimpse_mask_dtype": "torch.float32",
+          "illegal_glimpse_keys_excluded": true,
+          "numerical_recipe": "legal_center"
+        }
+      }
+    ],
+    "gradient_each_tensor": {
+      "business_embed.weight": 12.719560623168945,
+      "dynamic_embed.weight": null,
+      "net.encoder.embedding_depot.weight": 1.2748994827270508,
+      "net.encoder.embedding_depot.bias": 2.0523805618286133,
+      "net.encoder.embedding_node.weight": 4.445338726043701,
+      "net.encoder.embedding_node.bias": 2.0846409797668457,
+      "net.encoder.layers.0.Wq.weight": 0.016196075826883316,
+      "net.encoder.layers.0.Wk.weight": 0.01429856475442648,
+      "net.encoder.layers.0.Wv.weight": 2.8970577716827393,
+      "net.encoder.layers.0.multi_head_combine.weight": 3.0145583152770996,
+      "net.encoder.layers.0.multi_head_combine.bias": 1.2481052875518799,
+      "net.encoder.layers.0.normalization_1.norm.weight": 0.9653165936470032,
+      "net.encoder.layers.0.feed_forward.l1.weight": 2.7617156505584717,
+      "net.encoder.layers.0.feed_forward.l2.weight": 2.434359550476074,
+      "net.encoder.layers.0.feed_forward.l3.weight": 4.661013603210449,
+      "net.encoder.layers.0.normalization_2.norm.weight": 0.9222444295883179,
+      "net.encoder.layers.1.Wq.weight": 0.16110241413116455,
+      "net.encoder.layers.1.Wk.weight": 0.12340147793292999,
+      "net.encoder.layers.1.Wv.weight": 3.521282434463501,
+      "net.encoder.layers.1.multi_head_combine.weight": 4.065138816833496,
+      "net.encoder.layers.1.multi_head_combine.bias": 0.3977896571159363,
+      "net.encoder.layers.1.normalization_1.norm.weight": 0.9125209450721741,
+      "net.encoder.layers.1.feed_forward.l1.weight": 2.862619400024414,
+      "net.encoder.layers.1.feed_forward.l2.weight": 2.678807020187378,
+      "net.encoder.layers.1.feed_forward.l3.weight": 5.505686283111572,
+      "net.encoder.layers.1.normalization_2.norm.weight": 0.8298513293266296,
+      "net.encoder.layers.2.Wq.weight": 0.04024747759103775,
+      "net.encoder.layers.2.Wk.weight": 0.04495634883642197,
+      "net.encoder.layers.2.Wv.weight": 3.8149020671844482,
+      "net.encoder.layers.2.multi_head_combine.weight": 4.024331569671631,
+      "net.encoder.layers.2.multi_head_combine.bias": 0.3659166395664215,
+      "net.encoder.layers.2.normalization_1.norm.weight": 0.925152063369751,
+      "net.encoder.layers.2.feed_forward.l1.weight": 3.1849944591522217,
+      "net.encoder.layers.2.feed_forward.l2.weight": 2.8758606910705566,
+      "net.encoder.layers.2.feed_forward.l3.weight": 5.600887298583984,
+      "net.encoder.layers.2.normalization_2.norm.weight": 0.826378345489502,
+      "net.encoder.layers.3.Wq.weight": 0.01218551304191351,
+      "net.encoder.layers.3.Wk.weight": 0.012964488938450813,
+      "net.encoder.layers.3.Wv.weight": 4.211309432983398,
+      "net.encoder.layers.3.multi_head_combine.weight": 4.69736909866333,
+      "net.encoder.layers.3.multi_head_combine.bias": 0.44329485297203064,
+      "net.encoder.layers.3.normalization_1.norm.weight": 0.9924754500389099,
+      "net.encoder.layers.3.feed_forward.l1.weight": 2.849747896194458,
+      "net.encoder.layers.3.feed_forward.l2.weight": 2.6065144538879395,
+      "net.encoder.layers.3.feed_forward.l3.weight": 4.8640642166137695,
+      "net.encoder.layers.3.normalization_2.norm.weight": 0.8722369074821472,
+      "net.encoder.layers.4.Wq.weight": 0.005291227251291275,
+      "net.encoder.layers.4.Wk.weight": 0.00492130545899272,
+      "net.encoder.layers.4.Wv.weight": 3.820608139038086,
+      "net.encoder.layers.4.multi_head_combine.weight": 4.3340349197387695,
+      "net.encoder.layers.4.multi_head_combine.bias": 0.3783780336380005,
+      "net.encoder.layers.4.normalization_1.norm.weight": 0.9486503601074219,
+      "net.encoder.layers.4.feed_forward.l1.weight": 2.698019504547119,
+      "net.encoder.layers.4.feed_forward.l2.weight": 2.743875503540039,
+      "net.encoder.layers.4.feed_forward.l3.weight": 5.366864204406738,
+      "net.encoder.layers.4.normalization_2.norm.weight": 0.9704927802085876,
+      "net.encoder.layers.5.Wq.weight": 0.0018837556708604097,
+      "net.encoder.layers.5.Wk.weight": 0.0016733220545575023,
+      "net.encoder.layers.5.Wv.weight": 5.60926628112793,
+      "net.encoder.layers.5.multi_head_combine.weight": 5.970445156097412,
+      "net.encoder.layers.5.multi_head_combine.bias": 0.5640561580657959,
+      "net.encoder.layers.5.normalization_1.norm.weight": 1.2845028638839722,
+      "net.encoder.layers.5.feed_forward.l1.weight": 3.0984089374542236,
+      "net.encoder.layers.5.feed_forward.l2.weight": 3.3773488998413086,
+      "net.encoder.layers.5.feed_forward.l3.weight": 6.037996768951416,
+      "net.encoder.layers.5.normalization_2.norm.weight": 1.3314419984817505,
+      "net.encoder.layers2.0.Wq.weight": 0.027068233117461205,
+      "net.encoder.layers2.0.Wk.weight": 0.027506714686751366,
+      "net.encoder.layers2.0.Wv.weight": 2.8285744190216064,
+      "net.encoder.layers2.0.multi_head_combine.weight": 2.7674691677093506,
+      "net.encoder.layers2.0.multi_head_combine.bias": 1.2273486852645874,
+      "net.encoder.layers2.0.normalization_1.norm.weight": 1.0014387369155884,
+      "net.encoder.layers2.0.feed_forward.l1.weight": 2.762908458709717,
+      "net.encoder.layers2.0.feed_forward.l2.weight": 2.713381052017212,
+      "net.encoder.layers2.0.feed_forward.l3.weight": 4.814894676208496,
+      "net.encoder.layers2.0.normalization_2.norm.weight": 0.9099627733230591,
+      "net.encoder.layers2.1.Wq.weight": 0.15420179069042206,
+      "net.encoder.layers2.1.Wk.weight": 0.164880633354187,
+      "net.encoder.layers2.1.Wv.weight": 3.0012311935424805,
+      "net.encoder.layers2.1.multi_head_combine.weight": 3.3787879943847656,
+      "net.encoder.layers2.1.multi_head_combine.bias": 0.26883262395858765,
+      "net.encoder.layers2.1.normalization_1.norm.weight": 0.9015684723854065,
+      "net.encoder.layers2.1.feed_forward.l1.weight": 2.187044858932495,
+      "net.encoder.layers2.1.feed_forward.l2.weight": 2.067850112915039,
+      "net.encoder.layers2.1.feed_forward.l3.weight": 5.069418907165527,
+      "net.encoder.layers2.1.normalization_2.norm.weight": 0.8804935812950134,
+      "net.encoder.layers2.2.Wq.weight": 0.060824330896139145,
+      "net.encoder.layers2.2.Wk.weight": 0.06235836073756218,
+      "net.encoder.layers2.2.Wv.weight": 4.04515266418457,
+      "net.encoder.layers2.2.multi_head_combine.weight": 4.82317590713501,
+      "net.encoder.layers2.2.multi_head_combine.bias": 0.35688188672065735,
+      "net.encoder.layers2.2.normalization_1.norm.weight": 1.1341770887374878,
+      "net.encoder.layers2.2.feed_forward.l1.weight": 2.7462821006774902,
+      "net.encoder.layers2.2.feed_forward.l2.weight": 2.5939695835113525,
+      "net.encoder.layers2.2.feed_forward.l3.weight": 5.2141337394714355,
+      "net.encoder.layers2.2.normalization_2.norm.weight": 1.038811445236206,
+      "net.encoder.layers2.3.Wq.weight": 0.16337326169013977,
+      "net.encoder.layers2.3.Wk.weight": 0.14829786121845245,
+      "net.encoder.layers2.3.Wv.weight": 3.757737874984741,
+      "net.encoder.layers2.3.multi_head_combine.weight": 4.299553394317627,
+      "net.encoder.layers2.3.multi_head_combine.bias": 0.3400092124938965,
+      "net.encoder.layers2.3.normalization_1.norm.weight": 1.0039005279541016,
+      "net.encoder.layers2.3.feed_forward.l1.weight": 2.6416380405426025,
+      "net.encoder.layers2.3.feed_forward.l2.weight": 2.5237720012664795,
+      "net.encoder.layers2.3.feed_forward.l3.weight": 5.536334991455078,
+      "net.encoder.layers2.3.normalization_2.norm.weight": 1.0228190422058105,
+      "net.encoder.layers2.4.Wq.weight": 0.06384564191102982,
+      "net.encoder.layers2.4.Wk.weight": 0.06345836073160172,
+      "net.encoder.layers2.4.Wv.weight": 4.707431316375732,
+      "net.encoder.layers2.4.multi_head_combine.weight": 4.753973960876465,
+      "net.encoder.layers2.4.multi_head_combine.bias": 0.3843058943748474,
+      "net.encoder.layers2.4.normalization_1.norm.weight": 1.0022345781326294,
+      "net.encoder.layers2.4.feed_forward.l1.weight": 2.2765448093414307,
+      "net.encoder.layers2.4.feed_forward.l2.weight": 2.587599277496338,
+      "net.encoder.layers2.4.feed_forward.l3.weight": 4.258735656738281,
+      "net.encoder.layers2.4.normalization_2.norm.weight": 0.9708905220031738,
+      "net.encoder.layers2.5.Wq.weight": 0.026525558903813362,
+      "net.encoder.layers2.5.Wk.weight": 0.03470107167959213,
+      "net.encoder.layers2.5.Wv.weight": 3.3411262035369873,
+      "net.encoder.layers2.5.multi_head_combine.weight": 4.523708343505859,
+      "net.encoder.layers2.5.multi_head_combine.bias": 0.34060952067375183,
+      "net.encoder.layers2.5.normalization_1.norm.weight": 0.9133646488189697,
+      "net.encoder.layers2.5.feed_forward.l1.weight": 2.019602060317993,
+      "net.encoder.layers2.5.feed_forward.l2.weight": 2.081885814666748,
+      "net.encoder.layers2.5.feed_forward.l3.weight": 4.363272666931152,
+      "net.encoder.layers2.5.normalization_2.norm.weight": 0.7388240098953247,
+      "net.encoder.layers1combine.0.weight": 10.528531074523926,
+      "net.encoder.layers1combine.0.bias": 0.5409287214279175,
+      "net.encoder.layers1combine.1.weight": 9.125581741333008,
+      "net.encoder.layers1combine.1.bias": 0.5344622731208801,
+      "net.encoder.layers1combine.2.weight": 9.861852645874023,
+      "net.encoder.layers1combine.2.bias": 0.6080644130706787,
+      "net.encoder.layers1combine.3.weight": 9.161861419677734,
+      "net.encoder.layers1combine.3.bias": 0.626461923122406,
+      "net.encoder.layers1combine.4.weight": 10.982254028320312,
+      "net.encoder.layers1combine.4.bias": 0.7603465914726257,
+      "net.encoder.layers1combine.5.weight": 13.569158554077148,
+      "net.encoder.layers1combine.5.bias": 0.8485085368156433,
+      "net.encoder.layers2combine.0.weight": 8.120211601257324,
+      "net.encoder.layers2combine.0.bias": 0.30869418382644653,
+      "net.encoder.layers2combine.1.weight": 10.08033561706543,
+      "net.encoder.layers2combine.1.bias": 0.39891526103019714,
+      "net.encoder.layers2combine.2.weight": 8.66895580291748,
+      "net.encoder.layers2combine.2.bias": 0.37406569719314575,
+      "net.encoder.layers2combine.3.weight": 9.66100025177002,
+      "net.encoder.layers2combine.3.bias": 0.4536619484424591,
+      "net.encoder.layers2combine.4.weight": 7.2522077560424805,
+      "net.encoder.layers2combine.4.bias": 0.3562503755092621,
+      "net.decoder.Wq_last.weight": 0.0577755905687809,
+      "net.decoder.Wk.weight": 0.06765105575323105,
+      "net.decoder.Wv.weight": 28.307188034057617,
+      "net.decoder.multi_head_combine.weight": 43.45353317260742,
+      "net.decoder.multi_head_combine.bias": 2.642524242401123,
+      "net.prompt_net.model.0.weight": 0.0006343058194033802,
+      "net.prompt_net.model.1.weight": 0.00014030779129825532,
+      "net.prompt_net.model.1.bias": 0.00013564340770244598,
+      "net.prompt_net.model.2.weight": 0.015613894909620285,
+      "net.prompt_net.model.2.bias": 0.001379872323013842,
+      "net.prompt_net.model.4.weight": 0.043296366930007935,
+      "net.prompt_net.model.4.bias": 0.022180432453751564,
+      "net.prompt_net.model.5.weight": 0.0017330795526504517,
+      "net.prompt_net.model.5.bias": 0.0014883794356137514,
+      "net.prompt_net.model.6.weight": 0.1360771805047989,
+      "net.prompt_net.model.6.bias": 0.03393816202878952
+    }
+  },
+  "routes": [
+    [
+      [
+        1,
+        77
+      ],
+      [
+        48,
+        89
+      ],
+      [
+        47,
+        62,
+        11,
+        88
+      ],
+      [
+        91,
+        60
+      ],
+      [
+        32,
+        100
+      ],
+      [
+        81,
+        10,
+        74
+      ],
+      [
+        36,
+        16,
+        94
+      ],
+      [
+        98,
+        49,
+        46
+      ],
+      [
+        84,
+        93
+      ],
+      [
+        68,
+        35
+      ],
+      [
+        24,
+        80
+      ],
+      [
+        20,
+        58
+      ],
+      [
+        30,
+        34,
+        50
+      ],
+      [
+        63,
+        41,
+        22
+      ],
+      [
+        66,
+        70
+      ],
+      [
+        5,
+        19,
+        79
+      ],
+      [
+        3,
+        55,
+        4,
+        25
+      ],
+      [
+        8,
+        17
+      ],
+      [
+        64,
+        37
+      ],
+      [
+        90,
+        43
+      ],
+      [
+        82,
+        51,
+        56
+      ],
+      [
+        28,
+        57,
+        96
+      ],
+      [
+        59,
+        86
+      ],
+      [
+        95,
+        71,
+        78
+      ],
+      [
+        14,
+        92,
+        18
+      ],
+      [
+        61,
+        85,
+        54
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        53,
+        26
+      ],
+      [
+        9,
+        97
+      ],
+      [
+        27,
+        69,
+        99,
+        87
+      ],
+      [
+        52,
+        38,
+        6
+      ],
+      [
+        72,
+        73
+      ],
+      [
+        65,
+        76,
+        40
+      ],
+      [
+        83,
+        45
+      ],
+      [
+        44
+      ],
+      [
+        29,
+        21
+      ],
+      [
+        67
+      ],
+      [
+        2,
+        75
+      ],
+      [
+        31
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        39
+      ],
+      [
+        33,
+        23
+      ],
+      [
+        42
+      ]
+    ],
+    [
+      [
+        2,
+        20
+      ],
+      [
+        11,
+        3,
+        50
+      ],
+      [
+        25
+      ],
+      [
+        64,
+        40
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        24,
+        1
+      ],
+      [
+        63,
+        41,
+        22
+      ],
+      [
+        70,
+        89
+      ],
+      [
+        10,
+        68,
+        77
+      ],
+      [
+        9,
+        100
+      ],
+      [
+        94,
+        46,
+        17,
+        91
+      ],
+      [
+        8,
+        97,
+        74
+      ],
+      [
+        36,
+        62,
+        61
+      ],
+      [
+        49,
+        66,
+        35
+      ],
+      [
+        19,
+        32
+      ],
+      [
+        18,
+        53,
+        4
+      ],
+      [
+        72,
+        81,
+        34
+      ],
+      [
+        54
+      ],
+      [
+        15,
+        90
+      ],
+      [
+        59,
+        52,
+        6,
+        57
+      ],
+      [
+        96,
+        60,
+        48
+      ],
+      [
+        82,
+        99,
+        37
+      ],
+      [
+        47,
+        98,
+        87
+      ],
+      [
+        80
+      ],
+      [
+        83,
+        76,
+        78
+      ],
+      [
+        27,
+        71,
+        84
+      ],
+      [
+        73,
+        85,
+        26
+      ],
+      [
+        75,
+        51
+      ],
+      [
+        33,
+        65,
+        30
+      ],
+      [
+        88,
+        79
+      ],
+      [
+        69,
+        55
+      ],
+      [
+        58
+      ],
+      [
+        93
+      ],
+      [
+        45
+      ],
+      [
+        16
+      ],
+      [
+        39,
+        28,
+        12
+      ],
+      [
+        31,
+        21,
+        86
+      ],
+      [
+        95
+      ],
+      [
+        44
+      ],
+      [
+        42,
+        38
+      ],
+      [
+        5,
+        29,
+        67
+      ],
+      [
+        92,
+        14,
+        23
+      ],
+      [
+        56
+      ],
+      [
+        43
+      ]
+    ],
+    [
+      [
+        3,
+        32,
+        100
+      ],
+      [
+        62,
+        11,
+        57
+      ],
+      [
+        27,
+        10
+      ],
+      [
+        45,
+        69,
+        19
+      ],
+      [
+        47,
+        46
+      ],
+      [
+        77
+      ],
+      [
+        59,
+        8,
+        49
+      ],
+      [
+        66,
+        70,
+        89
+      ],
+      [
+        48
+      ],
+      [
+        65,
+        71,
+        79
+      ],
+      [
+        51,
+        6,
+        37,
+        96
+      ],
+      [
+        36,
+        78
+      ],
+      [
+        76,
+        9,
+        54,
+        55
+      ],
+      [
+        68,
+        60,
+        58
+      ],
+      [
+        30,
+        90,
+        74
+      ],
+      [
+        17,
+        93
+      ],
+      [
+        64,
+        81,
+        50
+      ],
+      [
+        18,
+        13
+      ],
+      [
+        63,
+        61,
+        99
+      ],
+      [
+        91
+      ],
+      [
+        7,
+        34,
+        1
+      ],
+      [
+        53,
+        25
+      ],
+      [
+        31,
+        12
+      ],
+      [
+        82,
+        94,
+        97
+      ],
+      [
+        56,
+        4,
+        80
+      ],
+      [
+        86,
+        20
+      ],
+      [
+        43,
+        24
+      ],
+      [
+        35
+      ],
+      [
+        40,
+        22
+      ],
+      [
+        85,
+        84,
+        26
+      ],
+      [
+        5,
+        83,
+        44,
+        87
+      ],
+      [
+        72,
+        88
+      ],
+      [
+        92,
+        28,
+        41
+      ],
+      [
+        42,
+        52,
+        38
+      ],
+      [
+        16
+      ],
+      [
+        14,
+        21,
+        73
+      ],
+      [
+        29
+      ],
+      [
+        75
+      ],
+      [
+        2,
+        98
+      ],
+      [
+        33,
+        67
+      ],
+      [
+        95,
+        23
+      ],
+      [
+        39,
+        15
+      ]
+    ],
+    [
+      [
+        4,
+        70
+      ],
+      [
+        9,
+        32,
+        48
+      ],
+      [
+        85,
+        60
+      ],
+      [
+        1,
+        80
+      ],
+      [
+        97,
+        100,
+        89
+      ],
+      [
+        61,
+        96
+      ],
+      [
+        18,
+        8,
+        17
+      ],
+      [
+        3,
+        25
+      ],
+      [
+        62,
+        20
+      ],
+      [
+        82,
+        10
+      ],
+      [
+        59,
+        88,
+        99,
+        6
+      ],
+      [
+        24,
+        93
+      ],
+      [
+        13,
+        58
+      ],
+      [
+        74,
+        91
+      ],
+      [
+        36,
+        84
+      ],
+      [
+        49,
+        54
+      ],
+      [
+        71,
+        57
+      ],
+      [
+        5,
+        47,
+        64
+      ],
+      [
+        77
+      ],
+      [
+        46,
+        35
+      ],
+      [
+        63,
+        53
+      ],
+      [
+        56,
+        68
+      ],
+      [
+        69,
+        66
+      ],
+      [
+        45,
+        52,
+        11
+      ],
+      [
+        19,
+        51,
+        50
+      ],
+      [
+        33,
+        95,
+        44
+      ],
+      [
+        43
+      ],
+      [
+        65,
+        30,
+        78
+      ],
+      [
+        83,
+        12,
+        34
+      ],
+      [
+        7,
+        90,
+        26
+      ],
+      [
+        28,
+        76,
+        40,
+        37
+      ],
+      [
+        92,
+        31,
+        79
+      ],
+      [
+        94
+      ],
+      [
+        38,
+        55
+      ],
+      [
+        73,
+        41
+      ],
+      [
+        16,
+        86
+      ],
+      [
+        27,
+        29,
+        67
+      ],
+      [
+        98
+      ],
+      [
+        42,
+        21,
+        75,
+        22
+      ],
+      [
+        2,
+        81
+      ],
+      [
+        15,
+        23
+      ],
+      [
+        14
+      ],
+      [
+        39,
+        87
+      ],
+      [
+        72
+      ]
+    ]
+  ],
+  "scores": [
+    {
+      "net_benefit_U": 209741.07424869496,
+      "equivalent_loss_cost_U": 33258.92575130504,
+      "quality_loss_value_U": 18305.06062105993,
+      "distance_km": 12702.383748718195,
+      "refrigeration_cost_U": 2251.48138152692,
+      "used_vehicles": 43,
+      "minimum_quality": 0.8512040288754883,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 207679.9279789737,
+      "equivalent_loss_cost_U": 35320.07202102631,
+      "quality_loss_value_U": 19592.689857173962,
+      "distance_km": 13395.702408406365,
+      "refrigeration_cost_U": 2331.6797554460018,
+      "used_vehicles": 44,
+      "minimum_quality": 0.8505516615316445,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 209284.9835888924,
+      "equivalent_loss_cost_U": 33715.01641110759,
+      "quality_loss_value_U": 18507.76097409458,
+      "distance_km": 12936.626108323913,
+      "refrigeration_cost_U": 2270.629328689107,
+      "used_vehicles": 42,
+      "minimum_quality": 0.8500569722814739,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 209103.3811492821,
+      "equivalent_loss_cost_U": 33896.6188507179,
+      "quality_loss_value_U": 18595.197754490393,
+      "distance_km": 12956.372521530291,
+      "refrigeration_cost_U": 2345.0485746972395,
+      "used_vehicles": 44,
+      "minimum_quality": 0.8513858078789729,
+      "independently_audited": true
+    }
+  ],
+  "native_improvement": null,
+  "aco_complete_paths": null
+}

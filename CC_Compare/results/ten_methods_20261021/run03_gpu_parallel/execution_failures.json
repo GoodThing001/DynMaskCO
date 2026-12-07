@@ -1,0 +1,5 @@
+[
+  {"type":"gpu_mask_test_driver_failure_resolved","reason":"首版测试驱动在合法动作仅剩返仓时仍对空客户列表取模，ZeroDivisionError；未出现GPU/CPU掩码不一致。新测试版本处理仅返仓状态后，标准与确定性CUDA设置均通过1473792位核验。旧测试源码、日志和退出码保留。","evidence":"r2_initial_evidence_v2/gpu_mask_semantics.log; gpu_mask_semantics.exit; gpu_mask_semantics_r2.json; gpu_mask_semantics_deterministic.json"},
+  {"type":"initial_evidence_download_mode_failure_resolved","reason":"首轮SFTP readline默认文本模式，不能交给write_bytes，TypeError；已下载部分检查点保留在r2_initial_evidence。改二进制读取后，在新目录r2_initial_evidence_v2完成三方法证据和检查点SHA核验。","evidence":"r2_initial_evidence; r2_initial_evidence_manifest.json"},
+  {"type":"local_audit_missing_explicit_task_scope_resolved","reason":"本机当前profit_core要求显式任务allowlist，首次本机独立重放在数据读取前被ScopeViolation拒绝。为证据中的两个第0折train实例建立restricted_scope后，192条完整方案独立重放一致。未扩大到validation/test，未修改profit_core或数据。","evidence":"r2_initial_independent_replay.json"}
+]

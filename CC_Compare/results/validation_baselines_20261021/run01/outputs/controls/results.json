@@ -1,0 +1,1408 @@
+{
+  "identity": {
+    "fold": 0,
+    "role": "validation",
+    "cases": [
+      "c205",
+      "c206",
+      "c207",
+      "c208"
+    ],
+    "seed": 1000,
+    "seconds": 60.0,
+    "group": "controls",
+    "cpu_affinity": [
+      91
+    ],
+    "cpu": "",
+    "python": "3.10.19",
+    "versions": {
+      "numpy": "2.2.6",
+      "ortools": "9.8.3296",
+      "pyvrp": "0.11.3"
+    },
+    "scientific_freeze": {
+      "freeze_id": "publication_model_v1_scientific_freeze_20261021",
+      "sha256": "ad52f0fd475ebb22d187ce6dad3579f2f147a541fc7a82312941060d196692f9",
+      "files": 72
+    },
+    "formal_experiment": false,
+    "outer_test_cases_used": 0,
+    "configuration": "fixed existing operators; no tuning sweep",
+    "native_sources": {
+      "profile_runtime.py": "7c71f5e722e822c26b11537f68de4d667c25f56379293080e2daaad9dae9ac01",
+      "diagnostics.py": "63208d20bed544e6de1ff094221e1eed4649bbe9b45fdb6bbd330ef62ef14051",
+      "profit_core.py": "881eda2288a63800555e692d7962c4e76b6de4ded89e1f5eb22ec5a553bb7fce",
+      "training_data.py": "5e72a63ba62af89ed86a9c51522ac9cfa1d31814f8d40446da02aa8f56d47d38",
+      "continue_training.py": "d0b8a0959a55558ee954d4ad2bf90d0a42fae18a7c7cf0cf1e73e2754c07c3d9",
+      "run.py": "a9ed180afd2f4c3ae8634e6be23def8a2d43524270e29547cbb7ac21b94f677d",
+      "recover_validation.py": "98d09e8c9815ac1885715f16c0b13f6b527cc1dd76b78273665691c43aac9def",
+      "profit_search.py": "6a7f45d1dfb44088557e97c5d9436bd3d32f11603a995791505d365084fbe7ca",
+      "profit_neural.py": "f47c7a2ecc40acc3b6c24077ca8c389b9723225352a836d99e4ca5f2641fe759",
+      "teacher_upgrade.py": "b39f95d3bc7fb9c53a0369b58b4cab33f25d37932bc5e52b18a91dcfe467b8bd",
+      "timed_search.py": "36bc134272896cd395290379ab223fe5ae77381d1227d945bd27fad6d6363b26",
+      "run_validation_benchmarks.py": "c92135c3a3c4774b04f3d31e6616d55d6acfeb97f6e2cdb5123e82418bcf5ac0"
+    }
+  },
+  "rows": [
+    {
+      "case": "c205",
+      "method": "ortools",
+      "task": {
+        "case": "c205",
+        "source_sha256": "7e9eb57fedcf92f8aa9579db54db1466d798b12c49b3dcb503a7d7f199bcd713",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "routes": [
+        [
+          67,
+          69,
+          66,
+          96
+        ],
+        [
+          99,
+          97,
+          92,
+          3,
+          88,
+          86,
+          76,
+          73,
+          81
+        ],
+        [
+          24,
+          32,
+          33,
+          37,
+          38,
+          34,
+          51,
+          50,
+          52
+        ],
+        [
+          74,
+          72,
+          49,
+          53,
+          60,
+          44,
+          45,
+          47,
+          43,
+          48
+        ],
+        [
+          30,
+          23,
+          18,
+          17,
+          25,
+          21
+        ],
+        [
+          20,
+          6,
+          31,
+          35,
+          36,
+          26,
+          19,
+          15,
+          13,
+          9,
+          8
+        ],
+        [
+          5,
+          2,
+          98,
+          7,
+          4,
+          83,
+          71,
+          70,
+          78
+        ],
+        [
+          63,
+          68,
+          65,
+          55,
+          57,
+          40,
+          46,
+          42,
+          41
+        ],
+        [
+          93,
+          75,
+          89,
+          91,
+          90
+        ],
+        [
+          62,
+          61,
+          64,
+          54,
+          56,
+          58,
+          59,
+          80,
+          77
+        ],
+        [
+          1,
+          100,
+          94,
+          95,
+          84,
+          82,
+          85,
+          79,
+          87
+        ],
+        [
+          22,
+          27,
+          29,
+          39,
+          28,
+          16,
+          14,
+          12,
+          11,
+          10
+        ]
+      ],
+      "solver": {
+        "status": 1,
+        "requested_seed": 1000,
+        "seed_control": "not_applied_to_ortools_routing"
+      },
+      "solver_budget_s": 60.0,
+      "solver_and_build_elapsed_s": 60.19104736694135,
+      "objective": "minimize distance only; NOT full-objective comparator",
+      "quality_enforced_inside_native_search": false,
+      "eligible_primary_result": false,
+      "native_binary_identity": "installed package version in identity.json; not a build of pinned source commit",
+      "timing_scope": "native optimizer limit; model build and independent final audit reported separately",
+      "invalid_routes": [
+        {
+          "route": [
+            67,
+            69,
+            66,
+            96
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            99,
+            97,
+            92,
+            3,
+            88,
+            86,
+            76,
+            73,
+            81
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            24,
+            32,
+            33,
+            37,
+            38,
+            34,
+            51,
+            50,
+            52
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            74,
+            72,
+            49,
+            53,
+            60,
+            44,
+            45,
+            47,
+            43,
+            48
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            30,
+            23,
+            18,
+            17,
+            25,
+            21
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            20,
+            6,
+            31,
+            35,
+            36,
+            26,
+            19,
+            15,
+            13,
+            9,
+            8
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            5,
+            2,
+            98,
+            7,
+            4,
+            83,
+            71,
+            70,
+            78
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            63,
+            68,
+            65,
+            55,
+            57,
+            40,
+            46,
+            42,
+            41
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            93,
+            75,
+            89,
+            91,
+            90
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            62,
+            61,
+            64,
+            54,
+            56,
+            58,
+            59,
+            80,
+            77
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            1,
+            100,
+            94,
+            95,
+            84,
+            82,
+            85,
+            79,
+            87
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            22,
+            27,
+            29,
+            39,
+            28,
+            16,
+            14,
+            12,
+            11,
+            10
+          ],
+          "reason": "quality"
+        }
+      ],
+      "status": "INVALID_FOR_FROZEN_PROBLEM",
+      "final": null,
+      "audit_error": "candidate violates frozen hard constraints",
+      "total_elapsed_s": 60.19323180196807
+    },
+    {
+      "case": "c205",
+      "method": "pyvrp",
+      "task": {
+        "case": "c205",
+        "source_sha256": "7e9eb57fedcf92f8aa9579db54db1466d798b12c49b3dcb503a7d7f199bcd713",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "status": "FAILED",
+      "failure": "AttributeError: 'Model' object has no attribute 'add_location'",
+      "final": null,
+      "eligible_primary_result": false,
+      "total_elapsed_s": 0.23127014422789216
+    },
+    {
+      "case": "c206",
+      "method": "ortools",
+      "task": {
+        "case": "c206",
+        "source_sha256": "060bc7ab9a1bca7d43677585bda60697d8014ec004e0a4bfb4bbadcc7520accc",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "routes": [
+        [
+          99,
+          100,
+          97,
+          95,
+          3,
+          84,
+          83,
+          82,
+          78,
+          77
+        ],
+        [
+          93,
+          89,
+          91,
+          90
+        ],
+        [
+          24,
+          27,
+          29,
+          26,
+          19,
+          16,
+          14,
+          15,
+          9,
+          8
+        ],
+        [
+          63,
+          74,
+          72,
+          76,
+          73,
+          79,
+          81
+        ],
+        [
+          69,
+          68,
+          55,
+          54,
+          58,
+          60,
+          44,
+          42,
+          48
+        ],
+        [
+          6,
+          32,
+          33,
+          37,
+          36,
+          34,
+          51,
+          50,
+          52,
+          47
+        ],
+        [
+          66,
+          64,
+          65,
+          40,
+          46,
+          45,
+          43
+        ],
+        [
+          5,
+          2,
+          98,
+          7,
+          4,
+          88,
+          86,
+          96,
+          87
+        ],
+        [
+          22,
+          30,
+          23,
+          17,
+          13,
+          25,
+          21
+        ],
+        [
+          20,
+          31,
+          35,
+          38,
+          39,
+          28,
+          18,
+          12,
+          11,
+          10
+        ],
+        [
+          75,
+          1,
+          94,
+          92,
+          85,
+          71,
+          70,
+          80
+        ],
+        [
+          67,
+          62,
+          61,
+          49,
+          53,
+          56,
+          59,
+          57,
+          41
+        ]
+      ],
+      "solver": {
+        "status": 1,
+        "requested_seed": 1000,
+        "seed_control": "not_applied_to_ortools_routing"
+      },
+      "solver_budget_s": 60.0,
+      "solver_and_build_elapsed_s": 60.05756452586502,
+      "objective": "minimize distance only; NOT full-objective comparator",
+      "quality_enforced_inside_native_search": false,
+      "eligible_primary_result": false,
+      "native_binary_identity": "installed package version in identity.json; not a build of pinned source commit",
+      "timing_scope": "native optimizer limit; model build and independent final audit reported separately",
+      "invalid_routes": [
+        {
+          "route": [
+            99,
+            100,
+            97,
+            95,
+            3,
+            84,
+            83,
+            82,
+            78,
+            77
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            93,
+            89,
+            91,
+            90
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            24,
+            27,
+            29,
+            26,
+            19,
+            16,
+            14,
+            15,
+            9,
+            8
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            63,
+            74,
+            72,
+            76,
+            73,
+            79,
+            81
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            69,
+            68,
+            55,
+            54,
+            58,
+            60,
+            44,
+            42,
+            48
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            6,
+            32,
+            33,
+            37,
+            36,
+            34,
+            51,
+            50,
+            52,
+            47
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            5,
+            2,
+            98,
+            7,
+            4,
+            88,
+            86,
+            96,
+            87
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            22,
+            30,
+            23,
+            17,
+            13,
+            25,
+            21
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            20,
+            31,
+            35,
+            38,
+            39,
+            28,
+            18,
+            12,
+            11,
+            10
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            75,
+            1,
+            94,
+            92,
+            85,
+            71,
+            70,
+            80
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            67,
+            62,
+            61,
+            49,
+            53,
+            56,
+            59,
+            57,
+            41
+          ],
+          "reason": "quality"
+        }
+      ],
+      "status": "INVALID_FOR_FROZEN_PROBLEM",
+      "final": null,
+      "audit_error": "candidate violates frozen hard constraints",
+      "total_elapsed_s": 60.0592233389616
+    },
+    {
+      "case": "c206",
+      "method": "pyvrp",
+      "task": {
+        "case": "c206",
+        "source_sha256": "060bc7ab9a1bca7d43677585bda60697d8014ec004e0a4bfb4bbadcc7520accc",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "status": "FAILED",
+      "failure": "AttributeError: 'Model' object has no attribute 'add_location'",
+      "final": null,
+      "eligible_primary_result": false,
+      "total_elapsed_s": 0.0004236737731844187
+    },
+    {
+      "case": "c207",
+      "method": "ortools",
+      "task": {
+        "case": "c207",
+        "source_sha256": "83919515c5c7e602feb7f665a96f4eb07743d9cb2da1d0295d969ff3b3bf84ee",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "routes": [
+        [
+          2,
+          100,
+          97,
+          95,
+          4,
+          88,
+          86,
+          77
+        ],
+        [
+          20,
+          21,
+          25,
+          10,
+          8
+        ],
+        [
+          66,
+          65,
+          55,
+          53,
+          56,
+          58,
+          60,
+          44,
+          41
+        ],
+        [
+          6,
+          32,
+          31,
+          35,
+          33,
+          36,
+          34,
+          52,
+          51,
+          50,
+          47
+        ],
+        [
+          67,
+          62,
+          61,
+          64,
+          49,
+          54,
+          59,
+          57,
+          40,
+          96,
+          87
+        ],
+        [
+          5,
+          1,
+          98,
+          7,
+          83,
+          71,
+          70,
+          73
+        ],
+        [
+          63,
+          74,
+          72,
+          76,
+          80,
+          79
+        ],
+        [
+          24,
+          29,
+          37,
+          38,
+          39,
+          28,
+          26,
+          23,
+          17,
+          13,
+          9
+        ],
+        [
+          99,
+          92,
+          94,
+          3,
+          84,
+          82,
+          85,
+          81,
+          78
+        ],
+        [
+          22,
+          27,
+          30,
+          18,
+          19,
+          15,
+          16,
+          14,
+          12,
+          11
+        ],
+        [
+          93,
+          75,
+          89,
+          91,
+          90
+        ],
+        [
+          69,
+          68,
+          46,
+          45,
+          42,
+          43,
+          48
+        ]
+      ],
+      "solver": {
+        "status": 1,
+        "requested_seed": 1000,
+        "seed_control": "not_applied_to_ortools_routing"
+      },
+      "solver_budget_s": 60.0,
+      "solver_and_build_elapsed_s": 60.03114010510035,
+      "objective": "minimize distance only; NOT full-objective comparator",
+      "quality_enforced_inside_native_search": false,
+      "eligible_primary_result": false,
+      "native_binary_identity": "installed package version in identity.json; not a build of pinned source commit",
+      "timing_scope": "native optimizer limit; model build and independent final audit reported separately",
+      "invalid_routes": [
+        {
+          "route": [
+            2,
+            100,
+            97,
+            95,
+            4,
+            88,
+            86,
+            77
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            66,
+            65,
+            55,
+            53,
+            56,
+            58,
+            60,
+            44,
+            41
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            6,
+            32,
+            31,
+            35,
+            33,
+            36,
+            34,
+            52,
+            51,
+            50,
+            47
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            67,
+            62,
+            61,
+            64,
+            49,
+            54,
+            59,
+            57,
+            40,
+            96,
+            87
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            5,
+            1,
+            98,
+            7,
+            83,
+            71,
+            70,
+            73
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            63,
+            74,
+            72,
+            76,
+            80,
+            79
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            24,
+            29,
+            37,
+            38,
+            39,
+            28,
+            26,
+            23,
+            17,
+            13,
+            9
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            99,
+            92,
+            94,
+            3,
+            84,
+            82,
+            85,
+            81,
+            78
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            22,
+            27,
+            30,
+            18,
+            19,
+            15,
+            16,
+            14,
+            12,
+            11
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            93,
+            75,
+            89,
+            91,
+            90
+          ],
+          "reason": "quality"
+        }
+      ],
+      "status": "INVALID_FOR_FROZEN_PROBLEM",
+      "final": null,
+      "audit_error": "candidate violates frozen hard constraints",
+      "total_elapsed_s": 60.03294649301097
+    },
+    {
+      "case": "c207",
+      "method": "pyvrp",
+      "task": {
+        "case": "c207",
+        "source_sha256": "83919515c5c7e602feb7f665a96f4eb07743d9cb2da1d0295d969ff3b3bf84ee",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "status": "FAILED",
+      "failure": "AttributeError: 'Model' object has no attribute 'add_location'",
+      "final": null,
+      "eligible_primary_result": false,
+      "total_elapsed_s": 0.0007323678582906723
+    },
+    {
+      "case": "c208",
+      "method": "ortools",
+      "task": {
+        "case": "c208",
+        "source_sha256": "7a0559146777b39b3e158d2fc8ff153cfb5158866d271d541d69f0b8760662c3",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "routes": [
+        [
+          62,
+          64,
+          49,
+          53,
+          56,
+          58,
+          60,
+          44,
+          42,
+          43,
+          48
+        ],
+        [
+          22,
+          20,
+          65,
+          55,
+          54,
+          59,
+          57,
+          40,
+          46,
+          41
+        ],
+        [
+          67,
+          63,
+          66,
+          69,
+          68,
+          45,
+          51,
+          50,
+          52,
+          47
+        ],
+        [
+          74,
+          61,
+          72,
+          76,
+          73,
+          80,
+          96
+        ],
+        [
+          93,
+          5,
+          75,
+          7,
+          3,
+          4,
+          88,
+          86,
+          87,
+          90
+        ],
+        [
+          29,
+          32,
+          33,
+          34,
+          36,
+          26,
+          23,
+          17,
+          25
+        ],
+        [
+          24,
+          27,
+          30,
+          18,
+          19,
+          15,
+          13,
+          9,
+          8
+        ],
+        [
+          2,
+          1,
+          94,
+          92,
+          84,
+          83,
+          82,
+          85,
+          78,
+          77
+        ],
+        [
+          6,
+          31,
+          35,
+          37,
+          38,
+          39,
+          28,
+          21
+        ],
+        [
+          89,
+          91,
+          71,
+          70,
+          79,
+          81
+        ],
+        [
+          99,
+          100,
+          97,
+          95,
+          98,
+          12,
+          16,
+          14,
+          11,
+          10
+        ]
+      ],
+      "solver": {
+        "status": 1,
+        "requested_seed": 1000,
+        "seed_control": "not_applied_to_ortools_routing"
+      },
+      "solver_budget_s": 60.0,
+      "solver_and_build_elapsed_s": 60.02490398194641,
+      "objective": "minimize distance only; NOT full-objective comparator",
+      "quality_enforced_inside_native_search": false,
+      "eligible_primary_result": false,
+      "native_binary_identity": "installed package version in identity.json; not a build of pinned source commit",
+      "timing_scope": "native optimizer limit; model build and independent final audit reported separately",
+      "invalid_routes": [
+        {
+          "route": [
+            62,
+            64,
+            49,
+            53,
+            56,
+            58,
+            60,
+            44,
+            42,
+            43,
+            48
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            22,
+            20,
+            65,
+            55,
+            54,
+            59,
+            57,
+            40,
+            46,
+            41
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            67,
+            63,
+            66,
+            69,
+            68,
+            45,
+            51,
+            50,
+            52,
+            47
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            74,
+            61,
+            72,
+            76,
+            73,
+            80,
+            96
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            93,
+            5,
+            75,
+            7,
+            3,
+            4,
+            88,
+            86,
+            87,
+            90
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            29,
+            32,
+            33,
+            34,
+            36,
+            26,
+            23,
+            17,
+            25
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            24,
+            27,
+            30,
+            18,
+            19,
+            15,
+            13,
+            9,
+            8
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            2,
+            1,
+            94,
+            92,
+            84,
+            83,
+            82,
+            85,
+            78,
+            77
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            6,
+            31,
+            35,
+            37,
+            38,
+            39,
+            28,
+            21
+          ],
+          "reason": "quality"
+        },
+        {
+          "route": [
+            99,
+            100,
+            97,
+            95,
+            98,
+            12,
+            16,
+            14,
+            11,
+            10
+          ],
+          "reason": "quality"
+        }
+      ],
+      "status": "INVALID_FOR_FROZEN_PROBLEM",
+      "final": null,
+      "audit_error": "candidate violates frozen hard constraints",
+      "total_elapsed_s": 60.02562117599882
+    },
+    {
+      "case": "c208",
+      "method": "pyvrp",
+      "task": {
+        "case": "c208",
+        "source_sha256": "7a0559146777b39b3e158d2fc8ff153cfb5158866d271d541d69f0b8760662c3",
+        "geometry_sha256": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+        "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+      },
+      "seed": 1000,
+      "formal_experiment": false,
+      "outer_test_cases_used": 0,
+      "status": "FAILED",
+      "failure": "AttributeError: 'Model' object has no attribute 'add_location'",
+      "final": null,
+      "eligible_primary_result": false,
+      "total_elapsed_s": 0.00023571192286908627
+    }
+  ],
+  "expected_runs": 8,
+  "actual_runs": 8,
+  "scientific_freeze_after": {
+    "freeze_id": "publication_model_v1_scientific_freeze_20261021",
+    "sha256": "ad52f0fd475ebb22d187ce6dad3579f2f147a541fc7a82312941060d196692f9",
+    "files": 72
+  }
+}

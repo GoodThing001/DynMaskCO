@@ -1,0 +1,13 @@
+{
+  "recipes": [
+    "legal_center",
+    "legal_center_rms"
+  ],
+  "rationale": "Remove common raw-logit offset before native tanh; if needed normalize legal centered RMS.",
+  "legal_center": "raw minus legal-action mean, differentiable; native tanh and clipping10 retained",
+  "legal_center_rms": "legal_center then divide by legal-action RMS with epsilon1e-8",
+  "unchanged": "author network, sparse topk encoder, mask, four starts, forced-first exclusion, AdamW, lr, objective",
+  "selection": "12 r101 updates; last6 require >=4 active conditions, native groups, distinct canonical routes; active count then mean U",
+  "acceptance": "fresh restore of the failed epoch2 warm-start; 456 NEW tasks; pilots discarded",
+  "validation_allowed": false
+}

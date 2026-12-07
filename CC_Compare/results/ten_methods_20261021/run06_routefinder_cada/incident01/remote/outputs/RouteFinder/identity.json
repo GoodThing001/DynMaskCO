@@ -1,0 +1,1966 @@
+{
+  "schema": "comparison-v2-exact-resume-6conditions",
+  "method": "RouteFinder",
+  "phase": "run06-routefinder-encoding-unit-rms-continuation",
+  "source": {
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/construct_policies.py": "b9b81d99f60977ca8e89d6c788843bedbc72265ec77c83513672d936f56368ea",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/frozen_construct.py": "4f617393a17a3435ad272c523e490eccc26db162ff1a0cca5746c0815c828c97",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/budget_ledger.py": "221654b8ca35a1cd030ad4959a925182054befa5116b14e665101a3d5a110255",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/environment_v2.py": "858c2c55f72e9a900649e8a3602f40429d0088d32a29b9f9608876dd3407c11d",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/policy_v2.py": "0b7a8bb4941f186a4f4c8c2fc056bf73f0f2867bb3cdd83990a1eaf4e032ead3",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/train_v2.py": "05cc57add505e0f418246af15189e416e56ab81554dd480030ef383e46b2b5fa",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/continue_training.py": "d0b8a0959a55558ee954d4ad2bf90d0a42fae18a7c7cf0cf1e73e2754c07c3d9",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/crossfold.py": "3aa979e521abcbc30ed32560b362140203193323b4a9582f858a0fc3bf422351",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/diagnostics.py": "63208d20bed544e6de1ff094221e1eed4649bbe9b45fdb6bbd330ef62ef14051",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profile_runtime.py": "7c71f5e722e822c26b11537f68de4d667c25f56379293080e2daaad9dae9ac01",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py": "881eda2288a63800555e692d7962c4e76b6de4ded89e1f5eb22ec5a553bb7fce",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py": "f47c7a2ecc40acc3b6c24077ca8c389b9723225352a836d99e4ca5f2641fe759",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py": "6a7f45d1dfb44088557e97c5d9436bd3d32f11603a995791505d365084fbe7ca",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/recipe_guard.py": "71cff53daac2a1caa7fb3e972dcaeaee89c7609b08749d7a8e5cd73f3fd43daa",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/recover_validation.py": "98d09e8c9815ac1885715f16c0b13f6b527cc1dd76b78273665691c43aac9def",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py": "a9ed180afd2f4c3ae8634e6be23def8a2d43524270e29547cbb7ac21b94f677d",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run_validation_benchmarks.py": "5f895b60b2bab77f2f25e41db15690b8d32028d681db917f3618e46a06bb2899",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/teacher_upgrade.py": "b39f95d3bc7fb9c53a0369b58b4cab33f25d37932bc5e52b18a91dcfe467b8bd",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py": "36bc134272896cd395290379ab223fe5ae77381d1227d945bd27fad6d6363b26",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/training_data.py": "5e72a63ba62af89ed86a9c51522ac9cfa1d31814f8d40446da02aa8f56d47d38"
+  },
+  "training_panel": [
+    {
+      "case": "r101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r101",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r101",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r101",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r101",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r102",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r102",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r102",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r102",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r102",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r102",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r103",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r103",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r103",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r103",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r103",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r103",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r104",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r104",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r104",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r104",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r104",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r104",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r105",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r105",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r105",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r105",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r105",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r105",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r106",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r106",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r106",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r106",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r106",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r106",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r107",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r107",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r107",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r107",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r107",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r107",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r108",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r108",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r108",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r108",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r108",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r108",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r109",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r109",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r109",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r109",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r109",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r109",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r110",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r110",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r110",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r110",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r110",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r110",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r111",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r111",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r111",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r111",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r111",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r111",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r112",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r112",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r112",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r112",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r112",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r112",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r201",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r201",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r201",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r201",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r201",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r201",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r202",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r202",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r202",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r202",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r202",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r202",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r203",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r203",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r203",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r203",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r203",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r203",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r204",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r204",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r204",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r204",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r204",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r204",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r205",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r205",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r205",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r205",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r205",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r205",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r206",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r206",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r206",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r206",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r206",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r206",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r207",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r207",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r207",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r207",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r207",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r207",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r208",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r208",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r208",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r208",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r208",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r208",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r209",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r209",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r209",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r209",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r209",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r209",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r210",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r210",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r210",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r210",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r210",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r210",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r211",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r211",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r211",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r211",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r211",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "r211",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc101",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc101",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc101",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc101",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc102",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc102",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc102",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc102",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc102",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc102",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc103",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc103",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc103",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc103",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc103",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc103",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc104",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc104",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc104",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc104",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc104",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc104",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc105",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc105",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc105",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc105",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc105",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc105",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc106",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc106",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc106",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc106",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc106",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc106",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc107",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc107",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc107",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc107",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc107",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc107",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc108",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc108",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc108",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc108",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc108",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc108",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc201",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc201",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc201",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc201",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc201",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc201",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc202",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc202",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc202",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc202",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc202",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc202",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc203",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc203",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc203",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc203",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc203",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc203",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc204",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc204",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc204",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc204",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc204",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc204",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc206",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc206",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc206",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc206",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc206",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc206",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc207",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc207",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc207",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc207",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc207",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc207",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc208",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc208",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc208",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc208",
+      "condition": {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc208",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    {
+      "case": "rc208",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    }
+  ],
+  "recipe": {
+    "optimizer": "Adam",
+    "lr": 0.0003,
+    "weight_decay": 1e-06,
+    "source": "configs/experiment/rfbase-100.yaml; four distinct starts"
+  },
+  "seed": 1000,
+  "starts": 4,
+  "fold": 0,
+  "conditions": [
+    {
+      "profile": "slow_Product3",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    {
+      "profile": "slow_Product3",
+      "minimum_quality": 0.85,
+      "value_multiplier": 1
+    },
+    {
+      "profile": "main_Product1",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    {
+      "profile": "main_Product1",
+      "minimum_quality": 0.85,
+      "value_multiplier": 1
+    },
+    {
+      "profile": "fast_Product2",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    {
+      "profile": "fast_Product2",
+      "minimum_quality": 0.85,
+      "value_multiplier": 1
+    }
+  ],
+  "nominal_value_only": true,
+  "epoch_tasks": 228,
+  "command": [
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/RouteFinder/bin/python",
+    "-B",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_routefinder_run06.py",
+    "--parent",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run05_degeneration_repair/RouteFinder/repair_acceptance/epoch2.pt",
+    "--original-parent",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/RouteFinder/acceptance/epoch2.pt",
+    "--parent-history",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run05_degeneration_repair/RouteFinder/repair_acceptance/training.jsonl",
+    "--out",
+    "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/outputs/RouteFinder",
+    "--cpu",
+    "94",
+    "--seconds",
+    "26533"
+  ],
+  "backend": "cpu",
+  "affinity": [
+    94
+  ],
+  "python": "3.10.19",
+  "torch": "2.6.0+cpu",
+  "cpu_gradient_only": true,
+  "formal_test_enabled": false,
+  "author_pin": {
+    "method": "RouteFinder",
+    "snapshot_name": "RouteFinder",
+    "upstream_repo": "ai4co/routefinder",
+    "commit": "cc3ab078650e8db62c0562a60f421defe38d5ae3",
+    "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/RouteFinder/SNAPSHOT_PROVENANCE.json",
+    "original_provenance_sha256": "abe153d6b5327f77e0a67e6c53cbcc6dd160d402c8814922ee629f6dcdbd594b",
+    "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/RouteFinder"
+  },
+  "freeze_before": {
+    "freeze_id": "publication_model_v1_scientific_freeze_20261021",
+    "sha256": "ad52f0fd475ebb22d187ce6dad3579f2f147a541fc7a82312941060d196692f9",
+    "files": 72
+  },
+  "gate_predeclared": {
+    "final_epoch_positive_grad_batches_minimum": 12,
+    "maximum_multichoice_zero_advantage_fraction": 0.9,
+    "all_CaR_improvement_branches_must_receive_nonzero_gradient": true
+  },
+  "no_convergence_claim": true,
+  "old_v1_checkpoint_exact_resume": false,
+  "AM_baseline": "same-policy greedy explicitly retained; not author frozen rollout snapshot",
+  "strict_audit": "every complete original 100-customer rollout, all hard constraints, independent continuous waiting oracle",
+  "hard_limit_s": 26533.0,
+  "price_interface": "task_for accepts current value_multiplier; training only 1; test disabled",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "torch": "2.6.0+cpu",
+    "tensordict": "0.6.2",
+    "torch-geometric": "2.7.0",
+    "rl4co": "0.6.0",
+    "entmax": null
+  },
+  "repair_recipe": "encoding_unit_rms",
+  "parent_cursor": 456,
+  "parent_checkpoint_sha256": "ba28ec2e10f5f527ab30dafbbac16c3f85352f772c44a6db6a85d9d185be4a85",
+  "controller_sha256": "ffb38043c83caf4b7290b17714ad9ca1b6d9e19874e5c7f1fcc809d530323e5b",
+  "runtime_sha256": "49a07e5f9b4cb204cf7cccd1c4f63d62cb1429b3df3a4e2442972e75a06220e6",
+  "original_order_bound_to_456_records": true,
+  "actual_dependencies": {
+    "torch": "2.6.0+cpu",
+    "numpy": "2.2.6",
+    "tensordict": "0.6.2",
+    "rl4co": "0.6.0"
+  }
+}

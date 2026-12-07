@@ -1,0 +1,17 @@
+{
+  "schema": "train-only-acceptance-v2.1",
+  "stage": "second-stage-development-only",
+  "date": "2026-10-21",
+  "scope": "Apply the existing approximately 5 percent nonzero-gradient gate to EACH of the six nominal-price conditions, so overall averages cannot hide collapsed conditions.",
+  "timing_disclosure": "Train-only refinement after interim train diagnostics and before ANY extended training or new validation. Not a change to the frozen scientific model or statistical test family.",
+  "required_epochs": 2,
+  "tasks_per_epoch": 228,
+  "cases_per_condition_per_epoch": 38,
+  "minimum_nonzero_gradient_batches_per_final_condition": 2,
+  "gradient_epsilon_before_clipping_or_weight_decay": 1e-10,
+  "maximum_zero_advantage_fraction_per_final_condition": 0.9,
+  "required_native_gradient_groups_if_present": ["encoder_or_gnn", "decoder", "prompt"],
+  "formal_test_enabled": false,
+  "validation_checkpoint": "epoch50.pt",
+  "no_validation_if_incomplete_or_degenerate": true
+}

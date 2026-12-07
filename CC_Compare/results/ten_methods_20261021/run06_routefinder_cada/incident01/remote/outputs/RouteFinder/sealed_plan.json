@@ -1,0 +1,23 @@
+{
+  "parent_cursor": 456,
+  "target_cursor": 11400,
+  "epochs": [
+    20,
+    50
+  ],
+  "validation_checkpoint": "epoch50.pt",
+  "seconds": 26533.0,
+  "starts": 4,
+  "recipe": {
+    "optimizer": "Adam",
+    "lr": 0.0003,
+    "weight_decay": 1e-06,
+    "source": "configs/experiment/rfbase-100.yaml; four distinct starts"
+  },
+  "numerical_repair": "encoding_unit_rms",
+  "window": 228,
+  "stop_if_zero_advantage_above": 0.9,
+  "positive_gradient_minimum": 12,
+  "condition_failure_consecutive_epochs": 2,
+  "early_checkpoint_validation": false
+}

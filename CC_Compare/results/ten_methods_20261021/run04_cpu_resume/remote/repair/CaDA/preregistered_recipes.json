@@ -1,0 +1,18 @@
+{
+  "recipes": [
+    "encoding_unit_rms",
+    "author_coordinate_range"
+  ],
+  "single_factor_definitions": {
+    "encoding_unit_rms": "One unit-RMS operation at merged encoder output, caches rebuilt; no clipping/mask/return constraints changed",
+    "author_coordinate_range": "Only coordinate feature normalization uses author max-range [0,1]; physical data and time units unchanged",
+    "author_exponential_reward": "Only author ExponentialMean alpha=.25/div on current full net benefit before within-instance baseline; decoder clipping stays0"
+  },
+  "pilot_panel": "r101 x six conditions x two passes",
+  "pilot_selection": "last six: >=4 nonzero policy gradients AND at least one genuinely distinct directed route set; prefer greater active count, then mean sampled profit; ties retain first declared recipe",
+  "max_diagnosis_seconds": 3570,
+  "max_two_epoch_acceptance_seconds": 3600,
+  "source_sha256": "0f981f4cb83aa8defebd3f1402e41e2cd22493f4d496b29b07462898d4995750",
+  "old_checkpoint_warm_start": false,
+  "formal_test_enabled": false
+}

@@ -1,0 +1,3713 @@
+{
+  "case": {
+    "case": "r111",
+    "source_sha256": "b218b08c9a8200664764813d13eb34cbb47c2e0c5633a24889067dcfc056ffbb",
+    "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+    "fold": 0,
+    "role": "train",
+    "condition": {
+      "profile": "main_Product1",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+  },
+  "diagnostic": {
+    "forced_first_customers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "forced_first_excluded_from_gradient": true,
+    "distinct_solutions": 4,
+    "vehicles": [
+      41,
+      44,
+      45,
+      45
+    ],
+    "net_benefits": [
+      208346.82792397245,
+      208031.0122866732,
+      207710.27827505153,
+      209645.8327327157
+    ],
+    "reward_std": 735.2395401837416,
+    "mean_entropy": 2.1551747084077864,
+    "multi_choice_states": 518,
+    "mean_depot_probability": 0.45444935818486815,
+    "mask_implementation": "gpu-v3-r2-float64-analytic-prefix",
+    "selected_prefixes_and_full_routes_checked_by_original_CPU_oracle": true,
+    "legal_action_mean": 27.279513889716732,
+    "tanh_saturation_mean": null,
+    "advantage_std": 0.7352364659309387,
+    "advantage_abs_mean": 0.6061758399009705,
+    "baseline_identity": "within_instance_four_start_mean",
+    "policy_grad_norm_before_clipping_and_weight_decay": 417.70361328125,
+    "gradient_groups": {
+      "business_features": {
+        "tensors": 1,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 0.24892012774944305
+      },
+      "dynamic_features": {
+        "tensors": 1,
+        "none": 1,
+        "zero": 0,
+        "norm_before_weight_decay": 0.0
+      },
+      "decoder": {
+        "tensors": 6,
+        "none": 1,
+        "zero": 0,
+        "norm_before_weight_decay": 181.05982075429836
+      },
+      "encoder_or_gnn": {
+        "tensors": 72,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 376.4221092813655
+      }
+    },
+    "loss": 3.6623611450195312,
+    "elapsed_s": 6.501965309027582,
+    "reward_tensor_precision": "float32 policy gradient; float64 strict business audit retained",
+    "diagnostic_steps": [
+      {
+        "step": 0,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 100.0,
+        "entropy_mean": 4.24333381652832,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 2.4917569160461426,
+        "forced_first_action": true,
+        "decoder": {
+          "raw_abs_mean": 105.30905151367188,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 1,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 84.25,
+        "entropy_mean": 4.085726737976074,
+        "depot_probability_mean": 0.006200702395290136,
+        "depot_probability_max": 0.006716214586049318,
+        "log_probability_span": 2.8311052322387695,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 69.32866668701172,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 2,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 69.75,
+        "entropy_mean": 3.80432391166687,
+        "depot_probability_mean": 0.0075720250606536865,
+        "depot_probability_max": 0.008782346732914448,
+        "log_probability_span": 2.9155030250549316,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 85.31559753417969,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 3,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 52.5,
+        "entropy_mean": 2.9645133018493652,
+        "depot_probability_mean": 0.2548193633556366,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.1822047233581543,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 75.57646179199219,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 4,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 59.75,
+        "entropy_mean": 3.735564947128296,
+        "depot_probability_mean": 0.006165478378534317,
+        "depot_probability_max": 0.007281137630343437,
+        "log_probability_span": 3.267855167388916,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 101.3021011352539,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 5,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.0,
+        "entropy_mean": 2.9317245483398438,
+        "depot_probability_mean": 0.1943022757768631,
+        "depot_probability_max": 0.7526715397834778,
+        "log_probability_span": 2.813514232635498,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 102.09705352783203,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 6,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 45.75,
+        "entropy_mean": 2.8517162799835205,
+        "depot_probability_mean": 0.33687910437583923,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.4957802295684814,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 101.3646011352539,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 7,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 51.5,
+        "entropy_mean": 2.846421241760254,
+        "depot_probability_mean": 0.26291796565055847,
+        "depot_probability_max": 0.7459182739257812,
+        "log_probability_span": 2.811086654663086,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 83.067626953125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 8,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 58.75,
+        "entropy_mean": 3.008957862854004,
+        "depot_probability_mean": 0.3383359909057617,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.956480622291565,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 93.61981201171875,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 9,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 74.25,
+        "entropy_mean": 3.955549716949463,
+        "depot_probability_mean": 0.006896724458783865,
+        "depot_probability_max": 0.00809472519904375,
+        "log_probability_span": 2.830425500869751,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 90.11766052246094,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 10,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 55.25,
+        "entropy_mean": 3.6160149574279785,
+        "depot_probability_mean": 0.010023994371294975,
+        "depot_probability_max": 0.015737002715468407,
+        "log_probability_span": 2.736142158508301,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 75.26402282714844,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 11,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 35.25,
+        "entropy_mean": 2.6160385608673096,
+        "depot_probability_mean": 0.25804582238197327,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.0928733348846436,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 89.46717834472656,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 12,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 45.0,
+        "entropy_mean": 2.834460973739624,
+        "depot_probability_mean": 0.33815738558769226,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.1999616622924805,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 108.09587097167969,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 13,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 50.75,
+        "entropy_mean": 2.9654955863952637,
+        "depot_probability_mean": 0.09221353381872177,
+        "depot_probability_max": 0.2577388286590576,
+        "log_probability_span": 2.769537925720215,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 77.57815551757812,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 14,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 43.25,
+        "entropy_mean": 2.0199344158172607,
+        "depot_probability_mean": 0.5041492581367493,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3065009117126465,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 57.437171936035156,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 15,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 82.0,
+        "entropy_mean": 4.006309509277344,
+        "depot_probability_mean": 0.009173447266221046,
+        "depot_probability_max": 0.009648838080465794,
+        "log_probability_span": 2.5639495849609375,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 90.66461944580078,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 16,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 72.0,
+        "entropy_mean": 3.854257345199585,
+        "depot_probability_mean": 0.010214976966381073,
+        "depot_probability_max": 0.014461171813309193,
+        "log_probability_span": 2.5793144702911377,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 79.5958023071289,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 17,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.25,
+        "entropy_mean": 2.836784601211548,
+        "depot_probability_mean": 0.17043061554431915,
+        "depot_probability_max": 0.538115382194519,
+        "log_probability_span": 2.7061100006103516,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 63.6512336730957,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 18,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 52.5,
+        "entropy_mean": 2.9038946628570557,
+        "depot_probability_mean": 0.3397409915924072,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9292436838150024,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 83.55048370361328,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 19,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 54.0,
+        "entropy_mean": 3.666743278503418,
+        "depot_probability_mean": 0.010016219690442085,
+        "depot_probability_max": 0.010794300585985184,
+        "log_probability_span": 2.713947057723999,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 97.55059814453125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 20,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 24.0,
+        "entropy_mean": 2.6097683906555176,
+        "depot_probability_mean": 0.03897237777709961,
+        "depot_probability_max": 0.11178183555603027,
+        "log_probability_span": 2.942915916442871,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 87.15276336669922,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 21,
+        "active": 4,
+        "multi_choice": 1,
+        "legal_action_mean": 10.0,
+        "entropy_mean": 0.8622156977653503,
+        "depot_probability_mean": 0.7519680261611938,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.817467451095581,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 89.60255432128906,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 22,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 67.0,
+        "entropy_mean": 3.69851016998291,
+        "depot_probability_mean": 0.009373229928314686,
+        "depot_probability_max": 0.009373229928314686,
+        "log_probability_span": 2.9206650257110596,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 101.74668884277344,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 23,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 59.0,
+        "entropy_mean": 3.0836029052734375,
+        "depot_probability_mean": 0.20901089906692505,
+        "depot_probability_max": 0.8065369725227356,
+        "log_probability_span": 2.554727554321289,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 55.79557418823242,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 24,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.75,
+        "entropy_mean": 3.7501964569091797,
+        "depot_probability_mean": 0.011402243748307228,
+        "depot_probability_max": 0.01277197152376175,
+        "log_probability_span": 2.606828212738037,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 77.7829818725586,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 25,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 43.0,
+        "entropy_mean": 3.345228672027588,
+        "depot_probability_mean": 0.01328557264059782,
+        "depot_probability_max": 0.019998740404844284,
+        "log_probability_span": 2.7536160945892334,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 78.66998291015625,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 26,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 22.5,
+        "entropy_mean": 1.7930517196655273,
+        "depot_probability_mean": 0.45800840854644775,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9957966804504395,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 56.24169921875,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 27,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 44.0,
+        "entropy_mean": 2.6245477199554443,
+        "depot_probability_mean": 0.5083299875259399,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.1232919692993164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 102.90184783935547,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 28,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 60.0,
+        "entropy_mean": 3.320923328399658,
+        "depot_probability_mean": 0.024371910840272903,
+        "depot_probability_max": 0.051581498235464096,
+        "log_probability_span": 2.80570125579834,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 72.36754608154297,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 29,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 45.75,
+        "entropy_mean": 2.7771401405334473,
+        "depot_probability_mean": 0.2587030231952667,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.9857176542282104,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 90.01758575439453,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 30,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.5,
+        "entropy_mean": 3.205780506134033,
+        "depot_probability_mean": 0.017012953758239746,
+        "depot_probability_max": 0.01923169195652008,
+        "log_probability_span": 2.7889890670776367,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 103.583984375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 31,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.25,
+        "entropy_mean": 2.1802608966827393,
+        "depot_probability_mean": 0.0648154467344284,
+        "depot_probability_max": 0.11859539151191711,
+        "log_probability_span": 2.678253173828125,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 72.49150085449219,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 32,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 10.25,
+        "entropy_mean": 0.9326838850975037,
+        "depot_probability_mean": 0.723587691783905,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1417149305343628,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 93.43769073486328,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 33,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 41.75,
+        "entropy_mean": 2.577744245529175,
+        "depot_probability_mean": 0.5078021883964539,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.204893112182617,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 104.05880737304688,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 34,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 46.25,
+        "entropy_mean": 3.1513619422912598,
+        "depot_probability_mean": 0.02347410097718239,
+        "depot_probability_max": 0.0407521054148674,
+        "log_probability_span": 2.773364782333374,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 86.37956237792969,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 35,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 32.0,
+        "entropy_mean": 2.3662877082824707,
+        "depot_probability_mean": 0.264848530292511,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.0570831298828125,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 84.61715698242188,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 36,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 38.25,
+        "entropy_mean": 2.4996585845947266,
+        "depot_probability_mean": 0.34812840819358826,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.051237106323242,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 83.92533874511719,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 37,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.0,
+        "entropy_mean": 3.1582746505737305,
+        "depot_probability_mean": 0.020908504724502563,
+        "depot_probability_max": 0.025629982352256775,
+        "log_probability_span": 2.896794080734253,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 106.41405487060547,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 38,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 32.0,
+        "entropy_mean": 2.202380895614624,
+        "depot_probability_mean": 0.28410255908966064,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.0414693355560303,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 95.25465393066406,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 39,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 33.5,
+        "entropy_mean": 2.4269444942474365,
+        "depot_probability_mean": 0.3431355953216553,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.2502501010894775,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 90.1863784790039,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 40,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 40.25,
+        "entropy_mean": 2.669313430786133,
+        "depot_probability_mean": 0.34179624915122986,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.03075909614563,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 116.38526153564453,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 41,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 29.5,
+        "entropy_mean": 2.5919766426086426,
+        "depot_probability_mean": 0.04942258447408676,
+        "depot_probability_max": 0.06258406490087509,
+        "log_probability_span": 2.726736545562744,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 94.53500366210938,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 42,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 26.5,
+        "entropy_mean": 2.267348527908325,
+        "depot_probability_mean": 0.34816575050354004,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.083966016769409,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 104.4283218383789,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 43,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 32.75,
+        "entropy_mean": 2.3969414234161377,
+        "depot_probability_mean": 0.3440849483013153,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.2194607257843018,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 114.53079986572266,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 44,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 42.75,
+        "entropy_mean": 2.647242546081543,
+        "depot_probability_mean": 0.34264668822288513,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.1249144077301025,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 86.8336410522461,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 45,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 42.25,
+        "entropy_mean": 3.162708282470703,
+        "depot_probability_mean": 0.021535329520702362,
+        "depot_probability_max": 0.025687426328659058,
+        "log_probability_span": 2.8009018898010254,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 94.51539611816406,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 46,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 29.5,
+        "entropy_mean": 2.779047966003418,
+        "depot_probability_mean": 0.02742752432823181,
+        "depot_probability_max": 0.04494769871234894,
+        "log_probability_span": 2.7187795639038086,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 71.48428344726562,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 47,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 28.0,
+        "entropy_mean": 1.9759230613708496,
+        "depot_probability_mean": 0.38224250078201294,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.05853271484375,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 81.59769439697266,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 48,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 42.75,
+        "entropy_mean": 3.1910881996154785,
+        "depot_probability_mean": 0.01982755959033966,
+        "depot_probability_max": 0.02173031121492386,
+        "log_probability_span": 2.8165435791015625,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 98.11307525634766,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 49,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.5,
+        "entropy_mean": 2.813124418258667,
+        "depot_probability_mean": 0.02679428830742836,
+        "depot_probability_max": 0.04614229500293732,
+        "log_probability_span": 2.845219612121582,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 61.68659973144531,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 50,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 12.75,
+        "entropy_mean": 1.8205878734588623,
+        "depot_probability_mean": 0.24573193490505219,
+        "depot_probability_max": 0.8066157698631287,
+        "log_probability_span": 2.457099437713623,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 81.19376373291016,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 51,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 4.0,
+        "entropy_mean": 0.8391306400299072,
+        "depot_probability_mean": 0.5323310494422913,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.3366953134536743,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 66.81436920166016,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 52,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 29.75,
+        "entropy_mean": 1.7429264783859253,
+        "depot_probability_mean": 0.9403985142707825,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.130460739135742,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 103.41301727294922,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 53,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 48.0,
+        "entropy_mean": 3.123269557952881,
+        "depot_probability_mean": 0.025764284655451775,
+        "depot_probability_max": 0.03077007457613945,
+        "log_probability_span": 3.1668078899383545,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 83.50138854980469,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 54,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 41.0,
+        "entropy_mean": 2.7947874069213867,
+        "depot_probability_mean": 0.042862437665462494,
+        "depot_probability_max": 0.10467733442783356,
+        "log_probability_span": 3.307788848876953,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 50.92284393310547,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 55,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 38.5,
+        "entropy_mean": 2.3427796363830566,
+        "depot_probability_mean": 0.34897086024284363,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.6748194694519043,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 68.02833557128906,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 56,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 37.0,
+        "entropy_mean": 2.9111828804016113,
+        "depot_probability_mean": 0.03196977823972702,
+        "depot_probability_max": 0.04553505778312683,
+        "log_probability_span": 3.087146282196045,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 69.26203918457031,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 57,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 27.0,
+        "entropy_mean": 2.056123733520508,
+        "depot_probability_mean": 0.277854323387146,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.5082359313964844,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 48.19388961791992,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 58,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 17.75,
+        "entropy_mean": 1.7053332328796387,
+        "depot_probability_mean": 0.38040250539779663,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.121793270111084,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 98.077392578125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 59,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 25.75,
+        "entropy_mean": 1.4705438613891602,
+        "depot_probability_mean": 0.6742120981216431,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.051384925842285,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 70.08676147460938,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 60,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 43.5,
+        "entropy_mean": 3.017028331756592,
+        "depot_probability_mean": 0.019425516948103905,
+        "depot_probability_max": 0.03353751078248024,
+        "log_probability_span": 3.814300537109375,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 88.47026062011719,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 61,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 30.25,
+        "entropy_mean": 2.6392297744750977,
+        "depot_probability_mean": 0.03408932685852051,
+        "depot_probability_max": 0.055205337703228,
+        "log_probability_span": 3.555936574935913,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 56.6805534362793,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 62,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 25.5,
+        "entropy_mean": 2.516796588897705,
+        "depot_probability_mean": 0.05191381275653839,
+        "depot_probability_max": 0.08580237627029419,
+        "log_probability_span": 3.1117634773254395,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 98.85399627685547,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 63,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 15.75,
+        "entropy_mean": 1.564054250717163,
+        "depot_probability_mean": 0.2636718451976776,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.7867417335510254,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 46.97801208496094,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 64,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 22.75,
+        "entropy_mean": 1.3583292961120605,
+        "depot_probability_mean": 0.6798648238182068,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.2913217544555664,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 69.39983367919922,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 65,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 31.0,
+        "entropy_mean": 2.2268989086151123,
+        "depot_probability_mean": 0.07121112942695618,
+        "depot_probability_max": 0.07476397603750229,
+        "log_probability_span": 3.938946008682251,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 110.31319427490234,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 66,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 17.25,
+        "entropy_mean": 1.730972409248352,
+        "depot_probability_mean": 0.14440947771072388,
+        "depot_probability_max": 0.2410067617893219,
+        "log_probability_span": 3.416088581085205,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 62.911861419677734,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 67,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.5,
+        "entropy_mean": 1.5414175987243652,
+        "depot_probability_mean": 0.20661145448684692,
+        "depot_probability_max": 0.29864105582237244,
+        "log_probability_span": 3.441774845123291,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 83.64364624023438,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 68,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 14.5,
+        "entropy_mean": 0.9597181677818298,
+        "depot_probability_mean": 0.5667049884796143,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.086878776550293,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 120.41291809082031,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 69,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 18.75,
+        "entropy_mean": 0.8942696452140808,
+        "depot_probability_mean": 0.6998858451843262,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.6270270347595215,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 66.10303497314453,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 70,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.0,
+        "entropy_mean": 1.7023236751556396,
+        "depot_probability_mean": 0.44450294971466064,
+        "depot_probability_max": 0.8064758777618408,
+        "log_probability_span": 4.535121917724609,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 94.76463317871094,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 71,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 19.25,
+        "entropy_mean": 2.2771615982055664,
+        "depot_probability_mean": 0.12254484742879868,
+        "depot_probability_max": 0.2385372817516327,
+        "log_probability_span": 3.076176166534424,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 100.20429992675781,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 72,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 9.0,
+        "entropy_mean": 1.1383311748504639,
+        "depot_probability_mean": 0.5623835921287537,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.4221267700195312,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 82.45814514160156,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 73,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.75,
+        "entropy_mean": 2.2485151290893555,
+        "depot_probability_mean": 0.12208542972803116,
+        "depot_probability_max": 0.12208542972803116,
+        "log_probability_span": 4.074716567993164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 119.17552185058594,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 74,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 18.75,
+        "entropy_mean": 1.2665657997131348,
+        "depot_probability_mean": 0.706060528755188,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.4040074348449707,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 101.0595474243164,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 75,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 22.75,
+        "entropy_mean": 1.6662983894348145,
+        "depot_probability_mean": 0.853990375995636,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.051791191101074,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 120.9017562866211,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 76,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.5,
+        "entropy_mean": 2.6921286582946777,
+        "depot_probability_mean": 0.39116960763931274,
+        "depot_probability_max": 0.6001590490341187,
+        "log_probability_span": 4.650713920593262,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 113.84290313720703,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 77,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.5,
+        "entropy_mean": 2.101707935333252,
+        "depot_probability_mean": 0.4573359489440918,
+        "depot_probability_max": 0.5844560265541077,
+        "log_probability_span": 3.9475417137145996,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 107.78728485107422,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 78,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 30.0,
+        "entropy_mean": 2.2151131629943848,
+        "depot_probability_mean": 0.7993018627166748,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.653195858001709,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 114.0304946899414,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 79,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 23.75,
+        "entropy_mean": 2.2399935722351074,
+        "depot_probability_mean": 0.5527177453041077,
+        "depot_probability_max": 0.5917050838470459,
+        "log_probability_span": 4.083727836608887,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 112.63531494140625,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 80,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 28.25,
+        "entropy_mean": 2.5378146171569824,
+        "depot_probability_mean": 0.5994261503219604,
+        "depot_probability_max": 0.623736560344696,
+        "log_probability_span": 4.318556785583496,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 115.38584899902344,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 81,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 23.75,
+        "entropy_mean": 1.9623520374298096,
+        "depot_probability_mean": 0.6598750352859497,
+        "depot_probability_max": 0.8064833879470825,
+        "log_probability_span": 4.0996623039245605,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 107.04338073730469,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 82,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 27.25,
+        "entropy_mean": 2.5220727920532227,
+        "depot_probability_mean": 0.5900791883468628,
+        "depot_probability_max": 0.6120717525482178,
+        "log_probability_span": 4.238368034362793,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 117.06999206542969,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 83,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.25,
+        "entropy_mean": 2.0888876914978027,
+        "depot_probability_mean": 0.6013343334197998,
+        "depot_probability_max": 0.6589378118515015,
+        "log_probability_span": 4.050623893737793,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 111.10897064208984,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 84,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 29.5,
+        "entropy_mean": 2.889613151550293,
+        "depot_probability_mean": 0.5672289133071899,
+        "depot_probability_max": 0.5672289133071899,
+        "log_probability_span": 3.8726017475128174,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 124.2307357788086,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 85,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 15.75,
+        "entropy_mean": 1.7231440544128418,
+        "depot_probability_mean": 0.5770250558853149,
+        "depot_probability_max": 0.6124157309532166,
+        "log_probability_span": 4.095431327819824,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 103.5423355102539,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 86,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 26.75,
+        "entropy_mean": 2.797029972076416,
+        "depot_probability_mean": 0.5893290042877197,
+        "depot_probability_max": 0.5893290042877197,
+        "log_probability_span": 3.1347298622131348,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 133.07470703125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 87,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.0,
+        "entropy_mean": 1.6932276487350464,
+        "depot_probability_mean": 0.5932165384292603,
+        "depot_probability_max": 0.6416856646537781,
+        "log_probability_span": 4.294286727905273,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 104.35316467285156,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 88,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.0,
+        "entropy_mean": 1.7717695236206055,
+        "depot_probability_mean": 0.6759204864501953,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 3.2567005157470703,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 122.02546691894531,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 89,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.25,
+        "entropy_mean": 2.2961785793304443,
+        "depot_probability_mean": 0.6462329030036926,
+        "depot_probability_max": 0.7446616888046265,
+        "log_probability_span": 4.025578498840332,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 117.45069885253906,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 90,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 22.0,
+        "entropy_mean": 2.112370014190674,
+        "depot_probability_mean": 0.7866165637969971,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.844480514526367,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 129.22596740722656,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 91,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 24.0,
+        "entropy_mean": 2.418656349182129,
+        "depot_probability_mean": 0.6316978931427002,
+        "depot_probability_max": 0.6933717727661133,
+        "log_probability_span": 3.950895309448242,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 116.52275848388672,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 92,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 12.75,
+        "entropy_mean": 1.3216934204101562,
+        "depot_probability_mean": 0.6751298308372498,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 3.6771159172058105,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 105.53244018554688,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 93,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.75,
+        "entropy_mean": 2.0368690490722656,
+        "depot_probability_mean": 0.7258361577987671,
+        "depot_probability_max": 0.7699901461601257,
+        "log_probability_span": 2.7915725708007812,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 135.7431640625,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 94,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.0,
+        "entropy_mean": 2.41973876953125,
+        "depot_probability_mean": 0.5779200792312622,
+        "depot_probability_max": 0.588615357875824,
+        "log_probability_span": 3.7782583236694336,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 118.56131744384766,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 95,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.5,
+        "entropy_mean": 2.030468463897705,
+        "depot_probability_mean": 0.6197167634963989,
+        "depot_probability_max": 0.6554837226867676,
+        "log_probability_span": 4.153982162475586,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 116.92389678955078,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 96,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 19.25,
+        "entropy_mean": 2.2278099060058594,
+        "depot_probability_mean": 0.645225465297699,
+        "depot_probability_max": 0.7241067886352539,
+        "log_probability_span": 3.3115766048431396,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 130.27029418945312,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 97,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 18.75,
+        "entropy_mean": 1.7200369834899902,
+        "depot_probability_mean": 0.727972686290741,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.2074122428894043,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 117.78502655029297,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 98,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 19.5,
+        "entropy_mean": 2.272176742553711,
+        "depot_probability_mean": 0.6331762075424194,
+        "depot_probability_max": 0.6995543837547302,
+        "log_probability_span": 3.830728530883789,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 116.90214538574219,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 99,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 17.5,
+        "entropy_mean": 2.060986042022705,
+        "depot_probability_mean": 0.7253639698028564,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.9796550273895264,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 134.58721923828125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 100,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.75,
+        "entropy_mean": 2.0414817333221436,
+        "depot_probability_mean": 0.5964874625205994,
+        "depot_probability_max": 0.6310949325561523,
+        "log_probability_span": 4.24285888671875,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 106.23816680908203,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 101,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 14.0,
+        "entropy_mean": 1.7315430641174316,
+        "depot_probability_mean": 0.8580774068832397,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.134533166885376,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 138.6373748779297,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 102,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.0,
+        "entropy_mean": 2.3452181816101074,
+        "depot_probability_mean": 0.5962437391281128,
+        "depot_probability_max": 0.5993013381958008,
+        "log_probability_span": 4.071822166442871,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 115.53955078125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 103,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.0,
+        "entropy_mean": 1.8973296880722046,
+        "depot_probability_mean": 0.6441507339477539,
+        "depot_probability_max": 0.7376337647438049,
+        "log_probability_span": 4.168348789215088,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 116.52693939208984,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 104,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.5,
+        "entropy_mean": 2.350973606109619,
+        "depot_probability_mean": 0.5939929485321045,
+        "depot_probability_max": 0.6080713272094727,
+        "log_probability_span": 4.006747245788574,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 117.83788299560547,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 105,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.0,
+        "entropy_mean": 2.210606575012207,
+        "depot_probability_mean": 0.665947675704956,
+        "depot_probability_max": 0.7476314902305603,
+        "log_probability_span": 4.0772247314453125,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 123.94646453857422,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 106,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 11.25,
+        "entropy_mean": 1.3832272291183472,
+        "depot_probability_mean": 0.6470186710357666,
+        "depot_probability_max": 0.7162249684333801,
+        "log_probability_span": 3.588491916656494,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 111.96155548095703,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 107,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.0,
+        "entropy_mean": 2.4701552391052246,
+        "depot_probability_mean": 0.6217851638793945,
+        "depot_probability_max": 0.6217851638793945,
+        "log_probability_span": 3.324435234069824,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 131.5231475830078,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 108,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.5,
+        "entropy_mean": 1.7895526885986328,
+        "depot_probability_mean": 0.660057544708252,
+        "depot_probability_max": 0.7278430461883545,
+        "log_probability_span": 3.9526209831237793,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 121.52410888671875,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 109,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.0,
+        "entropy_mean": 2.5216541290283203,
+        "depot_probability_mean": 0.605638861656189,
+        "depot_probability_max": 0.605638861656189,
+        "log_probability_span": 3.6148736476898193,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 128.8741455078125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 110,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 11.0,
+        "entropy_mean": 1.286259651184082,
+        "depot_probability_mean": 0.6798311471939087,
+        "depot_probability_max": 0.7676385641098022,
+        "log_probability_span": 3.533954620361328,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 114.74993896484375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 111,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.75,
+        "entropy_mean": 2.699949264526367,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 3.094594717025757,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 143.09812927246094,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 112,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 12.5,
+        "entropy_mean": 1.442794680595398,
+        "depot_probability_mean": 0.6485258340835571,
+        "depot_probability_max": 0.6848644018173218,
+        "log_probability_span": 3.9464175701141357,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 110.93879699707031,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 113,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 12.0,
+        "entropy_mean": 1.696603536605835,
+        "depot_probability_mean": 0.8135020136833191,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.5606226921081543,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 129.48435974121094,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 114,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 13.75,
+        "entropy_mean": 1.9158216714859009,
+        "depot_probability_mean": 0.6716123819351196,
+        "depot_probability_max": 0.7161651849746704,
+        "log_probability_span": 3.183664560317993,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 136.41329956054688,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 115,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 14.0,
+        "entropy_mean": 2.0520541667938232,
+        "depot_probability_mean": 0.6123160719871521,
+        "depot_probability_max": 0.6184328198432922,
+        "log_probability_span": 3.4974467754364014,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 128.0644989013672,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 116,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 10.0,
+        "entropy_mean": 1.5031832456588745,
+        "depot_probability_mean": 0.6863514184951782,
+        "depot_probability_max": 0.7448360323905945,
+        "log_probability_span": 3.1590490341186523,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 128.0291748046875,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 117,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 14.0,
+        "entropy_mean": 2.228238582611084,
+        "depot_probability_mean": 0.6151421070098877,
+        "depot_probability_max": 0.6151421070098877,
+        "log_probability_span": 3.1131980419158936,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 144.05177307128906,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 118,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 11.25,
+        "entropy_mean": 1.5523409843444824,
+        "depot_probability_mean": 0.6851739287376404,
+        "depot_probability_max": 0.7448353171348572,
+        "log_probability_span": 3.462134838104248,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 125.3862533569336,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 119,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 7.5,
+        "entropy_mean": 1.2292675971984863,
+        "depot_probability_mean": 0.7526006698608398,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.655588388442993,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 137.3245086669922,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 120,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 13.5,
+        "entropy_mean": 2.15937876701355,
+        "depot_probability_mean": 0.6156779527664185,
+        "depot_probability_max": 0.6156779527664185,
+        "log_probability_span": 3.2284717559814453,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 137.0768585205078,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 121,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 13.0,
+        "entropy_mean": 1.6647523641586304,
+        "depot_probability_mean": 0.6539923548698425,
+        "depot_probability_max": 0.6997313499450684,
+        "log_probability_span": 3.792651891708374,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 127.17262268066406,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 122,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 9.75,
+        "entropy_mean": 1.6995116472244263,
+        "depot_probability_mean": 0.7034171223640442,
+        "depot_probability_max": 0.7425906658172607,
+        "log_probability_span": 3.042405128479004,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 133.09710693359375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 123,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 6.75,
+        "entropy_mean": 1.05251944065094,
+        "depot_probability_mean": 0.7198086977005005,
+        "depot_probability_max": 0.7523525953292847,
+        "log_probability_span": 3.0594370365142822,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 116.25909423828125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 124,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 9.75,
+        "entropy_mean": 1.8268470764160156,
+        "depot_probability_mean": 0.7704231142997742,
+        "depot_probability_max": 0.7704231142997742,
+        "log_probability_span": 2.7199761867523193,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 153.2021484375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 125,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 6.0,
+        "entropy_mean": 0.8545650839805603,
+        "depot_probability_mean": 0.7691259384155273,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 2.351433753967285,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 113.57427978515625,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 126,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 7.75,
+        "entropy_mean": 1.5500478744506836,
+        "depot_probability_mean": 0.8807970285415649,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.417881488800049,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 167.16566467285156,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 127,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 7.75,
+        "entropy_mean": 1.367282748222351,
+        "depot_probability_mean": 0.6931759715080261,
+        "depot_probability_max": 0.7441132664680481,
+        "log_probability_span": 3.065809965133667,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 123.48133087158203,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 128,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 7.25,
+        "entropy_mean": 1.4187898635864258,
+        "depot_probability_mean": 0.698796808719635,
+        "depot_probability_max": 0.7142115235328674,
+        "log_probability_span": 2.8252830505371094,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 149.0506134033203,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 129,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 8.25,
+        "entropy_mean": 1.5774614810943604,
+        "depot_probability_mean": 0.6581004858016968,
+        "depot_probability_max": 0.6582514047622681,
+        "log_probability_span": 3.016566753387451,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 135.13365173339844,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 130,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 5.25,
+        "entropy_mean": 0.9831817150115967,
+        "depot_probability_mean": 0.7855997085571289,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.455312967300415,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 147.0133514404297,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 131,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 6.75,
+        "entropy_mean": 1.4684113264083862,
+        "depot_probability_mean": 0.7082887291908264,
+        "depot_probability_max": 0.7082887291908264,
+        "log_probability_span": 2.6761341094970703,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 153.76536560058594,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 132,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 6.0,
+        "entropy_mean": 1.1330420970916748,
+        "depot_probability_mean": 0.7138696908950806,
+        "depot_probability_max": 0.7699969410896301,
+        "log_probability_span": 2.791281223297119,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 140.96139526367188,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 133,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 5.5,
+        "entropy_mean": 1.1408655643463135,
+        "depot_probability_mean": 0.7074092626571655,
+        "depot_probability_max": 0.7276161909103394,
+        "log_probability_span": 2.616076707839966,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 148.1525421142578,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 134,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 4.75,
+        "entropy_mean": 1.019826054573059,
+        "depot_probability_mean": 0.7491469383239746,
+        "depot_probability_max": 0.7699967622756958,
+        "log_probability_span": 2.5565381050109863,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 131.32763671875,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 135,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 4.5,
+        "entropy_mean": 0.9265899062156677,
+        "depot_probability_mean": 0.7330297231674194,
+        "depot_probability_max": 0.7692912817001343,
+        "log_probability_span": 2.4883646965026855,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 153.3089141845703,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 136,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 4.25,
+        "entropy_mean": 0.8659693002700806,
+        "depot_probability_mean": 0.7557666301727295,
+        "depot_probability_max": 0.8066056370735168,
+        "log_probability_span": 2.56589937210083,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 139.52682495117188,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 137,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 3.0,
+        "entropy_mean": 0.6525139808654785,
+        "depot_probability_mean": 0.8250423669815063,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.1828384399414062,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 151.38998413085938,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 138,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 2.75,
+        "entropy_mean": 0.5725138783454895,
+        "depot_probability_mean": 0.8216068148612976,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.2028026580810547,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 126.91961669921875,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 139,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 2.5,
+        "entropy_mean": 0.5069748163223267,
+        "depot_probability_mean": 0.8064713478088379,
+        "depot_probability_max": 0.8064713478088379,
+        "log_probability_span": 1.7544853687286377,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 175.33447265625,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 140,
+        "active": 3,
+        "multi_choice": 3,
+        "legal_action_mean": 2.6666667461395264,
+        "entropy_mean": 0.5532867312431335,
+        "depot_probability_mean": 0.7920184135437012,
+        "depot_probability_max": 0.8059892058372498,
+        "log_probability_span": 2.1908788681030273,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 121.54117584228516,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 141,
+        "active": 3,
+        "multi_choice": 3,
+        "legal_action_mean": 2.0,
+        "entropy_mean": 0.3653338849544525,
+        "depot_probability_mean": 0.8807970285415649,
+        "depot_probability_max": 0.8807970285415649,
+        "log_probability_span": 2.0,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 144.30430603027344,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 142,
+        "active": 3,
+        "multi_choice": 1,
+        "legal_action_mean": 1.3333333730697632,
+        "entropy_mean": 0.12177795171737671,
+        "depot_probability_mean": 0.9403985142707825,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 0.6666666865348816,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 84.33258056640625,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      },
+      {
+        "step": 143,
+        "active": 2,
+        "multi_choice": 0,
+        "legal_action_mean": 1.0,
+        "entropy_mean": 0.0,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 0.0,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 132.102783203125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "numerical_recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "output_normalization": "legal center / (centered RMS + 1e-8)",
+          "autograd_retained": true
+        }
+      }
+    ],
+    "gradient_each_tensor": {
+      "business_embed.weight": 0.24892012774944305,
+      "dynamic_embed.weight": null,
+      "net.encoder.init_embedding.project_global_feats.weight": 20.578289031982422,
+      "net.encoder.init_embedding.project_customers_feats.weight": 179.873046875,
+      "net.encoder.layers.0.norm_attn.normalizer.weight": 30.09832000732422,
+      "net.encoder.layers.0.norm_attn.normalizer.bias": 8.148977279663086,
+      "net.encoder.layers.0.attention.Wqkv.weight": 11.134893417358398,
+      "net.encoder.layers.0.attention.Wqkv.bias": 0.10034430027008057,
+      "net.encoder.layers.0.attention.out_proj.weight": 9.877866744995117,
+      "net.encoder.layers.0.attention.out_proj.bias": 9.561271144775674e-05,
+      "net.encoder.layers.0.norm_ffn.normalizer.weight": 19.025754928588867,
+      "net.encoder.layers.0.norm_ffn.normalizer.bias": 17.9649715423584,
+      "net.encoder.layers.0.ffn.lins.0.weight": 140.52520751953125,
+      "net.encoder.layers.0.ffn.lins.0.bias": 4.588518142700195,
+      "net.encoder.layers.0.ffn.lins.1.weight": 133.7398681640625,
+      "net.encoder.layers.0.ffn.lins.1.bias": 4.5541577264884836e-07,
+      "net.encoder.layers.1.norm_attn.normalizer.weight": 2.129748821258545,
+      "net.encoder.layers.1.norm_attn.normalizer.bias": 0.4620603621006012,
+      "net.encoder.layers.1.attention.Wqkv.weight": 311.2786865234375,
+      "net.encoder.layers.1.attention.Wqkv.bias": 15.656412124633789,
+      "net.encoder.layers.1.attention.out_proj.weight": 25.645681381225586,
+      "net.encoder.layers.1.attention.out_proj.bias": 1.093069812441172e-07,
+      "net.encoder.layers.1.norm_ffn.normalizer.weight": 3.546590805053711,
+      "net.encoder.layers.1.norm_ffn.normalizer.bias": 1.410969614982605,
+      "net.encoder.layers.1.ffn.lins.0.weight": 11.055604934692383,
+      "net.encoder.layers.1.ffn.lins.0.bias": 0.701504647731781,
+      "net.encoder.layers.1.ffn.lins.1.weight": 15.976228713989258,
+      "net.encoder.layers.1.ffn.lins.1.bias": 1.4704448858537944e-07,
+      "net.encoder.layers.2.norm_attn.normalizer.weight": 3.053394317626953,
+      "net.encoder.layers.2.norm_attn.normalizer.bias": 0.42859122157096863,
+      "net.encoder.layers.2.attention.Wqkv.weight": 38.469181060791016,
+      "net.encoder.layers.2.attention.Wqkv.bias": 1.3918269872665405,
+      "net.encoder.layers.2.attention.out_proj.weight": 33.16481018066406,
+      "net.encoder.layers.2.attention.out_proj.bias": 3.543798641203466e-07,
+      "net.encoder.layers.2.norm_ffn.normalizer.weight": 1.4352424144744873,
+      "net.encoder.layers.2.norm_ffn.normalizer.bias": 0.3039935529232025,
+      "net.encoder.layers.2.ffn.lins.0.weight": 13.294711112976074,
+      "net.encoder.layers.2.ffn.lins.0.bias": 0.5023796558380127,
+      "net.encoder.layers.2.ffn.lins.1.weight": 12.040358543395996,
+      "net.encoder.layers.2.ffn.lins.1.bias": 1.0123260807404222e-07,
+      "net.encoder.layers.3.norm_attn.normalizer.weight": 1.2453750371932983,
+      "net.encoder.layers.3.norm_attn.normalizer.bias": 0.19765789806842804,
+      "net.encoder.layers.3.attention.Wqkv.weight": 11.693258285522461,
+      "net.encoder.layers.3.attention.Wqkv.bias": 0.3601706027984619,
+      "net.encoder.layers.3.attention.out_proj.weight": 15.072566986083984,
+      "net.encoder.layers.3.attention.out_proj.bias": 1.839379706325417e-07,
+      "net.encoder.layers.3.norm_ffn.normalizer.weight": 1.1636897325515747,
+      "net.encoder.layers.3.norm_ffn.normalizer.bias": 0.2676161825656891,
+      "net.encoder.layers.3.ffn.lins.0.weight": 8.596413612365723,
+      "net.encoder.layers.3.ffn.lins.0.bias": 0.3063790202140808,
+      "net.encoder.layers.3.ffn.lins.1.weight": 7.182249546051025,
+      "net.encoder.layers.3.ffn.lins.1.bias": 8.906616955073332e-08,
+      "net.encoder.layers.4.norm_attn.normalizer.weight": 0.5495975613594055,
+      "net.encoder.layers.4.norm_attn.normalizer.bias": 0.2962542474269867,
+      "net.encoder.layers.4.attention.Wqkv.weight": 13.82446002960205,
+      "net.encoder.layers.4.attention.Wqkv.bias": 0.30561894178390503,
+      "net.encoder.layers.4.attention.out_proj.weight": 4.879787921905518,
+      "net.encoder.layers.4.attention.out_proj.bias": 1.4154035454794212e-07,
+      "net.encoder.layers.4.norm_ffn.normalizer.weight": 1.1415125131607056,
+      "net.encoder.layers.4.norm_ffn.normalizer.bias": 1.3131662607192993,
+      "net.encoder.layers.4.ffn.lins.0.weight": 3.286820411682129,
+      "net.encoder.layers.4.ffn.lins.0.bias": 0.25931331515312195,
+      "net.encoder.layers.4.ffn.lins.1.weight": 5.609531879425049,
+      "net.encoder.layers.4.ffn.lins.1.bias": 9.62379473889996e-08,
+      "net.encoder.layers.5.norm_attn.normalizer.weight": 0.7574546933174133,
+      "net.encoder.layers.5.norm_attn.normalizer.bias": 0.2656206488609314,
+      "net.encoder.layers.5.attention.Wqkv.weight": 14.874104499816895,
+      "net.encoder.layers.5.attention.Wqkv.bias": 1.4203917980194092,
+      "net.encoder.layers.5.attention.out_proj.weight": 7.1413469314575195,
+      "net.encoder.layers.5.attention.out_proj.bias": 1.1063449534276515e-07,
+      "net.encoder.layers.5.norm_ffn.normalizer.weight": 0.6315456032752991,
+      "net.encoder.layers.5.norm_ffn.normalizer.bias": 0.20838458836078644,
+      "net.encoder.layers.5.ffn.lins.0.weight": 3.4368605613708496,
+      "net.encoder.layers.5.ffn.lins.0.bias": 0.23350350558757782,
+      "net.encoder.layers.5.ffn.lins.1.weight": 3.1252267360687256,
+      "net.encoder.layers.5.ffn.lins.1.bias": 1.0315448406572614e-07,
+      "net.decoder.context_embedding.project_context.weight": 0.22994807362556458,
+      "net.decoder.pointer.project_out.weight": 0.4549988806247711,
+      "net.decoder.project_node_embeddings.weight": 2.149376630783081,
+      "net.decoder.project_fixed_context.weight": null
+    },
+    "cuda_accounting": {
+      "synchronized_update_s": 6.52749549318105,
+      "route_cpu_s": 0.033317312598228455,
+      "strict_evaluate_cpu_s": 0.004498975118622184,
+      "peak_allocated_bytes": 122456064,
+      "optimizer_step_s": 0.2160187610425055,
+      "all_trainable_parameters_cuda": true,
+      "all_present_gradients_cuda": true,
+      "adam_moments_cuda": true
+    }
+  },
+  "routes": [
+    [
+      [
+        1
+      ],
+      [
+        3,
+        21,
+        12,
+        20,
+        93
+      ],
+      [
+        51,
+        85,
+        96,
+        50,
+        34,
+        77
+      ],
+      [
+        2,
+        48,
+        94,
+        60,
+        75,
+        72
+      ],
+      [
+        98,
+        47,
+        24,
+        83
+      ],
+      [
+        7,
+        82,
+        100,
+        14,
+        89
+      ],
+      [
+        59,
+        38,
+        10,
+        68,
+        52
+      ],
+      [
+        23,
+        46,
+        17,
+        32
+      ],
+      [
+        55,
+        54,
+        70
+      ],
+      [
+        95,
+        74,
+        5,
+        37
+      ],
+      [
+        31,
+        91,
+        71,
+        35,
+        63
+      ],
+      [
+        76,
+        78,
+        9,
+        58
+      ],
+      [
+        66,
+        4,
+        25,
+        80
+      ],
+      [
+        26,
+        45,
+        16,
+        86,
+        43
+      ],
+      [
+        97,
+        61,
+        13
+      ],
+      [
+        65
+      ],
+      [
+        44,
+        49
+      ],
+      [
+        84
+      ],
+      [
+        36,
+        39
+      ],
+      [
+        81
+      ],
+      [
+        33
+      ],
+      [
+        22,
+        41
+      ],
+      [
+        62
+      ],
+      [
+        6,
+        53,
+        19
+      ],
+      [
+        30,
+        27
+      ],
+      [
+        73
+      ],
+      [
+        57
+      ],
+      [
+        42
+      ],
+      [
+        79,
+        56
+      ],
+      [
+        40
+      ],
+      [
+        99
+      ],
+      [
+        88
+      ],
+      [
+        69
+      ],
+      [
+        8,
+        18,
+        90
+      ],
+      [
+        11
+      ],
+      [
+        92,
+        67
+      ],
+      [
+        15
+      ],
+      [
+        64
+      ],
+      [
+        87
+      ],
+      [
+        28
+      ],
+      [
+        29
+      ]
+    ],
+    [
+      [
+        2,
+        26,
+        50,
+        4,
+        13,
+        37
+      ],
+      [
+        68,
+        24,
+        21,
+        5
+      ],
+      [
+        75,
+        12,
+        28,
+        73,
+        51,
+        77
+      ],
+      [
+        54,
+        60,
+        31,
+        48
+      ],
+      [
+        91,
+        1,
+        100,
+        98,
+        96
+      ],
+      [
+        89,
+        34,
+        7,
+        82,
+        52
+      ],
+      [
+        93,
+        3,
+        95
+      ],
+      [
+        25
+      ],
+      [
+        65,
+        76,
+        40,
+        17,
+        97
+      ],
+      [
+        32,
+        85,
+        70,
+        59
+      ],
+      [
+        47,
+        83,
+        10,
+        58
+      ],
+      [
+        71,
+        72,
+        20
+      ],
+      [
+        14,
+        94,
+        66,
+        63
+      ],
+      [
+        74,
+        80
+      ],
+      [
+        55,
+        35
+      ],
+      [
+        69
+      ],
+      [
+        16
+      ],
+      [
+        61,
+        49
+      ],
+      [
+        41,
+        18
+      ],
+      [
+        8,
+        84
+      ],
+      [
+        38
+      ],
+      [
+        78
+      ],
+      [
+        30,
+        22,
+        29
+      ],
+      [
+        57
+      ],
+      [
+        86,
+        9
+      ],
+      [
+        11
+      ],
+      [
+        6
+      ],
+      [
+        88
+      ],
+      [
+        79
+      ],
+      [
+        87
+      ],
+      [
+        36
+      ],
+      [
+        39,
+        23
+      ],
+      [
+        64,
+        81
+      ],
+      [
+        53,
+        46
+      ],
+      [
+        27,
+        44,
+        45
+      ],
+      [
+        92
+      ],
+      [
+        42,
+        19
+      ],
+      [
+        62
+      ],
+      [
+        67
+      ],
+      [
+        99
+      ],
+      [
+        33,
+        56
+      ],
+      [
+        15
+      ],
+      [
+        90
+      ],
+      [
+        43
+      ]
+    ],
+    [
+      [
+        3,
+        54,
+        48,
+        98,
+        5
+      ],
+      [
+        91,
+        7,
+        52,
+        12,
+        85,
+        96
+      ],
+      [
+        21,
+        82,
+        72,
+        71
+      ],
+      [
+        17,
+        63,
+        95
+      ],
+      [
+        75,
+        60,
+        100,
+        50
+      ],
+      [
+        31,
+        97,
+        4,
+        24,
+        1
+      ],
+      [
+        35,
+        25,
+        70
+      ],
+      [
+        18,
+        28,
+        73,
+        46,
+        77
+      ],
+      [
+        14,
+        2,
+        90
+      ],
+      [
+        93,
+        13,
+        26,
+        89
+      ],
+      [
+        56,
+        51,
+        58
+      ],
+      [
+        37,
+        74,
+        20
+      ],
+      [
+        94,
+        66,
+        83,
+        32
+      ],
+      [
+        47,
+        34,
+        16,
+        57
+      ],
+      [
+        68,
+        59
+      ],
+      [
+        55,
+        43
+      ],
+      [
+        23
+      ],
+      [
+        8
+      ],
+      [
+        61
+      ],
+      [
+        86
+      ],
+      [
+        40,
+        78,
+        81,
+        10
+      ],
+      [
+        80
+      ],
+      [
+        22,
+        53
+      ],
+      [
+        65,
+        84,
+        19
+      ],
+      [
+        49
+      ],
+      [
+        87
+      ],
+      [
+        36
+      ],
+      [
+        62,
+        44
+      ],
+      [
+        42
+      ],
+      [
+        9
+      ],
+      [
+        11
+      ],
+      [
+        79
+      ],
+      [
+        6
+      ],
+      [
+        64,
+        76
+      ],
+      [
+        33
+      ],
+      [
+        39
+      ],
+      [
+        41,
+        67
+      ],
+      [
+        30
+      ],
+      [
+        38
+      ],
+      [
+        69,
+        88
+      ],
+      [
+        27,
+        15
+      ],
+      [
+        45
+      ],
+      [
+        92
+      ],
+      [
+        99
+      ],
+      [
+        29
+      ]
+    ],
+    [
+      [
+        4,
+        95,
+        1
+      ],
+      [
+        97,
+        20,
+        91,
+        93
+      ],
+      [
+        32,
+        3,
+        54,
+        7,
+        59
+      ],
+      [
+        94,
+        5,
+        31,
+        83,
+        74,
+        2
+      ],
+      [
+        24,
+        47,
+        63,
+        52,
+        82
+      ],
+      [
+        99,
+        10,
+        77,
+        80,
+        26
+      ],
+      [
+        96,
+        85
+      ],
+      [
+        89,
+        25,
+        98
+      ],
+      [
+        70,
+        66,
+        37
+      ],
+      [
+        50,
+        48,
+        19,
+        55,
+        75,
+        72
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        71,
+        34,
+        100,
+        17
+      ],
+      [
+        60,
+        21,
+        18,
+        35
+      ],
+      [
+        68,
+        81
+      ],
+      [
+        78,
+        13
+      ],
+      [
+        6
+      ],
+      [
+        44,
+        79
+      ],
+      [
+        87
+      ],
+      [
+        57,
+        64,
+        46
+      ],
+      [
+        53
+      ],
+      [
+        41
+      ],
+      [
+        73,
+        86,
+        22
+      ],
+      [
+        49,
+        43
+      ],
+      [
+        38
+      ],
+      [
+        65
+      ],
+      [
+        11
+      ],
+      [
+        15
+      ],
+      [
+        27,
+        8
+      ],
+      [
+        36,
+        62,
+        45
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        40
+      ],
+      [
+        61
+      ],
+      [
+        39
+      ],
+      [
+        42
+      ],
+      [
+        33
+      ],
+      [
+        67,
+        29
+      ],
+      [
+        88
+      ],
+      [
+        84
+      ],
+      [
+        69
+      ],
+      [
+        30
+      ],
+      [
+        28,
+        23,
+        90
+      ],
+      [
+        76,
+        56
+      ],
+      [
+        92
+      ],
+      [
+        58
+      ],
+      [
+        51
+      ]
+    ]
+  ],
+  "scores": [
+    {
+      "net_benefit_U": 208346.82792397245,
+      "equivalent_loss_cost_U": 34653.17207602755,
+      "quality_loss_value_U": 19526.73124488479,
+      "distance_km": 12974.245692219873,
+      "refrigeration_cost_U": 2152.1951389229116,
+      "used_vehicles": 41,
+      "minimum_quality": 0.8017285378167025,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 208031.0122866732,
+      "equivalent_loss_cost_U": 34968.98771332679,
+      "quality_loss_value_U": 18479.495693011646,
+      "distance_km": 14231.3999456026,
+      "refrigeration_cost_U": 2258.0920747125724,
+      "used_vehicles": 44,
+      "minimum_quality": 0.8108998399272697,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 207710.27827505153,
+      "equivalent_loss_cost_U": 35289.72172494847,
+      "quality_loss_value_U": 18123.78019544172,
+      "distance_km": 14847.92337723913,
+      "refrigeration_cost_U": 2318.0181522676435,
+      "used_vehicles": 45,
+      "minimum_quality": 0.8125827575370441,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 209645.8327327157,
+      "equivalent_loss_cost_U": 33354.1672672843,
+      "quality_loss_value_U": 17142.899438411878,
+      "distance_km": 13976.50720514895,
+      "refrigeration_cost_U": 2234.7606237234945,
+      "used_vehicles": 45,
+      "minimum_quality": 0.8070610457901305,
+      "independently_audited": true
+    }
+  ],
+  "native_improvement": null,
+  "aco_complete_paths": null
+}

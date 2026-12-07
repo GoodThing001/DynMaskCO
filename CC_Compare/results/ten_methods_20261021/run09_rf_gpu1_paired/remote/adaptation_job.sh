@@ -1,0 +1,6 @@
+#!/bin/bash
+export CUDA_VISIBLE_DEVICES=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cd /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/workspace
+timeout --signal=INT --kill-after=10s 821s taskset -c 5 /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/env/bin/python -B /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/routefinder_cuda_run09.py --adaptation --cpu 5 --parent /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/recovery_r2/outputs/RouteFinder/timeout.pt --out /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/adaptation > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/adaptation.log 2>&1
+code=$?
+printf "%s\n" "$code" > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/adaptation.exit

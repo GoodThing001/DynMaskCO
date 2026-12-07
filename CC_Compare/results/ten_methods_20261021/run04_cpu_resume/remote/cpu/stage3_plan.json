@@ -1,0 +1,58 @@
+{
+  "schema": "comparison-stage3-cpu-resume-v1",
+  "utc": "2026-10-22T01:01:18.155713+00:00",
+  "cpu_resume": [
+    {
+      "method": "AttentionModel",
+      "last_logged_update": 4274,
+      "saved_cursor": 4250,
+      "uncheckpointed_tail": 24,
+      "sha256": "5a306e5520ad90a37be6f31e4e11e762fa836dfcfae23100de6c6411b131db88"
+    },
+    {
+      "method": "POMO",
+      "last_logged_update": 6079,
+      "saved_cursor": 6075,
+      "uncheckpointed_tail": 4,
+      "sha256": "81a62a422eef3cb79852f645b05a7af5e8bd553318c15515515e3a7af2fea614"
+    },
+    {
+      "method": "DeepACO",
+      "last_logged_update": 6284,
+      "saved_cursor": 6275,
+      "uncheckpointed_tail": 9,
+      "sha256": "bf46c6b1ff3f036477e6b91741f5bf66f5feff5fa41bcca562abb7b14a37c302"
+    },
+    {
+      "method": "CaR",
+      "last_logged_update": 6701,
+      "saved_cursor": 6700,
+      "uncheckpointed_tail": 1,
+      "sha256": "5e7dae3d83a18d3cc6c3def4ed93dd11a9ff90dc9979d440f9d3a6fe6d63cbaf"
+    }
+  ],
+  "new_limit_s": 28800,
+  "includes": [
+    "restore proof",
+    "training",
+    "fixed train panels"
+  ],
+  "target_cursor": 11400,
+  "epoch_tasks": 228,
+  "maximum_physical_cpu_cores": 4,
+  "diagnosis_limit_per_method_s": 3600,
+  "repair_acceptance_limit_per_method_s": 3600,
+  "GPU_extension": false,
+  "formal_test_enabled": false,
+  "validation_rule": "only qualified CPU epoch50; current active atomic ledger reservation before validation",
+  "numerical_source_payload_sha256": "6ccc0bed710e766879ceda06dd1e65216c447228f64b780e7bc4889f39b0f2dd",
+  "controller_sha256": "cdb6b5cdb72c7b3b596fa24356541c26dffcff6a840ae88345ff8ec6f01ea0e0",
+  "scope_sha256": "1ad0ea0205b16fe3c418fa1d773e39728fdbfdaa85ba335cc9fb2901905fa153",
+  "degeneration_gate": {
+    "window": 228,
+    "zero_advantage_fraction_above": 0.9,
+    "positive_gradient_batches_below": 12
+  },
+  "AM_identity": "same-policy greedy NOT author frozen rollout",
+  "CaR_identity": "native rm_n_insert; second-action stopped; custom128 full-profit teacher retained"
+}

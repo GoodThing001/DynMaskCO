@@ -1,0 +1,45 @@
+你是本项目对比方法执行端。执行本指令进入新的第三阶段，不追改第二阶段四小时时限。工作区 D:\PyCharm_\MASKCO-Main。先读当前 AGENTS.md、项目当前状态和冻结协议，再读 CC_Compare/results/ten_methods_20261021/review02/delivery_review.json 与 next_stage_decision.json。本轮只处理对比方法，不改 Ours、不启动正式测试、不提交或推送。
+
+一、先固定身份和新的资源预算
+run02 与 run03_gpu_parallel 已结束，原目录、全部旧失败/负结果、检查点和 Excel v1/v2/v3 均保留。新结果用未存在目录，例如 ten_methods_20261021/run04_cpu_resume，修复分支另设目录，禁止覆盖已有目录。第二阶段没有方法达到50轮；GPU32轨迹是独立训练，不能与CPU4轨迹相加。
+本指令给出的新阶段上限：AttentionModel/POMO/DeepACO/CaR 每方法新增最多8小时（28800秒，含本阶段恢复验收、训练与固定train诊断），到第50轮即停；历史耗时与新耗时分别记录，并报告累计资源消耗。CaDA/RouteFinder每方法最多1小时train-only诊断；确实修复后每方法最多1小时两轮验收，不自动进入长训练。不是声称原四小时内完成，也不无限追加预算。
+现场确认空闲资源，CPU合计最多4个空闲物理核；不要固定照抄90/91/92/95，另一个Ours任务可能正在运行。不要停止其他任务或改共享环境。没有资源则交付待执行命令及现场阻塞证据。本轮CPU续训优先，不自动扩训GPU分支，不新增CaR CUDA试验。独立tmux、新输出目录，外层限时和安全保存；等待资源不能启动超预算任务。
+
+二、从真实保存位置恢复，不能以日志尾部冒充检查点
+四方法输入均为 run02/remote/outputs/<方法>/train50/gpu_pilot_budget_checkpoint.pt。
+AttentionModel：保存cursor4250，日志到4274，父SHA 5a306e5520ad90a37be6f31e4e11e762fa836dfcfae23100de6c6411b131db88。
+POMO：保存cursor6075，日志到6079，父SHA 81a62a422eef3cb79852f645b05a7af5e8bd553318c15515515e3a7af2fea614。
+DeepACO：保存cursor6275，日志到6284，父SHA bf46c6b1ff3f036477e6b91741f5bf66f5feff5fa41bcca562abb7b14a37c302。
+CaR：保存cursor6700，日志到6701，父SHA 5e7dae3d83a18d3cc6c3def4ed93dd11a9ff90dc9979d440f9d3a6fe6d63cbaf。
+这些cursor来自已交付检查点清单；你须在匹配Torch环境中实际加载并再次核对内部cursor、模型、优化器、RNG、order与identity。尾部未落盘的24/4/9/1步保留为旧分支证据，不计入新恢复分支；恢复后的同编号更新有独立branch/parent身份，不重复计数。不能把少于日志的cursor直接改大。
+
+三、先恢复隔离源码快照和可执行控制器
+本次复核发现当前活动树13份文件与原训练source SHA不同，涉及budget_ledger和static_profit等；这是并行项目演进，不允许把活动树回滚来迎合旧检查点。
+run02/remote_payload.zip 内含原检查点所需全部20份训练源码，逐SHA已核对一致。恢复到全新隔离workspace，安全检查ZIP成员路径和最终落点，核对作者原码、原实例、冻结72项及检查点source清单；不得修改活动树、作者models或原MASKCO_code。
+当前continue_comparison_v2.py每段仍把seconds限制为14400。为新阶段另写一个版本化控制器（不能改旧文件或数值更新函数），显式支持本轮28800秒硬上限、安全保存和任意正确cursor恢复。固定policy/optimizer/loss/训练条件与顺序；新控制器SHA、父检查点、环境依赖和计划在启动前封存。不要删掉SHA校验或篡改identity伪造精确恢复。原运行Python/Torch等环境尽量复用已隔离的原环境。
+先在同一train任务做实际“下一次随机更新”的双路径一致性：模型及buffers、优化器moments/steps、Python/NumPy/Torch RNG、路线、损失、梯度组均一致。探测不得误计正式cursor或偷偷预热一步后不恢复。匹配失败则停该方法，交付原因，不从头再跑所有方法。
+当前活动项目已有experiment_scope访问保护。新外层入口显式限定fold0的38个train实例和允许操作；不要关闭现有保护。隔离旧数值实现的调用也须受外层任务白名单约束。validation另设入口/白名单和当前总账预约，不能把旧快照中的过期总账逻辑带到新验证。
+补齐复现源文件：server_strengthened_semantics.json引用的 test_comparison_semantics_v2_strengthened.py 不在本地活动树和初始payload内。优先从原服务器运行快照找回实际字节，与记录SHA fd64b22b1871f185a97d4fe17ff1dbcd40379963b4dbdc36063b6183899e6fb9 核对后独立归档；找不到则明确标为历史源码缺失，不重造文件冒充原历史。
+
+四、四方法续训仍是原CPU适配配方
+完整一轮=38个原100客户train实例×6条件=228任务；名义货值，3动力学×80%/85%，20吨、K≤100、硬约束及总净效益U目标不变。恢复完整原始50轮order，目标cursor11400；20轮档位已完成者不重跑，AttentionModel若经过4560则保存epoch20。50轮是既定预算，不是收敛证明。
+恢复后先在原固定r101×6条件面板记录greedy收益、采样收益、共同初解收益及差额；这只是train诊断，不增validation配置。固定诊断的随机状态需保存并恢复，不能使探测改变后续训练随机流。到50轮用同一面板比较，报告真实收益进展；不能只靠loss、非零梯度或车数变少声称有效。持续退化时按事先固定的窗口门槛安全停止，不降门槛放行。
+AttentionModel继续明确“同策略greedy baseline适配版”，现分支不是作者冻结rollout训练复现。不要在续训中切换baseline、learning rate或输入schema；若后续要恢复作者冻结baseline，需要单独版本和train-only验收。CaR保留原rm_n_insert、第二动作stopped和自定义128候选profit教师的披露。DeepACO保留真实GNN、完整出库/返仓有向边信息素桥接，不能通用ALNS代替方法。
+
+五、CaDA与RouteFinder先查原因，禁止盲目加时
+CaDA修正mask/AdamW之后第二轮仍456任务中最后228任务全部零策略梯度，100车单客户路线；r101首客户后返仓概率约1、logit tanh饱和比例1。RouteFinder第二轮零优势约88.16%、平均约99.94车；按六条件门槛未通过。总体平均熵较高可能来自仓库选首客户，不代表接续路线有探索。
+使用原train实例，只查步骤0、首个更新前后、两轮末的以下证据：特征/坐标/时间/容量/品质提示的尺度，编码范数，合法返仓与非返仓logits，多选择且仓库合法状态下的条件熵，prompt/encoder/decoder梯度，各起点完整有向路线集去车辆顺序后的真正差异。把“轨迹顺序不同但全是同一100条单客户路线”识别为同一方案；不能只数有序route tuple。
+核对固定作者commit对应实际训练入口和依赖的reward归一化、baseline、优化器及decoder参数。RF目前没有恢复作者指数reward normalization；要证明差异，而非随意更改clipping掩盖问题。CaDA须区分初始就饱和与首次更新后饱和。另对照严格float64收益与float32奖励的差异/优势消失，不能把weight_decay变化当策略学习，也不能先认定某一个因子是根因。
+至多各两种预先写明的train-only修复配方，先用同一小train面板定位、一次只改明确因素，记录所有失败和筛选依据；在限时内选择配方并封存，再做两完整轮六条件验收及下一步恢复。若仍失败，交付“适配训练未通过”，不拿失败模型的分数宣称本算法优越。修复改变数值机制的检查点不兼容旧版精确续训；旧检查点如用作warm-start须披露。
+不通过强行限制车数、禁止本来合法的返仓、降低品质、删除难例、改物理单位或引用validation来修复退化。未通过两轮者仍不扩训、不验证。
+
+六、只在既定50轮完成后做一次开发验证
+四个CPU原配方中达到cursor11400、恢复与六条件训练诊断均通过者，封存epoch50 SHA及最终适配身份，之后才允许各预约一个新fold0配置，C2四例每例60秒，记录1/10/60秒incumbent、模型本身最好解与共同初解回退。没完成、退化者无验证，不用提前checkpoint替代。GPU分支及CaDA/RF本轮仅train-only，不自动加入此验证许可。
+预约必须使用活动项目当前跨study原子总账与规范方法身份，启动前合并更晚真实登记；同一方法改变源码/checkpoint/backend/starts等不得换名字清零。原每method/fold上限12，MASKCO-base fold0已12/12，不新增其配置。原三主要比较及Holm统计家族不变，四折正式测试继续关闭。
+推理严格保持同一CPU一核与相同60秒计时起止，初解、准备、候选严格排程/审计、接受均计在线预算；load/JIT单列；逾时不接受。禁止复用未计时的跨实例路线缓存或预先构造初解。
+
+七、交付
+新阶段计划、真实命令/依赖/资源、每方法父SHA与实际恢复cursor、未落盘尾部处理、每次恢复一致性、累计更新/轮数/训练秒数、固定train面板前后业务收益、逐条件梯度与退化曲线、合法验证结果和当前全局预算收据、失败及检查点清单。数值原始轨迹仍独立重放。
+生成Excel v4，不覆盖v3；分开列CPU最终检查点轮数、旧日志末轮数、独立GPU分支、适配训练状态、是否做过新验证、回退来源、是否收敛。主表没有新validation者继续显示历史结果和原身份，不拿训练收益填入验证列。
+run02 README只写103997是CPU范围；合并交付计数应在新的报告说明CPU103997+GPU68848=172845份，不是172845个独立数据实例。本次review02只重复分层432份且全部通过，不冒称重新全量重放。
+结束时明确哪些方法完成50轮、哪些仍未完成、哪些训练机制仍有偏离、哪些结果可作为同预算开发参照。正式测试不开，不自动发布、提交或推送。

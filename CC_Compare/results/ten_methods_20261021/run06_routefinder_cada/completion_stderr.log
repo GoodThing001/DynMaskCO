@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\complete_comparison_run06.py", line 191, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\complete_comparison_run06.py", line 177, in main
+    prepare(c)
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\complete_comparison_run06.py", line 73, in prepare
+    for name,path in files.items():upload(c,path,WORK+'/'+ssh.EXT.name+'/tools/'+name)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\complete_comparison_run06.py", line 54, in upload
+    with f.file(target,'wx') as out:out.write(Path(path).read_bytes())
+         ^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\sftp_client.py", line 372, in open
+    t, msg = self._request(CMD_OPEN, filename, imode, attrblock)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\sftp_client.py", line 822, in _request
+    return self._read_response(num)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\sftp_client.py", line 874, in _read_response
+    self._convert_status(msg)
+  File "D:\AA_Py\A_Anaconda\Lib\site-packages\paramiko\sftp_client.py", line 907, in _convert_status
+    raise IOError(text)
+OSError: Failure

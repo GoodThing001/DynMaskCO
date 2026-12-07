@@ -1,0 +1,8 @@
+#!/bin/bash
+ulimit -c 0
+export CUDA_VISIBLE_DEVICES=1 JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+cd /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/workspace
+timeout --signal=INT --kill-after=20s 7180s taskset -c 5 /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/env/bin/python -B /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/routefinder_cuda_run09_r2.py --parent /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/recovery_r2/outputs/RouteFinder/timeout.pt --out /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/outputs/A --branch A --cpu 5 --absolute-deadline 2026-10-23T09:46:20.211394+00:00 > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/A.log 2>&1
+code=$?
+printf "%s\n" "$code" > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/A.exit
+exit "$code"

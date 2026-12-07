@@ -1,0 +1,20 @@
+>> Use unified encoder for Improvement and Construction!
+>> Use kopt decoder for Improvement!
+>> Use unified encoder for Improvement and Construction!
+>> Use kopt decoder for Improvement!
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py", line 136, in <module>
+    if __name__=='__main__':main()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py", line 101, in main
+    else:row=one_update(policy,optimizer,item,detail=item['case']=='r101')
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/train_v2.py", line 107, in one_update
+    routes,scores,ll,diagnostic=rollout(policy,task,starts=4,sample=True)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/environment_v2.py", line 35, in rollout
+    masks=np.stack([s.allowed(deadline) if not s.done else np.arange(101)==0 for s in states])
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/environment_v2.py", line 35, in <listcomp>
+    masks=np.stack([s.allowed(deadline) if not s.done else np.arange(101)==0 for s in states])
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/frozen_construct.py", line 38, in allowed
+    if not allowed.any():raise ValueError('NO_FEASIBLE_ACTION')
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/numpy/_core/_methods.py", line 64, in _any
+    return umr_any(a, axis, dtype, out, keepdims)
+KeyboardInterrupt

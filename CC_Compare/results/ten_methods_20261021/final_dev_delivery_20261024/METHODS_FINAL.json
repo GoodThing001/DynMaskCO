@@ -1,0 +1,1109 @@
+{
+  "date": "2026-10-24",
+  "created_utc": "2026-10-23T16:12:27.240691+00:00",
+  "workspace_root": "D:/PyCharm_/MASKCO-Main",
+  "status": "FINAL_DEVELOPMENT_DELIVERY",
+  "candidates": 10,
+  "main_methods": [
+    "ALNS",
+    "VNS",
+    "AttentionModel",
+    "POMO",
+    "DeepACO",
+    "CaR"
+  ],
+  "unique_current_main_study": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+  "unique_current_main_units": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv",
+  "excel_v9": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/workbook/outputs/01a15de6/MASKCO_对比方法_数据集与指标总表_v9.xlsx",
+  "all_formal_comparison_qualified": false,
+  "objective": "quality_adjusted_delivery_value_minus_distance_and_refrigeration_U",
+  "hard_constraints": [
+    "coverage_exactly_once",
+    "capacity",
+    "time_windows",
+    "minimum_quality",
+    "return_to_depot"
+  ],
+  "frozen_model": "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json",
+  "frozen_analysis_plan": "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_experiment_freeze_v1.json",
+  "geometry_roles": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/publication_protocol_v1_preflight_20261021/geometry_folds.json",
+  "numerical_summary_check": {
+    "source": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv",
+    "source_reads": 1,
+    "expected_units": 72,
+    "observed_units": 72,
+    "complete_expected_keys": true,
+    "hard_feasible_units": 72,
+    "aggregation": "mean over 3 search seeds within case, then equal mean over 4 cases",
+    "search_sd": "mean of 4 within-case sample standard deviations (n=3 each)",
+    "paired_difference": "same case and same search seed minus ALNS; then case-equal mean",
+    "agreement_with_existing_run10_summary_U": 1e-06,
+    "passed": true
+  },
+  "existing_evidence": {
+    "route_replay": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/remote/audit_complete.json",
+    "unique_solution_replays": 269,
+    "reported_references_checked": 408,
+    "workbook_visual_review": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/visual_review.json",
+    "repeated_this_delivery": false
+  },
+  "new_work": {
+    "training_runs": 0,
+    "solve_units": 0,
+    "validation_configurations": 0,
+    "route_replays": 0,
+    "periodic_monitoring": false,
+    "formal_tests": false,
+    "commits": false,
+    "pushes": false
+  },
+  "methods": [
+    {
+      "method": "ALNS",
+      "final_status": "development_baseline_complete_run10",
+      "role": "main_full_profit_development_baseline",
+      "main_profit_ranking_eligible": true,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "core_algorithm_implementation": "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:alns_search",
+      "implementation_description": "官方ALNS库；random/related/worst三种移除（每次10客户），greedy/regret-2两种插入修复；RouletteWheel自适应选择与模拟退火接受。",
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "ALNS",
+        "snapshot_name": "ALNS",
+        "upstream_repo": "N-Wouda/ALNS",
+        "commit": "5ef1fd1171e6be49c947cd3e56e485509b9c1d64",
+        "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/ALNS/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "00b1aa878b6f04f0fb3aa357a5fe09031b169b4734934c7d163db2538124dfd2",
+        "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/ALNS"
+      },
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json",
+      "author_deviation": "ALNS framework with project full-profit destroy/repair operators",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": null,
+        "identity_reference": null,
+        "updates": 0,
+        "epochs": null,
+        "role": "not_applicable",
+        "usable_for_current_main_comparison": false,
+        "recipe": "not_applicable_classical"
+      },
+      "current_main_result": {
+        "method": "ALNS",
+        "instances": 4,
+        "search_seeds_per_instance": 3,
+        "valid_units": 12,
+        "feasible_units": 12,
+        "feasible_fraction": 1.0,
+        "mean_profit_U": 276288.25957215787,
+        "mean_within_instance_search_sd_U": 52.9343796122791,
+        "max_within_instance_search_range_U": 166.0749300774769,
+        "paired_minus_ALNS_U": 0.0,
+        "mean_within_instance_paired_difference_sd_U": 0.0,
+        "mean_quality_loss_U": 15433.772160681869,
+        "mean_distance_km": 8261.22654870969,
+        "mean_distance_cost_U": 8261.22654870969,
+        "mean_cooling_U": 1683.4083851172693,
+        "mean_vehicles": 35.833333333333336,
+        "mean_common_initial_U": 263462.05753655464,
+        "mean_model_best_U": null,
+        "model_best_applicability": "NOT_APPLICABLE",
+        "fallback_units": 0,
+        "fallback_fraction": 0.0,
+        "final_classical_search_units": 12,
+        "final_model_construction_units": 0,
+        "final_model_native_improvement_units": 0,
+        "mean_incumbent_1_U": 274571.7863721703,
+        "mean_incumbent_10_U": 276092.1301681134,
+        "mean_incumbent_60_U": 276288.25957215787,
+        "mean_online_total_s": 60.03968198409227,
+        "mean_process_wall_s": 66.1339805535002,
+        "data_role": "fold0_C2_validation_development",
+        "independent_training_repetitions": 0,
+        "formal_comparison_qualified": false,
+        "source_csv": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv"
+      },
+      "runtime_binding_reference": {
+        "1000": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/ALNS_1000/configuration.json",
+        "1001": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/ALNS_1001/configuration.json",
+        "1002": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/ALNS_1002/configuration.json"
+      },
+      "inference": {
+        "backend": "cpu",
+        "server": "172.18.138.236",
+        "cpu": "Intel Xeon Platinum 8455C",
+        "logical_thread": 26,
+        "torch_openmp_blas_threads": 1,
+        "shared": true,
+        "gpu": false,
+        "wall_seconds_per_unit": 60,
+        "starts": 1,
+        "search_seeds": [
+          1000,
+          1001,
+          1002
+        ],
+        "run_order_seed": 20261023,
+        "model_best_and_common_initial_separate": true
+      },
+      "evaluation_data": {
+        "role": "validation_development",
+        "fold": 0,
+        "geometry": "C2",
+        "cases": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "customers_per_case": 100,
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "reference_value_multiplier": 1,
+        "formal_test": false
+      },
+      "search_recipe": {
+        "destroy": [
+          "random",
+          "related",
+          "worst"
+        ],
+        "remove_count": 10,
+        "repair": [
+          "greedy",
+          "regret2"
+        ],
+        "selection": "RouletteWheel",
+        "selection_scores": [
+          25,
+          5,
+          1,
+          0
+        ],
+        "selection_decay": 0.8,
+        "acceptance": "SimulatedAnnealing",
+        "temperature_start": "max(1,0.02*initial_equivalent_loss)",
+        "temperature_end": 0.01,
+        "cooling": 0.98
+      }
+    },
+    {
+      "method": "VNS",
+      "final_status": "development_baseline_complete_run10",
+      "role": "main_full_profit_development_baseline",
+      "main_profit_ranking_eligible": true,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "core_algorithm_implementation": "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:vns_search",
+      "implementation_description": "本项目四邻域随机搜索：客户重定位（可新开合法路线）、客户交换、单路线子段逆序、两路线连接；严格改进接受后回到首邻域，否则循环到下一邻域。",
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": null,
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json",
+      "author_deviation": "project full-profit adaptation; VNS is a project implementation",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": null,
+        "identity_reference": null,
+        "updates": 0,
+        "epochs": null,
+        "role": "not_applicable",
+        "usable_for_current_main_comparison": false,
+        "recipe": "not_applicable_classical"
+      },
+      "current_main_result": {
+        "method": "VNS",
+        "instances": 4,
+        "search_seeds_per_instance": 3,
+        "valid_units": 12,
+        "feasible_units": 12,
+        "feasible_fraction": 1.0,
+        "mean_profit_U": 276090.347159781,
+        "mean_within_instance_search_sd_U": 71.98050456137922,
+        "max_within_instance_search_range_U": 230.2811132153729,
+        "paired_minus_ALNS_U": -197.91241237678332,
+        "mean_within_instance_paired_difference_sd_U": 55.575292026898,
+        "mean_quality_loss_U": 15380.141764930006,
+        "mean_distance_km": 8489.062948227396,
+        "mean_distance_cost_U": 8489.062948227396,
+        "mean_cooling_U": 1707.1147937282028,
+        "mean_vehicles": 36.41666666666667,
+        "mean_common_initial_U": 263462.05753655464,
+        "mean_model_best_U": null,
+        "model_best_applicability": "NOT_APPLICABLE",
+        "fallback_units": 0,
+        "fallback_fraction": 0.0,
+        "final_classical_search_units": 12,
+        "final_model_construction_units": 0,
+        "final_model_native_improvement_units": 0,
+        "mean_incumbent_1_U": 270474.1921271625,
+        "mean_incumbent_10_U": 275461.1572437906,
+        "mean_incumbent_60_U": 276090.347159781,
+        "mean_online_total_s": 60.00520708590435,
+        "mean_process_wall_s": 64.979992821638,
+        "data_role": "fold0_C2_validation_development",
+        "independent_training_repetitions": 0,
+        "formal_comparison_qualified": false,
+        "source_csv": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv"
+      },
+      "runtime_binding_reference": {
+        "1000": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/VNS_1000/configuration.json",
+        "1001": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/VNS_1001/configuration.json",
+        "1002": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/VNS_1002/configuration.json"
+      },
+      "inference": {
+        "backend": "cpu",
+        "server": "172.18.138.236",
+        "cpu": "Intel Xeon Platinum 8455C",
+        "logical_thread": 26,
+        "torch_openmp_blas_threads": 1,
+        "shared": true,
+        "gpu": false,
+        "wall_seconds_per_unit": 60,
+        "starts": 1,
+        "search_seeds": [
+          1000,
+          1001,
+          1002
+        ],
+        "run_order_seed": 20261023,
+        "model_best_and_common_initial_separate": true
+      },
+      "evaluation_data": {
+        "role": "validation_development",
+        "fold": 0,
+        "geometry": "C2",
+        "cases": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "customers_per_case": 100,
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "reference_value_multiplier": 1,
+        "formal_test": false
+      },
+      "search_recipe": {
+        "neighborhoods": [
+          "relocate",
+          "swap",
+          "intra_route_reverse",
+          "route_concatenation"
+        ],
+        "acceptance": "strict net-benefit improvement > 1e-7 U; reset on improvement, otherwise cycle"
+      }
+    },
+    {
+      "method": "OR-Tools",
+      "final_status": "distance_proxy_control_not_full_profit_baseline",
+      "role": "distance_proxy_control",
+      "main_profit_ranking_eligible": false,
+      "formal_comparison_qualified": false,
+      "implementation": null,
+      "core_algorithm_implementation": null,
+      "implementation_description": null,
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "OR-Tools",
+        "snapshot_name": "OR-Tools",
+        "upstream_repo": "google/or-tools",
+        "commit": "0d60e8afe450ec817f510aae965ab8898310cb41",
+        "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/OR-Tools/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "72529c067fa69fdf1cb894b1e94e95e886ab46ed9cf21dfbab58dec1dc02a5d1",
+        "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/OR-Tools"
+      },
+      "source_identity_reference": null,
+      "author_deviation": null,
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run08_rf_paired_diagnostic/RESULTS.md",
+      "current_result": "CC_Compare/results/validation_baselines_20261021",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": null,
+        "identity_reference": null,
+        "updates": null,
+        "epochs": null,
+        "role": "not_applicable",
+        "usable_for_current_main_comparison": false
+      },
+      "current_main_result": null
+    },
+    {
+      "method": "PyVRP",
+      "final_status": "distance_proxy_control_not_full_profit_baseline",
+      "role": "distance_proxy_control",
+      "main_profit_ranking_eligible": false,
+      "formal_comparison_qualified": false,
+      "implementation": null,
+      "core_algorithm_implementation": null,
+      "implementation_description": null,
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "PyVRP",
+        "snapshot_name": "PyVRP-0.14.0",
+        "upstream_repo": "PyVRP/PyVRP",
+        "commit": "5d9776a954b810bdb3fe71d47b1e7de7cffe90d2",
+        "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/PyVRP-0.14.0/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "3c7f214876af68011fd5eedbf3a5ea5fe9e8514eac27fe542a2c066131f50d78",
+        "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/PyVRP-0.14.0"
+      },
+      "source_identity_reference": null,
+      "author_deviation": null,
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run08_rf_paired_diagnostic/RESULTS.md",
+      "current_result": "CC_Compare/results/validation_baselines_20261021",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": null,
+        "identity_reference": null,
+        "updates": null,
+        "epochs": null,
+        "role": "not_applicable",
+        "usable_for_current_main_comparison": false
+      },
+      "current_main_result": null
+    },
+    {
+      "method": "RouteFinder",
+      "final_status": "development_adaptation_incomplete",
+      "role": "development_adaptation_incomplete",
+      "main_profit_ranking_eligible": false,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/routefinder_cuda_run09.py",
+      "core_algorithm_implementation": null,
+      "implementation_description": null,
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "RouteFinder",
+        "snapshot_name": "RouteFinder",
+        "upstream_repo": "ai4co/routefinder",
+        "commit": "cc3ab078650e8db62c0562a60f421defe38d5ae3",
+        "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/RouteFinder/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "abe153d6b5327f77e0a67e6c53cbcc6dd160d402c8814922ee629f6dcdbd594b",
+        "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/RouteFinder"
+      },
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run09_rf_gpu1_paired/effective_training_identities.json",
+      "author_deviation": "encoder unit RMS; B additionally legal output center/RMS; native network and Adam unchanged",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run09_rf_gpu1_paired/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run09_rf_gpu1_paired/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": "CC_Compare/results/ten_methods_20261021/run09_rf_gpu1_paired/remote/outputs/B/epoch23.pt",
+        "identity_reference": null,
+        "updates": 559,
+        "epochs": null,
+        "role": "train_only",
+        "usable_for_current_main_comparison": false,
+        "actual_cursor": 5244,
+        "parent_recipe_updates": 4685,
+        "current_recipe_updates": 559,
+        "selection_for_main_comparison": "NONE"
+      },
+      "current_main_result": null,
+      "historical_branches": [
+        {
+          "branch": "A",
+          "recipe": "encoding_unit_rms",
+          "backend": "cuda",
+          "physical_gpu_index": 1,
+          "CPU_to_CUDA_warm_start": true,
+          "CPU_parent_updates": 4685,
+          "gpu_recipe_updates": 559,
+          "checkpoint": {
+            "path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/outputs/A/epoch23.pt",
+            "sha256": "f6bf8df37c9c750039fb252074b5dc52ad1bf6e2ede2c0cce251d04e7182c2b0",
+            "cursor": 5244,
+            "recipe": "encoding_unit_rms",
+            "optimizer_present": true,
+            "rng_present": true
+          }
+        },
+        {
+          "branch": "B",
+          "recipe": "encoding_unit_rms_plus_legal_logit_rms",
+          "backend": "cuda",
+          "physical_gpu_index": 1,
+          "CPU_to_CUDA_warm_start": true,
+          "CPU_parent_updates": 4685,
+          "gpu_recipe_updates": 559,
+          "checkpoint": {
+            "path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/outputs/B/epoch23.pt",
+            "sha256": "2e4d2e3bab5122139536e76a6011ade2f3291146ebc0f0277a27171647884b5c",
+            "cursor": 5244,
+            "recipe": "encoding_unit_rms_plus_legal_logit_rms",
+            "optimizer_present": true,
+            "rng_present": true
+          }
+        }
+      ]
+    },
+    {
+      "method": "DeepACO",
+      "final_status": "development_baseline_complete_run10",
+      "role": "main_full_profit_development_baseline",
+      "main_profit_ranking_eligible": true,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "core_algorithm_implementation": null,
+      "implementation_description": "作者CVRP图网络与基本ACO桥接，四蚂蚁，完整可变长度有向路径信息素更新。",
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "DeepACO",
+        "snapshot_name": "DeepACO",
+        "upstream_repo": "henry-yeh/DeepACO",
+        "commit": "9a756a3fe6cf9627ecc166110a02fdbb61f2a0d7",
+        "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/DeepACO/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "1927112ea7dc3a572f4f6c7c03b945ec8116b5cf1dff949993937f97d4395e79",
+        "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/DeepACO"
+      },
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json",
+      "author_deviation": "full-profit reward and complete variable-length directed pheromone paths; native basic ACO bridge",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": "CC_Compare/results/ten_methods_20261021/run04_cpu_resume/remote/cpu/outputs/DeepACO/epoch50.pt",
+        "identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json#DeepACO",
+        "updates": 11400,
+        "epochs": 50,
+        "role": "train_only",
+        "usable_for_current_main_comparison": true,
+        "recipe": {
+          "optimizer": "AdamW",
+          "lr": 0.0003,
+          "weight_decay": 0.01,
+          "source": "cvrp/train.ipynb; one sample group/update; native T=5 is inference only"
+        },
+        "seed": 1000,
+        "cases": 38,
+        "conditions": [
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        ],
+        "remote_checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/DeepACO/epoch50.pt",
+        "checkpoint_rule": "fixed_run04_epoch50_no_reselection",
+        "independent_training_repetitions_in_run10": 0
+      },
+      "current_main_result": {
+        "method": "DeepACO",
+        "instances": 4,
+        "search_seeds_per_instance": 3,
+        "valid_units": 12,
+        "feasible_units": 12,
+        "feasible_fraction": 1.0,
+        "mean_profit_U": 274459.17827480315,
+        "mean_within_instance_search_sd_U": 46.24124458078335,
+        "max_within_instance_search_range_U": 135.65051245840732,
+        "paired_minus_ALNS_U": -1829.0812973546904,
+        "mean_within_instance_paired_difference_sd_U": 60.98691381214651,
+        "mean_quality_loss_U": 13686.86643416261,
+        "mean_distance_km": 11521.723499143603,
+        "mean_distance_cost_U": 11521.723499143603,
+        "mean_cooling_U": 1998.8984585573103,
+        "mean_vehicles": 56.083333333333336,
+        "mean_common_initial_U": 263462.05753655464,
+        "mean_model_best_U": 274459.17827480315,
+        "model_best_applicability": "APPLICABLE",
+        "fallback_units": 0,
+        "fallback_fraction": 0.0,
+        "final_classical_search_units": 0,
+        "final_model_construction_units": 12,
+        "final_model_native_improvement_units": 0,
+        "mean_incumbent_1_U": 274164.8896898514,
+        "mean_incumbent_10_U": 274398.4794608165,
+        "mean_incumbent_60_U": 274459.17827480315,
+        "mean_online_total_s": 60.003476477946,
+        "mean_process_wall_s": 72.19794571824605,
+        "data_role": "fold0_C2_validation_development",
+        "independent_training_repetitions": 0,
+        "formal_comparison_qualified": false,
+        "source_csv": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv"
+      },
+      "runtime_binding_reference": {
+        "1000": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/DeepACO_1000/configuration.json",
+        "1001": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/DeepACO_1001/configuration.json",
+        "1002": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/DeepACO_1002/configuration.json"
+      },
+      "inference": {
+        "backend": "cpu",
+        "server": "172.18.138.236",
+        "cpu": "Intel Xeon Platinum 8455C",
+        "logical_thread": 26,
+        "torch_openmp_blas_threads": 1,
+        "shared": true,
+        "gpu": false,
+        "wall_seconds_per_unit": 60,
+        "starts": 4,
+        "search_seeds": [
+          1000,
+          1001,
+          1002
+        ],
+        "run_order_seed": 20261023,
+        "first_neural_iteration": "greedy construction",
+        "later_neural_iterations": "stochastic sampling",
+        "model_best_and_common_initial_separate": true
+      },
+      "evaluation_data": {
+        "role": "validation_development",
+        "fold": 0,
+        "geometry": "C2",
+        "cases": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "customers_per_case": 100,
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "reference_value_multiplier": 1,
+        "formal_test": false
+      }
+    },
+    {
+      "method": "CaR",
+      "final_status": "development_baseline_complete_run10",
+      "role": "main_full_profit_development_baseline",
+      "main_profit_ranking_eligible": true,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "core_algorithm_implementation": null,
+      "implementation_description": "作者SINGLEModel构造及rm_n_insert原生改进算子，四起点。",
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "CaR",
+        "snapshot_name": "CaR",
+        "upstream_repo": "jieyibi/CaR-constraint",
+        "commit": "56b25c50209b17c5d0002d56e65720c1e2da6a6b",
+        "original_provenance": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/CaR/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "26d27c1b94ab97186905447c5adcdc6cac2b02e97401088d56303c6f21f4e3d6",
+        "full_snapshot_remains_at": "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/CaR"
+      },
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json",
+      "author_deviation": "native rm_n_insert with custom128 deterministic train-only full-profit relocation teacher; second-action stopped likelihood retained",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": "CC_Compare/results/ten_methods_20261021/run04_cpu_resume/remote/cpu/outputs/CaR/epoch50.pt",
+        "identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json#CaR",
+        "updates": 11400,
+        "epochs": 50,
+        "role": "train_only",
+        "usable_for_current_main_comparison": true,
+        "recipe": {
+          "optimizer": "Adam",
+          "lr": 0.0001,
+          "weight_decay": 1e-06,
+          "source": "train.py; native rm_n_insert plus disclosed train-only profit relocation teacher"
+        },
+        "seed": 1000,
+        "cases": 38,
+        "conditions": [
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        ],
+        "remote_checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/CaR/epoch50.pt",
+        "checkpoint_rule": "fixed_run04_epoch50_no_reselection",
+        "independent_training_repetitions_in_run10": 0
+      },
+      "current_main_result": {
+        "method": "CaR",
+        "instances": 4,
+        "search_seeds_per_instance": 3,
+        "valid_units": 12,
+        "feasible_units": 12,
+        "feasible_fraction": 1.0,
+        "mean_profit_U": 273048.966534979,
+        "mean_within_instance_search_sd_U": 151.82028972046345,
+        "max_within_instance_search_range_U": 454.6809371999698,
+        "paired_minus_ALNS_U": -3239.2930371788634,
+        "mean_within_instance_paired_difference_sd_U": 170.340791505626,
+        "mean_quality_loss_U": 16224.450651798245,
+        "mean_distance_km": 10382.292107557776,
+        "mean_distance_cost_U": 10382.292107557776,
+        "mean_cooling_U": 2010.9573723316605,
+        "mean_vehicles": 41.583333333333336,
+        "mean_common_initial_U": 263462.05753655464,
+        "mean_model_best_U": 273048.966534979,
+        "model_best_applicability": "APPLICABLE",
+        "fallback_units": 0,
+        "fallback_fraction": 0.0,
+        "final_classical_search_units": 0,
+        "final_model_construction_units": 10,
+        "final_model_native_improvement_units": 2,
+        "mean_incumbent_1_U": 263462.05753655464,
+        "mean_incumbent_10_U": 272439.05777471804,
+        "mean_incumbent_60_U": 273048.966534979,
+        "mean_online_total_s": 60.09200198533169,
+        "mean_process_wall_s": 69.59291543642757,
+        "data_role": "fold0_C2_validation_development",
+        "independent_training_repetitions": 0,
+        "formal_comparison_qualified": false,
+        "source_csv": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv"
+      },
+      "runtime_binding_reference": {
+        "1000": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/CaR_1000/configuration.json",
+        "1001": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/CaR_1001/configuration.json",
+        "1002": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/CaR_1002/configuration.json"
+      },
+      "inference": {
+        "backend": "cpu",
+        "server": "172.18.138.236",
+        "cpu": "Intel Xeon Platinum 8455C",
+        "logical_thread": 26,
+        "torch_openmp_blas_threads": 1,
+        "shared": true,
+        "gpu": false,
+        "wall_seconds_per_unit": 60,
+        "starts": 4,
+        "search_seeds": [
+          1000,
+          1001,
+          1002
+        ],
+        "run_order_seed": 20261023,
+        "first_neural_iteration": "greedy construction",
+        "later_neural_iterations": "stochastic sampling",
+        "model_best_and_common_initial_separate": true
+      },
+      "evaluation_data": {
+        "role": "validation_development",
+        "fold": 0,
+        "geometry": "C2",
+        "cases": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "customers_per_case": 100,
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "reference_value_multiplier": 1,
+        "formal_test": false
+      }
+    },
+    {
+      "method": "AttentionModel",
+      "final_status": "development_baseline_complete_run10",
+      "role": "main_full_profit_development_baseline",
+      "main_profit_ranking_eligible": true,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "core_algorithm_implementation": null,
+      "implementation_description": "作者CVRP attention构造网络，冻结冷链状态与硬可行性掩码，四起点构造。",
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "AttentionModel",
+        "snapshot_name": "AttentionModel",
+        "upstream_repo": "wouterkool/attention-learn-to-route",
+        "commit": "c9abf41ac2f878a55b20dc7e829bc942bb999631",
+        "original_provenance": "CC_Compare/models/AttentionModel/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "b153c1546bdb83431798021e1db2c9c09ddce9e313ecaed17423239720e708c9",
+        "full_snapshot_remains_at": "CC_Compare/results/source_acquisition_20261021/AttentionModel.zip",
+        "archive_sha256": "7958f6b3f656b625f6fa77375eb61e008bcd41d80c38546da5b23fcd65ef1159",
+        "distributed_asset_destinations_recorded_in_provenance": true
+      },
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json",
+      "author_deviation": "same-policy greedy baseline rather than author frozen-rollout/t-test baseline; frozen cold-chain full-profit state/masks",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": "CC_Compare/results/ten_methods_20261021/run04_cpu_resume/remote/cpu/outputs/AttentionModel/epoch50.pt",
+        "identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json#AttentionModel",
+        "updates": 11400,
+        "epochs": 50,
+        "role": "train_only",
+        "usable_for_current_main_comparison": true,
+        "recipe": {
+          "optimizer": "Adam",
+          "lr": 0.0001,
+          "weight_decay": 0.0,
+          "source": "options.py lr_model; baseline deviation explicitly retained"
+        },
+        "seed": 1000,
+        "cases": 38,
+        "conditions": [
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        ],
+        "remote_checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/AttentionModel/epoch50.pt",
+        "checkpoint_rule": "fixed_run04_epoch50_no_reselection",
+        "independent_training_repetitions_in_run10": 0
+      },
+      "current_main_result": {
+        "method": "AttentionModel",
+        "instances": 4,
+        "search_seeds_per_instance": 3,
+        "valid_units": 12,
+        "feasible_units": 12,
+        "feasible_fraction": 1.0,
+        "mean_profit_U": 268079.7549209826,
+        "mean_within_instance_search_sd_U": 97.67501648372792,
+        "max_within_instance_search_range_U": 240.07745259435615,
+        "paired_minus_ALNS_U": -8208.504651175288,
+        "mean_within_instance_paired_difference_sd_U": 87.19745378646115,
+        "mean_quality_loss_U": 11499.797845504623,
+        "mean_distance_km": 19331.91616058268,
+        "mean_distance_cost_U": 19331.91616058268,
+        "mean_cooling_U": 2755.197739596807,
+        "mean_vehicles": 92.58333333333333,
+        "mean_common_initial_U": 263462.05753655464,
+        "mean_model_best_U": 268079.7549209826,
+        "model_best_applicability": "APPLICABLE",
+        "fallback_units": 0,
+        "fallback_fraction": 0.0,
+        "final_classical_search_units": 0,
+        "final_model_construction_units": 12,
+        "final_model_native_improvement_units": 0,
+        "mean_incumbent_1_U": 266945.6949384523,
+        "mean_incumbent_10_U": 267857.0170757103,
+        "mean_incumbent_60_U": 268079.7549209826,
+        "mean_online_total_s": 60.005364408929985,
+        "mean_process_wall_s": 66.67424505037101,
+        "data_role": "fold0_C2_validation_development",
+        "independent_training_repetitions": 0,
+        "formal_comparison_qualified": false,
+        "source_csv": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv"
+      },
+      "runtime_binding_reference": {
+        "1000": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/AttentionModel_1000/configuration.json",
+        "1001": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/AttentionModel_1001/configuration.json",
+        "1002": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/AttentionModel_1002/configuration.json"
+      },
+      "inference": {
+        "backend": "cpu",
+        "server": "172.18.138.236",
+        "cpu": "Intel Xeon Platinum 8455C",
+        "logical_thread": 26,
+        "torch_openmp_blas_threads": 1,
+        "shared": true,
+        "gpu": false,
+        "wall_seconds_per_unit": 60,
+        "starts": 4,
+        "search_seeds": [
+          1000,
+          1001,
+          1002
+        ],
+        "run_order_seed": 20261023,
+        "first_neural_iteration": "greedy construction",
+        "later_neural_iterations": "stochastic sampling",
+        "model_best_and_common_initial_separate": true
+      },
+      "evaluation_data": {
+        "role": "validation_development",
+        "fold": 0,
+        "geometry": "C2",
+        "cases": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "customers_per_case": 100,
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "reference_value_multiplier": 1,
+        "formal_test": false
+      }
+    },
+    {
+      "method": "POMO",
+      "final_status": "development_baseline_complete_run10",
+      "role": "main_full_profit_development_baseline",
+      "main_profit_ranking_eligible": true,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "core_algorithm_implementation": null,
+      "implementation_description": "作者2021 NEW_py_ver CVRP多起点网络，四个真实首客户起点及实例内均值基线。",
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "POMO",
+        "snapshot_name": "POMO",
+        "upstream_repo": "yd-kwon/POMO",
+        "commit": "d7c3d6ea580499a53e874fe9e065f69e799a8551",
+        "original_provenance": "CC_Compare/models/POMO/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "f64f6d1bc02c0bfb9300df5e983deec134154b938870e54952ba960ba0c0e13e",
+        "full_snapshot_remains_at": "CC_Compare/results/source_acquisition_20261021/POMO.zip",
+        "archive_sha256": "e61af621e256e7d3a0894fa391fc4a2f280917813b6aedc2733a5a3488000616",
+        "distributed_asset_destinations_recorded_in_provenance": true
+      },
+      "source_identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json",
+      "author_deviation": "original multistart network and within-instance baseline; frozen cold-chain full-profit state/masks",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": "CC_Compare/results/ten_methods_20261021/run04_cpu_resume/remote/cpu/outputs/POMO/epoch50.pt",
+        "identity_reference": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/source_and_checkpoint_identity.json#POMO",
+        "updates": 11400,
+        "epochs": 50,
+        "role": "train_only",
+        "usable_for_current_main_comparison": true,
+        "recipe": {
+          "optimizer": "Adam",
+          "lr": 0.0001,
+          "weight_decay": 1e-06,
+          "source": "NEW_py_ver/CVRP/POMO/train_n100.py"
+        },
+        "seed": 1000,
+        "cases": 38,
+        "conditions": [
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "slow_Product3",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "main_Product1",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.8,
+            "value_multiplier": 1
+          },
+          {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        ],
+        "remote_checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/POMO/epoch50.pt",
+        "checkpoint_rule": "fixed_run04_epoch50_no_reselection",
+        "independent_training_repetitions_in_run10": 0
+      },
+      "current_main_result": {
+        "method": "POMO",
+        "instances": 4,
+        "search_seeds_per_instance": 3,
+        "valid_units": 12,
+        "feasible_units": 12,
+        "feasible_fraction": 1.0,
+        "mean_profit_U": 271675.08049058635,
+        "mean_within_instance_search_sd_U": 110.73164158909313,
+        "max_within_instance_search_range_U": 439.3979529964272,
+        "paired_minus_ALNS_U": -4613.179081571473,
+        "mean_within_instance_paired_difference_sd_U": 139.09818815828004,
+        "mean_quality_loss_U": 15448.995635702979,
+        "mean_distance_km": 12372.462158446739,
+        "mean_distance_cost_U": 12372.462158446739,
+        "mean_cooling_U": 2170.128381930579,
+        "mean_vehicles": 49.0,
+        "mean_common_initial_U": 263462.05753655464,
+        "mean_model_best_U": 271675.0804905864,
+        "model_best_applicability": "APPLICABLE",
+        "fallback_units": 0,
+        "fallback_fraction": 0.0,
+        "final_classical_search_units": 0,
+        "final_model_construction_units": 12,
+        "final_model_native_improvement_units": 0,
+        "mean_incumbent_1_U": 270123.06276400556,
+        "mean_incumbent_10_U": 271336.7775438174,
+        "mean_incumbent_60_U": 271675.08049058635,
+        "mean_online_total_s": 60.00338272036363,
+        "mean_process_wall_s": 65.74556061186982,
+        "data_role": "fold0_C2_validation_development",
+        "independent_training_repetitions": 0,
+        "formal_comparison_qualified": false,
+        "source_csv": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/units.csv"
+      },
+      "runtime_binding_reference": {
+        "1000": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/POMO_1000/configuration.json",
+        "1001": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/POMO_1001/configuration.json",
+        "1002": "CC_Compare/results/ten_methods_20261021/run10_six_methods_dev72/recovery_r1/budget/POMO_1002/configuration.json"
+      },
+      "inference": {
+        "backend": "cpu",
+        "server": "172.18.138.236",
+        "cpu": "Intel Xeon Platinum 8455C",
+        "logical_thread": 26,
+        "torch_openmp_blas_threads": 1,
+        "shared": true,
+        "gpu": false,
+        "wall_seconds_per_unit": 60,
+        "starts": 4,
+        "search_seeds": [
+          1000,
+          1001,
+          1002
+        ],
+        "run_order_seed": 20261023,
+        "first_neural_iteration": "greedy construction",
+        "later_neural_iterations": "stochastic sampling",
+        "model_best_and_common_initial_separate": true
+      },
+      "evaluation_data": {
+        "role": "validation_development",
+        "fold": 0,
+        "geometry": "C2",
+        "cases": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "customers_per_case": 100,
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "reference_value_multiplier": 1,
+        "formal_test": false
+      }
+    },
+    {
+      "method": "CaDA",
+      "final_status": "training_acceptance_failed",
+      "role": "training_acceptance_failed",
+      "main_profit_ranking_eligible": false,
+      "formal_comparison_qualified": false,
+      "implementation": "C-VRP_Cold-chainVehicleRoutingProblem/tools/resume_cada_run07.py",
+      "core_algorithm_implementation": null,
+      "implementation_description": null,
+      "source_pin_reference": "CC_Compare/configs/SOURCE_PINS.json",
+      "author_source": {
+        "method": "CaDA",
+        "snapshot_name": "CaDA",
+        "upstream_repo": "CIAM-Group/CaDA",
+        "commit": "b9868e1e09b3a1a3754960d830e801e51c7cb38d",
+        "original_provenance": "CC_Compare/models/CaDA/SNAPSHOT_PROVENANCE.json",
+        "original_provenance_sha256": "9e55215dfdbc19ec7c6705e002015508e79669b7b06c140b9e9782c20a6ffca8",
+        "full_snapshot_remains_at": "CC_Compare/results/source_acquisition_20261021/CaDA.zip",
+        "archive_sha256": "7273aa9d7228958e571ab497e40dcf42d5acee9923334dedd4aa74dfa65563ff",
+        "distributed_asset_destinations_recorded_in_provenance": true
+      },
+      "source_identity_reference": null,
+      "author_deviation": "author coordinate scaling and legal-logit centering; original network and legal returns retained",
+      "original_paper_training_replicated": false,
+      "evidence": "CC_Compare/results/ten_methods_20261021/run07_cada_acceptance_rf_analysis/RESULTS.md",
+      "current_result": "CC_Compare/results/ten_methods_20261021/run07_cada_acceptance_rf_analysis/RESULTS.md",
+      "historical_evidence_reference": "CC_Compare/configs/methods.json#methods/history",
+      "training": {
+        "checkpoint": "CC_Compare/results/ten_methods_20261021/run07_cada_acceptance_rf_analysis/remote/outputs/CaDA/acceptance/epoch2.pt",
+        "identity_reference": null,
+        "updates": 456,
+        "epochs": 2,
+        "role": "train_only",
+        "usable_for_current_main_comparison": false,
+        "recipe": "legal_center",
+        "acceptance_status": "FAILED",
+        "failure_stages": {
+          "prior": "nonzero advantage; float32 tanh derivative zero",
+          "current": "epoch2: zero advantage; four starts same 100 singleton routes"
+        }
+      },
+      "current_main_result": null
+    }
+  ]
+}

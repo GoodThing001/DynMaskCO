@@ -1,0 +1,6070 @@
+{
+  "update": {
+    "case": {
+      "case": "r106",
+      "source_sha256": "f5bbc1e1ef1415a3da2b6efbd26c777e79523e3296f30dcceab6e388a243f2f9",
+      "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+      "fold": 0,
+      "role": "train",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      },
+      "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+      "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+    },
+    "diagnostic": {
+      "forced_first_customers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "forced_first_excluded_from_gradient": true,
+      "distinct_solutions": 4,
+      "vehicles": [
+        38,
+        35,
+        38,
+        35
+      ],
+      "net_benefits": [
+        203058.44258142845,
+        203215.49132467096,
+        206795.17496983698,
+        206070.5485440356
+      ],
+      "reward_std": 1668.666866142588,
+      "mean_entropy": 2.256396892732077,
+      "multi_choice_states": 433,
+      "mean_depot_probability": 0.3874267196006797,
+      "legal_action_mean": 23.46897810218978,
+      "tanh_saturation_mean": 1.0,
+      "advantage_std": 1.6686686277389526,
+      "advantage_abs_mean": 1.64794921875,
+      "baseline_identity": "within_instance_four_start_mean",
+      "policy_grad_norm_before_clipping_and_weight_decay": 0.0,
+      "gradient_groups": {
+        "business_features": {
+          "tensors": 1,
+          "none": 0,
+          "zero": 1,
+          "norm_before_weight_decay": 0.0
+        },
+        "dynamic_features": {
+          "tensors": 1,
+          "none": 1,
+          "zero": 0,
+          "norm_before_weight_decay": 0.0
+        },
+        "encoder_or_gnn": {
+          "tensors": 146,
+          "none": 0,
+          "zero": 146,
+          "norm_before_weight_decay": 0.0
+        },
+        "decoder": {
+          "tensors": 5,
+          "none": 0,
+          "zero": 5,
+          "norm_before_weight_decay": 0.0
+        },
+        "prompt": {
+          "tensors": 11,
+          "none": 0,
+          "zero": 11,
+          "norm_before_weight_decay": 0.0
+        }
+      },
+      "loss": -22.41741180419922,
+      "elapsed_s": 4.749441791791469,
+      "reward_tensor_precision": "float32 policy gradient; float64 strict business audit retained",
+      "diagnostic_steps": [
+        {
+          "step": 0,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 100.0,
+          "entropy_mean": 4.605169773101807,
+          "depot_probability_mean": null,
+          "depot_probability_max": null,
+          "log_probability_span": 0.0,
+          "forced_first_action": true,
+          "decoder": {
+            "raw_abs_mean": 16.523860931396484,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 1,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 84.5,
+          "entropy_mean": 4.367255210876465,
+          "depot_probability_mean": 0.013935509137809277,
+          "depot_probability_max": 0.025641027837991714,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54278564453125,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 2,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 59.5,
+          "entropy_mean": 3.9482879638671875,
+          "depot_probability_mean": 0.02260403148829937,
+          "depot_probability_max": 0.043478261679410934,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56879234313965,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 3,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 24.75,
+          "entropy_mean": 2.5810093879699707,
+          "depot_probability_mean": 0.2749950885772705,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.59147071838379,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 4,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 28.0,
+          "entropy_mean": 1.7849152088165283,
+          "depot_probability_mean": 0.692307710647583,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.564849853515625,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 5,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 62.5,
+          "entropy_mean": 3.2929368019104004,
+          "depot_probability_mean": 0.5087719559669495,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.550979614257812,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 6,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 58.5,
+          "entropy_mean": 3.9375569820404053,
+          "depot_probability_mean": 0.026926875114440918,
+          "depot_probability_max": 0.045454543083906174,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56715965270996,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 7,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 28.75,
+          "entropy_mean": 2.665956497192383,
+          "depot_probability_mean": 0.27310073375701904,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.59197425842285,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 8,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 27.5,
+          "entropy_mean": 1.7955880165100098,
+          "depot_probability_mean": 0.6904761791229248,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.577308654785156,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 9,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 59.5,
+          "entropy_mean": 3.2492566108703613,
+          "depot_probability_mean": 0.5098039507865906,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55155372619629,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 10,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 56.0,
+          "entropy_mean": 3.8923349380493164,
+          "depot_probability_mean": 0.028247596696019173,
+          "depot_probability_max": 0.0476190447807312,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.566120147705078,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 11,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 43.0,
+          "entropy_mean": 3.2147247791290283,
+          "depot_probability_mean": 0.09987974911928177,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.578922271728516,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 12,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 47.25,
+          "entropy_mean": 3.2436630725860596,
+          "depot_probability_mean": 0.10977496951818466,
+          "depot_probability_max": 0.25,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.564783096313477,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 13,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 46.25,
+          "entropy_mean": 3.0444180965423584,
+          "depot_probability_mean": 0.34783950448036194,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.565916061401367,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 14,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 32.0,
+          "entropy_mean": 2.5579094886779785,
+          "depot_probability_mean": 0.3739316463470459,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.58458137512207,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 15,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 40.75,
+          "entropy_mean": 2.191948890686035,
+          "depot_probability_mean": 0.6712328791618347,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56009292602539,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 16,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 68.0,
+          "entropy_mean": 4.152042388916016,
+          "depot_probability_mean": 0.02277039922773838,
+          "depot_probability_max": 0.029411764815449715,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.543981552124023,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 17,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 32.5,
+          "entropy_mean": 3.3569464683532715,
+          "depot_probability_mean": 0.03906940668821335,
+          "depot_probability_max": 0.06666666269302368,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.586477279663086,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 18,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 35.75,
+          "entropy_mean": 2.832395076751709,
+          "depot_probability_mean": 0.20454545319080353,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.57427406311035,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 19,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 26.0,
+          "entropy_mean": 1.8067342042922974,
+          "depot_probability_mean": 0.6875,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.57890510559082,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 20,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 50.5,
+          "entropy_mean": 3.4067647457122803,
+          "depot_probability_mean": 0.14224138855934143,
+          "depot_probability_max": 0.25,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56051254272461,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 21,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 32.75,
+          "entropy_mean": 2.761887550354004,
+          "depot_probability_mean": 0.270668089389801,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.580665588378906,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 22,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 37.5,
+          "entropy_mean": 2.9522557258605957,
+          "depot_probability_mean": 0.15061727166175842,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.574392318725586,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 23,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 15.75,
+          "entropy_mean": 1.7082579135894775,
+          "depot_probability_mean": 0.5164331793785095,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.593883514404297,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 24,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 46.0,
+          "entropy_mean": 2.9492251873016357,
+          "depot_probability_mean": 0.5249999761581421,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55695343017578,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 25,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 40.0,
+          "entropy_mean": 2.7064452171325684,
+          "depot_probability_mean": 0.3752013146877289,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.564260482788086,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 26,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 40.75,
+          "entropy_mean": 2.36430025100708,
+          "depot_probability_mean": 0.5041666626930237,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.554210662841797,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 27,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 73.5,
+          "entropy_mean": 4.285208702087402,
+          "depot_probability_mean": 0.015340907499194145,
+          "depot_probability_max": 0.01818181574344635,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.5225887298584,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 28,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 46.75,
+          "entropy_mean": 3.761392593383789,
+          "depot_probability_mean": 0.025378786027431488,
+          "depot_probability_max": 0.0416666641831398,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.558801651000977,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 29,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 30.5,
+          "entropy_mean": 3.203415632247925,
+          "depot_probability_mean": 0.051082514226436615,
+          "depot_probability_max": 0.09999999403953552,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.567358016967773,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 30,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 8.75,
+          "entropy_mean": 1.401450514793396,
+          "depot_probability_mean": 0.5303308963775635,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.591873168945312,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 31,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 38.75,
+          "entropy_mean": 2.1686348915100098,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.553546905517578,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 32,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 66.0,
+          "entropy_mean": 4.150823593139648,
+          "depot_probability_mean": 0.019736843183636665,
+          "depot_probability_max": 0.02631579153239727,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.52707290649414,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 33,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 55.75,
+          "entropy_mean": 3.914139986038208,
+          "depot_probability_mean": 0.02317162975668907,
+          "depot_probability_max": 0.0476190447807312,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.540828704833984,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 34,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 32.75,
+          "entropy_mean": 3.255049228668213,
+          "depot_probability_mean": 0.048988234251737595,
+          "depot_probability_max": 0.09090908616781235,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.572967529296875,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 35,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 9.5,
+          "entropy_mean": 1.4325249195098877,
+          "depot_probability_mean": 0.5292208194732666,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.588010787963867,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 36,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 36.75,
+          "entropy_mean": 2.1417810916900635,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.550716400146484,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 37,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 48.5,
+          "entropy_mean": 3.735522747039795,
+          "depot_probability_mean": 0.04248365759849548,
+          "depot_probability_max": 0.0555555522441864,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.551786422729492,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 38,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 26.75,
+          "entropy_mean": 2.6298439502716064,
+          "depot_probability_mean": 0.27384135127067566,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.577455520629883,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 39,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 32.75,
+          "entropy_mean": 3.1230478286743164,
+          "depot_probability_mean": 0.09111110121011734,
+          "depot_probability_max": 0.19999998807907104,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.574438095092773,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 40,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 45.25,
+          "entropy_mean": 3.64985990524292,
+          "depot_probability_mean": 0.0467391312122345,
+          "depot_probability_max": 0.04999999701976776,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55340003967285,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 41,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 38.25,
+          "entropy_mean": 3.2658700942993164,
+          "depot_probability_mean": 0.05906083434820175,
+          "depot_probability_max": 0.1428571492433548,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56202507019043,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 42,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 14.25,
+          "entropy_mean": 2.1357152462005615,
+          "depot_probability_mean": 0.29741716384887695,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.593204498291016,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 43,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 19.25,
+          "entropy_mean": 1.596719741821289,
+          "depot_probability_mean": 0.7037037014961243,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.579927444458008,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 44,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 44.75,
+          "entropy_mean": 3.0502521991729736,
+          "depot_probability_mean": 0.5111111402511597,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.53862190246582,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 45,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 28.5,
+          "entropy_mean": 3.1342570781707764,
+          "depot_probability_mean": 0.06193588301539421,
+          "depot_probability_max": 0.0714285671710968,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.578567504882812,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 46,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 11.0,
+          "entropy_mean": 1.4830613136291504,
+          "depot_probability_mean": 0.5278514623641968,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.59132957458496,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 47,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 38.0,
+          "entropy_mean": 3.18320894241333,
+          "depot_probability_mean": 0.1488095223903656,
+          "depot_probability_max": 0.25,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.555557250976562,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 48,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 25.75,
+          "entropy_mean": 2.5255846977233887,
+          "depot_probability_mean": 0.2797233462333679,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.572647094726562,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 49,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 29.0,
+          "entropy_mean": 2.9892826080322266,
+          "depot_probability_mean": 0.09898989647626877,
+          "depot_probability_max": 0.19999998807907104,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.571475982666016,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 50,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 37.0,
+          "entropy_mean": 2.8473761081695557,
+          "depot_probability_mean": 0.35311710834503174,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54473304748535,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 51,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 41.75,
+          "entropy_mean": 3.1706387996673584,
+          "depot_probability_mean": 0.1797068864107132,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.531208038330078,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 52,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 19.0,
+          "entropy_mean": 2.408705711364746,
+          "depot_probability_mean": 0.28044870495796204,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.567523956298828,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 53,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 22.5,
+          "entropy_mean": 2.3734092712402344,
+          "depot_probability_mean": 0.37777772545814514,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.572824478149414,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 54,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 28.75,
+          "entropy_mean": 2.714364767074585,
+          "depot_probability_mean": 0.2075757533311844,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.557415008544922,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 55,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 19.5,
+          "entropy_mean": 2.090134859085083,
+          "depot_probability_mean": 0.42222222685813904,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.576141357421875,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 56,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 26.5,
+          "entropy_mean": 2.5129661560058594,
+          "depot_probability_mean": 0.37264537811279297,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.562780380249023,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 57,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 27.5,
+          "entropy_mean": 3.043954610824585,
+          "depot_probability_mean": 0.0833333283662796,
+          "depot_probability_max": 0.1666666567325592,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.562536239624023,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 58,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 11.5,
+          "entropy_mean": 1.9634982347488403,
+          "depot_probability_mean": 0.3099766969680786,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.58016586303711,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 59,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 29.0,
+          "entropy_mean": 2.6203060150146484,
+          "depot_probability_mean": 0.2916666567325592,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.554431915283203,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 60,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 22.5,
+          "entropy_mean": 1.885685920715332,
+          "depot_probability_mean": 0.5116587281227112,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55524444580078,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 61,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 37.75,
+          "entropy_mean": 3.5476577281951904,
+          "depot_probability_mean": 0.04356060177087784,
+          "depot_probability_max": 0.045454543083906174,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.525545120239258,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 62,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 15.5,
+          "entropy_mean": 2.1127634048461914,
+          "depot_probability_mean": 0.3022436201572418,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.57288932800293,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 63,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 20.75,
+          "entropy_mean": 2.2866904735565186,
+          "depot_probability_mean": 0.3894927501678467,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56006622314453,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 64,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 22.0,
+          "entropy_mean": 2.373126745223999,
+          "depot_probability_mean": 0.37948718667030334,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54833984375,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 65,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 32.25,
+          "entropy_mean": 2.789062738418579,
+          "depot_probability_mean": 0.5178571343421936,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.528888702392578,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 66,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 32.0,
+          "entropy_mean": 3.318040132522583,
+          "depot_probability_mean": 0.0512121208012104,
+          "depot_probability_max": 0.09090908616781235,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.53175163269043,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 67,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 18.5,
+          "entropy_mean": 2.792168140411377,
+          "depot_probability_mean": 0.07164021581411362,
+          "depot_probability_max": 0.1428571492433548,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.561695098876953,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 68,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 7.0,
+          "entropy_mean": 1.6352574825286865,
+          "depot_probability_mean": 0.33621934056282043,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.587486267089844,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 69,
+          "active": 4,
+          "multi_choice": 1,
+          "legal_action_mean": 12.5,
+          "entropy_mean": 0.9625370502471924,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.565275192260742,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 70,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 35.5,
+          "entropy_mean": 3.268346071243286,
+          "depot_probability_mean": 0.19999998807907104,
+          "depot_probability_max": 0.19999998807907104,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.519058227539062,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 71,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 21.75,
+          "entropy_mean": 2.5164012908935547,
+          "depot_probability_mean": 0.27619045972824097,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54135513305664,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 72,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 21.25,
+          "entropy_mean": 2.8230385780334473,
+          "depot_probability_mean": 0.08922559022903442,
+          "depot_probability_max": 0.1111111044883728,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54620933532715,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 73,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 16.0,
+          "entropy_mean": 2.24428653717041,
+          "depot_probability_mean": 0.20555554330348969,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55521011352539,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 74,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 16.5,
+          "entropy_mean": 2.0171008110046387,
+          "depot_probability_mean": 0.43421053886413574,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.553239822387695,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 75,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 15.25,
+          "entropy_mean": 1.9780142307281494,
+          "depot_probability_mean": 0.4256410598754883,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55893898010254,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 76,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 30.0,
+          "entropy_mean": 3.1296911239624023,
+          "depot_probability_mean": 0.11612902581691742,
+          "depot_probability_max": 0.19999998807907104,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.515300750732422,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 77,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 14.75,
+          "entropy_mean": 2.357970714569092,
+          "depot_probability_mean": 0.16690704226493835,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55597496032715,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 78,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 14.5,
+          "entropy_mean": 2.2597098350524902,
+          "depot_probability_mean": 0.17592592537403107,
+          "depot_probability_max": 0.25,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55470848083496,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 79,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 9.0,
+          "entropy_mean": 1.1331499814987183,
+          "depot_probability_mean": 0.5913978219032288,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.566862106323242,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 80,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 22.75,
+          "entropy_mean": 2.466524362564087,
+          "depot_probability_mean": 0.5384615659713745,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.521106719970703,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 81,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 15.25,
+          "entropy_mean": 2.2237706184387207,
+          "depot_probability_mean": 0.2152777761220932,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.550453186035156,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 82,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 8.75,
+          "entropy_mean": 1.5216935873031616,
+          "depot_probability_mean": 0.4113636314868927,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.57532501220703,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 83,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 20.25,
+          "entropy_mean": 2.3340225219726562,
+          "depot_probability_mean": 0.5555555820465088,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.531564712524414,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 84,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 18.0,
+          "entropy_mean": 2.7191340923309326,
+          "depot_probability_mean": 0.09365079551935196,
+          "depot_probability_max": 0.1428571492433548,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.529769897460938,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 85,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 5.75,
+          "entropy_mean": 1.6153669357299805,
+          "depot_probability_mean": 0.23749999701976776,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.556060791015625,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 86,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 10.0,
+          "entropy_mean": 1.228163719177246,
+          "depot_probability_mean": 0.75,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56733512878418,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 87,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 22.25,
+          "entropy_mean": 2.520784854888916,
+          "depot_probability_mean": 0.5227272510528564,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.50868797302246,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 88,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 23.75,
+          "entropy_mean": 3.0413126945495605,
+          "depot_probability_mean": 0.06611111015081406,
+          "depot_probability_max": 0.125,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.500946044921875,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 89,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 12.0,
+          "entropy_mean": 2.1190929412841797,
+          "depot_probability_mean": 0.14947915077209473,
+          "depot_probability_max": 0.19999998807907104,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.533166885375977,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 90,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 13.5,
+          "entropy_mean": 1.9329825639724731,
+          "depot_probability_mean": 0.43421053886413574,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54109764099121,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 91,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 15.0,
+          "entropy_mean": 1.6824560165405273,
+          "depot_probability_mean": 0.6790123581886292,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.531888961791992,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 92,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 15.75,
+          "entropy_mean": 2.1315879821777344,
+          "depot_probability_mean": 0.4166666567325592,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.510879516601562,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 93,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 12.75,
+          "entropy_mean": 1.9741380214691162,
+          "depot_probability_mean": 0.4097222089767456,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.532224655151367,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 94,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 12.5,
+          "entropy_mean": 2.0772345066070557,
+          "depot_probability_mean": 0.2571428716182709,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.533676147460938,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 95,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 3.75,
+          "entropy_mean": 0.7727605700492859,
+          "depot_probability_mean": 0.6477272510528564,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56287384033203,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 96,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 20.25,
+          "entropy_mean": 2.7182252407073975,
+          "depot_probability_mean": 0.3333333134651184,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.481714248657227,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 97,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 14.75,
+          "entropy_mean": 2.220458984375,
+          "depot_probability_mean": 0.2888889014720917,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.514610290527344,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 98,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 11.0,
+          "entropy_mean": 2.1513009071350098,
+          "depot_probability_mean": 0.16984127461910248,
+          "depot_probability_max": 0.19999998807907104,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.508804321289062,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 99,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 2.25,
+          "entropy_mean": 0.6212266683578491,
+          "depot_probability_mean": 0.6458333134651184,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.565879821777344,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 100,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 12.0,
+          "entropy_mean": 1.5677471160888672,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.530630111694336,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 101,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 19.5,
+          "entropy_mean": 2.900453805923462,
+          "depot_probability_mean": 0.07729468494653702,
+          "depot_probability_max": 0.1111111044883728,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.475446701049805,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 102,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 5.25,
+          "entropy_mean": 1.2624640464782715,
+          "depot_probability_mean": 0.41506409645080566,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.54717445373535,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 103,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 6.5,
+          "entropy_mean": 1.1077041625976562,
+          "depot_probability_mean": 0.6666666865348816,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.548856735229492,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 104,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 9.25,
+          "entropy_mean": 1.425945520401001,
+          "depot_probability_mean": 0.6888888478279114,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.53152084350586,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 105,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 17.0,
+          "entropy_mean": 2.76603364944458,
+          "depot_probability_mean": 0.125,
+          "depot_probability_max": 0.125,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.468372344970703,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 106,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 4.75,
+          "entropy_mean": 1.2926210165023804,
+          "depot_probability_mean": 0.33522725105285645,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.532329559326172,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 107,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 10.25,
+          "entropy_mean": 1.7333557605743408,
+          "depot_probability_mean": 0.6666666269302368,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.512086868286133,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 108,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 10.0,
+          "entropy_mean": 1.8438140153884888,
+          "depot_probability_mean": 0.4126983880996704,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.511016845703125,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 109,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 6.75,
+          "entropy_mean": 1.4876606464385986,
+          "depot_probability_mean": 0.4722222089767456,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.523014068603516,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 110,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 7.25,
+          "entropy_mean": 1.4157400131225586,
+          "depot_probability_mean": 0.5416666865348816,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.52846336364746,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 111,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 12.5,
+          "entropy_mean": 2.3937458992004395,
+          "depot_probability_mean": 0.25,
+          "depot_probability_max": 0.25,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.467702865600586,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 112,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 2.75,
+          "entropy_mean": 0.8958797454833984,
+          "depot_probability_mean": 0.4791666567325592,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.5457820892334,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 113,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 5.0,
+          "entropy_mean": 0.8664340376853943,
+          "depot_probability_mean": 0.8333333134651184,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.547019958496094,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 114,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 9.25,
+          "entropy_mean": 1.8503077030181885,
+          "depot_probability_mean": 0.5555555820465088,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.495101928710938,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 115,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 6.75,
+          "entropy_mean": 1.2624640464782715,
+          "depot_probability_mean": 0.692307710647583,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.527389526367188,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 116,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 8.5,
+          "entropy_mean": 1.9580035209655762,
+          "depot_probability_mean": 0.2666666507720947,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.48790740966797,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 117,
+          "active": 4,
+          "multi_choice": 1,
+          "legal_action_mean": 3.75,
+          "entropy_mean": 0.6212266683578491,
+          "depot_probability_mean": 0.7708333730697632,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.56229019165039,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 118,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 8.75,
+          "entropy_mean": 1.8163573741912842,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.4843807220459,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 119,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 6.75,
+          "entropy_mean": 1.694980502128601,
+          "depot_probability_mean": 0.280303031206131,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.49062156677246,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 120,
+          "active": 4,
+          "multi_choice": 1,
+          "legal_action_mean": 3.25,
+          "entropy_mean": 0.5756462216377258,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.55844497680664,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 121,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 7.5,
+          "entropy_mean": 1.8419270515441895,
+          "depot_probability_mean": 0.5,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.471826553344727,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 122,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 4.5,
+          "entropy_mean": 1.2263187170028687,
+          "depot_probability_mean": 0.5111110806465149,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.514591217041016,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 123,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 4.25,
+          "entropy_mean": 1.0063380002975464,
+          "depot_probability_mean": 0.7083333134651184,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.522430419921875,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 124,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 6.5,
+          "entropy_mean": 1.7289308309555054,
+          "depot_probability_mean": 0.5,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.469682693481445,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 125,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 3.5,
+          "entropy_mean": 1.0691665410995483,
+          "depot_probability_mean": 0.5277777314186096,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.509031295776367,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 126,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 4.75,
+          "entropy_mean": 1.4542778730392456,
+          "depot_probability_mean": 0.375,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.479583740234375,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 127,
+          "active": 4,
+          "multi_choice": 3,
+          "legal_action_mean": 4.5,
+          "entropy_mean": 1.2809910774230957,
+          "depot_probability_mean": 0.4722222089767456,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.500751495361328,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 128,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 2.5,
+          "entropy_mean": 0.6931471824645996,
+          "depot_probability_mean": 0.75,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.5262451171875,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 129,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 2.75,
+          "entropy_mean": 0.7489330768585205,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.5189151763916,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 130,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 4.0,
+          "entropy_mean": 1.35402512550354,
+          "depot_probability_mean": 0.2666666507720947,
+          "depot_probability_max": 0.3333333134651184,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.457521438598633,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 131,
+          "active": 4,
+          "multi_choice": 2,
+          "legal_action_mean": 1.5,
+          "entropy_mean": 0.3465735912322998,
+          "depot_probability_mean": 0.75,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.560941696166992,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 132,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 2.75,
+          "entropy_mean": 0.9678002595901489,
+          "depot_probability_mean": null,
+          "depot_probability_max": null,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.42736053466797,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 133,
+          "active": 4,
+          "multi_choice": 4,
+          "legal_action_mean": 2.25,
+          "entropy_mean": 0.794513463973999,
+          "depot_probability_mean": 0.4583333134651184,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.511585235595703,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 134,
+          "active": 2,
+          "multi_choice": 1,
+          "legal_action_mean": 1.5,
+          "entropy_mean": 0.3465735912322998,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.554771423339844,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 135,
+          "active": 2,
+          "multi_choice": 1,
+          "legal_action_mean": 1.5,
+          "entropy_mean": 0.3465735912322998,
+          "depot_probability_mean": 1.0,
+          "depot_probability_max": 1.0,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.545650482177734,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        },
+        {
+          "step": 136,
+          "active": 2,
+          "multi_choice": 1,
+          "legal_action_mean": 1.5,
+          "entropy_mean": 0.3465735912322998,
+          "depot_probability_mean": 0.5,
+          "depot_probability_max": 0.5,
+          "log_probability_span": 0.0,
+          "forced_first_action": false,
+          "decoder": {
+            "raw_abs_mean": 16.529216766357422,
+            "tanh_saturation_fraction": 1.0,
+            "tanh_derivative_zero_fraction": 1.0,
+            "glimpse_mask_dtype": "torch.float32",
+            "illegal_glimpse_keys_excluded": true,
+            "numerical_recipe": "author_coordinate_range"
+          }
+        }
+      ],
+      "gradient_each_tensor": {
+        "business_embed.weight": 0.0,
+        "dynamic_embed.weight": null,
+        "net.encoder.embedding_depot.weight": 0.0,
+        "net.encoder.embedding_depot.bias": 0.0,
+        "net.encoder.embedding_node.weight": 0.0,
+        "net.encoder.embedding_node.bias": 0.0,
+        "net.encoder.layers.0.Wq.weight": 0.0,
+        "net.encoder.layers.0.Wk.weight": 0.0,
+        "net.encoder.layers.0.Wv.weight": 0.0,
+        "net.encoder.layers.0.multi_head_combine.weight": 0.0,
+        "net.encoder.layers.0.multi_head_combine.bias": 0.0,
+        "net.encoder.layers.0.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers.0.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers.0.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers.0.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers.0.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers.1.Wq.weight": 0.0,
+        "net.encoder.layers.1.Wk.weight": 0.0,
+        "net.encoder.layers.1.Wv.weight": 0.0,
+        "net.encoder.layers.1.multi_head_combine.weight": 0.0,
+        "net.encoder.layers.1.multi_head_combine.bias": 0.0,
+        "net.encoder.layers.1.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers.1.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers.1.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers.1.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers.1.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers.2.Wq.weight": 0.0,
+        "net.encoder.layers.2.Wk.weight": 0.0,
+        "net.encoder.layers.2.Wv.weight": 0.0,
+        "net.encoder.layers.2.multi_head_combine.weight": 0.0,
+        "net.encoder.layers.2.multi_head_combine.bias": 0.0,
+        "net.encoder.layers.2.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers.2.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers.2.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers.2.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers.2.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers.3.Wq.weight": 0.0,
+        "net.encoder.layers.3.Wk.weight": 0.0,
+        "net.encoder.layers.3.Wv.weight": 0.0,
+        "net.encoder.layers.3.multi_head_combine.weight": 0.0,
+        "net.encoder.layers.3.multi_head_combine.bias": 0.0,
+        "net.encoder.layers.3.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers.3.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers.3.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers.3.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers.3.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers.4.Wq.weight": 0.0,
+        "net.encoder.layers.4.Wk.weight": 0.0,
+        "net.encoder.layers.4.Wv.weight": 0.0,
+        "net.encoder.layers.4.multi_head_combine.weight": 0.0,
+        "net.encoder.layers.4.multi_head_combine.bias": 0.0,
+        "net.encoder.layers.4.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers.4.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers.4.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers.4.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers.4.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers.5.Wq.weight": 0.0,
+        "net.encoder.layers.5.Wk.weight": 0.0,
+        "net.encoder.layers.5.Wv.weight": 0.0,
+        "net.encoder.layers.5.multi_head_combine.weight": 0.0,
+        "net.encoder.layers.5.multi_head_combine.bias": 0.0,
+        "net.encoder.layers.5.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers.5.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers.5.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers.5.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers.5.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers2.0.Wq.weight": 0.0,
+        "net.encoder.layers2.0.Wk.weight": 0.0,
+        "net.encoder.layers2.0.Wv.weight": 0.0,
+        "net.encoder.layers2.0.multi_head_combine.weight": 0.0,
+        "net.encoder.layers2.0.multi_head_combine.bias": 0.0,
+        "net.encoder.layers2.0.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers2.0.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers2.0.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers2.0.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers2.0.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers2.1.Wq.weight": 0.0,
+        "net.encoder.layers2.1.Wk.weight": 0.0,
+        "net.encoder.layers2.1.Wv.weight": 0.0,
+        "net.encoder.layers2.1.multi_head_combine.weight": 0.0,
+        "net.encoder.layers2.1.multi_head_combine.bias": 0.0,
+        "net.encoder.layers2.1.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers2.1.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers2.1.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers2.1.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers2.1.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers2.2.Wq.weight": 0.0,
+        "net.encoder.layers2.2.Wk.weight": 0.0,
+        "net.encoder.layers2.2.Wv.weight": 0.0,
+        "net.encoder.layers2.2.multi_head_combine.weight": 0.0,
+        "net.encoder.layers2.2.multi_head_combine.bias": 0.0,
+        "net.encoder.layers2.2.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers2.2.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers2.2.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers2.2.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers2.2.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers2.3.Wq.weight": 0.0,
+        "net.encoder.layers2.3.Wk.weight": 0.0,
+        "net.encoder.layers2.3.Wv.weight": 0.0,
+        "net.encoder.layers2.3.multi_head_combine.weight": 0.0,
+        "net.encoder.layers2.3.multi_head_combine.bias": 0.0,
+        "net.encoder.layers2.3.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers2.3.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers2.3.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers2.3.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers2.3.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers2.4.Wq.weight": 0.0,
+        "net.encoder.layers2.4.Wk.weight": 0.0,
+        "net.encoder.layers2.4.Wv.weight": 0.0,
+        "net.encoder.layers2.4.multi_head_combine.weight": 0.0,
+        "net.encoder.layers2.4.multi_head_combine.bias": 0.0,
+        "net.encoder.layers2.4.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers2.4.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers2.4.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers2.4.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers2.4.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers2.5.Wq.weight": 0.0,
+        "net.encoder.layers2.5.Wk.weight": 0.0,
+        "net.encoder.layers2.5.Wv.weight": 0.0,
+        "net.encoder.layers2.5.multi_head_combine.weight": 0.0,
+        "net.encoder.layers2.5.multi_head_combine.bias": 0.0,
+        "net.encoder.layers2.5.normalization_1.norm.weight": 0.0,
+        "net.encoder.layers2.5.feed_forward.l1.weight": 0.0,
+        "net.encoder.layers2.5.feed_forward.l2.weight": 0.0,
+        "net.encoder.layers2.5.feed_forward.l3.weight": 0.0,
+        "net.encoder.layers2.5.normalization_2.norm.weight": 0.0,
+        "net.encoder.layers1combine.0.weight": 0.0,
+        "net.encoder.layers1combine.0.bias": 0.0,
+        "net.encoder.layers1combine.1.weight": 0.0,
+        "net.encoder.layers1combine.1.bias": 0.0,
+        "net.encoder.layers1combine.2.weight": 0.0,
+        "net.encoder.layers1combine.2.bias": 0.0,
+        "net.encoder.layers1combine.3.weight": 0.0,
+        "net.encoder.layers1combine.3.bias": 0.0,
+        "net.encoder.layers1combine.4.weight": 0.0,
+        "net.encoder.layers1combine.4.bias": 0.0,
+        "net.encoder.layers1combine.5.weight": 0.0,
+        "net.encoder.layers1combine.5.bias": 0.0,
+        "net.encoder.layers2combine.0.weight": 0.0,
+        "net.encoder.layers2combine.0.bias": 0.0,
+        "net.encoder.layers2combine.1.weight": 0.0,
+        "net.encoder.layers2combine.1.bias": 0.0,
+        "net.encoder.layers2combine.2.weight": 0.0,
+        "net.encoder.layers2combine.2.bias": 0.0,
+        "net.encoder.layers2combine.3.weight": 0.0,
+        "net.encoder.layers2combine.3.bias": 0.0,
+        "net.encoder.layers2combine.4.weight": 0.0,
+        "net.encoder.layers2combine.4.bias": 0.0,
+        "net.decoder.Wq_last.weight": 0.0,
+        "net.decoder.Wk.weight": 0.0,
+        "net.decoder.Wv.weight": 0.0,
+        "net.decoder.multi_head_combine.weight": 0.0,
+        "net.decoder.multi_head_combine.bias": 0.0,
+        "net.prompt_net.model.0.weight": 0.0,
+        "net.prompt_net.model.1.weight": 0.0,
+        "net.prompt_net.model.1.bias": 0.0,
+        "net.prompt_net.model.2.weight": 0.0,
+        "net.prompt_net.model.2.bias": 0.0,
+        "net.prompt_net.model.4.weight": 0.0,
+        "net.prompt_net.model.4.bias": 0.0,
+        "net.prompt_net.model.5.weight": 0.0,
+        "net.prompt_net.model.5.bias": 0.0,
+        "net.prompt_net.model.6.weight": 0.0,
+        "net.prompt_net.model.6.bias": 0.0
+      }
+    },
+    "routes": [
+      [
+        [
+          1,
+          55,
+          37,
+          21
+        ],
+        [
+          16,
+          61,
+          35,
+          26
+        ],
+        [
+          31,
+          95,
+          10,
+          13
+        ],
+        [
+          43,
+          97,
+          17,
+          96
+        ],
+        [
+          9,
+          77,
+          70
+        ],
+        [
+          80,
+          12
+        ],
+        [
+          33,
+          73,
+          86,
+          52
+        ],
+        [
+          42,
+          98,
+          54,
+          72
+        ],
+        [
+          78,
+          75
+        ],
+        [
+          45,
+          67,
+          48
+        ],
+        [
+          89,
+          50
+        ],
+        [
+          28,
+          51,
+          7,
+          74,
+          2
+        ],
+        [
+          65,
+          100
+        ],
+        [
+          79,
+          24,
+          3,
+          94
+        ],
+        [
+          32,
+          83,
+          58
+        ],
+        [
+          63,
+          71,
+          82,
+          46
+        ],
+        [
+          99,
+          4
+        ],
+        [
+          6,
+          93
+        ],
+        [
+          8,
+          56,
+          68,
+          25
+        ],
+        [
+          76,
+          34,
+          20,
+          91
+        ],
+        [
+          11,
+          40,
+          53,
+          5,
+          85
+        ],
+        [
+          81,
+          60,
+          59
+        ],
+        [
+          14,
+          29,
+          57
+        ],
+        [
+          64,
+          87
+        ],
+        [
+          39
+        ],
+        [
+          49
+        ],
+        [
+          47,
+          18,
+          84
+        ],
+        [
+          22,
+          41
+        ],
+        [
+          27,
+          36,
+          66
+        ],
+        [
+          88
+        ],
+        [
+          19
+        ],
+        [
+          69
+        ],
+        [
+          90
+        ],
+        [
+          62,
+          38
+        ],
+        [
+          92,
+          30
+        ],
+        [
+          15
+        ],
+        [
+          44
+        ],
+        [
+          23
+        ]
+      ],
+      [
+        [
+          2,
+          31,
+          43,
+          95
+        ],
+        [
+          100,
+          58
+        ],
+        [
+          22,
+          25,
+          77
+        ],
+        [
+          38,
+          80,
+          96
+        ],
+        [
+          64,
+          18,
+          89
+        ],
+        [
+          11,
+          88,
+          54,
+          93
+        ],
+        [
+          48,
+          99,
+          26,
+          55,
+          56
+        ],
+        [
+          52,
+          42,
+          91,
+          73,
+          53
+        ],
+        [
+          76,
+          20,
+          7,
+          13,
+          94
+        ],
+        [
+          23,
+          60,
+          75
+        ],
+        [
+          46,
+          21
+        ],
+        [
+          1,
+          9,
+          24,
+          98
+        ],
+        [
+          16,
+          12,
+          34
+        ],
+        [
+          15,
+          67,
+          32
+        ],
+        [
+          79
+        ],
+        [
+          86,
+          97,
+          3,
+          82
+        ],
+        [
+          61,
+          59,
+          66,
+          83
+        ],
+        [
+          47,
+          41,
+          85,
+          17
+        ],
+        [
+          87,
+          37
+        ],
+        [
+          8,
+          50,
+          4,
+          70
+        ],
+        [
+          5,
+          63,
+          10
+        ],
+        [
+          29,
+          84,
+          68
+        ],
+        [
+          45,
+          78,
+          35
+        ],
+        [
+          92,
+          90,
+          74,
+          72
+        ],
+        [
+          39,
+          19,
+          6
+        ],
+        [
+          65
+        ],
+        [
+          81,
+          51
+        ],
+        [
+          57
+        ],
+        [
+          27,
+          49
+        ],
+        [
+          40
+        ],
+        [
+          36,
+          71
+        ],
+        [
+          14
+        ],
+        [
+          33,
+          44
+        ],
+        [
+          69,
+          62
+        ],
+        [
+          28,
+          30
+        ]
+      ],
+      [
+        [
+          3,
+          26,
+          67,
+          22,
+          54
+        ],
+        [
+          25,
+          98
+        ],
+        [
+          49,
+          34,
+          24
+        ],
+        [
+          89,
+          7
+        ],
+        [
+          80,
+          12
+        ],
+        [
+          32,
+          31,
+          58,
+          94
+        ],
+        [
+          39,
+          77
+        ],
+        [
+          4,
+          75,
+          91
+        ],
+        [
+          86,
+          60,
+          85,
+          37
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          10,
+          95,
+          5,
+          100
+        ],
+        [
+          66,
+          68,
+          70,
+          50
+        ],
+        [
+          59,
+          63,
+          53,
+          46
+        ],
+        [
+          56,
+          97,
+          93,
+          52
+        ],
+        [
+          28,
+          64,
+          96,
+          83
+        ],
+        [
+          99,
+          38,
+          72,
+          1
+        ],
+        [
+          74,
+          48
+        ],
+        [
+          78,
+          43,
+          2
+        ],
+        [
+          15,
+          9,
+          35
+        ],
+        [
+          55,
+          13,
+          82
+        ],
+        [
+          41,
+          20
+        ],
+        [
+          33,
+          79,
+          51
+        ],
+        [
+          57,
+          6
+        ],
+        [
+          44,
+          87,
+          84
+        ],
+        [
+          71,
+          8
+        ],
+        [
+          62,
+          61,
+          18
+        ],
+        [
+          40,
+          81
+        ],
+        [
+          90
+        ],
+        [
+          76,
+          30
+        ],
+        [
+          14,
+          73
+        ],
+        [
+          23
+        ],
+        [
+          27,
+          16
+        ],
+        [
+          88,
+          11
+        ],
+        [
+          47,
+          36
+        ],
+        [
+          69,
+          19
+        ],
+        [
+          65
+        ],
+        [
+          45,
+          29
+        ],
+        [
+          92,
+          42
+        ]
+      ],
+      [
+        [
+          4,
+          94,
+          100
+        ],
+        [
+          53,
+          52,
+          34,
+          83
+        ],
+        [
+          73,
+          59,
+          80,
+          3
+        ],
+        [
+          36,
+          82,
+          79
+        ],
+        [
+          93,
+          98,
+          96
+        ],
+        [
+          68,
+          24,
+          95
+        ],
+        [
+          5,
+          63,
+          88,
+          18,
+          8
+        ],
+        [
+          37,
+          89,
+          85
+        ],
+        [
+          90,
+          46,
+          58
+        ],
+        [
+          7,
+          32,
+          60,
+          21
+        ],
+        [
+          84,
+          2,
+          97,
+          77,
+          1
+        ],
+        [
+          57,
+          91,
+          26,
+          13,
+          72
+        ],
+        [
+          67,
+          70,
+          31
+        ],
+        [
+          47,
+          64,
+          12,
+          75
+        ],
+        [
+          19,
+          22,
+          35
+        ],
+        [
+          15,
+          10,
+          48
+        ],
+        [
+          6,
+          20,
+          66
+        ],
+        [
+          14,
+          30,
+          78,
+          50
+        ],
+        [
+          40,
+          87,
+          17
+        ],
+        [
+          45,
+          55
+        ],
+        [
+          33,
+          74
+        ],
+        [
+          29,
+          54
+        ],
+        [
+          62,
+          99,
+          56,
+          25
+        ],
+        [
+          86,
+          49
+        ],
+        [
+          16,
+          41
+        ],
+        [
+          76,
+          51,
+          81
+        ],
+        [
+          23,
+          38,
+          43
+        ],
+        [
+          65,
+          9
+        ],
+        [
+          61,
+          44
+        ],
+        [
+          71
+        ],
+        [
+          39
+        ],
+        [
+          27,
+          11
+        ],
+        [
+          69
+        ],
+        [
+          28
+        ],
+        [
+          92,
+          42
+        ]
+      ]
+    ],
+    "scores": [
+      {
+        "net_benefit_U": 203058.44258142845,
+        "equivalent_loss_cost_U": 39941.55741857155,
+        "quality_loss_value_U": 24058.358002878515,
+        "distance_km": 13611.05809388989,
+        "refrigeration_cost_U": 2272.14132180317,
+        "used_vehicles": 38,
+        "minimum_quality": 0.8006249499561338,
+        "independently_audited": true
+      },
+      {
+        "net_benefit_U": 203215.49132467096,
+        "equivalent_loss_cost_U": 39784.50867532904,
+        "quality_loss_value_U": 23865.300669824464,
+        "distance_km": 13633.42098236432,
+        "refrigeration_cost_U": 2285.7870231402653,
+        "used_vehicles": 35,
+        "minimum_quality": 0.8019636566865217,
+        "independently_audited": true
+      },
+      {
+        "net_benefit_U": 206795.17496983698,
+        "equivalent_loss_cost_U": 36204.82503016302,
+        "quality_loss_value_U": 21107.608573984784,
+        "distance_km": 12911.09956780746,
+        "refrigeration_cost_U": 2186.116888370791,
+        "used_vehicles": 38,
+        "minimum_quality": 0.8002669279144404,
+        "independently_audited": true
+      },
+      {
+        "net_benefit_U": 206070.5485440356,
+        "equivalent_loss_cost_U": 36929.45145596439,
+        "quality_loss_value_U": 22285.552186716297,
+        "distance_km": 12479.950461794939,
+        "refrigeration_cost_U": 2163.948807453151,
+        "used_vehicles": 35,
+        "minimum_quality": 0.8060744347883512,
+        "independently_audited": true
+      }
+    ],
+    "native_improvement": null,
+    "aco_complete_paths": null
+  },
+  "chain": [
+    {
+      "step": 0,
+      "forced_first_action": true,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 0.0,
+        "log_probs": 0.0
+      },
+      "raw_abs_mean": 16.523298263549805,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 1,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.291630486529979,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.543811798095703,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 2,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.261388660162948,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.5876407623291,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 3,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.576106143737652,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.67938232421875,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 4,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.791180282352633,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.526887893676758,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 5,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.6195776346119235,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.538349151611328,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 6,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.255940228117202,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.586029052734375,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 7,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.243958247858192,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.662792205810547,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 8,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.703490479476769,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.541894912719727,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 9,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.092050726642615,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.538923263549805,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 10,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.244259365384616,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.58070945739746,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 11,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.949289666475125,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.58475685119629,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 12,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.886917764161946,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.544448852539062,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 13,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.632149954056386,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.573190689086914,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 14,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.972181912592435,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.58659553527832,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 15,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.348520051733681,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.525171279907227,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 16,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.272537272312185,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.545236587524414,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 17,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.162798832971927,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.64580726623535,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 18,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.404006738618157,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.56863021850586,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 19,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.886236994734732,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.554412841796875,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 20,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.108945747140167,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.546451568603516,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 21,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.583049613335347,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.621644973754883,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 22,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.6759292222343705,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.5564022064209,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 23,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 4.988736221968797,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.69544219970703,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 24,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.291245940717963,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.5302734375,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 25,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.526959042218485,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.5405216217041,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 26,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.892203745616478,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.50967788696289,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 27,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.285578314067655,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.515701293945312,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 28,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.22707765560165,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.580917358398438,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 29,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.117789620104618,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.597427368164062,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 30,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.217123342526586,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.723297119140625,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 31,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.33410792348121,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.509449005126953,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 32,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.267891308293045,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.518943786621094,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 33,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.230158345284769,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.536699295043945,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 34,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.122749144051188,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.5947208404541,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 35,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.656307998015347,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.680078506469727,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 36,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.924326495097195,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.489065170288086,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 37,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.21128273439775,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.547189712524414,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 38,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.558850430309016,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.61394691467285,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 39,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.119806630527524,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.57686424255371,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 40,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.205108675739433,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.543062210083008,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 41,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.085695230122617,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.536834716796875,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 42,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.103337999813304,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.67928123474121,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 43,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 4.933937000034951,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.549625396728516,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 44,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.634123198430476,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.508255004882812,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 45,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.112522911566124,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.588136672973633,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 46,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.7695798777475,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.652620315551758,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 47,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.891120424208701,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.52399253845215,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 48,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.541225930816502,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.57442283630371,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 49,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.096516901708718,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.55695152282715,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 50,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.603809053370924,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.50847816467285,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 51,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.700517735241402,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.489402770996094,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 52,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.987979879240599,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.59650230407715,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 53,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.505668301730933,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.559675216674805,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 54,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.747875318715593,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.511873245239258,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 55,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.852866644126293,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.550342559814453,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 56,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.499479111198475,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.540586471557617,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 57,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.9884694695100045,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.540374755859375,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 58,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.375759512542202,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.60829734802246,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 59,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.75078213076688,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.48720932006836,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 60,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.303982284659063,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.503400802612305,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 61,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.204211462020757,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.49562644958496,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 62,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.0621344446169125,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.556013107299805,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 63,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.424543633265158,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.52369499206543,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 64,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.990088909669498,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.500722885131836,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 65,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.595963189473303,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.482675552368164,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 66,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.127785222932584,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.494707107543945,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 67,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.990566414541148,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.563129425048828,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 68,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.248476719272792,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.661806106567383,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 69,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 4.971873540958219,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.442962646484375,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 70,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.974382067416053,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.459821701049805,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 71,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.541786505851804,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.50089454650879,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 72,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.070476437775284,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.50035285949707,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 73,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.782088959697194,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.49571418762207,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 74,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.831990071028464,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.4708194732666,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 75,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.2823052723324455,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.499279022216797,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 76,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.124272782874026,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.458478927612305,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 77,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.8284219334735115,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.524171829223633,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 78,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.69534929877066,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.4823055267334,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 79,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 4.734633064605869,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.45646095275879,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 80,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.009588226854792,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.442527770996094,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 81,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.5602539904028925,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.504323959350586,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 82,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.653304372023806,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.564645767211914,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 83,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.446838234063899,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.447837829589844,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 84,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.028705678224899,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.46477508544922,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 85,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.21315135581241,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.52349090576172,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 86,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.443131893037913,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.478260040283203,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 87,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.232172192241966,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.42067527770996,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 88,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.096077744044845,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.437210083007812,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 89,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.6895273392744325,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.467376708984375,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 90,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.2082574840624964,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.444602966308594,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 91,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.864278926422827,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.409631729125977,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 92,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.406352255109634,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.423803329467773,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 93,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.318102630339329,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.442005157470703,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 94,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.4571319700077465,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.43741798400879,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 95,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.303388199580171,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.473575592041016,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 96,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.712746849145695,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.404788970947266,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 97,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.486859760790973,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.436058044433594,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 98,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.8020833638289275,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.430917739868164,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 99,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.082271096004063,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.535655975341797,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 100,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.704817992389383,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.420778274536133,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 101,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.083944047346781,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.411394119262695,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 102,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.461176968356546,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.489320755004883,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 103,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.169951294800443,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.44586753845215,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 104,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.2154951224167965,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.41151237487793,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 105,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 8.08552160095774,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.400922775268555,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 106,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.886051201288461,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.47442054748535,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 107,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.137468666512137,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.405149459838867,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 108,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.059396531266915,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.424076080322266,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 109,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.140423933450379,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.436399459838867,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 110,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.829264276687701,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.42836570739746,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 111,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.772889037714256,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.393648147583008,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 112,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.516383897431969,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.514162063598633,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 113,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.370609810136106,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.42499351501465,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 114,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.345744220874418,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.407426834106445,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 115,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.163910631173815,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.42108726501465,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 116,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.704225553172819,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.420150756835938,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 117,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 3.756555082271187,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.469385147094727,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 118,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.038985631865139,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.39090347290039,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 119,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.480194733909579,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.434892654418945,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 120,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 4.094717272505946,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.447282791137695,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 121,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.416108675878619,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.39820671081543,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 122,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.761162920467109,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.43981170654297,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 123,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.015518211547346,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.41823387145996,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 124,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.557248971219897,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.394447326660156,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 125,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.082136068017692,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.446922302246094,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 126,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.012361851312069,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.40934944152832,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 127,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.960593391446383,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.426372528076172,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 128,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.1662684312821625,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.45685577392578,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 129,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 5.14292554467784,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.421268463134766,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 130,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 7.229047271707995,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.395763397216797,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 131,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 4.508408640033048,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.57089614868164,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 132,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.650177386375479,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.338382720947266,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 133,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 6.157161036952534,
+        "log_probs": 0.8343342984774849
+      },
+      "raw_abs_mean": 16.487764358520508,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 134,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 3.0520222252426685,
+        "log_probs": 0.6624695217466735
+      },
+      "raw_abs_mean": 16.52973747253418,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 135,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 3.553653679044541,
+        "log_probs": 0.6624695217466735
+      },
+      "raw_abs_mean": 16.517807006835938,
+      "zero_tanh_derivative_fraction": 1.0
+    },
+    {
+      "step": 136,
+      "forced_first_action": false,
+      "requires_grad": {
+        "raw": true,
+        "preclip": true,
+        "tanh": true,
+        "log_probs": true
+      },
+      "gradient_norms": {
+        "raw": 0.0,
+        "preclip": 0.0,
+        "tanh": 3.553653679044541,
+        "log_probs": 0.6624695217466735
+      },
+      "raw_abs_mean": 16.518478393554688,
+      "zero_tanh_derivative_fraction": 1.0
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "rows": [
+    {
+      "method": "AttentionModel",
+      "passed": true,
+      "elapsed_s": 1500.5753749960568,
+      "acceptance_stage": "acceptance"
+    },
+    {
+      "method": "POMO",
+      "passed": true,
+      "elapsed_s": 1003.4767465558834,
+      "acceptance_stage": "acceptance"
+    },
+    {
+      "method": "DeepACO",
+      "passed": true,
+      "elapsed_s": 1070.9269260650035,
+      "acceptance_stage": "acceptance"
+    },
+    {
+      "method": "CaR",
+      "passed": true,
+      "elapsed_s": 1477.3986706000287,
+      "acceptance_stage": "acceptance"
+    },
+    {
+      "method": "CaDA",
+      "passed": false,
+      "elapsed_s": 1378.379593281541,
+      "acceptance_stage": "acceptance_adamw_v2a"
+    },
+    {
+      "method": "RouteFinder",
+      "passed": false,
+      "elapsed_s": 1349.086209212197,
+      "acceptance_stage": "acceptance"
+    }
+  ],
+  "cores": [
+    90,
+    91,
+    92,
+    95
+  ],
+  "physical": [
+    {
+      "package": 0,
+      "physical_core": 42,
+      "siblings": [
+        42,
+        90
+      ],
+      "selected": 90
+    },
+    {
+      "package": 0,
+      "physical_core": 43,
+      "siblings": [
+        43,
+        91
+      ],
+      "selected": 91
+    },
+    {
+      "package": 0,
+      "physical_core": 44,
+      "siblings": [
+        44,
+        92
+      ],
+      "selected": 92
+    },
+    {
+      "package": 0,
+      "physical_core": 47,
+      "siblings": [
+        47,
+        95
+      ],
+      "selected": 95
+    }
+  ],
+  "usage": [
+    1.2,
+    0.0,
+    0.0,
+    0.0,
+    3.8,
+    0.3,
+    0.7,
+    100.0,
+    0.0,
+    2.4,
+    2.4,
+    1.0,
+    0.3,
+    0.0,
+    2.8,
+    9.0,
+    1.4,
+    1.0,
+    2.8,
+    0.7,
+    5.2,
+    0.0,
+    0.3,
+    8.0,
+    4.5,
+    4.5,
+    0.3,
+    1.0,
+    1.0,
+    86.0,
+    11.2,
+    0.3,
+    0.7,
+    0.3,
+    6.2,
+    0.3,
+    1.0,
+    6.3,
+    8.0,
+    0.7,
+    0.3,
+    9.9,
+    0.3,
+    4.7,
+    2.8,
+    3.5,
+    94.7,
+    0.3,
+    0.3,
+    0.3,
+    100.0,
+    0.0,
+    0.3,
+    0.3,
+    0.3,
+    0.0,
+    100.0,
+    0.3,
+    0.0,
+    1.0,
+    0.3,
+    100.0,
+    5.6,
+    0.3,
+    0.0,
+    0.7,
+    1.0,
+    4.5,
+    7.0,
+    100.0,
+    0.7,
+    0.3,
+    0.3,
+    3.8,
+    6.6,
+    1.4,
+    2.8,
+    15.1,
+    5.2,
+    3.5,
+    1.4,
+    0.7,
+    0.7,
+    1.4,
+    0.0,
+    5.1,
+    1.4,
+    1.4,
+    1.4,
+    7.7,
+    0.7,
+    0.0,
+    0.0,
+    7.7,
+    5.6,
+    0.7
+  ],
+  "memory_available": 185591173120,
+  "hard_limit_per_method_including_acceptance_s": 14400,
+  "closing_reserve_s": 60,
+  "target_epochs": [
+    20,
+    50
+  ],
+  "validation_checkpoint": "epoch50.pt",
+  "validation_if_incomplete": false,
+  "cpu_pool_shared_if_over_four_methods": true,
+  "max_distinct_cpu_cores": 4,
+  "gpu_used": false,
+  "allocations": [
+    {
+      "method": "AttentionModel",
+      "cpu": 90,
+      "seconds": 12839,
+      "command": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/AttentionModel/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py",
+        "--method",
+        "AttentionModel",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/AttentionModel/train50",
+        "--cpu",
+        "90",
+        "--seconds",
+        "12839",
+        "--resume",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/AttentionModel/acceptance/epoch2.pt",
+        "--acceptance-proof",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/AttentionModel/acceptance/train_acceptance_review.json"
+      ],
+      "wait_time_is_not_training_time": false,
+      "shared_core": [
+        "AttentionModel"
+      ]
+    },
+    {
+      "method": "POMO",
+      "cpu": 91,
+      "seconds": 13336,
+      "command": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/POMO/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py",
+        "--method",
+        "POMO",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/POMO/train50",
+        "--cpu",
+        "91",
+        "--seconds",
+        "13336",
+        "--resume",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/POMO/acceptance/epoch2.pt",
+        "--acceptance-proof",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/POMO/acceptance/train_acceptance_review.json"
+      ],
+      "wait_time_is_not_training_time": false,
+      "shared_core": [
+        "POMO"
+      ]
+    },
+    {
+      "method": "DeepACO",
+      "cpu": 92,
+      "seconds": 13269,
+      "command": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/DeepACO/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py",
+        "--method",
+        "DeepACO",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/DeepACO/train50",
+        "--cpu",
+        "92",
+        "--seconds",
+        "13269",
+        "--resume",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/DeepACO/acceptance/epoch2.pt",
+        "--acceptance-proof",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/DeepACO/acceptance/train_acceptance_review.json"
+      ],
+      "wait_time_is_not_training_time": false,
+      "shared_core": [
+        "DeepACO"
+      ]
+    },
+    {
+      "method": "CaR",
+      "cpu": 95,
+      "seconds": 12862,
+      "command": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/CaR/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py",
+        "--method",
+        "CaR",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/CaR/train50",
+        "--cpu",
+        "95",
+        "--seconds",
+        "12862",
+        "--resume",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/CaR/acceptance/epoch2.pt",
+        "--acceptance-proof",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/CaR/acceptance/train_acceptance_review.json"
+      ],
+      "wait_time_is_not_training_time": false,
+      "shared_core": [
+        "CaR"
+      ]
+    }
+  ]
+}

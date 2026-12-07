@@ -1,0 +1,65 @@
+{
+  "batch_started.json": {
+    "utc": "2026-10-23T09:52:02.800273+00:00",
+    "cpu": 26,
+    "seconds": 7200,
+    "units": 72,
+    "single_attempt": true
+  },
+  "progress.json": {
+    "completed": 1,
+    "total": 72,
+    "eligible": 0,
+    "status": "COMMON_ENTRY_FAILURE",
+    "elapsed_s": 6.599633923033252,
+    "last_unit": "01_c207_1001_ALNS"
+  },
+  "current_unit.json": {
+    "task": {
+      "index": 1,
+      "block": 1,
+      "case": "c207",
+      "seed": 1001,
+      "method": "ALNS",
+      "unit_id": "01_c207_1001_ALNS",
+      "configuration_key": "ALNS_1001",
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/AttentionModel/bin/python",
+      "checkpoint": null
+    },
+    "command": [
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/AttentionModel/bin/python",
+      "-B",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run10_six_methods_dev72/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "--configuration",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run10_six_methods_dev72/budget/ALNS_1001/configuration.json",
+      "--receipt",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run10_six_methods_dev72/budget/ALNS_1001/receipt.json",
+      "--ledger-snapshot",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run10_six_methods_dev72/ledger_snapshot.json",
+      "--case",
+      "c207",
+      "--out",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run10_six_methods_dev72/units/01_c207_1001_ALNS",
+      "--cpu",
+      "26"
+    ],
+    "started_utc": "2026-10-23T09:52:02.839676+00:00",
+    "batch_elapsed_s": 0.03961582202464342
+  },
+  "batch_complete.json": {
+    "status": "COMMON_ENTRY_FAILURE",
+    "units_attempted": 1,
+    "units_total": 72,
+    "eligible_units": 0,
+    "elapsed_s": 6.600061208941042,
+    "fatal": {
+      "error": "ModuleNotFoundError: No module named 'alns'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run10_six_methods_dev72/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py\", line 107, in main\n    import alns\nModuleNotFoundError: No module named 'alns'\n",
+      "elapsed_s": 5.455533462110907
+    },
+    "formal_test_enabled": false,
+    "automatic_retries": 0,
+    "utc": "2026-10-23T09:52:09.400155+00:00"
+  },
+  "batch.exit": 0
+}

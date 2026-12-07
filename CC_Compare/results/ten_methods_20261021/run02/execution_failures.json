@@ -1,0 +1,9 @@
+[
+  {"method":"执行环境","type":"resource_probe_failure","reason":"技能资源探测脚本在GBK控制台输出emoji失败；改UTF-8后又因Windows磁盘字段缺available_gb失败。已改用psutil和shutil取得本机记录，服务器使用独立实时探测。","evidence":"run02/local_resources.json; run02/remote_resource_at_start.json"},
+  {"method":"执行环境","type":"stage_failure_resolved","reason":"首次打包使用Windows默认文本解码，冻结清单中文路径解码错误，文件尚未上传即失败；改为显式UTF-8后新副本SHA核验通过。原72项未改变。","evidence":"run02/remote_stage.json; run02/remote_payload_manifest.json"},
+  {"method":"执行环境","type":"dependency_junction_permission_resolved","reason":"工作区内创建内置Node依赖目录联接首次被文件系统权限拒绝；已获自动审批后创建只读目标联接。未修改依赖目录。","evidence":"run02/workbook/node_modules"},
+  {"method":"预算回归","type":"isolated_test_fixture_failure_resolved","reason":"首轮预算测试的系统临时目录写入被沙箱拒绝；改用工作区内隔离测试账本，原失败日志保留，后续5项回归通过。未向真实总账写假配置。","evidence":"run02/budget_regression.log; run02/budget_regression_v2.log; run02/budget_regression_v3.log"},
+  {"method":"CaR","type":"cuda_pilot_import_collision_resolved","reason":"第一次硬件探测在同进程依次加载四个作者网络，CaR的utils被AM同名模块遮蔽；改为逐方法独立进程后CPU完整更新通过。首次失败不覆盖，正式CPU训练原本一直使用独立进程。","evidence":"run02/cuda_pilot/cuda_speed_pilot.json; run02/cuda_pilot/cuda_isolated_CaR.json"},
+  {"method":"CaR","type":"cuda_pilot_mixed_device_failure","reason":"CUDA硬件探测在原CaR pre_forward的无device zeros处发生CPU/CUDA拼接失败；作者train.py原设默认CUDA张量类型。新探测在独立入口设置默认设备，未修改作者文件或CPU训练源码。","evidence":"run02/cuda_pilot/cuda_isolated_CaR.json"},
+  {"method":"CaR","type":"cuda_native_default_device_pilot_timeout","reason":"采用作者默认CUDA设备语义的探测进程达到65秒外层时限，未记录到完整GPU优化器更新；不能宣称CaR CUDA训练验收通过。仅保留CPU更新计时和已审计路线，不继续放大。","evidence":"run02/cuda_pilot/cuda_CaR_native_device.exit; run02/cuda_pilot/cuda_CaR_native_device.log"}
+]

@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py", line 136, in <module>
+    if __name__=='__main__':main()
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_comparison_v2.py", line 101, in main
+    else:row=one_update(policy,optimizer,item,detail=item['case']=='r101')
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/train_v2.py", line 107, in one_update
+    routes,scores,ll,diagnostic=rollout(policy,task,starts=4,sample=True)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/environment_v2.py", line 37, in rollout
+    lp=policy.log_probs(states,masks)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/policy_v2.py", line 62, in log_probs
+    if self.method!='CaDA':return super().log_probs(states,allowed)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/construct_policies.py", line 139, in log_probs
+    return self.net.decoder(last,1-dynamic[:,0][None],ninf)[0].clamp_min(1e-30).log().masked_fill(~mask,-torch.inf)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/CC_Compare/models/POMO/NEW_py_ver/CVRP/POMO/CVRPModel.py", line 239, in forward
+    out_concat = multi_head_attention(q, self.k, self.v, rank3_ninf_mask=ninf_mask)
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/CC_Compare/models/POMO/NEW_py_ver/CVRP/POMO/CVRPModel.py", line 305, in multi_head_attention
+    score_scaled = score_scaled + rank3_ninf_mask[:, None, :, :].expand(batch_s, head_num, n, input_s)
+KeyboardInterrupt

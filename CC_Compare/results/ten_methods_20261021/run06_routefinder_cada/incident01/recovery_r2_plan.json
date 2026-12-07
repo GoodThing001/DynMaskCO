@@ -1,0 +1,50 @@
+{
+  "status": "AWAITING_EXPLICIT_CONTINUATION_AUTHORIZATION",
+  "maximum_physical_cores": 2,
+  "additional_repair_recipes": 0,
+  "rerun_pilots": false,
+  "formal_test_enabled": false,
+  "RouteFinder": {
+    "deadline": "2026-10-22T21:15:43+00:00",
+    "cursor": 456,
+    "parent_sha256": "ba28ec2e10f5f527ab30dafbbac16c3f85352f772c44a6db6a85d9d185be4a85",
+    "command": [
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/RouteFinder/bin/python",
+      "-B",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/continue_routefinder_run06_r2.py",
+      "--parent",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run05_degeneration_repair/RouteFinder/repair_acceptance/epoch2.pt",
+      "--original-parent",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/outputs/RouteFinder/acceptance/epoch2.pt",
+      "--parent-history",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run05_degeneration_repair/RouteFinder/repair_acceptance/training.jsonl",
+      "--out",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/recovery_r2/outputs/RouteFinder",
+      "--cpu",
+      "{idle_cpu}",
+      "--seconds",
+      "{remaining_to_original_deadline}"
+    ]
+  },
+  "CaDA": {
+    "deadline": "2026-10-22T15:15:43+00:00",
+    "cursor": 1,
+    "selected_recipe": "legal_center",
+    "parent_sha256": "58805001ed576190251b8ca359bcdfa2da32ab07c18dad32267c04bff0449f47",
+    "command": [
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/CaDA/bin/python",
+      "-B",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/resume_cada_run06_r2.py",
+      "--resume",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/outputs/CaDA/acceptance/interrupt_step1.pt",
+      "--prior",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/outputs/CaDA/acceptance",
+      "--out",
+      "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run06_routefinder_cada/recovery_r2/outputs/CaDA/acceptance",
+      "--cpu",
+      "{idle_cpu}",
+      "--seconds",
+      "{remaining_to_original_deadline}"
+    ]
+  }
+}

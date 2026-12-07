@@ -1,0 +1,302 @@
+{
+  "revision": 2,
+  "done": false,
+  "methods": [
+    {
+      "method": "AttentionModel",
+      "progress.json": {
+        "method": "AttentionModel",
+        "update": 50,
+        "epoch": 0.21929824561403508,
+        "starts": 32,
+        "elapsed_s": 1106.8035613929387,
+        "gradient": 81.87434387207031,
+        "reward_std_U": 245.81123961984358,
+        "gpu_peak_bytes": 782957568,
+        "synchronized_update_s": 21.6547343400307,
+        "acceptance_passed": false
+      },
+      "next_update_resume.json": {
+        "model_and_buffers_exact": true,
+        "adam_moments_and_steps_exact": true,
+        "rng_after_next_step_exact": true,
+        "routes_exact": true,
+        "loss_exact": true,
+        "gradient_groups_exact": true,
+        "checkpoint_sha256": "5c8e4aa0897b2398d004fea23eb78f60a3b0353a9ff69478c4a71b890985d65c",
+        "next_item": {
+          "case": "r201",
+          "condition": {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        },
+        "passed": true,
+        "checkpoint_cursor": 1,
+        "order_sha256": "9455343102212f033372be646f61d968567f5e25a8df9345e0e76f40ed3a1c07",
+        "comparison": "disk checkpoint -> differently initialized fresh object -> identical next stochastic training update"
+      }
+    },
+    {
+      "method": "POMO",
+      "progress.json": {
+        "method": "POMO",
+        "update": 90,
+        "epoch": 0.39473684210526316,
+        "starts": 32,
+        "elapsed_s": 1251.8759318219963,
+        "gradient": 55.282588958740234,
+        "reward_std_U": 374.6881827569824,
+        "gpu_peak_bytes": 161424384,
+        "synchronized_update_s": 11.878043657867238,
+        "acceptance_passed": false
+      },
+      "next_update_resume.json": {
+        "model_and_buffers_exact": true,
+        "adam_moments_and_steps_exact": true,
+        "rng_after_next_step_exact": true,
+        "routes_exact": true,
+        "loss_exact": true,
+        "gradient_groups_exact": true,
+        "checkpoint_sha256": "ecaaf4a5fde5d646748187d4cd3ec09e1464dd2eae24bd76c53a886e9fa0404a",
+        "next_item": {
+          "case": "r201",
+          "condition": {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        },
+        "passed": true,
+        "checkpoint_cursor": 1,
+        "order_sha256": "9455343102212f033372be646f61d968567f5e25a8df9345e0e76f40ed3a1c07",
+        "comparison": "disk checkpoint -> differently initialized fresh object -> identical next stochastic training update"
+      }
+    },
+    {
+      "method": "DeepACO",
+      "progress.json": {
+        "method": "DeepACO",
+        "update": 130,
+        "epoch": 0.5701754385964912,
+        "starts": 32,
+        "elapsed_s": 1231.1460671359673,
+        "gradient": 41.65105056762695,
+        "reward_std_U": 578.5734150715323,
+        "gpu_peak_bytes": 168431104,
+        "synchronized_update_s": 8.571336419088766,
+        "acceptance_passed": false
+      },
+      "next_update_resume.json": {
+        "model_and_buffers_exact": true,
+        "adam_moments_and_steps_exact": true,
+        "rng_after_next_step_exact": true,
+        "routes_exact": true,
+        "loss_exact": true,
+        "gradient_groups_exact": true,
+        "checkpoint_sha256": "c56d71be37138b4088a72450e58351cb53d253215bab093d072ea152b48d4d21",
+        "next_item": {
+          "case": "r201",
+          "condition": {
+            "profile": "fast_Product2",
+            "minimum_quality": 0.85,
+            "value_multiplier": 1
+          }
+        },
+        "passed": true,
+        "checkpoint_cursor": 1,
+        "order_sha256": "9455343102212f033372be646f61d968567f5e25a8df9345e0e76f40ed3a1c07",
+        "comparison": "disk checkpoint -> differently initialized fresh object -> identical next stochastic training update"
+      }
+    }
+  ],
+  "bootstrap_tail": "",
+  "gpu": "1, NVIDIA GeForce RTX 5090, 73 %, 3984 MiB, 28128 MiB",
+  "owned_processes": [
+    {
+      "status": "sleeping",
+      "pid": 4000428,
+      "cmdline": [
+        "/home/hzeng/envs/MASKCO_env/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/r2_bootstrap.py"
+      ]
+    },
+    {
+      "status": "sleeping",
+      "pid": 4000619,
+      "cmdline": [
+        "timeout",
+        "-k",
+        "60s",
+        "7368s",
+        "taskset",
+        "-c",
+        "90",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/envs/AttentionModel/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_gpu_v3/train_gpu_r2.py",
+        "--method",
+        "AttentionModel",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/outputs_r2/AttentionModel",
+        "--cpu",
+        "90",
+        "--starts",
+        "32",
+        "--seconds",
+        "8060",
+        "--deadline-utc",
+        "2026-10-21T16:11:12.830000+00:00"
+      ]
+    },
+    {
+      "status": "sleeping",
+      "pid": 4000620,
+      "cmdline": [
+        "timeout",
+        "-k",
+        "60s",
+        "7865s",
+        "taskset",
+        "-c",
+        "91",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/envs/POMO/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_gpu_v3/train_gpu_r2.py",
+        "--method",
+        "POMO",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/outputs_r2/POMO",
+        "--cpu",
+        "91",
+        "--starts",
+        "32",
+        "--seconds",
+        "8557",
+        "--deadline-utc",
+        "2026-10-21T16:19:29.830000+00:00"
+      ]
+    },
+    {
+      "status": "sleeping",
+      "pid": 4000621,
+      "cmdline": [
+        "timeout",
+        "-k",
+        "60s",
+        "7798s",
+        "taskset",
+        "-c",
+        "92",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/envs/DeepACO/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_gpu_v3/train_gpu_r2.py",
+        "--method",
+        "DeepACO",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/outputs_r2/DeepACO",
+        "--cpu",
+        "92",
+        "--starts",
+        "32",
+        "--seconds",
+        "8490",
+        "--deadline-utc",
+        "2026-10-21T16:18:22.830000+00:00"
+      ]
+    },
+    {
+      "status": "running",
+      "pid": 4000622,
+      "cmdline": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/envs/AttentionModel/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_gpu_v3/train_gpu_r2.py",
+        "--method",
+        "AttentionModel",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/outputs_r2/AttentionModel",
+        "--cpu",
+        "90",
+        "--starts",
+        "32",
+        "--seconds",
+        "8060",
+        "--deadline-utc",
+        "2026-10-21T16:11:12.830000+00:00"
+      ]
+    },
+    {
+      "status": "running",
+      "pid": 4000624,
+      "cmdline": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/envs/POMO/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_gpu_v3/train_gpu_r2.py",
+        "--method",
+        "POMO",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/outputs_r2/POMO",
+        "--cpu",
+        "91",
+        "--starts",
+        "32",
+        "--seconds",
+        "8557",
+        "--deadline-utc",
+        "2026-10-21T16:19:29.830000+00:00"
+      ]
+    },
+    {
+      "status": "running",
+      "pid": 4000625,
+      "cmdline": [
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/envs/DeepACO/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_gpu_v3/train_gpu_r2.py",
+        "--method",
+        "DeepACO",
+        "--out",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/outputs_r2/DeepACO",
+        "--cpu",
+        "92",
+        "--starts",
+        "32",
+        "--seconds",
+        "8490",
+        "--deadline-utc",
+        "2026-10-21T16:18:22.830000+00:00"
+      ]
+    },
+    {
+      "status": "sleeping",
+      "pid": 4010863,
+      "cmdline": [
+        "/home/hzeng/envs/MASKCO_env/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_gpu_v3_20261021/run01/gpu_delivery_bootstrap_r2.py"
+      ]
+    }
+  ],
+  "private_envs": [
+    {
+      "method": "AttentionModel",
+      "ready": true
+    },
+    {
+      "method": "POMO",
+      "ready": true
+    },
+    {
+      "method": "DeepACO",
+      "ready": true
+    }
+  ],
+  "gpu_recent_utilization": {
+    "samples": 30,
+    "mean": 68.26666666666667,
+    "maximum": 86.0
+  }
+}

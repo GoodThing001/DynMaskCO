@@ -1,0 +1,99 @@
+[
+  {
+    "method": "CaR",
+    "backend": "cpu",
+    "parent_checkpoint_sha256": "1afaf928467fb1ed03dbb68457cc201453402dafb424c930d1791b546ee34a17",
+    "parent_cursor": 456,
+    "exact_cpu_to_cuda_resume_claimed": false,
+    "torch": "2.9.1+cu130",
+    "condition": {
+      "case": "r101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "physical_gpu": "1",
+    "samples": [
+      {
+        "warmup": true,
+        "elapsed_s": 2.72649909183383,
+        "gradient": 95.04086303710938,
+        "vehicles": [
+          77,
+          75,
+          78,
+          76
+        ],
+        "net_benefit_U": [
+          219654.2415596001,
+          220112.92958441886,
+          219485.36801080767,
+          219954.7259373052
+        ],
+        "strict_full_original_routes_audited": 4
+      },
+      {
+        "warmup": false,
+        "elapsed_s": 2.127458829898387,
+        "gradient": 61.02739715576172,
+        "vehicles": [
+          75,
+          74,
+          73,
+          74
+        ],
+        "net_benefit_U": [
+          220157.71315557137,
+          220216.10406250204,
+          220281.24689246115,
+          219822.42897987764
+        ],
+        "strict_full_original_routes_audited": 4
+      },
+      {
+        "warmup": false,
+        "elapsed_s": 2.6624882081523538,
+        "gradient": 49.0015983581543,
+        "vehicles": [
+          70,
+          74,
+          73,
+          75
+        ],
+        "net_benefit_U": [
+          220369.01046601706,
+          219612.74246998187,
+          219870.86050999453,
+          220013.20259863965
+        ],
+        "strict_full_original_routes_audited": 4
+      }
+    ],
+    "measured_mean_s": 2.3949735190253705,
+    "passed": true
+  },
+  {
+    "method": "CaR",
+    "backend": "cuda",
+    "parent_checkpoint_sha256": "1afaf928467fb1ed03dbb68457cc201453402dafb424c930d1791b546ee34a17",
+    "parent_cursor": 456,
+    "exact_cpu_to_cuda_resume_claimed": false,
+    "torch": "2.9.1+cu130",
+    "condition": {
+      "case": "r101",
+      "condition": {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "physical_gpu": "1",
+    "passed": false,
+    "error": "RuntimeError('Expected all tensors to be on the same device, but got tensors is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_cat)')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/benchmark_comparison_cuda_v2_isolated.py\", line 44, in main\n    start=time.perf_counter();row=one_update(policy,optimizer,item,detail=False)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/train_v2.py\", line 107, in one_update\n    routes,scores,ll,diagnostic=rollout(policy,task,starts=4,sample=True)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods_v2/environment_v2.py\", line 27, in rollout\n    if encode:policy.encode(task)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/construct_policies.py\", line 113, in encode\n    self.net.pre_forward(SimpleNamespace(depot_xy=f['depot'],node_xy=f['loc'],node_demand=f['demand']))\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/workspace/CC_Compare/models/CaR/models/SINGLEModel.py\", line 146, in pre_forward\n    depot_xy = torch.cat((depot_xy, torch.zeros(batch_size, depot_xy.size(1), self.model_params['supplement_feature_dim'])), dim=-1)\nRuntimeError: Expected all tensors to be on the same device, but got tensors is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA_cat)\n"
+  }
+]

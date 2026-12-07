@@ -1,0 +1,34 @@
+{
+  "status": "RECOMMENDED_NEXT_STAGE_NOT_STARTED",
+  "delivery_review": "delivery_review.json",
+  "archived_full_replay_solutions": 172845,
+  "strict_solutions_replayed_this_review": 432,
+  "download_files_sha_verified": 325,
+  "run01_files_sha_verified": 284,
+  "scientific_frozen_files_verified": 72,
+  "workbook_sha256": "ce0e9e3ddc0a14b58b8059107336885b9f3a4e98a09d2d61b91564b16ec8295d",
+  "cpu_resume": [
+    {"method":"AttentionModel","last_logged_update":4274,"saved_cursor":4250,"uncheckpointed_tail":24,"sha256":"5a306e5520ad90a37be6f31e4e11e762fa836dfcfae23100de6c6411b131db88"},
+    {"method":"POMO","last_logged_update":6079,"saved_cursor":6075,"uncheckpointed_tail":4,"sha256":"81a62a422eef3cb79852f645b05a7af5e8bd553318c15515515e3a7af2fea614"},
+    {"method":"DeepACO","last_logged_update":6284,"saved_cursor":6275,"uncheckpointed_tail":9,"sha256":"bf46c6b1ff3f036477e6b91741f5bf66f5feff5fa41bcca562abb7b14a37c302"},
+    {"method":"CaR","last_logged_update":6701,"saved_cursor":6700,"uncheckpointed_tail":1,"sha256":"5e7dae3d83a18d3cc6c3def4ed93dd11a9ff90dc9979d440f9d3a6fe6d63cbaf"}
+  ],
+  "checkpoint_cursor_evidence": "CHECKPOINT_MANIFEST_V2.json; checkpoint files verified through downloaded SHA manifests; current default Python has no Torch, so pickle metadata was not reloaded locally in this review",
+  "pinned_snapshot_recovery": {
+    "archive":"run02/remote_payload.zip",
+    "required_training_source_files":20,
+    "all_20_bytes_match_checkpoint_source_manifest":true,
+    "live_workspace_source_differences":13,
+    "restore_to_isolated_workspace_only":true
+  },
+  "recommendation": {
+    "CPU_four_methods":"New declared stage, same numerical recipes, exact cursor and RNG resume to update11400; at most28800 additional seconds per method, includes preflight/diagnostics; keep previous four-hour result unchanged",
+    "CaDA_RouteFinder":"Bounded train-only diagnosis and versioned repair; do not extend degenerate checkpoints blindly",
+    "GPU":"Retain independent 16/32-trajectory branches as train-only; do not sum CPU/GPU epochs or automatically extend them",
+    "validation":"Only qualified CPU epoch50 checkpoint, current global ledger reservation before process launch, four C2 cases60s; method/backend/source identity fixed before access",
+    "AttentionModel_identity":"Existing branch retains same-policy greedy baseline; not a native frozen-rollout paper reproduction",
+    "formal_test_enabled":false,
+    "new_experiments_started_this_review":false
+  },
+  "reproducibility_followup":"Strengthened semantic-test source named in server_strengthened_semantics.json is absent from the local active scripts/tests tree and initial remote payload. Retrieve its actual server bytes and verify the recorded SHA; do not manufacture a replacement as historical evidence."
+}

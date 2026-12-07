@@ -1,0 +1,24 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED_NOT_RUN",
+  "parent_cursor": 4685,
+  "parent_checkpoint": "D:\\PyCharm_\\MASKCO-Main\\CC_Compare\\results\\ten_methods_20261021\\run06_routefinder_cada\\recovery_r2\\remote\\outputs\\RouteFinder\\timeout.pt",
+  "recipe": "encoding_unit_rms_plus_legal_logit_rms",
+  "single_change": "For each live state, center legal output logits and divide by their RMS plus 1e-8 before log_softmax; preserve illegal-action mask.",
+  "network_changed": false,
+  "optimizer": "restore same Adam state",
+  "learning_rate": 0.0003,
+  "weight_decay": 1e-06,
+  "starts": 4,
+  "forced_first_excluded": true,
+  "train_tasks": 559,
+  "target_cursor": 5244,
+  "complete_acceptance_epochs": [
+    22,
+    23
+  ],
+  "maximum_run_seconds": 7200,
+  "physical_cpus": 1,
+  "validation_allowed": false,
+  "decision": "Compare paired fixed r101 six-condition panels before and after, depot preference, valid-action score span, quality/distance/refrigeration decomposition, native gradients, restore consistency; stop if six-condition gate fails. No 50-epoch extension without this result.",
+  "implementation_required": "A separately versioned RouteFinder output-logit adapter and continuation entry must be implemented and next-step checked after authorization; current RF entry does not support this recipe."
+}

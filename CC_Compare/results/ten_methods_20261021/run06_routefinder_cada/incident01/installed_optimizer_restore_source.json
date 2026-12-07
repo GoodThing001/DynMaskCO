@@ -1,0 +1,33 @@
+{
+  "path": "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/torch/optim/optimizer.py",
+  "excerpts": [
+    {
+      "line": 737,
+      "text": "        return state_dict\n\n    @staticmethod\n    def _process_value_according_to_param_policy(\n        param: torch.Tensor,\n        value: torch.Tensor,\n        param_id: int,\n        param_groups: List[Dict[Any, Any]],\n        key: Hashable = None,\n    ) -> torch.Tensor:"
+    },
+    {
+      "line": 758,
+      "text": "                break\n        if key == \"step\":\n            if capturable or fused:\n                return value.to(dtype=torch.float32, device=param.device)\n            else:\n                return value\n        else:\n            if param.is_floating_point():\n                return value.to(dtype=param.dtype, device=param.device)\n            else:"
+    },
+    {
+      "line": 763,
+      "text": "                return value\n        else:\n            if param.is_floating_point():\n                return value.to(dtype=param.dtype, device=param.device)\n            else:\n                return value.to(device=param.device)\n\n    def register_load_state_dict_pre_hook(\n        self,\n        hook: Callable[[\"Optimizer\", StateDict], Optional[StateDict]],"
+    },
+    {
+      "line": 765,
+      "text": "            if param.is_floating_point():\n                return value.to(dtype=param.dtype, device=param.device)\n            else:\n                return value.to(device=param.device)\n\n    def register_load_state_dict_pre_hook(\n        self,\n        hook: Callable[[\"Optimizer\", StateDict], Optional[StateDict]],\n        prepend: bool = False,\n    ) -> RemovableHandle:  # noqa: D205 D400"
+    },
+    {
+      "line": 841,
+      "text": "        return handle\n\n    @torch._disable_dynamo\n    def load_state_dict(self, state_dict: StateDict) -> None:\n        r\"\"\"Load the optimizer state.\n\n        Args:\n            state_dict (dict): optimizer state. Should be an object returned\n                from a call to :meth:`state_dict`.\n"
+    },
+    {
+      "line": 896,
+      "text": "        def _cast(param, value, param_id=None, param_groups=None, key=None):\n            r\"\"\"Make a deep copy of value, casting all tensors to device of param.\"\"\"\n            if isinstance(value, torch.Tensor):\n                return Optimizer._process_value_according_to_param_policy(\n                    param, value, param_id, param_groups, key\n                )\n            elif isinstance(value, dict):\n                return {\n                    k: _cast(\n                        param, v, param_id=param_id, param_groups=param_groups, key=k"
+    },
+    {
+      "line": 934,
+      "text": "            return new_group\n\n        param_groups = [update_group(g, ng) for g, ng in zip(groups, saved_groups)]\n        self.__setstate__({\"state\": state, \"param_groups\": param_groups})\n\n        for post_hook in self._optimizer_load_state_dict_post_hooks.values():\n            post_hook(self)\n\n    @torch._disable_dynamo\n    def zero_grad(self, set_to_none: bool = True) -> None:"
+    }
+  ]
+}

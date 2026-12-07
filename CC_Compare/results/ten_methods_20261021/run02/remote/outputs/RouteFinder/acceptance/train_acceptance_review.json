@@ -1,0 +1,158 @@
+{
+  "passed": false,
+  "reasons": [
+    "sustained_zero_advantage:{\"minimum_quality\": 0.8, \"profile\": \"fast_Product2\", \"value_multiplier\": 1}"
+  ],
+  "complete_train_tasks": 456,
+  "coverage_228_each_twice": true,
+  "last_epoch_nonzero_gradient_batches": 27,
+  "last_epoch_zero_advantage_fraction": 0.881578947368421,
+  "strict_feasible_audits": 1824,
+  "next_update_resume": {
+    "model_and_buffers_exact": true,
+    "adam_moments_and_steps_exact": true,
+    "rng_after_next_step_exact": true,
+    "routes_exact": true,
+    "loss_exact": true,
+    "gradient_groups_exact": true,
+    "checkpoint_sha256": "c48cdf8c8afcafc7eb0215e255919718a9a58d1d48761f1548475a0157a02866",
+    "next_item": {
+      "case": "r201",
+      "condition": {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    },
+    "passed": true,
+    "checkpoint_cursor": 1,
+    "order_sha256": "9455343102212f033372be646f61d968567f5e25a8df9345e0e76f40ed3a1c07",
+    "comparison": "disk checkpoint -> differently initialized fresh object -> identical next stochastic training update"
+  },
+  "convergence_claim": false,
+  "validation_accessed": false,
+  "outer_test_enabled": false,
+  "elapsed_s": 1349.086209212197,
+  "method": "RouteFinder",
+  "original_aggregate_passed": true,
+  "condition_wise": [
+    {
+      "condition": {
+        "minimum_quality": 0.8,
+        "profile": "fast_Product2",
+        "value_multiplier": 1
+      },
+      "tasks": 38,
+      "cases": 38,
+      "nonzero_policy_gradient_batches": 3,
+      "zero_advantage_fraction": 0.9210526315789473,
+      "mean_entropy": 1.2866624021411084,
+      "mean_depot_probability": 0.9996831220436944,
+      "mean_reward_std_U": 2.367308692460164,
+      "native_group_nonzero_batches": {
+        "encoder_or_gnn": 3,
+        "decoder": 3,
+        "prompt": null
+      }
+    },
+    {
+      "condition": {
+        "minimum_quality": 0.8,
+        "profile": "main_Product1",
+        "value_multiplier": 1
+      },
+      "tasks": 38,
+      "cases": 38,
+      "nonzero_policy_gradient_batches": 6,
+      "zero_advantage_fraction": 0.8421052631578947,
+      "mean_entropy": 1.2748644796815374,
+      "mean_depot_probability": 0.9996367951399333,
+      "mean_reward_std_U": 6.992149895198845,
+      "native_group_nonzero_batches": {
+        "encoder_or_gnn": 6,
+        "decoder": 6,
+        "prompt": null
+      }
+    },
+    {
+      "condition": {
+        "minimum_quality": 0.8,
+        "profile": "slow_Product3",
+        "value_multiplier": 1
+      },
+      "tasks": 38,
+      "cases": 38,
+      "nonzero_policy_gradient_batches": 6,
+      "zero_advantage_fraction": 0.8421052631578947,
+      "mean_entropy": 1.2669542085095127,
+      "mean_depot_probability": 0.999790448403373,
+      "mean_reward_std_U": 4.955527008263475,
+      "native_group_nonzero_batches": {
+        "encoder_or_gnn": 6,
+        "decoder": 6,
+        "prompt": null
+      }
+    },
+    {
+      "condition": {
+        "minimum_quality": 0.85,
+        "profile": "fast_Product2",
+        "value_multiplier": 1
+      },
+      "tasks": 38,
+      "cases": 38,
+      "nonzero_policy_gradient_batches": 4,
+      "zero_advantage_fraction": 0.8947368421052632,
+      "mean_entropy": 1.2670119535985715,
+      "mean_depot_probability": 0.9983151190729552,
+      "mean_reward_std_U": 8.770893173316283,
+      "native_group_nonzero_batches": {
+        "encoder_or_gnn": 4,
+        "decoder": 4,
+        "prompt": null
+      }
+    },
+    {
+      "condition": {
+        "minimum_quality": 0.85,
+        "profile": "main_Product1",
+        "value_multiplier": 1
+      },
+      "tasks": 38,
+      "cases": 38,
+      "nonzero_policy_gradient_batches": 4,
+      "zero_advantage_fraction": 0.8947368421052632,
+      "mean_entropy": 1.2548426225587868,
+      "mean_depot_probability": 0.9997428192941187,
+      "mean_reward_std_U": 4.232828876038396,
+      "native_group_nonzero_batches": {
+        "encoder_or_gnn": 4,
+        "decoder": 4,
+        "prompt": null
+      }
+    },
+    {
+      "condition": {
+        "minimum_quality": 0.85,
+        "profile": "slow_Product3",
+        "value_multiplier": 1
+      },
+      "tasks": 38,
+      "cases": 38,
+      "nonzero_policy_gradient_batches": 4,
+      "zero_advantage_fraction": 0.8947368421052632,
+      "mean_entropy": 1.2668664671942493,
+      "mean_depot_probability": 0.9987837187508083,
+      "mean_reward_std_U": 6.564649979558164,
+      "native_group_nonzero_batches": {
+        "encoder_or_gnn": 4,
+        "decoder": 4,
+        "prompt": null
+      }
+    }
+  ],
+  "gate_config_sha256": "a6f0053e93f4a1207503a9675b0fa790033d68842a1bff4650e463648fcf24ea",
+  "original_gate_sha256": "206e76e58260022fee2ada9d9a565b2b915de2d5b06d6c192ad5a0316a03567e",
+  "checkpoint_sha256": "e0d9f8039b51980071d84c37d869a3957f54370acfd6dcea105625b1f335970c",
+  "formal_test_enabled": false
+}

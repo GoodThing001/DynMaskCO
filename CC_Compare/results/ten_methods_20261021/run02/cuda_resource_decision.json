@@ -1,0 +1,56 @@
+{
+  "rows": [
+    {
+      "method": "AttentionModel",
+      "cpu_mean_s": 4.140300769009627,
+      "cuda_mean_s": 8.209840024937876,
+      "cuda_full_update_completed": true,
+      "cuda_vs_cpu_ratio": 1.9829090887282796,
+      "evidence": "cuda_pilot/cuda_isolated_AttentionModel.json",
+      "measured_training_seconds_all_first_two_pilots": 63.191204295959324
+    },
+    {
+      "method": "POMO",
+      "cpu_mean_s": 1.808225378044881,
+      "cuda_mean_s": 2.5843074414879084,
+      "cuda_full_update_completed": true,
+      "cuda_vs_cpu_ratio": 1.4291954271110583,
+      "evidence": "cuda_pilot/cuda_isolated_POMO.json",
+      "measured_training_seconds_all_first_two_pilots": 29.983638725942
+    },
+    {
+      "method": "DeepACO",
+      "cpu_mean_s": 1.5450586820952594,
+      "cuda_mean_s": 2.3290810754988343,
+      "cuda_full_update_completed": true,
+      "cuda_vs_cpu_ratio": 1.5074385863068704,
+      "evidence": "cuda_pilot/cuda_isolated_DeepACO.json",
+      "measured_training_seconds_all_first_two_pilots": 28.257487350376323
+    },
+    {
+      "method": "CaR",
+      "cpu_mean_s": 2.3949735190253705,
+      "cuda_mean_s": null,
+      "cuda_full_update_completed": false,
+      "cuda_vs_cpu_ratio": null,
+      "evidence": "cuda_pilot/cuda_isolated_CaR.json",
+      "measured_training_seconds_all_first_two_pilots": 7.516446129884571
+    }
+  ],
+  "decision": "Continue registered CPU branches; no CUDA migration or extra validation",
+  "reason": "Three full CUDA probes slower; CaR mixed device failure followed by native-default-device 65-second timeout before complete CUDA update",
+  "private_cuda_venv": true,
+  "shared_environment_modified": false,
+  "gpu": 1,
+  "additional_cpu_cores": 0,
+  "owned_cpu_shared": 92,
+  "physical_gpu_gradient_test_passed": true,
+  "torch_cuda": "2.9.1+cu130",
+  "same_cpu_cuda_exact_resume_claimed": false,
+  "full_original_train_case": "r101",
+  "timing_probe_only_not_generalization_result": true,
+  "caveat": "Two timed steps after warmup, shared with owned CPU trainer; absolute timings vary. No estimate of converged quality.",
+  "additional_training_reserve_per_method_s": 120,
+  "extra_closing_reserve_s": 60,
+  "original_four_hour_cap_extended": false
+}

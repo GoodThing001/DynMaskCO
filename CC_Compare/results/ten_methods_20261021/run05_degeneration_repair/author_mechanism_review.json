@@ -1,0 +1,49 @@
+{
+  "CaDA": {
+    "commit": "b9868e1e09b3a1a3754960d830e801e51c7cb38d",
+    "original_runtime_dependencies": {
+      "numpy": "2.2.6",
+      "torch": "2.6.0+cpu",
+      "tensordict": "0.6.2",
+      "torch-geometric": "2.7.0",
+      "rl4co": null,
+      "entmax": "1.3"
+    },
+    "sources": {
+      "CC_Compare/models/CaDA/100/run.py": "b417d94b412c1e08128d87703bfa369d5031d8c8f3c949cb393f08a3f48d5c2f",
+      "CC_Compare/models/CaDA/100/config.yaml": "162e5ce57e85cd0fed6ad40beff7b25f5e5a5dc19f76e2483bc7027dafe241b3",
+      "CC_Compare/models/CaDA/100/trainer.py": "0dd1e185ec0f7101ba579619a312ef33ead2a9a42c2b4c3f4e0fe7ab570f8fba",
+      "CC_Compare/models/CaDA/100/model.py": "f967b5d094f2e0f21d70b39a484f64d1c49ce685022dbeb19425c2a7ebb66a67"
+    },
+    "baseline": "within-instance multistart mean",
+    "deviations": [
+      "cold-chain business features and full-profit reward are adaptations",
+      "four starts rather than full author training batch"
+    ],
+    "author_optimizer": "AdamW lr3e-4 wd1e-6; extension v2a matches",
+    "decoder": "author logit_clipping10; corrected additive mask in extension; distinguish before vs after first update"
+  },
+  "RouteFinder": {
+    "commit": "cc3ab078650e8db62c0562a60f421defe38d5ae3",
+    "original_runtime_dependencies": {
+      "numpy": "2.2.6",
+      "torch": "2.6.0+cpu",
+      "tensordict": "0.6.2",
+      "torch-geometric": "2.7.0",
+      "rl4co": "0.6.0",
+      "entmax": null
+    },
+    "sources": {
+      "CC_Compare/models/RouteFinder/configs/experiment/rfbase-100.yaml": "e593155c78b7b92e8d2038d3199ab8e43eb261373d0284e529897a98ef295346",
+      "CC_Compare/models/RouteFinder/routefinder/models/model.py": "eccd07262d14b44f293b279a2e6a10aa9fc41550310dccb47f30f8db99116c2d",
+      "CC_Compare/models/RouteFinder/routefinder/models/reward_normalization.py": "68cbb846312de775e4ac101d1dac0826333b7db7300d117c587580e06a2af087"
+    },
+    "baseline": "within-instance multistart mean",
+    "deviations": [
+      "cold-chain business features and full-profit reward are adaptations",
+      "four starts rather than full author training batch"
+    ],
+    "normalization": "author exponential alpha.25 operation div; current CPU adapter raw profit/1000 does NOT restore this",
+    "decoder": "native RL4CO decoder default tanh_clipping0 retained; no arbitrary clipping change"
+  }
+}

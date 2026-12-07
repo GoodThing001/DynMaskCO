@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-10-23T08:03:30.743038+00:00",
+  "formal_branches_restarted": false,
+  "events": [
+    {
+      "stage": "adaptation_r1",
+      "failure": "AttributeError: GuardedProfitTask has no class-level route; route is an instance cached callable",
+      "formal_updates": 0,
+      "evidence": "remote/adaptation.log and adaptation.exit",
+      "resolution": "instance-level timing wrapper in adaptation_r2, within original1200s allowance"
+    },
+    {
+      "stage": "physical_device_mapping",
+      "failure": "Torch UUID omits GPU- display prefix used by nvidia-smi",
+      "formal_updates": 0,
+      "resolution": "compare same UUID after display-prefix normalization; physicalGPU1 confirmed"
+    },
+    {
+      "stage": "queue_file_upload",
+      "failure": "exclusive upload encountered pre-existing identical audit source in cloned run08 snapshot",
+      "formal_updates": 0,
+      "resolution": "reuse byte-identical existing source; dispatch queue only once"
+    }
+  ]
+}

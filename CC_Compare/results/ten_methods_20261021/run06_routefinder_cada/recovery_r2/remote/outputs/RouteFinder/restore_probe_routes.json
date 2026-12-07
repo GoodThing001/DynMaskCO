@@ -1,0 +1,4905 @@
+{
+  "case": {
+    "case": "r106",
+    "source_sha256": "f5bbc1e1ef1415a3da2b6efbd26c777e79523e3296f30dcceab6e388a243f2f9",
+    "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+    "fold": 0,
+    "role": "train",
+    "condition": {
+      "profile": "fast_Product2",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only"
+  },
+  "diagnostic": {
+    "forced_first_customers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "forced_first_excluded_from_gradient": true,
+    "distinct_solutions": 4,
+    "vehicles": [
+      94,
+      97,
+      95,
+      95
+    ],
+    "net_benefits": [
+      212163.94729470508,
+      213148.98524133363,
+      213070.61541853368,
+      212638.6986379663
+    ],
+    "reward_std": 392.9712165851773,
+    "mean_entropy": 1.1572050565511596,
+    "multi_choice_states": 763,
+    "mean_depot_probability": 0.9656308385992297,
+    "legal_action_mean": 40.08120748279046,
+    "tanh_saturation_mean": null,
+    "advantage_std": 0.39296725392341614,
+    "advantage_abs_mean": 0.35423439741134644,
+    "baseline_identity": "within_instance_four_start_mean",
+    "policy_grad_norm_before_clipping_and_weight_decay": 95.16861724853516,
+    "gradient_groups": {
+      "business_features": {
+        "tensors": 1,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 0.4395607113838196
+      },
+      "dynamic_features": {
+        "tensors": 1,
+        "none": 1,
+        "zero": 0,
+        "norm_before_weight_decay": 0.0
+      },
+      "decoder": {
+        "tensors": 6,
+        "none": 1,
+        "zero": 0,
+        "norm_before_weight_decay": 16.00722651315397
+      },
+      "encoder_or_gnn": {
+        "tensors": 72,
+        "none": 0,
+        "zero": 0,
+        "norm_before_weight_decay": 93.8117303177878
+      }
+    },
+    "loss": 0.8291616439819336,
+    "elapsed_s": 4.98626351589337,
+    "reward_tensor_precision": "float32 policy gradient; float64 strict business audit retained",
+    "diagnostic_steps": [
+      {
+        "step": 0,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 100.0,
+        "entropy_mean": 2.306631565093994,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 18.797767639160156,
+        "forced_first_action": true,
+        "decoder": {
+          "raw_abs_mean": 5.102268695831299,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6600000262260437,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 1,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 84.5,
+        "entropy_mean": 2.5504751205444336,
+        "depot_probability_mean": 0.22114837169647217,
+        "depot_probability_max": 0.2732135057449341,
+        "log_probability_span": 12.167840957641602,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 3.2924978733062744,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6153846383094788,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 2,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 43.25,
+        "entropy_mean": 1.6491329669952393,
+        "depot_probability_mean": 0.474301815032959,
+        "depot_probability_max": 0.5992838740348816,
+        "log_probability_span": 16.326862335205078,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.7120208740234375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8034682273864746,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 3,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 29.25,
+        "entropy_mean": 0.8682975769042969,
+        "depot_probability_mean": 0.8299104571342468,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 11.448210716247559,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.322697162628174,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7179487347602844,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 4,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 96.5,
+        "entropy_mean": 2.107032060623169,
+        "depot_probability_mean": 0.4045827090740204,
+        "depot_probability_max": 0.4045827090740204,
+        "log_probability_span": 19.277671813964844,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.1088337898254395,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6658031344413757,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 5,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 15.25,
+        "entropy_mean": 1.0565863847732544,
+        "depot_probability_mean": 0.572547435760498,
+        "depot_probability_max": 0.6583924293518066,
+        "log_probability_span": 15.411019325256348,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.587141036987305,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 6,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 48.5,
+        "entropy_mean": 1.0059088468551636,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 9.582279205322266,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.173122882843018,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6701030731201172,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 7,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 74.25,
+        "entropy_mean": 1.610490083694458,
+        "depot_probability_mean": 0.5881551504135132,
+        "depot_probability_max": 0.6009092926979065,
+        "log_probability_span": 18.633909225463867,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.1870293617248535,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.683501660823822,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 8,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 11.75,
+        "entropy_mean": 0.28327929973602295,
+        "depot_probability_mean": 0.9033477306365967,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 12.919424057006836,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.448453426361084,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 9,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 94.25,
+        "entropy_mean": 1.8622326850891113,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 19.034353256225586,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.07641077041626,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6604774594306946,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 10,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 37.5,
+        "entropy_mean": 0.8347523212432861,
+        "depot_probability_mean": 0.747931182384491,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 17.671428680419922,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.842460632324219,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.800000011920929,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 11,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 73.25,
+        "entropy_mean": 1.3686021566390991,
+        "depot_probability_mean": 0.9999996423721313,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 18.593538284301758,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.163961410522461,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6723549365997314,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 12,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 41.75,
+        "entropy_mean": 0.9263064861297607,
+        "depot_probability_mean": 0.7826740741729736,
+        "depot_probability_max": 0.8809643983840942,
+        "log_probability_span": 17.785175323486328,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.080254077911377,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8083832263946533,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 13,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 53.25,
+        "entropy_mean": 0.9420041441917419,
+        "depot_probability_mean": 0.9407534599304199,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 18.00168228149414,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.385128498077393,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6995305418968201,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 14,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 55.25,
+        "entropy_mean": 0.7524697184562683,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 18.86288833618164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.598150253295898,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7104072570800781,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 15,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 58.25,
+        "entropy_mean": 1.0953816175460815,
+        "depot_probability_mean": 0.8358023166656494,
+        "depot_probability_max": 0.8811416029930115,
+        "log_probability_span": 18.178287506103516,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.550891876220703,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.725321888923645,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 16,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 56.0,
+        "entropy_mean": 0.7646717429161072,
+        "depot_probability_mean": 0.9450547695159912,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 18.641618728637695,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.593364238739014,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7142857313156128,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 17,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 54.0,
+        "entropy_mean": 0.8530274629592896,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 18.38943862915039,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.519138813018799,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7037037014961243,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 18,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 72.75,
+        "entropy_mean": 0.779429018497467,
+        "depot_probability_mean": 0.9291266202926636,
+        "depot_probability_max": 0.9813112616539001,
+        "log_probability_span": 19.163169860839844,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.31025505065918,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6769759654998779,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 19,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 54.0,
+        "entropy_mean": 0.8146941065788269,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.340709686279297,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.530337810516357,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7037037014961243,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 20,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 57.25,
+        "entropy_mean": 0.9209167957305908,
+        "depot_probability_mean": 0.9206730127334595,
+        "depot_probability_max": 0.983761727809906,
+        "log_probability_span": 17.622882843017578,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.593082427978516,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.72052401304245,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 21,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 38.0,
+        "entropy_mean": 0.4433220624923706,
+        "depot_probability_mean": 0.9938403964042664,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.040563583374023,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.128648281097412,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7894737124443054,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 22,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 71.75,
+        "entropy_mean": 0.9821198582649231,
+        "depot_probability_mean": 0.9863598942756653,
+        "depot_probability_max": 0.9863598942756653,
+        "log_probability_span": 17.965023040771484,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.315863609313965,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6655052304267883,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 23,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 41.75,
+        "entropy_mean": 0.4976142346858978,
+        "depot_probability_mean": 0.9607643485069275,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.085737228393555,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.2027201652526855,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.802395224571228,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 24,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 71.0,
+        "entropy_mean": 0.987646222114563,
+        "depot_probability_mean": 0.9866690635681152,
+        "depot_probability_max": 0.9866690635681152,
+        "log_probability_span": 17.610017776489258,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.335856914520264,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6619718074798584,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 25,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 41.75,
+        "entropy_mean": 0.3775746524333954,
+        "depot_probability_mean": 0.9962940216064453,
+        "depot_probability_max": 0.9969949722290039,
+        "log_probability_span": 18.15349006652832,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.211280345916748,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.796407163143158,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 26,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 70.0,
+        "entropy_mean": 0.8191758990287781,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 17.664794921875,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.370399475097656,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6571428775787354,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 27,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.5,
+        "entropy_mean": 0.3549630045890808,
+        "depot_probability_mean": 0.9963130950927734,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.195293426513672,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.245437145233154,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7911392450332642,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 28,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 70.75,
+        "entropy_mean": 1.088181495666504,
+        "depot_probability_mean": 0.9863572120666504,
+        "depot_probability_max": 0.9863572120666504,
+        "log_probability_span": 16.841018676757812,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.368009567260742,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6572437882423401,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 29,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.5,
+        "entropy_mean": 0.31108909845352173,
+        "depot_probability_mean": 0.9989141821861267,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.21509552001953,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.392438888549805,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.797468364238739,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 30,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 69.25,
+        "entropy_mean": 1.1002641916275024,
+        "depot_probability_mean": 0.9987553358078003,
+        "depot_probability_max": 0.9987553358078003,
+        "log_probability_span": 16.482181549072266,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.399069309234619,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6534296274185181,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 31,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 46.0,
+        "entropy_mean": 0.26917338371276855,
+        "depot_probability_mean": 0.9989066123962402,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 19.055747985839844,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.296868801116943,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.782608687877655,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 32,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 67.75,
+        "entropy_mean": 1.247209072113037,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 16.175308227539062,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.46922492980957,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6568265557289124,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 33,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 43.5,
+        "entropy_mean": 0.476870596408844,
+        "depot_probability_mean": 0.9996743202209473,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.204177856445312,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.289775371551514,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7816091775894165,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 34,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 78.75,
+        "entropy_mean": 1.780256986618042,
+        "depot_probability_mean": 0.9986566305160522,
+        "depot_probability_max": 0.9986566305160522,
+        "log_probability_span": 15.817794799804688,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.302801132202148,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6380952596664429,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 35,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 50.75,
+        "entropy_mean": 0.4685390591621399,
+        "depot_probability_mean": 0.9998018741607666,
+        "depot_probability_max": 0.9999889135360718,
+        "log_probability_span": 19.463027954101562,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.360975742340088,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7783251404762268,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 36,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 79.5,
+        "entropy_mean": 2.0464677810668945,
+        "depot_probability_mean": 0.9985160231590271,
+        "depot_probability_max": 0.9985160231590271,
+        "log_probability_span": 15.317116737365723,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.301993370056152,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6320754885673523,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 37,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 55.75,
+        "entropy_mean": 0.4576435387134552,
+        "depot_probability_mean": 0.9999136328697205,
+        "depot_probability_max": 0.9999920129776001,
+        "log_probability_span": 19.789966583251953,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.097056865692139,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7399103045463562,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 38,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 66.0,
+        "entropy_mean": 2.199280261993408,
+        "depot_probability_mean": 0.9999889135360718,
+        "depot_probability_max": 0.9999889135360718,
+        "log_probability_span": 14.279844284057617,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.626592636108398,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6666666865348816,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 39,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 62.0,
+        "entropy_mean": 0.7331861853599548,
+        "depot_probability_mean": 0.9998941421508789,
+        "depot_probability_max": 0.9999048709869385,
+        "log_probability_span": 19.97502326965332,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.116344928741455,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7379032373428345,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 40,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 72.5,
+        "entropy_mean": 2.1848411560058594,
+        "depot_probability_mean": 0.9998911619186401,
+        "depot_probability_max": 0.9998911619186401,
+        "log_probability_span": 15.088825225830078,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.707661151885986,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6758620738983154,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 41,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 62.25,
+        "entropy_mean": 0.7198129296302795,
+        "depot_probability_mean": 0.9998375773429871,
+        "depot_probability_max": 0.9999847412109375,
+        "log_probability_span": 19.57579803466797,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.963398456573486,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.718875527381897,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 42,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 72.75,
+        "entropy_mean": 2.1497063636779785,
+        "depot_probability_mean": 0.9998410940170288,
+        "depot_probability_max": 0.9998410940170288,
+        "log_probability_span": 15.096515655517578,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.685423374176025,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6701030731201172,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 43,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.75,
+        "entropy_mean": 0.7266813516616821,
+        "depot_probability_mean": 0.9998628497123718,
+        "depot_probability_max": 0.999893069267273,
+        "log_probability_span": 19.594951629638672,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.968277931213379,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7254902124404907,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 44,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 71.75,
+        "entropy_mean": 2.1180965900421143,
+        "depot_probability_mean": 0.9998459815979004,
+        "depot_probability_max": 0.9998459815979004,
+        "log_probability_span": 15.102743148803711,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.751541614532471,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6759582161903381,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 45,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 68.5,
+        "entropy_mean": 0.7129960060119629,
+        "depot_probability_mean": 0.9998210072517395,
+        "depot_probability_max": 0.9998505115509033,
+        "log_probability_span": 19.685930252075195,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.825592517852783,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7007299065589905,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 46,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 73.0,
+        "entropy_mean": 2.0717785358428955,
+        "depot_probability_mean": 0.9998219013214111,
+        "depot_probability_max": 0.9998219013214111,
+        "log_probability_span": 15.17616081237793,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.772462844848633,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6746575236320496,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 47,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 60.5,
+        "entropy_mean": 0.7132903337478638,
+        "depot_probability_mean": 0.9998605251312256,
+        "depot_probability_max": 0.9999196529388428,
+        "log_probability_span": 19.601364135742188,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.138429641723633,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7396694421768188,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 48,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 73.75,
+        "entropy_mean": 2.026215076446533,
+        "depot_probability_mean": 0.999724805355072,
+        "depot_probability_max": 0.999724805355072,
+        "log_probability_span": 15.118152618408203,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 5.78422737121582,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6779661178588867,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 49,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 60.75,
+        "entropy_mean": 0.6985081434249878,
+        "depot_probability_mean": 0.9998378157615662,
+        "depot_probability_max": 0.9999891519546509,
+        "log_probability_span": 19.24336814880371,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.12250280380249,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7325102686882019,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 50,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.0,
+        "entropy_mean": 1.9766595363616943,
+        "depot_probability_mean": 0.9999890327453613,
+        "depot_probability_max": 0.9999890327453613,
+        "log_probability_span": 14.72339153289795,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.163330078125,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7182539701461792,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 51,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 59.25,
+        "entropy_mean": 0.6826179027557373,
+        "depot_probability_mean": 0.9998993873596191,
+        "depot_probability_max": 0.9999822378158569,
+        "log_probability_span": 19.815568923950195,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.353701114654541,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7594936490058899,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 52,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.75,
+        "entropy_mean": 1.9527958631515503,
+        "depot_probability_mean": 0.9999871253967285,
+        "depot_probability_max": 0.9999871253967285,
+        "log_probability_span": 15.102222442626953,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.29531717300415,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.729411780834198,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 53,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 60.0,
+        "entropy_mean": 0.6652752757072449,
+        "depot_probability_mean": 0.999899685382843,
+        "depot_probability_max": 0.999954342842102,
+        "log_probability_span": 19.490304946899414,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.252413749694824,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7458333373069763,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 54,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.75,
+        "entropy_mean": 1.96272611618042,
+        "depot_probability_mean": 0.9999364614486694,
+        "depot_probability_max": 0.9999364614486694,
+        "log_probability_span": 14.92542839050293,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.317677021026611,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7333333492279053,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 55,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 45.0,
+        "entropy_mean": 0.6459032297134399,
+        "depot_probability_mean": 0.9999871850013733,
+        "depot_probability_max": 0.9999890327453613,
+        "log_probability_span": 18.755807876586914,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.955409049987793,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8388888835906982,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 56,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 62.25,
+        "entropy_mean": 1.911179542541504,
+        "depot_probability_mean": 0.9999814033508301,
+        "depot_probability_max": 0.9999814033508301,
+        "log_probability_span": 14.663620948791504,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.400744438171387,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7429718971252441,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 57,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 55.0,
+        "entropy_mean": 0.6558617949485779,
+        "depot_probability_mean": 0.9999194145202637,
+        "depot_probability_max": 0.9999773502349854,
+        "log_probability_span": 19.19991683959961,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.478689193725586,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7818182110786438,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 58,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 64.5,
+        "entropy_mean": 1.8743047714233398,
+        "depot_probability_mean": 0.9999793767929077,
+        "depot_probability_max": 0.9999793767929077,
+        "log_probability_span": 15.186408042907715,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.510183811187744,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7558139562606812,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 59,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 57.25,
+        "entropy_mean": 0.6436939239501953,
+        "depot_probability_mean": 0.9999516010284424,
+        "depot_probability_max": 0.9999818801879883,
+        "log_probability_span": 19.8358154296875,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.532175064086914,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7772925496101379,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 60,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 64.0,
+        "entropy_mean": 1.885622262954712,
+        "depot_probability_mean": 0.999972939491272,
+        "depot_probability_max": 0.999972939491272,
+        "log_probability_span": 15.019521713256836,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.5765461921691895,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7578125,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 61,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 64.75,
+        "entropy_mean": 0.6249809265136719,
+        "depot_probability_mean": 0.9999281764030457,
+        "depot_probability_max": 0.9999518394470215,
+        "log_probability_span": 20.01468276977539,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.352144718170166,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7528957724571228,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 62,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 57.5,
+        "entropy_mean": 1.9425506591796875,
+        "depot_probability_mean": 0.9999895095825195,
+        "depot_probability_max": 0.9999895095825195,
+        "log_probability_span": 13.89456844329834,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.718469619750977,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7739130258560181,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 63,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 53.75,
+        "entropy_mean": 0.6161490082740784,
+        "depot_probability_mean": 0.9999451637268066,
+        "depot_probability_max": 0.999987006187439,
+        "log_probability_span": 19.49181365966797,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.663101673126221,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.804651141166687,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 64,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 62.25,
+        "entropy_mean": 1.9017459154129028,
+        "depot_probability_mean": 0.9999703168869019,
+        "depot_probability_max": 0.9999703168869019,
+        "log_probability_span": 14.663627624511719,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.775505542755127,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7791164517402649,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 65,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 62.5,
+        "entropy_mean": 0.6110659241676331,
+        "depot_probability_mean": 0.9999451041221619,
+        "depot_probability_max": 0.9999555349349976,
+        "log_probability_span": 20.050113677978516,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.494754791259766,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7720000147819519,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 66,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.5,
+        "entropy_mean": 1.879280924797058,
+        "depot_probability_mean": 0.999947190284729,
+        "depot_probability_max": 0.999947190284729,
+        "log_probability_span": 14.650904655456543,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.799209117889404,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7795275449752808,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 67,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 47.75,
+        "entropy_mean": 0.6227726340293884,
+        "depot_probability_mean": 0.9999842643737793,
+        "depot_probability_max": 0.9999911785125732,
+        "log_probability_span": 19.154407501220703,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.131883144378662,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8638743162155151,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 68,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 63.5,
+        "entropy_mean": 1.8286958932876587,
+        "depot_probability_mean": 0.9999358654022217,
+        "depot_probability_max": 0.9999358654022217,
+        "log_probability_span": 14.718599319458008,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.886770248413086,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.787401556968689,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 69,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 51.0,
+        "entropy_mean": 0.6000673770904541,
+        "depot_probability_mean": 0.9999802112579346,
+        "depot_probability_max": 0.9999922513961792,
+        "log_probability_span": 19.841873168945312,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.107537746429443,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.843137264251709,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 70,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 61.5,
+        "entropy_mean": 1.845801830291748,
+        "depot_probability_mean": 0.9999473094940186,
+        "depot_probability_max": 0.9999473094940186,
+        "log_probability_span": 14.450303077697754,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.985723495483398,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7967479825019836,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 71,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 47.0,
+        "entropy_mean": 0.5970324873924255,
+        "depot_probability_mean": 0.9999892711639404,
+        "depot_probability_max": 0.9999909400939941,
+        "log_probability_span": 19.299243927001953,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.36751651763916,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8829787373542786,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 72,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 56.0,
+        "entropy_mean": 1.8255144357681274,
+        "depot_probability_mean": 0.9999847412109375,
+        "depot_probability_max": 0.9999847412109375,
+        "log_probability_span": 13.980301856994629,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.300931453704834,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8303571343421936,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 73,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 55.25,
+        "entropy_mean": 0.5936852097511292,
+        "depot_probability_mean": 0.9999794960021973,
+        "depot_probability_max": 0.9999885559082031,
+        "log_probability_span": 19.998065948486328,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.078187942504883,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8416289687156677,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 74,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 60.5,
+        "entropy_mean": 1.7812259197235107,
+        "depot_probability_mean": 0.9999567270278931,
+        "depot_probability_max": 0.9999567270278931,
+        "log_probability_span": 14.304830551147461,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.248822212219238,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8181818127632141,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 75,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 42.5,
+        "entropy_mean": 0.5710249543190002,
+        "depot_probability_mean": 0.9999914765357971,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.45937728881836,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.409661293029785,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8823529481887817,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 76,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 57.5,
+        "entropy_mean": 1.7184834480285645,
+        "depot_probability_mean": 0.9999831914901733,
+        "depot_probability_max": 0.9999831914901733,
+        "log_probability_span": 14.277510643005371,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.4967169761657715,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8478260636329651,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 77,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 42.75,
+        "entropy_mean": 0.5513086915016174,
+        "depot_probability_mean": 0.9999954700469971,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.882625579833984,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.546234130859375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9064327478408813,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 78,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 53.0,
+        "entropy_mean": 1.6448116302490234,
+        "depot_probability_mean": 0.9999910593032837,
+        "depot_probability_max": 0.9999910593032837,
+        "log_probability_span": 13.762930870056152,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.673032283782959,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8632075190544128,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 79,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 48.75,
+        "entropy_mean": 0.5216177105903625,
+        "depot_probability_mean": 0.9999931454658508,
+        "depot_probability_max": 0.9999958276748657,
+        "log_probability_span": 19.938411712646484,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.603799819946289,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9025641083717346,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 80,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 54.0,
+        "entropy_mean": 1.5637317895889282,
+        "depot_probability_mean": 0.999992847442627,
+        "depot_probability_max": 0.999992847442627,
+        "log_probability_span": 14.23632526397705,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.802652359008789,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8842592835426331,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 81,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 38.0,
+        "entropy_mean": 0.5253114104270935,
+        "depot_probability_mean": 0.9999954104423523,
+        "depot_probability_max": 0.9999992847442627,
+        "log_probability_span": 18.20858383178711,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.727820873260498,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9276315569877625,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 82,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 52.5,
+        "entropy_mean": 1.479384422302246,
+        "depot_probability_mean": 0.9999878406524658,
+        "depot_probability_max": 0.9999878406524658,
+        "log_probability_span": 14.133968353271484,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.891290187835693,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8999999761581421,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 83,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 49.75,
+        "entropy_mean": 0.4923416078090668,
+        "depot_probability_mean": 0.9999892711639404,
+        "depot_probability_max": 0.9999923706054688,
+        "log_probability_span": 19.798913955688477,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.555100440979004,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9045225977897644,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 84,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 56.0,
+        "entropy_mean": 1.3863399028778076,
+        "depot_probability_mean": 0.9999829530715942,
+        "depot_probability_max": 0.9999829530715942,
+        "log_probability_span": 14.506085395812988,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.903770446777344,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8973214030265808,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 85,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.5,
+        "entropy_mean": 0.49889013171195984,
+        "depot_probability_mean": 0.999992847442627,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.819833755493164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.674227237701416,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.915730357170105,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 86,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 52.25,
+        "entropy_mean": 1.28080415725708,
+        "depot_probability_mean": 0.9999781847000122,
+        "depot_probability_max": 0.9999781847000122,
+        "log_probability_span": 14.223953247070312,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.032537460327148,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9186602830886841,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 87,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 46.5,
+        "entropy_mean": 0.4612431526184082,
+        "depot_probability_mean": 0.999997615814209,
+        "depot_probability_max": 0.9999990463256836,
+        "log_probability_span": 19.865291595458984,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.983011722564697,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9516128897666931,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 88,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 52.5,
+        "entropy_mean": 1.137672781944275,
+        "depot_probability_mean": 0.9999873638153076,
+        "depot_probability_max": 0.9999873638153076,
+        "log_probability_span": 14.486759185791016,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.204891204833984,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9285714030265808,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 89,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.0,
+        "entropy_mean": 0.44431284070014954,
+        "depot_probability_mean": 0.9999982714653015,
+        "depot_probability_max": 0.9999992847442627,
+        "log_probability_span": 19.171886444091797,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.057048797607422,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9602272510528564,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 90,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 46.0,
+        "entropy_mean": 1.101718544960022,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 13.289406776428223,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.497077941894531,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9619565010070801,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 91,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 50.5,
+        "entropy_mean": 0.41492757201194763,
+        "depot_probability_mean": 0.9999966025352478,
+        "depot_probability_max": 0.9999983310699463,
+        "log_probability_span": 19.94462013244629,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.081975936889648,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9603960514068604,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 92,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 48.5,
+        "entropy_mean": 1.2065987586975098,
+        "depot_probability_mean": 0.9999990463256836,
+        "depot_probability_max": 0.9999990463256836,
+        "log_probability_span": 13.76902961730957,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.617082595825195,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9742268323898315,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 93,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 45.25,
+        "entropy_mean": 0.3645685911178589,
+        "depot_probability_mean": 0.9999985098838806,
+        "depot_probability_max": 0.9999988079071045,
+        "log_probability_span": 19.86634063720703,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.233890533447266,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9779005646705627,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 94,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 47.75,
+        "entropy_mean": 1.3501851558685303,
+        "depot_probability_mean": 0.9999991655349731,
+        "depot_probability_max": 0.9999991655349731,
+        "log_probability_span": 13.233536720275879,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.765154838562012,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9842932224273682,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 95,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.5,
+        "entropy_mean": 0.3643799126148224,
+        "depot_probability_mean": 0.9999991059303284,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 18.8514347076416,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.318583488464355,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9936708807945251,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 96,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 48.5,
+        "entropy_mean": 1.3428653478622437,
+        "depot_probability_mean": 0.9999991655349731,
+        "depot_probability_max": 0.9999991655349731,
+        "log_probability_span": 13.244314193725586,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.875055313110352,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9896907210350037,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 97,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 42.5,
+        "entropy_mean": 0.49817150831222534,
+        "depot_probability_mean": 0.9999988675117493,
+        "depot_probability_max": 0.9999990463256836,
+        "log_probability_span": 19.060745239257812,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.423297882080078,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 98,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 47.75,
+        "entropy_mean": 1.4323692321777344,
+        "depot_probability_mean": 0.9999988079071045,
+        "depot_probability_max": 0.9999988079071045,
+        "log_probability_span": 12.693693161010742,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.931048393249512,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.9947643876075745,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 99,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 42.5,
+        "entropy_mean": 0.48845258355140686,
+        "depot_probability_mean": 0.9999991059303284,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 19.16822624206543,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.57009506225586,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 100,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 45.25,
+        "entropy_mean": 1.381060242652893,
+        "depot_probability_mean": 0.9999996423721313,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 12.359987258911133,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.140897750854492,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 101,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 40.5,
+        "entropy_mean": 0.453544557094574,
+        "depot_probability_mean": 0.9999992251396179,
+        "depot_probability_max": 0.9999994039535522,
+        "log_probability_span": 18.862762451171875,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.584466934204102,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 102,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 46.0,
+        "entropy_mean": 1.3257994651794434,
+        "depot_probability_mean": 0.9999990463256836,
+        "depot_probability_max": 0.9999990463256836,
+        "log_probability_span": 12.18214225769043,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.156875610351562,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 103,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.0,
+        "entropy_mean": 0.41875365376472473,
+        "depot_probability_mean": 0.9999993443489075,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 18.687389373779297,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.660386085510254,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 104,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 44.0,
+        "entropy_mean": 1.2218267917633057,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 12.086220741271973,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.31131362915039,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 105,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 35.5,
+        "entropy_mean": 0.36877503991127014,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 17.729366302490234,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.604307174682617,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 106,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 43.75,
+        "entropy_mean": 1.2214878797531128,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 11.789155960083008,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.356816291809082,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 107,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 37.25,
+        "entropy_mean": 0.3719574213027954,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 18.695106506347656,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.89242172241211,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 108,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.75,
+        "entropy_mean": 1.2758398056030273,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 10.779691696166992,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.476898193359375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 109,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 33.75,
+        "entropy_mean": 0.4682435691356659,
+        "depot_probability_mean": 0.9999992847442627,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 16.69660186767578,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.598963737487793,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 110,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 40.75,
+        "entropy_mean": 1.3689831495285034,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 10.957773208618164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.521977424621582,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 111,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 36.5,
+        "entropy_mean": 0.437450647354126,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 17.250110626220703,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.724185943603516,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 112,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.25,
+        "entropy_mean": 1.68798828125,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 9.967113494873047,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.520000457763672,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 113,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.75,
+        "entropy_mean": 0.39592331647872925,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 17.187196731567383,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.734545707702637,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 114,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 41.5,
+        "entropy_mean": 1.8852442502975464,
+        "depot_probability_mean": 0.9999996423721313,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 10.130248069763184,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.573195457458496,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 115,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.5,
+        "entropy_mean": 0.3857429027557373,
+        "depot_probability_mean": 0.9999982714653015,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 16.516550064086914,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.49186897277832,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 116,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 37.5,
+        "entropy_mean": 2.2786333560943604,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 8.981247901916504,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.612855911254883,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 117,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 33.5,
+        "entropy_mean": 0.804996132850647,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 16.212879180908203,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.71365737915039,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 118,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 39.5,
+        "entropy_mean": 2.4641289710998535,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 8.978753089904785,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.652236938476562,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 119,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 35.5,
+        "entropy_mean": 0.7937330603599548,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 16.61833381652832,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.760281562805176,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 120,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 38.5,
+        "entropy_mean": 2.506906270980835,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 8.715652465820312,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.67031192779541,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 121,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.5,
+        "entropy_mean": 0.7821104526519775,
+        "depot_probability_mean": 0.9999992251396179,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.86240005493164,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.538947105407715,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 122,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 33.5,
+        "entropy_mean": 2.5495553016662598,
+        "depot_probability_mean": 0.9999929666519165,
+        "depot_probability_max": 0.9999929666519165,
+        "log_probability_span": 6.763330459594727,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.410972595214844,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 123,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 33.75,
+        "entropy_mean": 0.7755382657051086,
+        "depot_probability_mean": 0.9999997019767761,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.559133529663086,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.801713943481445,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 124,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 33.0,
+        "entropy_mean": 2.5370850563049316,
+        "depot_probability_mean": 0.9999980926513672,
+        "depot_probability_max": 0.9999980926513672,
+        "log_probability_span": 7.050342559814453,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.520686149597168,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 125,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 36.25,
+        "entropy_mean": 0.7698870897293091,
+        "depot_probability_mean": 1.0,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 17.34679412841797,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.916702270507812,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 126,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 31.75,
+        "entropy_mean": 2.5112147331237793,
+        "depot_probability_mean": 0.999998927116394,
+        "depot_probability_max": 0.999998927116394,
+        "log_probability_span": 7.109963893890381,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.620610237121582,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 127,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.25,
+        "entropy_mean": 0.7610846757888794,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.85476303100586,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.761000633239746,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 128,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 33.5,
+        "entropy_mean": 2.4847607612609863,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 8.272122383117676,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.778756141662598,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 129,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 34.25,
+        "entropy_mean": 0.7601363658905029,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 17.19698715209961,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.833910942077637,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 130,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.75,
+        "entropy_mean": 2.456688642501831,
+        "depot_probability_mean": 0.9999994039535522,
+        "depot_probability_max": 0.9999994039535522,
+        "log_probability_span": 7.797551155090332,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.62320327758789,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 131,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 32.5,
+        "entropy_mean": 0.7493094205856323,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 17.14767074584961,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.843679428100586,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 132,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 30.5,
+        "entropy_mean": 2.4358971118927,
+        "depot_probability_mean": 0.9999994039535522,
+        "depot_probability_max": 0.9999994039535522,
+        "log_probability_span": 7.35567569732666,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.630064964294434,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 133,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 28.25,
+        "entropy_mean": 0.7392013072967529,
+        "depot_probability_mean": 0.9999947547912598,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.127638816833496,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.311466217041016,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 134,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 31.5,
+        "entropy_mean": 2.4094386100769043,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 8.119999885559082,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.74804401397705,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 135,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 31.0,
+        "entropy_mean": 0.7248414754867554,
+        "depot_probability_mean": 0.9999999403953552,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.975255966186523,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.782356262207031,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 136,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 27.75,
+        "entropy_mean": 2.3824286460876465,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 7.346442222595215,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.795231819152832,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 137,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 27.0,
+        "entropy_mean": 0.804984986782074,
+        "depot_probability_mean": 0.9999997019767761,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.826868057250977,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.677628517150879,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 138,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 29.5,
+        "entropy_mean": 2.3714675903320312,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 7.79866361618042,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.782896995544434,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 139,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 29.25,
+        "entropy_mean": 0.7946596145629883,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.650802612304688,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.82480525970459,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 140,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 28.5,
+        "entropy_mean": 2.340496778488159,
+        "depot_probability_mean": 0.9999991655349731,
+        "depot_probability_max": 0.9999991655349731,
+        "log_probability_span": 7.537477970123291,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.7191801071167,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 141,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 28.25,
+        "entropy_mean": 0.7837334275245667,
+        "depot_probability_mean": 0.9999999403953552,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.736164093017578,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.885004043579102,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 142,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 27.5,
+        "entropy_mean": 2.3069076538085938,
+        "depot_probability_mean": 0.9999996423721313,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 7.732419967651367,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.850244522094727,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 143,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 27.25,
+        "entropy_mean": 0.7727375626564026,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.49949836730957,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.818038940429688,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 144,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 26.5,
+        "entropy_mean": 2.2779035568237305,
+        "depot_probability_mean": 0.9999996423721313,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 7.708159446716309,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.898652076721191,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 145,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.25,
+        "entropy_mean": 0.7618651986122131,
+        "depot_probability_mean": 0.9999969601631165,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 14.537124633789062,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.297133445739746,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 146,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 24.25,
+        "entropy_mean": 2.2453484535217285,
+        "depot_probability_mean": 0.9999914169311523,
+        "depot_probability_max": 0.9999914169311523,
+        "log_probability_span": 6.793191909790039,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.689558982849121,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 147,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.25,
+        "entropy_mean": 0.7497490644454956,
+        "depot_probability_mean": 0.9999989867210388,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 14.958305358886719,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.564489364624023,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 148,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 24.5,
+        "entropy_mean": 2.2344930171966553,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 7.734204292297363,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.067403793334961,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 149,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.5,
+        "entropy_mean": 0.7465438842773438,
+        "depot_probability_mean": 0.9999993443489075,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 14.833839416503906,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.419026374816895,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 150,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 23.5,
+        "entropy_mean": 2.205010414123535,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 7.4919538497924805,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.90825080871582,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 151,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 23.25,
+        "entropy_mean": 0.7335511445999146,
+        "depot_probability_mean": 0.9999999403953552,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.224702835083008,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.851885795593262,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 152,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 22.5,
+        "entropy_mean": 2.172847270965576,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 7.516057968139648,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.022577285766602,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 153,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.75,
+        "entropy_mean": 0.7203893661499023,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 15.48379135131836,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.58496379852295,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 154,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.5,
+        "entropy_mean": 2.1317036151885986,
+        "depot_probability_mean": 0.9999998807907104,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 7.57186222076416,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.093733787536621,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 155,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 21.25,
+        "entropy_mean": 0.7119036316871643,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.939966201782227,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.827807426452637,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 156,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 20.5,
+        "entropy_mean": 2.085477828979492,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 0.9999995231628418,
+        "log_probability_span": 7.414993762969971,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.105630874633789,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 157,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 17.25,
+        "entropy_mean": 0.6967142820358276,
+        "depot_probability_mean": 0.9999834895133972,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 13.25823974609375,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.100276947021484,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 158,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 19.5,
+        "entropy_mean": 2.0543487071990967,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 7.421756744384766,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.232537269592285,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 159,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 19.25,
+        "entropy_mean": 0.686701238155365,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.9564208984375,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.953701972961426,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 160,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.5,
+        "entropy_mean": 2.0140881538391113,
+        "depot_probability_mean": 0.9999996423721313,
+        "depot_probability_max": 0.9999996423721313,
+        "log_probability_span": 7.193716526031494,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.275186538696289,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 161,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 18.25,
+        "entropy_mean": 0.6696536540985107,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 16.063556671142578,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.057328224182129,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 162,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 17.5,
+        "entropy_mean": 1.9868465662002563,
+        "depot_probability_mean": 0.9999988079071045,
+        "depot_probability_max": 0.9999988079071045,
+        "log_probability_span": 6.839410305023193,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.281407356262207,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 163,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.75,
+        "entropy_mean": 0.6518344879150391,
+        "depot_probability_mean": 0.9999988675117493,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.0058012008667,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.735882759094238,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 164,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 15.5,
+        "entropy_mean": 1.9308326244354248,
+        "depot_probability_mean": 0.999961256980896,
+        "depot_probability_max": 0.999961256980896,
+        "log_probability_span": 5.784804344177246,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.174368858337402,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 165,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 16.25,
+        "entropy_mean": 0.6324937343597412,
+        "depot_probability_mean": 0.9999998211860657,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.878523826599121,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.087923049926758,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 166,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 14.0,
+        "entropy_mean": 1.896608829498291,
+        "depot_probability_mean": 0.9994032382965088,
+        "depot_probability_max": 0.9994032382965088,
+        "log_probability_span": 4.736899375915527,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.262068748474121,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 167,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 15.25,
+        "entropy_mean": 0.6135071516036987,
+        "depot_probability_mean": 0.9999995231628418,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 15.372377395629883,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.931966781616211,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 168,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 14.5,
+        "entropy_mean": 1.8501057624816895,
+        "depot_probability_mean": 0.9999997615814209,
+        "depot_probability_max": 0.9999997615814209,
+        "log_probability_span": 6.955216407775879,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.79585075378418,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 169,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 12.75,
+        "entropy_mean": 0.5978793501853943,
+        "depot_probability_mean": 0.9999549984931946,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 13.1819429397583,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.499524116516113,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 170,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 13.5,
+        "entropy_mean": 1.7991266250610352,
+        "depot_probability_mean": 0.9999992847442627,
+        "depot_probability_max": 0.9999992847442627,
+        "log_probability_span": 6.789253234863281,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.786236763000488,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 171,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 11.25,
+        "entropy_mean": 0.5726450085639954,
+        "depot_probability_mean": 0.9999808669090271,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 12.627180099487305,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.241098403930664,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 172,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 12.5,
+        "entropy_mean": 1.7461456060409546,
+        "depot_probability_mean": 0.9999992847442627,
+        "depot_probability_max": 0.9999992847442627,
+        "log_probability_span": 6.62994909286499,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.908278465270996,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 173,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 10.75,
+        "entropy_mean": 0.5703508257865906,
+        "depot_probability_mean": 0.9954155087471008,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 11.708857536315918,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.363493919372559,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.8837209343910217,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 174,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 10.25,
+        "entropy_mean": 1.684493064880371,
+        "depot_probability_mean": 0.9999158382415771,
+        "depot_probability_max": 0.9999158382415771,
+        "log_probability_span": 4.802432060241699,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 11.01893424987793,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 175,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 9.75,
+        "entropy_mean": 0.519589900970459,
+        "depot_probability_mean": 0.9999567866325378,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 12.533575057983398,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.53107738494873,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 176,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 10.5,
+        "entropy_mean": 1.6023039817810059,
+        "depot_probability_mean": 0.9999991655349731,
+        "depot_probability_max": 0.9999991655349731,
+        "log_probability_span": 6.34466552734375,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 11.192176818847656,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 177,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 10.0,
+        "entropy_mean": 0.506955087184906,
+        "depot_probability_mean": 0.9999988079071045,
+        "depot_probability_max": 0.9999998807907104,
+        "log_probability_span": 13.812936782836914,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.735058784484863,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 178,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 9.5,
+        "entropy_mean": 1.5240724086761475,
+        "depot_probability_mean": 0.9999978542327881,
+        "depot_probability_max": 0.9999978542327881,
+        "log_probability_span": 6.056794166564941,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 11.182185173034668,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 179,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 7.5,
+        "entropy_mean": 0.47700443863868713,
+        "depot_probability_mean": 0.9998855590820312,
+        "depot_probability_max": 0.9999983310699463,
+        "log_probability_span": 10.417469024658203,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.957734107971191,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 180,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 8.5,
+        "entropy_mean": 1.424641728401184,
+        "depot_probability_mean": 0.9999972581863403,
+        "depot_probability_max": 0.9999972581863403,
+        "log_probability_span": 5.951902866363525,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 11.286311149597168,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 181,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 5.0,
+        "entropy_mean": 0.8561967611312866,
+        "depot_probability_mean": 0.36048486828804016,
+        "depot_probability_max": 0.9977568984031677,
+        "log_probability_span": 4.005209445953369,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 6.5791916847229,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.699999988079071,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 182,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 4.75,
+        "entropy_mean": 0.4278765916824341,
+        "depot_probability_mean": 0.333415150642395,
+        "depot_probability_max": 0.9999967813491821,
+        "log_probability_span": 9.124768257141113,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.460877418518066,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 183,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 4.0,
+        "entropy_mean": 0.39068225026130676,
+        "depot_probability_mean": 0.9999964833259583,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 4.223720550537109,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.147772789001465,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 184,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 6.0,
+        "entropy_mean": 1.0807855129241943,
+        "depot_probability_mean": 0.9999959468841553,
+        "depot_probability_max": 0.9999959468841553,
+        "log_probability_span": 5.626659393310547,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 12.0364990234375,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 185,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 5.5,
+        "entropy_mean": 0.3478218913078308,
+        "depot_probability_mean": 0.9999940991401672,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 13.72230339050293,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.589563369750977,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 186,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 5.0,
+        "entropy_mean": 0.9286106824874878,
+        "depot_probability_mean": 0.9999940395355225,
+        "depot_probability_max": 0.9999940395355225,
+        "log_probability_span": 5.286430358886719,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 12.006800651550293,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 187,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 3.0,
+        "entropy_mean": 0.3404577672481537,
+        "depot_probability_mean": 0.9999890327453613,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.5640709400177,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.705267906188965,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 188,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 3.75,
+        "entropy_mean": 0.7700443267822266,
+        "depot_probability_mean": 0.9996683597564697,
+        "depot_probability_max": 0.9996683597564697,
+        "log_probability_span": 3.73700213432312,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 12.429951667785645,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 189,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 2.75,
+        "entropy_mean": 0.3450443744659424,
+        "depot_probability_mean": 0.9944186806678772,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 3.7639904022216797,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.77268123626709,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.7272727489471436,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 190,
+        "active": 4,
+        "multi_choice": 4,
+        "legal_action_mean": 3.0,
+        "entropy_mean": 0.5252836346626282,
+        "depot_probability_mean": 0.9999912977218628,
+        "depot_probability_max": 0.9999912977218628,
+        "log_probability_span": 4.3767547607421875,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 12.711499214172363,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 191,
+        "active": 4,
+        "multi_choice": 3,
+        "legal_action_mean": 2.0,
+        "entropy_mean": 0.4584085941314697,
+        "depot_probability_mean": 0.664003312587738,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.1309278011322021,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 8.053312301635742,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.5,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 192,
+        "active": 4,
+        "multi_choice": 2,
+        "legal_action_mean": 1.75,
+        "entropy_mean": 0.1417553573846817,
+        "depot_probability_mean": 0.9985498785972595,
+        "depot_probability_max": 1.0,
+        "log_probability_span": 1.931246280670166,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 10.213956832885742,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 193,
+        "active": 3,
+        "multi_choice": 2,
+        "legal_action_mean": 1.6666666269302368,
+        "entropy_mean": 0.441038578748703,
+        "depot_probability_mean": 0.41677141189575195,
+        "depot_probability_max": 0.41677141189575195,
+        "log_probability_span": 0.32665055990219116,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 9.88089370727539,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6666666865348816,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 194,
+        "active": 1,
+        "multi_choice": 1,
+        "legal_action_mean": 2.0,
+        "entropy_mean": 0.6677193641662598,
+        "depot_probability_mean": 0.6122753620147705,
+        "depot_probability_max": 0.6122753620147705,
+        "log_probability_span": 0.45688679814338684,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 7.562679290771484,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 0.6000000238418579,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      },
+      {
+        "step": 195,
+        "active": 1,
+        "multi_choice": 0,
+        "legal_action_mean": 1.0,
+        "entropy_mean": 0.0,
+        "depot_probability_mean": null,
+        "depot_probability_max": null,
+        "log_probability_span": 0.0,
+        "forced_first_action": false,
+        "decoder": {
+          "raw_abs_mean": 12.817699432373047,
+          "tanh_clipping": 0,
+          "tanh_saturation_fraction": null,
+          "unclipped_abs_over_3_fraction": 1.0,
+          "identity": "native RL4CO autoregressive default tanh_clipping=0; preserved"
+        }
+      }
+    ],
+    "gradient_each_tensor": {
+      "business_embed.weight": 0.4395607113838196,
+      "dynamic_embed.weight": null,
+      "net.encoder.init_embedding.project_global_feats.weight": 5.168819427490234,
+      "net.encoder.init_embedding.project_customers_feats.weight": 13.986959457397461,
+      "net.encoder.layers.0.norm_attn.normalizer.weight": 2.5964365005493164,
+      "net.encoder.layers.0.norm_attn.normalizer.bias": 1.9355524778366089,
+      "net.encoder.layers.0.attention.Wqkv.weight": 0.11860769987106323,
+      "net.encoder.layers.0.attention.Wqkv.bias": 0.00036617633304558694,
+      "net.encoder.layers.0.attention.out_proj.weight": 0.20813387632369995,
+      "net.encoder.layers.0.attention.out_proj.bias": 1.5391749911941588e-05,
+      "net.encoder.layers.0.norm_ffn.normalizer.weight": 2.6229453086853027,
+      "net.encoder.layers.0.norm_ffn.normalizer.bias": 2.227407455444336,
+      "net.encoder.layers.0.ffn.lins.0.weight": 18.5743350982666,
+      "net.encoder.layers.0.ffn.lins.0.bias": 2.498106002807617,
+      "net.encoder.layers.0.ffn.lins.1.weight": 26.357213973999023,
+      "net.encoder.layers.0.ffn.lins.1.bias": 7.029622679510794e-07,
+      "net.encoder.layers.1.norm_attn.normalizer.weight": 1.4107390642166138,
+      "net.encoder.layers.1.norm_attn.normalizer.bias": 0.6541297435760498,
+      "net.encoder.layers.1.attention.Wqkv.weight": 38.70881652832031,
+      "net.encoder.layers.1.attention.Wqkv.bias": 3.4124064445495605,
+      "net.encoder.layers.1.attention.out_proj.weight": 42.38399887084961,
+      "net.encoder.layers.1.attention.out_proj.bias": 3.228615526040812e-07,
+      "net.encoder.layers.1.norm_ffn.normalizer.weight": 2.0110080242156982,
+      "net.encoder.layers.1.norm_ffn.normalizer.bias": 1.0952612161636353,
+      "net.encoder.layers.1.ffn.lins.0.weight": 12.216241836547852,
+      "net.encoder.layers.1.ffn.lins.0.bias": 0.9973464012145996,
+      "net.encoder.layers.1.ffn.lins.1.weight": 18.128746032714844,
+      "net.encoder.layers.1.ffn.lins.1.bias": 2.645753625074576e-07,
+      "net.encoder.layers.2.norm_attn.normalizer.weight": 1.3950512409210205,
+      "net.encoder.layers.2.norm_attn.normalizer.bias": 0.6344179511070251,
+      "net.encoder.layers.2.attention.Wqkv.weight": 23.396604537963867,
+      "net.encoder.layers.2.attention.Wqkv.bias": 1.588039755821228,
+      "net.encoder.layers.2.attention.out_proj.weight": 22.315492630004883,
+      "net.encoder.layers.2.attention.out_proj.bias": 2.8374836347211385e-07,
+      "net.encoder.layers.2.norm_ffn.normalizer.weight": 1.5724363327026367,
+      "net.encoder.layers.2.norm_ffn.normalizer.bias": 1.3663257360458374,
+      "net.encoder.layers.2.ffn.lins.0.weight": 12.561047554016113,
+      "net.encoder.layers.2.ffn.lins.0.bias": 0.9159180521965027,
+      "net.encoder.layers.2.ffn.lins.1.weight": 18.433229446411133,
+      "net.encoder.layers.2.ffn.lins.1.bias": 2.5568263595232565e-07,
+      "net.encoder.layers.3.norm_attn.normalizer.weight": 0.8132346868515015,
+      "net.encoder.layers.3.norm_attn.normalizer.bias": 0.49201375246047974,
+      "net.encoder.layers.3.attention.Wqkv.weight": 23.454940795898438,
+      "net.encoder.layers.3.attention.Wqkv.bias": 2.0205109119415283,
+      "net.encoder.layers.3.attention.out_proj.weight": 11.138544082641602,
+      "net.encoder.layers.3.attention.out_proj.bias": 2.456392564909038e-07,
+      "net.encoder.layers.3.norm_ffn.normalizer.weight": 1.6183019876480103,
+      "net.encoder.layers.3.norm_ffn.normalizer.bias": 0.9352960586547852,
+      "net.encoder.layers.3.ffn.lins.0.weight": 8.869935035705566,
+      "net.encoder.layers.3.ffn.lins.0.bias": 0.6827809810638428,
+      "net.encoder.layers.3.ffn.lins.1.weight": 13.285422325134277,
+      "net.encoder.layers.3.ffn.lins.1.bias": 2.7981417360933847e-07,
+      "net.encoder.layers.4.norm_attn.normalizer.weight": 0.6807044744491577,
+      "net.encoder.layers.4.norm_attn.normalizer.bias": 0.3644343316555023,
+      "net.encoder.layers.4.attention.Wqkv.weight": 24.21205711364746,
+      "net.encoder.layers.4.attention.Wqkv.bias": 1.5741488933563232,
+      "net.encoder.layers.4.attention.out_proj.weight": 17.734943389892578,
+      "net.encoder.layers.4.attention.out_proj.bias": 2.2201186311576748e-07,
+      "net.encoder.layers.4.norm_ffn.normalizer.weight": 1.337566614151001,
+      "net.encoder.layers.4.norm_ffn.normalizer.bias": 1.2923243045806885,
+      "net.encoder.layers.4.ffn.lins.0.weight": 6.632689476013184,
+      "net.encoder.layers.4.ffn.lins.0.bias": 0.5444872379302979,
+      "net.encoder.layers.4.ffn.lins.1.weight": 9.564706802368164,
+      "net.encoder.layers.4.ffn.lins.1.bias": 2.032346202440749e-07,
+      "net.encoder.layers.5.norm_attn.normalizer.weight": 0.4343709945678711,
+      "net.encoder.layers.5.norm_attn.normalizer.bias": 0.2488785982131958,
+      "net.encoder.layers.5.attention.Wqkv.weight": 17.940954208374023,
+      "net.encoder.layers.5.attention.Wqkv.bias": 1.796270489692688,
+      "net.encoder.layers.5.attention.out_proj.weight": 6.530368328094482,
+      "net.encoder.layers.5.attention.out_proj.bias": 2.3283288896891463e-07,
+      "net.encoder.layers.5.norm_ffn.normalizer.weight": 0.4809853136539459,
+      "net.encoder.layers.5.norm_ffn.normalizer.bias": 0.35954049229621887,
+      "net.encoder.layers.5.ffn.lins.0.weight": 4.408968925476074,
+      "net.encoder.layers.5.ffn.lins.0.bias": 0.3636575937271118,
+      "net.encoder.layers.5.ffn.lins.1.weight": 4.126667022705078,
+      "net.encoder.layers.5.ffn.lins.1.bias": 2.2245859554459457e-07,
+      "net.decoder.context_embedding.project_context.weight": 1.7680009603500366,
+      "net.decoder.pointer.project_out.weight": 2.1356465816497803,
+      "net.decoder.project_node_embeddings.weight": 5.117886066436768,
+      "net.decoder.project_fixed_context.weight": null
+    }
+  },
+  "routes": [
+    [
+      [
+        1,
+        60,
+        70
+      ],
+      [
+        77,
+        80
+      ],
+      [
+        58
+      ],
+      [
+        34
+      ],
+      [
+        35,
+        100
+      ],
+      [
+        89
+      ],
+      [
+        93
+      ],
+      [
+        25
+      ],
+      [
+        13
+      ],
+      [
+        24
+      ],
+      [
+        68
+      ],
+      [
+        32
+      ],
+      [
+        17
+      ],
+      [
+        66
+      ],
+      [
+        81
+      ],
+      [
+        4
+      ],
+      [
+        65
+      ],
+      [
+        30
+      ],
+      [
+        27
+      ],
+      [
+        39
+      ],
+      [
+        45
+      ],
+      [
+        19
+      ],
+      [
+        49
+      ],
+      [
+        79
+      ],
+      [
+        47
+      ],
+      [
+        71
+      ],
+      [
+        87
+      ],
+      [
+        62
+      ],
+      [
+        28
+      ],
+      [
+        64
+      ],
+      [
+        63
+      ],
+      [
+        9
+      ],
+      [
+        86
+      ],
+      [
+        23
+      ],
+      [
+        11
+      ],
+      [
+        76
+      ],
+      [
+        16
+      ],
+      [
+        67
+      ],
+      [
+        10
+      ],
+      [
+        88
+      ],
+      [
+        74
+      ],
+      [
+        44
+      ],
+      [
+        14
+      ],
+      [
+        33
+      ],
+      [
+        18
+      ],
+      [
+        51
+      ],
+      [
+        22
+      ],
+      [
+        53
+      ],
+      [
+        61
+      ],
+      [
+        38
+      ],
+      [
+        20
+      ],
+      [
+        8
+      ],
+      [
+        29
+      ],
+      [
+        90
+      ],
+      [
+        78
+      ],
+      [
+        43
+      ],
+      [
+        97
+      ],
+      [
+        59
+      ],
+      [
+        50
+      ],
+      [
+        54
+      ],
+      [
+        2
+      ],
+      [
+        15
+      ],
+      [
+        72
+      ],
+      [
+        26
+      ],
+      [
+        12
+      ],
+      [
+        92
+      ],
+      [
+        94
+      ],
+      [
+        37
+      ],
+      [
+        85
+      ],
+      [
+        75
+      ],
+      [
+        41
+      ],
+      [
+        91
+      ],
+      [
+        84
+      ],
+      [
+        83
+      ],
+      [
+        82
+      ],
+      [
+        7
+      ],
+      [
+        6
+      ],
+      [
+        31
+      ],
+      [
+        3
+      ],
+      [
+        95
+      ],
+      [
+        48
+      ],
+      [
+        52
+      ],
+      [
+        57
+      ],
+      [
+        98
+      ],
+      [
+        42
+      ],
+      [
+        56
+      ],
+      [
+        69
+      ],
+      [
+        96
+      ],
+      [
+        46,
+        21,
+        5
+      ],
+      [
+        36
+      ],
+      [
+        55
+      ],
+      [
+        73
+      ],
+      [
+        99
+      ],
+      [
+        40
+      ]
+    ],
+    [
+      [
+        2,
+        100
+      ],
+      [
+        34,
+        70
+      ],
+      [
+        77,
+        80
+      ],
+      [
+        58
+      ],
+      [
+        89
+      ],
+      [
+        93
+      ],
+      [
+        25
+      ],
+      [
+        60
+      ],
+      [
+        24
+      ],
+      [
+        17
+      ],
+      [
+        35
+      ],
+      [
+        13
+      ],
+      [
+        66
+      ],
+      [
+        68
+      ],
+      [
+        32
+      ],
+      [
+        14
+      ],
+      [
+        33
+      ],
+      [
+        4
+      ],
+      [
+        23
+      ],
+      [
+        65
+      ],
+      [
+        30
+      ],
+      [
+        47
+      ],
+      [
+        28
+      ],
+      [
+        49
+      ],
+      [
+        86
+      ],
+      [
+        79
+      ],
+      [
+        81
+      ],
+      [
+        16
+      ],
+      [
+        19
+      ],
+      [
+        10
+      ],
+      [
+        88
+      ],
+      [
+        39
+      ],
+      [
+        45
+      ],
+      [
+        62
+      ],
+      [
+        22
+      ],
+      [
+        63
+      ],
+      [
+        44
+      ],
+      [
+        9
+      ],
+      [
+        71
+      ],
+      [
+        67
+      ],
+      [
+        27
+      ],
+      [
+        64
+      ],
+      [
+        11
+      ],
+      [
+        74
+      ],
+      [
+        51
+      ],
+      [
+        87
+      ],
+      [
+        76
+      ],
+      [
+        61
+      ],
+      [
+        53
+      ],
+      [
+        29
+      ],
+      [
+        38
+      ],
+      [
+        18
+      ],
+      [
+        20
+      ],
+      [
+        8
+      ],
+      [
+        78
+      ],
+      [
+        94
+      ],
+      [
+        90
+      ],
+      [
+        1
+      ],
+      [
+        31
+      ],
+      [
+        43
+      ],
+      [
+        55
+      ],
+      [
+        54
+      ],
+      [
+        36
+      ],
+      [
+        15
+      ],
+      [
+        84
+      ],
+      [
+        48
+      ],
+      [
+        97
+      ],
+      [
+        82
+      ],
+      [
+        92
+      ],
+      [
+        59
+      ],
+      [
+        98
+      ],
+      [
+        41
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        7
+      ],
+      [
+        50
+      ],
+      [
+        72
+      ],
+      [
+        12
+      ],
+      [
+        95
+      ],
+      [
+        42
+      ],
+      [
+        6
+      ],
+      [
+        46
+      ],
+      [
+        26
+      ],
+      [
+        96
+      ],
+      [
+        85
+      ],
+      [
+        56
+      ],
+      [
+        52
+      ],
+      [
+        75
+      ],
+      [
+        91
+      ],
+      [
+        21
+      ],
+      [
+        83
+      ],
+      [
+        37
+      ],
+      [
+        73
+      ],
+      [
+        69
+      ],
+      [
+        40
+      ],
+      [
+        99
+      ],
+      [
+        57
+      ]
+    ],
+    [
+      [
+        3
+      ],
+      [
+        77
+      ],
+      [
+        80,
+        58
+      ],
+      [
+        70
+      ],
+      [
+        93
+      ],
+      [
+        100
+      ],
+      [
+        89
+      ],
+      [
+        13
+      ],
+      [
+        34
+      ],
+      [
+        35,
+        24
+      ],
+      [
+        68
+      ],
+      [
+        60
+      ],
+      [
+        25
+      ],
+      [
+        17
+      ],
+      [
+        32
+      ],
+      [
+        4
+      ],
+      [
+        86
+      ],
+      [
+        66
+      ],
+      [
+        23
+      ],
+      [
+        19
+      ],
+      [
+        71
+      ],
+      [
+        39
+      ],
+      [
+        79
+      ],
+      [
+        63
+      ],
+      [
+        65
+      ],
+      [
+        81
+      ],
+      [
+        49
+      ],
+      [
+        27
+      ],
+      [
+        47
+      ],
+      [
+        45
+      ],
+      [
+        14
+      ],
+      [
+        62
+      ],
+      [
+        87
+      ],
+      [
+        30
+      ],
+      [
+        9
+      ],
+      [
+        28
+      ],
+      [
+        74
+      ],
+      [
+        67
+      ],
+      [
+        44
+      ],
+      [
+        51
+      ],
+      [
+        64
+      ],
+      [
+        33
+      ],
+      [
+        16
+      ],
+      [
+        10
+      ],
+      [
+        76
+      ],
+      [
+        11
+      ],
+      [
+        61
+      ],
+      [
+        18
+      ],
+      [
+        88
+      ],
+      [
+        22
+      ],
+      [
+        38
+      ],
+      [
+        90
+      ],
+      [
+        53
+      ],
+      [
+        20
+      ],
+      [
+        85
+      ],
+      [
+        29
+      ],
+      [
+        8
+      ],
+      [
+        78
+      ],
+      [
+        97
+      ],
+      [
+        6
+      ],
+      [
+        50
+      ],
+      [
+        52
+      ],
+      [
+        12
+      ],
+      [
+        59
+      ],
+      [
+        1
+      ],
+      [
+        15
+      ],
+      [
+        5
+      ],
+      [
+        54
+      ],
+      [
+        7
+      ],
+      [
+        26
+      ],
+      [
+        31
+      ],
+      [
+        84
+      ],
+      [
+        92
+      ],
+      [
+        42
+      ],
+      [
+        94
+      ],
+      [
+        73
+      ],
+      [
+        96
+      ],
+      [
+        48
+      ],
+      [
+        82
+      ],
+      [
+        21
+      ],
+      [
+        37
+      ],
+      [
+        98
+      ],
+      [
+        95
+      ],
+      [
+        72
+      ],
+      [
+        41
+      ],
+      [
+        75
+      ],
+      [
+        83
+      ],
+      [
+        2
+      ],
+      [
+        56
+      ],
+      [
+        46,
+        43,
+        91
+      ],
+      [
+        36
+      ],
+      [
+        55
+      ],
+      [
+        99
+      ],
+      [
+        57
+      ],
+      [
+        69,
+        40
+      ]
+    ],
+    [
+      [
+        4,
+        80,
+        58
+      ],
+      [
+        70
+      ],
+      [
+        34,
+        100
+      ],
+      [
+        35,
+        77
+      ],
+      [
+        89
+      ],
+      [
+        24
+      ],
+      [
+        93
+      ],
+      [
+        25
+      ],
+      [
+        60
+      ],
+      [
+        13
+      ],
+      [
+        68
+      ],
+      [
+        66
+      ],
+      [
+        32
+      ],
+      [
+        71
+      ],
+      [
+        17
+      ],
+      [
+        23
+      ],
+      [
+        30
+      ],
+      [
+        65
+      ],
+      [
+        67
+      ],
+      [
+        39
+      ],
+      [
+        62
+      ],
+      [
+        33
+      ],
+      [
+        28
+      ],
+      [
+        45
+      ],
+      [
+        63
+      ],
+      [
+        49
+      ],
+      [
+        81
+      ],
+      [
+        79
+      ],
+      [
+        47
+      ],
+      [
+        86
+      ],
+      [
+        27
+      ],
+      [
+        61
+      ],
+      [
+        19
+      ],
+      [
+        87
+      ],
+      [
+        16
+      ],
+      [
+        9
+      ],
+      [
+        74
+      ],
+      [
+        76
+      ],
+      [
+        10
+      ],
+      [
+        14
+      ],
+      [
+        64
+      ],
+      [
+        51
+      ],
+      [
+        11
+      ],
+      [
+        59
+      ],
+      [
+        88
+      ],
+      [
+        20
+      ],
+      [
+        44
+      ],
+      [
+        29
+      ],
+      [
+        38
+      ],
+      [
+        22
+      ],
+      [
+        18
+      ],
+      [
+        53
+      ],
+      [
+        55
+      ],
+      [
+        90
+      ],
+      [
+        78
+      ],
+      [
+        8
+      ],
+      [
+        12
+      ],
+      [
+        85
+      ],
+      [
+        97
+      ],
+      [
+        1
+      ],
+      [
+        26
+      ],
+      [
+        72
+      ],
+      [
+        82
+      ],
+      [
+        69
+      ],
+      [
+        46
+      ],
+      [
+        3
+      ],
+      [
+        31
+      ],
+      [
+        95
+      ],
+      [
+        94
+      ],
+      [
+        42
+      ],
+      [
+        50
+      ],
+      [
+        54
+      ],
+      [
+        99
+      ],
+      [
+        48
+      ],
+      [
+        75
+      ],
+      [
+        37
+      ],
+      [
+        41
+      ],
+      [
+        2
+      ],
+      [
+        52
+      ],
+      [
+        15
+      ],
+      [
+        7
+      ],
+      [
+        92
+      ],
+      [
+        96
+      ],
+      [
+        84
+      ],
+      [
+        43
+      ],
+      [
+        91
+      ],
+      [
+        98
+      ],
+      [
+        73
+      ],
+      [
+        6
+      ],
+      [
+        5
+      ],
+      [
+        21
+      ],
+      [
+        83
+      ],
+      [
+        56
+      ],
+      [
+        40,
+        57
+      ],
+      [
+        36
+      ]
+    ]
+  ],
+  "scores": [
+    {
+      "net_benefit_U": 212163.94729470508,
+      "equivalent_loss_cost_U": 30836.05270529492,
+      "quality_loss_value_U": 11022.241571315182,
+      "distance_km": 17261.220501257525,
+      "refrigeration_cost_U": 2552.5906327222315,
+      "used_vehicles": 94,
+      "minimum_quality": 0.8423111444349916,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 213148.98524133363,
+      "equivalent_loss_cost_U": 29851.014758666366,
+      "quality_loss_value_U": 10154.652793812644,
+      "distance_km": 17154.176052546252,
+      "refrigeration_cost_U": 2542.1859123074955,
+      "used_vehicles": 97,
+      "minimum_quality": 0.906859239103569,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 213070.61541853368,
+      "equivalent_loss_cost_U": 29929.384581466322,
+      "quality_loss_value_U": 10321.705127474828,
+      "distance_km": 17073.349848698046,
+      "refrigeration_cost_U": 2534.3296052934497,
+      "used_vehicles": 95,
+      "minimum_quality": 0.8547201592012603,
+      "independently_audited": true
+    },
+    {
+      "net_benefit_U": 212638.6986379663,
+      "equivalent_loss_cost_U": 30361.3013620337,
+      "quality_loss_value_U": 10680.764618954236,
+      "distance_km": 17139.752773495686,
+      "refrigeration_cost_U": 2540.7839695837806,
+      "used_vehicles": 95,
+      "minimum_quality": 0.8812169010741205,
+      "independently_audited": true
+    }
+  ],
+  "native_improvement": null,
+  "aco_complete_paths": null
+}
