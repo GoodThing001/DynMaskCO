@@ -1,0 +1,177 @@
+{
+ "acceptance_round": {
+  "audit_rows": 14,
+  "audit_verdict": "THEOREM_B_REFUTED_IN_DOMAIN",
+  "defects_fixed_in_the_delivery_attempt": [
+   "the staged secret scan REFUSED q3_package_acceptance.py: it contained two bare 64-hex literals (the frozen-executor digests) and R2 fires on a line that is exactly 64 hex -- the same false-positive class as the earlier m1b_q2_certifier.py incident. Remedy: the literals were REMOVED and the expected identity is now READ from the registered l1_gates artifact, so there is a single source of truth and the check cannot drift; --skip-secret-scan was NOT used.",
+   "A-10 of the acceptance script compared raw git-status lines and therefore failed once the delivery additions were staged; it is now status-code based and only forbids modifying or deleting a PRE-EXISTING tracked file."
+  ],
+  "final_state": {
+   "acceptance_script_rows": 11,
+   "note": "A-10 of the acceptance script was refined twice (status-code based, then restricted to paths present in HEAD) because files introduced by this delivery are not pre-existing; both refinements are recorded in the source rather than silently patched."
+  },
+  "independent_acceptance_script": "scripts/tests/q3_package_acceptance.py",
+  "negative_controls_rows": 13,
+  "negative_controls_verdict": "NEGATIVE_CONTROLS_PASS",
+  "note": "the user authorised delivery ONLY after an independent read-only acceptance; this round re-ran both suites and added NC-13 (the new candidate’s own failure boundary) plus the reusable acceptance script and the certification-prohibition errata",
+  "own_defects_found_and_fixed_in_the_acceptance_round": [
+   "A-03 counted the experimental module’s OWN TEST as a production reference (over-strict)",
+   "A-09 asserted the run-record directory was gitignored; root results/ is NOT ignored, so exclusion must be explicit",
+   "the acceptance script itself used text=True without an explicit encoding and died on gbk -- the same defect class repaired in tools/scan_staged_secrets.py"
+  ]
+ },
+ "codex_cli_available": false,
+ "committed_or_pushed": false,
+ "end_head": "4561fa4d5871fb4f31c219fc05611696421934fd",
+ "excluded_from_the_repository": {
+  "results/_q3_overnight/**": "RUN RECORD, not evidence. Root results/ is not gitignored, so these are excluded by the explicit delivery list only; never force-added."
+ },
+ "kind": "RUN RECORD -- not frozen evidence, not an acceptance artifact",
+ "new_files": {
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3_定理B反例与更弱正确命题_独立勘误_2026-10-16.md": {
+   "bytes": 12604,
+   "sha256": "fabcd879c8ef833271b7af07541e1448773035552aece9a3d54579e296a5cda3"
+  },
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3_定理B认证禁用范围_独立勘误_2026-10-16.md": {
+   "bytes": 7437,
+   "sha256": "b7d08a449360c4fe7c11cb15654aaceba402ee6cf02c6dfcf4a53acc7e187e5a"
+  },
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3夜间工作包_GTMIN_G5G6_C2C3_资格准备_2026-10-16.md": {
+   "bytes": 10515,
+   "sha256": "633d4f661c77b388b33343c7562e921718bc54d23d0671ec8b2b3a6ac41aea97"
+  },
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/coldchain/q3_thermal_interval_experimental.py": {
+   "bytes": 9364,
+   "sha256": "dc12a1a6dc77c5daa4b06c4992c071bfb668f37424d63108abbc212e76599faa"
+  },
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/q3_package_acceptance.py": {
+   "bytes": 13200,
+   "sha256": "563424832b120d434988fe29b9343e396ec9fb18dcbdde2ab0097c73ca4cb61f"
+  },
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/q3_theorem_b_audit.py": {
+   "bytes": 16451,
+   "sha256": "ce56bcc68d570cec94dd05de216f47ed0f592a8571e0d4b7b1716d86a7430425"
+  },
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/test_q3_thermal_interval_controls.py": {
+   "bytes": 15782,
+   "sha256": "c0c03131aa73f7277e1add32b9f683ad0f72651e93dd855de646b69db0e97ce7"
+  },
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_COUNTEREXAMPLE_REACHABILITY_PROBE.json": {
+   "bytes": 5136,
+   "sha256": "9feb05e7b39fd25c004103dafa8ced463cf1f09762b34fe39e708cb66910c0eb"
+  },
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_THEOREM_B_COUNTEREXAMPLE_AUDIT.json": {
+   "bytes": 7507,
+   "sha256": "66f1d404d7f91581409df0f7689bd981ed62dd57a1e34782fcd19732597088a3"
+  },
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_THERMAL_INTERVAL_NEGATIVE_CONTROLS.json": {
+   "bytes": 6112,
+   "sha256": "5b6b30708330da003fca16f89c352a687880ca0ee2a25556bcd0631c342bd806"
+  },
+  "results/_q3_overnight/NIGHT_REPORT.md": {
+   "bytes": 11106,
+   "sha256": "b28b07aa24419d9fb2622a6542b3f4f6abf86d6f341a95b885d3f54bd09be05a"
+  },
+  "results/_q3_overnight/phase1/q3_theorem_b_audit.json": {
+   "bytes": 7507,
+   "sha256": "66f1d404d7f91581409df0f7689bd981ed62dd57a1e34782fcd19732597088a3"
+  },
+  "results/_q3_overnight/phase2/reachability_probe.json": {
+   "bytes": 2203,
+   "sha256": "39b82a4053302075f60364c763662a9b9397cd0d0064cddd3a0355facc4dfe09"
+  },
+  "results/_q3_overnight/phase2/reachability_probe_widened.json": {
+   "bytes": 5136,
+   "sha256": "9feb05e7b39fd25c004103dafa8ced463cf1f09762b34fe39e708cb66910c0eb"
+  },
+  "results/_q3_overnight/phase3/negative_controls.json": {
+   "bytes": 6112,
+   "sha256": "5b6b30708330da003fca16f89c352a687880ca0ee2a25556bcd0631c342bd806"
+  }
+ },
+ "note": "the provided launcher could not run (codex is not on PATH); the work package was executed by the current agent instead, and nothing was committed or pushed",
+ "phases": {
+  "phase1_theorem_b_audit": {
+   "fail": 0,
+   "key_measurements": {
+    "public_api_matches_independent_paths": true,
+    "zone1_claimed_bound_c": 4.0875,
+    "zone1_excess_c": 0.070933246270557,
+    "zone1_nine_doors_c": 4.651800834095439,
+    "zone1_two_doors_c": 4.158433246270557
+   },
+   "labels": {
+    "DOMAIN_REACHABILITY_UNKNOWN": "whether a real plan can contain this pattern (how many same-zone pickups at what spacing) is NOT settled here (N-12)",
+    "EXECUTOR_REPRODUCED": "the real code, through the public API, produces the same state (N-02, N-03)",
+    "MATHEMATICAL_COUNTEREXAMPLE": "the band-invariant claim is false in exact arithmetic (N-01, N-04)"
+   },
+   "pass": 14,
+   "rows": 14,
+   "verdict": "THEOREM_B_REFUTED_IN_DOMAIN"
+  },
+  "phase2_weaker_bounds": {
+   "corollary_C1": "sufficient only; no necessary condition proved",
+   "min_service_time_min_over_probed": 9.000000357627869,
+   "n_files_probed": 13,
+   "proved": [
+    "P1 U recursion",
+    "P2 door-count bound tau+N*delta",
+    "P3 minimum-segment-length restores the band"
+   ],
+   "reachability_scope_limit": "probing service_time is necessary but not sufficient to certify a route: it bounds the SHORTEST possible servicing segment, it does not by itself prove that every future plan keeps every door-opening segment above delta/margin (a plan-level check is still required), and other data families are not covered.",
+   "reachability_verdict": "COUNTEREXAMPLE_PATTERN_UNREACHABLE_IN_PROBED_INSTANCES",
+   "return_time_h_by_zone": {
+    "0": 0.055555555555555566,
+    "1": 0.053353658536585365,
+    "2": 0.04225352112676056
+   }
+  },
+  "phase3_negative_controls": {
+   "experimental_module": "scripts/coldchain/q3_thermal_interval_experimental.py",
+   "fail": 0,
+   "pass": 12,
+   "production_consumable": false,
+   "rows": 12,
+   "verdict": "NEGATIVE_CONTROLS_PASS"
+  },
+  "phase4_g_tmin": {
+   "deliverable": "design + code-level fix spec only",
+   "implemented": false
+  },
+  "phase5_g5g6_c2c3": {
+   "deliverable": "static call graph + minimal design",
+   "implemented": false
+  },
+  "phase6_c0_l2": {
+   "decided": false,
+   "deliverable": "USER_DECISION_REQUIRED list (7 items)"
+  }
+ },
+ "production_qualifications_not_obtained": [
+  "THERMAL_CONTINUOUS_NOT_ESTABLISHED",
+  "G-TMIN open",
+  "G5/G6 not implemented",
+  "C2/C3 not implemented",
+  "formal budget B not ruled",
+  "L2 not established",
+  "A3 not established"
+ ],
+ "schema": "q3_overnight_status",
+ "start_head": "4561fa4d5871fb4f31c219fc05611696421934fd",
+ "status_unchanged": {
+  "A3_NOT_ESTABLISHED": true,
+  "L1_BLOCKED": true,
+  "L2_NOT_ESTABLISHED": true,
+  "M2_NOT_AUTHORISED": true,
+  "Q3_FORMAL_FREEZE_NOT_AUTHORISED": true,
+  "THERMAL_CONTINUOUS_NOT_ESTABLISHED": true,
+  "stable_online_gain": false
+ },
+ "unproved": [
+  "necessary condition for hard-bound safety",
+  "P4 across all data families",
+  "strict floating-point upper bound (nextafter is an engineering approximation)",
+  "existence of zero-service-time order nodes",
+  "counterexample reachability in untested families"
+ ]
+}

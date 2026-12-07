@@ -1,0 +1,75 @@
+{
+ "instances": [
+  {
+   "below_max_return_time": false,
+   "file": "dcc_50_r1_edod05_cal_teacher.npz",
+   "median_positive_h": 0.4000000059604645,
+   "min_minutes": 9.000000357627869,
+   "min_positive_h": 0.15000000596046448,
+   "n_positive": 800,
+   "n_values": 816,
+   "p01_positive_h": 0.15000000596046448,
+   "per_zone_shortfall": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "service_time_present": true,
+   "shape": [
+    16,
+    51
+   ]
+  },
+  {
+   "below_max_return_time": false,
+   "file": "dcc_50_r1_edod05_dev_check_teacher.npz",
+   "median_positive_h": 0.3499999940395355,
+   "min_minutes": 9.000000357627869,
+   "min_positive_h": 0.15000000596046448,
+   "n_positive": 800,
+   "n_values": 816,
+   "p01_positive_h": 0.15000000596046448,
+   "per_zone_shortfall": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "service_time_present": true,
+   "shape": [
+    16,
+    51
+   ]
+  },
+  {
+   "below_max_return_time": false,
+   "file": "dcc_50_r1_edod05_train_teacher.npz",
+   "median_positive_h": 0.4000000059604645,
+   "min_minutes": 9.000000357627869,
+   "min_positive_h": 0.15000000596046448,
+   "n_positive": 3200,
+   "n_values": 3264,
+   "p01_positive_h": 0.15000000596046448,
+   "per_zone_shortfall": {
+    "0": false,
+    "1": false,
+    "2": false
+   },
+   "service_time_present": true,
+   "shape": [
+    64,
+    51
+   ]
+  }
+ ],
+ "max_return_time_h": 0.055555555555555566,
+ "method": "door events require a servicing segment; a servicing segment lasts at least service_time; so the pattern is reachable only where service_time < return_time",
+ "read_only": true,
+ "return_time_h_by_zone": {
+  "0": 0.055555555555555566,
+  "1": 0.053353658536585365,
+  "2": 0.04225352112676056
+ },
+ "schema": "q3_counterexample_reachability_probe",
+ "scope_limit": "this covers the frozen m0_scale instances only; other splits, other node counts and any instance with shorter service times are NOT covered, and a zero-length or wait-only segment cannot open a door but a servicing segment whose service_time is below the return time would",
+ "verdict": "COUNTEREXAMPLE_PATTERN_UNREACHABLE_IN_THESE_INSTANCES"
+}

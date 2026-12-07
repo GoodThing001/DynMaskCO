@@ -1,0 +1,118 @@
+{
+ "delivery_paths": [
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3_定理B反例与更弱正确命题_独立勘误_2026-10-16.md",
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3_定理B认证禁用范围_独立勘误_2026-10-16.md",
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3夜间工作包_GTMIN_G5G6_C2C3_资格准备_2026-10-16.md",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/coldchain/q3_thermal_interval_experimental.py",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/q3_theorem_b_audit.py",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/test_q3_thermal_interval_controls.py",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/q3_package_acceptance.py",
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_THEOREM_B_COUNTEREXAMPLE_AUDIT.json",
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_THERMAL_INTERVAL_NEGATIVE_CONTROLS.json",
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_COUNTEREXAMPLE_REACHABILITY_PROBE.json"
+ ],
+ "excluded_run_records": "results/_q3_overnight/**",
+ "n_fail": 0,
+ "n_pass": 10,
+ "n_rows": 10,
+ "read_only": true,
+ "rows": [
+  {
+   "detail": {
+    "missing": []
+   },
+   "name": "A-01 every file in the explicit delivery list exists",
+   "ok": true
+  },
+  {
+   "detail": {
+    "oversized": []
+   },
+   "name": "A-02 every delivered file is small (no weights, datasets or raw logs)",
+   "ok": true
+  },
+  {
+   "detail": {
+    "others": []
+   },
+   "name": "A-03 only .py / .md / .json are delivered",
+   "ok": true
+  },
+  {
+   "detail": {
+    "identity_source": "research\\review_3080_20261010\\d3_g0_evidence_root_v1\\a1_d3_l1_prereg_root_v1\\l1_gates\\Q3_CONTINUOUS_TEMPERATURE_DOMAIN.json",
+    "per_file": {
+     "scripts/coldchain/coldchain_contract.py": true,
+     "scripts/coldchain/coldchain_state.py": true
+    }
+   },
+   "name": "A-04 the frozen executors are byte-identical to the identity registered in the Q3 artifact",
+   "ok": true
+  },
+  {
+   "detail": {
+    "first_version_of_this_check": "counted the module’s own test as a violation and FAILED; the claim that matters is about production paths",
+    "production_hits": [],
+    "test_references": [
+     "scripts\\tests\\q3_package_acceptance.py",
+     "scripts\\tests\\test_q3_thermal_interval_controls.py"
+    ]
+   },
+   "name": "A-05 NO production path references the experimental interval module (only its own test does)",
+   "ok": true
+  },
+  {
+   "detail": {
+    "path_m_reads_contract_constants_only": true
+   },
+   "name": "A-06 PATH-M (independent recurrence) calls no project executor function",
+   "ok": true
+  },
+  {
+   "detail": {
+    "path_i_internal_pair": true,
+    "path_p_public_api": true
+   },
+   "name": "A-07 PATH-I uses the INTERNAL pair and PATH-P uses the PUBLIC api (different surfaces)",
+   "ok": true
+  },
+  {
+   "detail": {
+    "findings": []
+   },
+   "name": "A-08 no PEM / AWS key id / long base64 / bare 64-hex line / URL token in any delivered file",
+   "ok": true
+  },
+  {
+   "detail": {
+    "first_version_of_this_check": "asserted the directory WAS gitignored and FAILED; the fact is that root results/ is not ignored, so exclusion must be explicit",
+    "run_record_dir_gitignored": false,
+    "run_records_in_delivery_list": []
+   },
+   "name": "A-09 run records are EXCLUDED from the delivery by the explicit list (root results/ is NOT gitignored, so nothing may rely on .gitignore here)",
+   "ok": true
+  },
+  {
+   "detail": {
+    "allowance": "files introduced by this delivery are not in HEAD, so re-editing them before the commit is not a modification of a pre-existing file",
+    "forbidden": []
+   },
+   "name": "A-10 no PRE-EXISTING tracked file is modified or deleted (staged additions are the delivery itself and are expected)",
+   "ok": true
+  }
+ ],
+ "schema": "q3_overnight_package_acceptance",
+ "sha256_of_delivery": {
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3_定理B反例与更弱正确命题_独立勘误_2026-10-16.md": "fabcd879c8ef833271b7af07541e1448773035552aece9a3d54579e296a5cda3",
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3_定理B认证禁用范围_独立勘误_2026-10-16.md": "b7d08a449360c4fe7c11cb15654aaceba402ee6cf02c6dfcf4a53acc7e187e5a",
+  "C-VRP_Cold-chainVehicleRoutingProblem/docs/当前规划/决策与审计/Q3夜间工作包_GTMIN_G5G6_C2C3_资格准备_2026-10-16.md": "633d4f661c77b388b33343c7562e921718bc54d23d0671ec8b2b3a6ac41aea97",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/coldchain/q3_thermal_interval_experimental.py": "dc12a1a6dc77c5daa4b06c4992c071bfb668f37424d63108abbc212e76599faa",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/q3_package_acceptance.py": "563424832b120d434988fe29b9343e396ec9fb18dcbdde2ab0097c73ca4cb61f",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/q3_theorem_b_audit.py": "ce56bcc68d570cec94dd05de216f47ed0f592a8571e0d4b7b1716d86a7430425",
+  "C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests/test_q3_thermal_interval_controls.py": "c0c03131aa73f7277e1add32b9f683ad0f72651e93dd855de646b69db0e97ce7",
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_COUNTEREXAMPLE_REACHABILITY_PROBE.json": "9feb05e7b39fd25c004103dafa8ced463cf1f09762b34fe39e708cb66910c0eb",
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_THEOREM_B_COUNTEREXAMPLE_AUDIT.json": "66f1d404d7f91581409df0f7689bd981ed62dd57a1e34782fcd19732597088a3",
+  "research/review_3080_20261010/d3_g0_evidence_root_v1/a1_d3_l1_prereg_root_v1/l1_gates/Q3_THERMAL_INTERVAL_NEGATIVE_CONTROLS.json": "5b6b30708330da003fca16f89c352a687880ca0ee2a25556bcd0631c342bd806"
+ },
+ "verdict": "ACCEPTANCE_PASS"
+}
