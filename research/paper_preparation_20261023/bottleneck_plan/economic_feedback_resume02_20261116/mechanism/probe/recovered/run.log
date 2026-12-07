@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/probe_worker.py", line 214, in <module>
+    main(Path(sys.argv[1]),Path(sys.argv[2]))
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/probe_worker.py", line 210, in main
+    run(root,out,plan)
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/probe_worker.py", line 114, in run
+    best,cur,trace=advance(engine,state['best'],state['current'],state['selector'],
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py", line 125, in advance
+    candidate=repair(destroyed,engine._rng)
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 266, in restore
+    return State(repair(task,state.routes,state.pending,regret=use_regret,deadline=deadline))
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 114, in repair
+    choices = insertion_options(task,routes,i,heatmap,topk,deadline=deadline,stats=stats,fallback=fallback) if index is None else index.options(i)
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 53, in insertion_options
+    inspect(shortlist)
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 46, in inspect
+    check_time(deadline)
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py", line 48, in checked
+    check(deadline,now)
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py", line 18, in check
+    raise TimeoutError('Fixed-iteration phase deadline reached')
+TimeoutError: Fixed-iteration phase deadline reached

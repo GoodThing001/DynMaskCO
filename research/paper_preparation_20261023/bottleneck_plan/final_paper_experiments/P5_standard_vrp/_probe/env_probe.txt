@@ -1,0 +1,293 @@
+----- envs dir -----
+.conda_envs_dir_test
+FAD_env
+FAD_env.yml
+KnCMPSO_env
+MASKCO_env
+a1_ext
+aegiscd
+cc_compare
+cdmamba
+ernie_round13_feasibility_20261026
+nexco
+nupack_env
+nupack_env_py39
+rlnn
+rlnn_mamba
+tabicl_round15_feasibility_20261026
+tabpfn35_native_20261028
+----- MASKCO_env imports -----
+torch -> True
+tensordict -> False
+einops -> True
+entmax -> False
+rl4co -> False
+torchrl -> False
+lightning -> False
+yaml -> True
+numpy -> True
+hydra -> True
+pandas -> True
+tqdm -> True
+vrplib -> True
+----- search rl4co in other envs -----
+----- rf-transformer-100.yaml -----
+# @package _global_
+
+# Override defaults by taking another config
+defaults:
+  - /experiment/rfbase-100.yaml
+  - _self_
+
+env:
+  generator_params:
+    variant_preset: "all"
+
+model:
+  _target_: routefinder.models.model.RouteFinderBase
+  policy:
+    _target_: routefinder.models.policy.RouteFinderPolicy
+    normalization: "rms"
+    encoder_use_prenorm: True
+    encoder_use_post_layers_norm: True
+    parallel_gated_kwargs:
+      mlp_activation: "silu"
+
+# Logging: we use Wandb in this case
+logger:
+  wandb:
+    tags: ["rf", "${env.name}"]
+    group: "${env.generator_params.num_loc}-${env.name}"
+    name: "rf-transformer-${env.generator_params.num_loc}-main"
+    project: "routefinder-main"
+----- policy.pt keys -----
+== CaDA top type: OrderedDict
+  keys: ['encoder.embedding_depot.weight', 'encoder.embedding_depot.bias', 'encoder.embedding_node.weight', 'encoder.embedding_node.bias', 'encoder.layers.0.Wq.weight', 'encoder.layers.0.Wk.weight', 'encoder.layers.0.Wv.weight', 'encoder.layers.0.multi_head_combine.weight', 'encoder.layers.0.multi_head_combine.bias', 'encoder.layers.0.normalization_1.norm.weight', 'encoder.layers.0.feed_forward.l1.weight', 'encoder.layers.0.feed_forward.l2.weight', 'encoder.layers.0.feed_forward.l3.weight', 'encoder.layers.0.normalization_2.norm.weight', 'encoder.layers.1.Wq.weight', 'encoder.layers.1.Wk.weight', 'encoder.layers.1.Wv.weight', 'encoder.layers.1.multi_head_combine.weight', 'encoder.layers.1.multi_head_combine.bias', 'encoder.layers.1.normalization_1.norm.weight', 'encoder.layers.1.feed_forward.l1.weight', 'encoder.layers.1.feed_forward.l2.weight', 'encoder.layers.1.feed_forward.l3.weight', 'encoder.layers.1.normalization_2.norm.weight', 'encoder.layers.2.Wq.weight', 'encoder.layers.2.Wk.weight', 'encoder.layers.2.Wv.weight', 'encoder.layers.2.multi_head_combine.weight', 'encoder.layers.2.multi_head_combine.bias', 'encoder.layers.2.normalization_1.norm.weight', 'encoder.layers.2.feed_forward.l1.weight', 'encoder.layers.2.feed_forward.l2.weight', 'encoder.layers.2.feed_forward.l3.weight', 'encoder.layers.2.normalization_2.norm.weight', 'encoder.layers.3.Wq.weight', 'encoder.layers.3.Wk.weight', 'encoder.layers.3.Wv.weight', 'encoder.layers.3.multi_head_combine.weight', 'encoder.layers.3.multi_head_combine.bias', 'encoder.layers.3.normalization_1.norm.weight', 'encoder.layers.3.feed_forward.l1.weight', 'encoder.layers.3.feed_forward.l2.weight', 'encoder.layers.3.feed_forward.l3.weight', 'encoder.layers.3.normalization_2.norm.weight', 'encoder.layers.4.Wq.weight', 'encoder.layers.4.Wk.weight', 'encoder.layers.4.Wv.weight', 'encoder.layers.4.multi_head_combine.weight', 'encoder.layers.4.multi_head_combine.bias', 'encoder.layers.4.normalization_1.norm.weight', 'encoder.layers.4.feed_forward.l1.weight', 'encoder.layers.4.feed_forward.l2.weight', 'encoder.layers.4.feed_forward.l3.weight', 'encoder.layers.4.normalization_2.norm.weight', 'encoder.layers.5.Wq.weight', 'encoder.layers.5.Wk.weight', 'encoder.layers.5.Wv.weight', 'encoder.layers.5.multi_head_combine.weight', 'encoder.layers.5.multi_head_combine.bias', 'encoder.layers.5.normalization_1.norm.weight', 'encoder.layers.5.feed_forward.l1.weight', 'encoder.layers.5.feed_forward.l2.weight', 'encoder.layers.5.feed_forward.l3.weight', 'encoder.layers.5.normalization_2.norm.weight', 'encoder.layers2.0.Wq.weight', 'encoder.layers2.0.Wk.weight', 'encoder.layers2.0.Wv.weight', 'encoder.layers2.0.multi_head_combine.weight', 'encoder.layers2.0.multi_head_combine.bias', 'encoder.layers2.0.normalization_1.norm.weight', 'encoder.layers2.0.feed_forward.l1.weight', 'encoder.layers2.0.feed_forward.l2.weight', 'encoder.layers2.0.feed_forward.l3.weight', 'encoder.layers2.0.normalization_2.norm.weight', 'encoder.layers2.1.Wq.weight', 'encoder.layers2.1.Wk.weight', 'encoder.layers2.1.Wv.weight', 'encoder.layers2.1.multi_head_combine.weight', 'encoder.layers2.1.multi_head_combine.bias', 'encoder.layers2.1.normalization_1.norm.weight', 'encoder.layers2.1.feed_forward.l1.weight', 'encoder.layers2.1.feed_forward.l2.weight', 'encoder.layers2.1.feed_forward.l3.weight', 'encoder.layers2.1.normalization_2.norm.weight', 'encoder.layers2.2.Wq.weight', 'encoder.layers2.2.Wk.weight', 'encoder.layers2.2.Wv.weight', 'encoder.layers2.2.multi_head_combine.weight', 'encoder.layers2.2.multi_head_combine.bias', 'encoder.layers2.2.normalization_1.norm.weight', 'encoder.layers2.2.feed_forward.l1.weight', 'encoder.layers2.2.feed_forward.l2.weight', 'encoder.layers2.2.feed_forward.l3.weight', 'encoder.layers2.2.normalization_2.norm.weight', 'encoder.layers2.3.Wq.weight', 'encoder.layers2.3.Wk.weight', 'encoder.layers2.3.Wv.weight', 'encoder.layers2.3.multi_head_combine.weight', 'encoder.layers2.3.multi_head_combine.bias', 'encoder.layers2.3.normalization_1.norm.weight', 'encoder.layers2.3.feed_forward.l1.weight', 'encoder.layers2.3.feed_forward.l2.weight', 'encoder.layers2.3.feed_forward.l3.weight', 'encoder.layers2.3.normalization_2.norm.weight', 'encoder.layers2.4.Wq.weight', 'encoder.layers2.4.Wk.weight', 'encoder.layers2.4.Wv.weight', 'encoder.layers2.4.multi_head_combine.weight', 'encoder.layers2.4.multi_head_combine.bias', 'encoder.layers2.4.normalization_1.norm.weight', 'encoder.layers2.4.feed_forward.l1.weight', 'encoder.layers2.4.feed_forward.l2.weight', 'encoder.layers2.4.feed_forward.l3.weight', 'encoder.layers2.4.normalization_2.norm.weight', 'encoder.layers2.5.Wq.weight', 'encoder.layers2.5.Wk.weight', 'encoder.layers2.5.Wv.weight', 'encoder.layers2.5.multi_head_combine.weight', 'encoder.layers2.5.multi_head_combine.bias', 'encoder.layers2.5.normalization_1.norm.weight', 'encoder.layers2.5.feed_forward.l1.weight', 'encoder.layers2.5.feed_forward.l2.weight', 'encoder.layers2.5.feed_forward.l3.weight', 'encoder.layers2.5.normalization_2.norm.weight', 'encoder.layers1combine.0.weight', 'encoder.layers1combine.0.bias', 'encoder.layers1combine.1.weight', 'encoder.layers1combine.1.bias', 'encoder.layers1combine.2.weight', 'encoder.layers1combine.2.bias', 'encoder.layers1combine.3.weight', 'encoder.layers1combine.3.bias', 'encoder.layers1combine.4.weight', 'encoder.layers1combine.4.bias', 'encoder.layers1combine.5.weight', 'encoder.layers1combine.5.bias', 'encoder.layers2combine.0.weight', 'encoder.layers2combine.0.bias', 'encoder.layers2combine.1.weight', 'encoder.layers2combine.1.bias', 'encoder.layers2combine.2.weight', 'encoder.layers2combine.2.bias', 'encoder.layers2combine.3.weight', 'encoder.layers2combine.3.bias', 'encoder.layers2combine.4.weight', 'encoder.layers2combine.4.bias', 'decoder.Wq_last.weight', 'decoder.Wk.weight', 'decoder.Wv.weight', 'decoder.multi_head_combine.weight', 'decoder.multi_head_combine.bias', 'prompt_net.model.0.weight', 'prompt_net.model.1.weight', 'prompt_net.model.1.bias', 'prompt_net.model.2.weight', 'prompt_net.model.2.bias', 'prompt_net.model.4.weight', 'prompt_net.model.4.bias', 'prompt_net.model.5.weight', 'prompt_net.model.5.bias', 'prompt_net.model.6.weight', 'prompt_net.model.6.bias']
+    encoder.embedding_depot.weight -> Tensor
+    encoder.embedding_depot.bias -> Tensor
+    encoder.embedding_node.weight -> Tensor
+    encoder.embedding_node.bias -> Tensor
+    encoder.layers.0.Wq.weight -> Tensor
+    encoder.layers.0.Wk.weight -> Tensor
+    encoder.layers.0.Wv.weight -> Tensor
+    encoder.layers.0.multi_head_combine.weight -> Tensor
+    encoder.layers.0.multi_head_combine.bias -> Tensor
+    encoder.layers.0.normalization_1.norm.weight -> Tensor
+    encoder.layers.0.feed_forward.l1.weight -> Tensor
+    encoder.layers.0.feed_forward.l2.weight -> Tensor
+    encoder.layers.0.feed_forward.l3.weight -> Tensor
+    encoder.layers.0.normalization_2.norm.weight -> Tensor
+    encoder.layers.1.Wq.weight -> Tensor
+    encoder.layers.1.Wk.weight -> Tensor
+    encoder.layers.1.Wv.weight -> Tensor
+    encoder.layers.1.multi_head_combine.weight -> Tensor
+    encoder.layers.1.multi_head_combine.bias -> Tensor
+    encoder.layers.1.normalization_1.norm.weight -> Tensor
+    encoder.layers.1.feed_forward.l1.weight -> Tensor
+    encoder.layers.1.feed_forward.l2.weight -> Tensor
+    encoder.layers.1.feed_forward.l3.weight -> Tensor
+    encoder.layers.1.normalization_2.norm.weight -> Tensor
+    encoder.layers.2.Wq.weight -> Tensor
+    encoder.layers.2.Wk.weight -> Tensor
+    encoder.layers.2.Wv.weight -> Tensor
+    encoder.layers.2.multi_head_combine.weight -> Tensor
+    encoder.layers.2.multi_head_combine.bias -> Tensor
+    encoder.layers.2.normalization_1.norm.weight -> Tensor
+    encoder.layers.2.feed_forward.l1.weight -> Tensor
+    encoder.layers.2.feed_forward.l2.weight -> Tensor
+    encoder.layers.2.feed_forward.l3.weight -> Tensor
+    encoder.layers.2.normalization_2.norm.weight -> Tensor
+    encoder.layers.3.Wq.weight -> Tensor
+    encoder.layers.3.Wk.weight -> Tensor
+    encoder.layers.3.Wv.weight -> Tensor
+    encoder.layers.3.multi_head_combine.weight -> Tensor
+    encoder.layers.3.multi_head_combine.bias -> Tensor
+    encoder.layers.3.normalization_1.norm.weight -> Tensor
+    encoder.layers.3.feed_forward.l1.weight -> Tensor
+    encoder.layers.3.feed_forward.l2.weight -> Tensor
+    encoder.layers.3.feed_forward.l3.weight -> Tensor
+    encoder.layers.3.normalization_2.norm.weight -> Tensor
+    encoder.layers.4.Wq.weight -> Tensor
+    encoder.layers.4.Wk.weight -> Tensor
+    encoder.layers.4.Wv.weight -> Tensor
+    encoder.layers.4.multi_head_combine.weight -> Tensor
+    encoder.layers.4.multi_head_combine.bias -> Tensor
+    encoder.layers.4.normalization_1.norm.weight -> Tensor
+    encoder.layers.4.feed_forward.l1.weight -> Tensor
+    encoder.layers.4.feed_forward.l2.weight -> Tensor
+    encoder.layers.4.feed_forward.l3.weight -> Tensor
+    encoder.layers.4.normalization_2.norm.weight -> Tensor
+    encoder.layers.5.Wq.weight -> Tensor
+    encoder.layers.5.Wk.weight -> Tensor
+    encoder.layers.5.Wv.weight -> Tensor
+    encoder.layers.5.multi_head_combine.weight -> Tensor
+    encoder.layers.5.multi_head_combine.bias -> Tensor
+    encoder.layers.5.normalization_1.norm.weight -> Tensor
+    encoder.layers.5.feed_forward.l1.weight -> Tensor
+    encoder.layers.5.feed_forward.l2.weight -> Tensor
+    encoder.layers.5.feed_forward.l3.weight -> Tensor
+    encoder.layers.5.normalization_2.norm.weight -> Tensor
+    encoder.layers2.0.Wq.weight -> Tensor
+    encoder.layers2.0.Wk.weight -> Tensor
+    encoder.layers2.0.Wv.weight -> Tensor
+    encoder.layers2.0.multi_head_combine.weight -> Tensor
+    encoder.layers2.0.multi_head_combine.bias -> Tensor
+    encoder.layers2.0.normalization_1.norm.weight -> Tensor
+    encoder.layers2.0.feed_forward.l1.weight -> Tensor
+    encoder.layers2.0.feed_forward.l2.weight -> Tensor
+    encoder.layers2.0.feed_forward.l3.weight -> Tensor
+    encoder.layers2.0.normalization_2.norm.weight -> Tensor
+    encoder.layers2.1.Wq.weight -> Tensor
+    encoder.layers2.1.Wk.weight -> Tensor
+    encoder.layers2.1.Wv.weight -> Tensor
+    encoder.layers2.1.multi_head_combine.weight -> Tensor
+    encoder.layers2.1.multi_head_combine.bias -> Tensor
+    encoder.layers2.1.normalization_1.norm.weight -> Tensor
+    encoder.layers2.1.feed_forward.l1.weight -> Tensor
+    encoder.layers2.1.feed_forward.l2.weight -> Tensor
+    encoder.layers2.1.feed_forward.l3.weight -> Tensor
+    encoder.layers2.1.normalization_2.norm.weight -> Tensor
+    encoder.layers2.2.Wq.weight -> Tensor
+    encoder.layers2.2.Wk.weight -> Tensor
+    encoder.layers2.2.Wv.weight -> Tensor
+    encoder.layers2.2.multi_head_combine.weight -> Tensor
+    encoder.layers2.2.multi_head_combine.bias -> Tensor
+    encoder.layers2.2.normalization_1.norm.weight -> Tensor
+    encoder.layers2.2.feed_forward.l1.weight -> Tensor
+    encoder.layers2.2.feed_forward.l2.weight -> Tensor
+    encoder.layers2.2.feed_forward.l3.weight -> Tensor
+    encoder.layers2.2.normalization_2.norm.weight -> Tensor
+    encoder.layers2.3.Wq.weight -> Tensor
+    encoder.layers2.3.Wk.weight -> Tensor
+    encoder.layers2.3.Wv.weight -> Tensor
+    encoder.layers2.3.multi_head_combine.weight -> Tensor
+    encoder.layers2.3.multi_head_combine.bias -> Tensor
+    encoder.layers2.3.normalization_1.norm.weight -> Tensor
+    encoder.layers2.3.feed_forward.l1.weight -> Tensor
+    encoder.layers2.3.feed_forward.l2.weight -> Tensor
+    encoder.layers2.3.feed_forward.l3.weight -> Tensor
+    encoder.layers2.3.normalization_2.norm.weight -> Tensor
+    encoder.layers2.4.Wq.weight -> Tensor
+    encoder.layers2.4.Wk.weight -> Tensor
+    encoder.layers2.4.Wv.weight -> Tensor
+    encoder.layers2.4.multi_head_combine.weight -> Tensor
+    encoder.layers2.4.multi_head_combine.bias -> Tensor
+    encoder.layers2.4.normalization_1.norm.weight -> Tensor
+    encoder.layers2.4.feed_forward.l1.weight -> Tensor
+    encoder.layers2.4.feed_forward.l2.weight -> Tensor
+    encoder.layers2.4.feed_forward.l3.weight -> Tensor
+    encoder.layers2.4.normalization_2.norm.weight -> Tensor
+    encoder.layers2.5.Wq.weight -> Tensor
+    encoder.layers2.5.Wk.weight -> Tensor
+    encoder.layers2.5.Wv.weight -> Tensor
+    encoder.layers2.5.multi_head_combine.weight -> Tensor
+    encoder.layers2.5.multi_head_combine.bias -> Tensor
+    encoder.layers2.5.normalization_1.norm.weight -> Tensor
+    encoder.layers2.5.feed_forward.l1.weight -> Tensor
+    encoder.layers2.5.feed_forward.l2.weight -> Tensor
+    encoder.layers2.5.feed_forward.l3.weight -> Tensor
+    encoder.layers2.5.normalization_2.norm.weight -> Tensor
+    encoder.layers1combine.0.weight -> Tensor
+    encoder.layers1combine.0.bias -> Tensor
+    encoder.layers1combine.1.weight -> Tensor
+    encoder.layers1combine.1.bias -> Tensor
+    encoder.layers1combine.2.weight -> Tensor
+    encoder.layers1combine.2.bias -> Tensor
+    encoder.layers1combine.3.weight -> Tensor
+    encoder.layers1combine.3.bias -> Tensor
+    encoder.layers1combine.4.weight -> Tensor
+    encoder.layers1combine.4.bias -> Tensor
+    encoder.layers1combine.5.weight -> Tensor
+    encoder.layers1combine.5.bias -> Tensor
+    encoder.layers2combine.0.weight -> Tensor
+    encoder.layers2combine.0.bias -> Tensor
+    encoder.layers2combine.1.weight -> Tensor
+    encoder.layers2combine.1.bias -> Tensor
+    encoder.layers2combine.2.weight -> Tensor
+    encoder.layers2combine.2.bias -> Tensor
+    encoder.layers2combine.3.weight -> Tensor
+    encoder.layers2combine.3.bias -> Tensor
+    encoder.layers2combine.4.weight -> Tensor
+    encoder.layers2combine.4.bias -> Tensor
+    decoder.Wq_last.weight -> Tensor
+    decoder.Wk.weight -> Tensor
+    decoder.Wv.weight -> Tensor
+    decoder.multi_head_combine.weight -> Tensor
+    decoder.multi_head_combine.bias -> Tensor
+    prompt_net.model.0.weight -> Tensor
+    prompt_net.model.1.weight -> Tensor
+    prompt_net.model.1.bias -> Tensor
+    prompt_net.model.2.weight -> Tensor
+    prompt_net.model.2.bias -> Tensor
+    prompt_net.model.4.weight -> Tensor
+    prompt_net.model.4.bias -> Tensor
+    prompt_net.model.5.weight -> Tensor
+    prompt_net.model.5.bias -> Tensor
+    prompt_net.model.6.weight -> Tensor
+    prompt_net.model.6.bias -> Tensor
+  rng/extra: {'encoder.embedding_depot.weight': 'Tensor', 'encoder.embedding_depot.bias': 'Tensor', 'encoder.embedding_node.weight': 'Tensor', 'encoder.embedding_node.bias': 'Tensor', 'encoder.layers.0.Wq.weight': 'Tensor', 'encoder.layers.0.Wk.weight': 'Tensor', 'encoder.layers.0.Wv.weight': 'Tensor', 'encoder.layers.0.multi_head_combine.weight': 'Tensor', 'encoder.layers.0.multi_head_combine.bias': 'Tensor', 'encoder.layers.0.normalization_1.norm.weight': 'Tensor', 'encoder.layers.0.feed_forward.l1.weight': 'Tensor', 'encoder.layers.0.feed_forward.l2.weight': 'Tensor', 'encoder.layers.0.feed_forward.l3.weight': 'Tensor', 'encoder.layers.0.normalization_2.norm.weight': 'Tensor', 'encoder.layers.1.Wq.weight': 'Tensor', 'encoder.layers.1.Wk.weight': 'Tensor', 'encoder.layers.1.Wv.weight': 'Tensor', 'encoder.layers.1.multi_head_combine.weight': 'Tensor', 'encoder.layers.1.multi_head_combine.bias': 'Tensor', 'encoder.layers.1.normalization_1.norm.weight': 'Tensor', 'encoder.layers.1.feed_forward.l1.weight': 'Tensor', 'encoder.layers.1.feed_forward.l2.weight': 'Tensor', 'encoder.layers.1.feed_forward.l3.weight': 'Tensor', 'encoder.layers.1.normalization_2.norm.weight': 'Tensor', 'encoder.layers.2.Wq.weight': 'Tensor', 'encoder.layers.2.Wk.weight': 'Tensor', 'encoder.layers.2.Wv.weight': 'Tensor', 'encoder.layers.2.multi_head_combine.weight': 'Tensor', 'encoder.layers.2.multi_head_combine.bias': 'Tensor', 'encoder.layers.2.normalization_1.norm.weight': 'Tensor', 'encoder.layers.2.feed_forward.l1.weight': 'Tensor', 'encoder.layers.2.feed_forward.l2.weight': 'Tensor', 'encoder.layers.2.feed_forward.l3.weight': 'Tensor', 'encoder.layers.2.normalization_2.norm.weight': 'Tensor', 'encoder.layers.3.Wq.weight': 'Tensor', 'encoder.layers.3.Wk.weight': 'Tensor', 'encoder.layers.3.Wv.weight': 'Tensor', 'encoder.layers.3.multi_head_combine.weight': 'Tensor', 'encoder.layers.3.multi_head_combine.bias': 'Tensor', 'encoder.layers.3.normalization_1.norm.weight': 'Tensor', 'encoder.layers.3.feed_forward.l1.weight': 'Tensor', 'encoder.layers.3.feed_forward.l2.weight': 'Tensor', 'encoder.layers.3.feed_forward.l3.weight': 'Tensor', 'encoder.layers.3.normalization_2.norm.weight': 'Tensor', 'encoder.layers.4.Wq.weight': 'Tensor', 'encoder.layers.4.Wk.weight': 'Tensor', 'encoder.layers.4.Wv.weight': 'Tensor', 'encoder.layers.4.multi_head_combine.weight': 'Tensor', 'encoder.layers.4.multi_head_combine.bias': 'Tensor', 'encoder.layers.4.normalization_1.norm.weight': 'Tensor', 'encoder.layers.4.feed_forward.l1.weight': 'Tensor', 'encoder.layers.4.feed_forward.l2.weight': 'Tensor', 'encoder.layers.4.feed_forward.l3.weight': 'Tensor', 'encoder.layers.4.normalization_2.norm.weight': 'Tensor', 'encoder.layers.5.Wq.weight': 'Tensor', 'encoder.layers.5.Wk.weight': 'Tensor', 'encoder.layers.5.Wv.weight': 'Tensor', 'encoder.layers.5.multi_head_combine.weight': 'Tensor', 'encoder.layers.5.multi_head_combine.bias': 'Tensor', 'encoder.layers.5.normalization_1.norm.weight': 'Tensor', 'encoder.layers.5.feed_forward.l1.weight': 'Tensor', 'encoder.layers.5.feed_forward.l2.weight': 'Tensor', 'encoder.layers.5.feed_forward.l3.weight': 'Tensor', 'encoder.layers.5.normalization_2.norm.weight': 'Tensor', 'encoder.layers2.0.Wq.weight': 'Tensor', 'encoder.layers2.0.Wk.weight': 'Tensor', 'encoder.layers2.0.Wv.weight': 'Tensor', 'encoder.layers2.0.multi_head_combine.weight': 'Tensor', 'encoder.layers2.0.multi_head_combine.bias': 'Tensor', 'encoder.layers2.0.normalization_1.norm.weight': 'Tensor', 'encoder.layers2.0.feed_forward.l1.weight': 'Tensor', 'encoder.layers2.0.feed_forward.l2.weight': 'Tensor', 'encoder.layers2.0.feed_forward.l3.weight': 'Tensor', 'encoder.layers2.0.normalization_2.norm.weight': 'Tensor', 'encoder.layers2.1.Wq.weight': 'Tensor', 'encoder.layers2.1.Wk.weight': 'Tensor', 'encoder.layers2.1.Wv.weight': 'Tensor', 'encoder.layers2.1.multi_head_combine.weight': 'Tensor', 'encoder.layers2.1.multi_head_combine.bias': 'Tensor', 'encoder.layers2.1.normalization_1.norm.weight': 'Tensor', 'encoder.layers2.1.feed_forward.l1.weight': 'Tensor', 'encoder.layers2.1.feed_forward.l2.weight': 'Tensor', 'encoder.layers2.1.feed_forward.l3.weight': 'Tensor', 'encoder.layers2.1.normalization_2.norm.weight': 'Tensor', 'encoder.layers2.2.Wq.weight': 'Tensor', 'encoder.layers2.2.Wk.weight': 'Tensor', 'encoder.layers2.2.Wv.weight': 'Tensor', 'encoder.layers2.2.multi_head_combine.weight': 'Tensor', 'encoder.layers2.2.multi_head_combine.bias': 'Tensor', 'encoder.layers2.2.normalization_1.norm.weight': 'Tensor', 'encoder.layers2.2.feed_forward.l1.weight': 'Tensor', 'encoder.layers2.2.feed_forward.l2.weight': 'Tensor', 'encoder.layers2.2.feed_forward.l3.weight': 'Tensor', 'encoder.layers2.2.normalization_2.norm.weight': 'Tensor', 'encoder.layers2.3.Wq.weight': 'Tensor', 'encoder.layers2.3.Wk.weight': 'Tensor', 'encoder.layers2.3.Wv.weight': 'Tensor', 'encoder.layers2.3.multi_head_combine.weight': 'Tensor', 'encoder.layers2.3.multi_head_combine.bias': 'Tensor', 'encoder.layers2.3.normalization_1.norm.weight': 'Tensor', 'encoder.layers2.3.feed_forward.l1.weight': 'Tensor', 'encoder.layers2.3.feed_forward.l2.weight': 'Tensor', 'encoder.layers2.3.feed_forward.l3.weight': 'Tensor', 'encoder.layers2.3.normalization_2.norm.weight': 'Tensor', 'encoder.layers2.4.Wq.weight': 'Tensor', 'encoder.layers2.4.Wk.weight': 'Tensor', 'encoder.layers2.4.Wv.weight': 'Tensor', 'encoder.layers2.4.multi_head_combine.weight': 'Tensor', 'encoder.layers2.4.multi_head_combine.bias': 'Tensor', 'encoder.layers2.4.normalization_1.norm.weight': 'Tensor', 'encoder.layers2.4.feed_forward.l1.weight': 'Tensor', 'encoder.layers2.4.feed_forward.l2.weight': 'Tensor', 'encoder.layers2.4.feed_forward.l3.weight': 'Tensor', 'encoder.layers2.4.normalization_2.norm.weight': 'Tensor', 'encoder.layers2.5.Wq.weight': 'Tensor', 'encoder.layers2.5.Wk.weight': 'Tensor', 'encoder.layers2.5.Wv.weight': 'Tensor', 'encoder.layers2.5.multi_head_combine.weight': 'Tensor', 'encoder.layers2.5.multi_head_combine.bias': 'Tensor', 'encoder.layers2.5.normalization_1.norm.weight': 'Tensor', 'encoder.layers2.5.feed_forward.l1.weight': 'Tensor', 'encoder.layers2.5.feed_forward.l2.weight': 'Tensor', 'encoder.layers2.5.feed_forward.l3.weight': 'Tensor', 'encoder.layers2.5.normalization_2.norm.weight': 'Tensor', 'encoder.layers1combine.0.weight': 'Tensor', 'encoder.layers1combine.0.bias': 'Tensor', 'encoder.layers1combine.1.weight': 'Tensor', 'encoder.layers1combine.1.bias': 'Tensor', 'encoder.layers1combine.2.weight': 'Tensor', 'encoder.layers1combine.2.bias': 'Tensor', 'encoder.layers1combine.3.weight': 'Tensor', 'encoder.layers1combine.3.bias': 'Tensor', 'encoder.layers1combine.4.weight': 'Tensor', 'encoder.layers1combine.4.bias': 'Tensor', 'encoder.layers1combine.5.weight': 'Tensor', 'encoder.layers1combine.5.bias': 'Tensor', 'encoder.layers2combine.0.weight': 'Tensor', 'encoder.layers2combine.0.bias': 'Tensor', 'encoder.layers2combine.1.weight': 'Tensor', 'encoder.layers2combine.1.bias': 'Tensor', 'encoder.layers2combine.2.weight': 'Tensor', 'encoder.layers2combine.2.bias': 'Tensor', 'encoder.layers2combine.3.weight': 'Tensor', 'encoder.layers2combine.3.bias': 'Tensor', 'encoder.layers2combine.4.weight': 'Tensor', 'encoder.layers2combine.4.bias': 'Tensor', 'decoder.Wq_last.weight': 'Tensor', 'decoder.Wk.weight': 'Tensor', 'decoder.Wv.weight': 'Tensor', 'decoder.multi_head_combine.weight': 'Tensor', 'decoder.multi_head_combine.bias': 'Tensor', 'prompt_net.model.0.weight': 'Tensor', 'prompt_net.model.1.weight': 'Tensor', 'prompt_net.model.1.bias': 'Tensor', 'prompt_net.model.2.weight': 'Tensor', 'prompt_net.model.2.bias': 'Tensor', 'prompt_net.model.4.weight': 'Tensor', 'prompt_net.model.4.bias': 'Tensor', 'prompt_net.model.5.weight': 'Tensor', 'prompt_net.model.5.bias': 'Tensor', 'prompt_net.model.6.weight': 'Tensor', 'prompt_net.model.6.bias': 'Tensor'}
+== RouteFinder top type: dict
+  keys: ['encoder.init_embedding.project_global_feats.weight', 'encoder.init_embedding.project_customers_feats.weight', 'encoder.layers.0.norm_attn.normalizer.weight', 'encoder.layers.0.attention.Wqkv.weight', 'encoder.layers.0.attention.Wqkv.bias', 'encoder.layers.0.attention.out_proj.weight', 'encoder.layers.0.attention.out_proj.bias', 'encoder.layers.0.norm_ffn.normalizer.weight', 'encoder.layers.0.ffn.l1.weight', 'encoder.layers.0.ffn.l2.weight', 'encoder.layers.0.ffn.l3.weight', 'encoder.layers.1.norm_attn.normalizer.weight', 'encoder.layers.1.attention.Wqkv.weight', 'encoder.layers.1.attention.Wqkv.bias', 'encoder.layers.1.attention.out_proj.weight', 'encoder.layers.1.attention.out_proj.bias', 'encoder.layers.1.norm_ffn.normalizer.weight', 'encoder.layers.1.ffn.l1.weight', 'encoder.layers.1.ffn.l2.weight', 'encoder.layers.1.ffn.l3.weight', 'encoder.layers.2.norm_attn.normalizer.weight', 'encoder.layers.2.attention.Wqkv.weight', 'encoder.layers.2.attention.Wqkv.bias', 'encoder.layers.2.attention.out_proj.weight', 'encoder.layers.2.attention.out_proj.bias', 'encoder.layers.2.norm_ffn.normalizer.weight', 'encoder.layers.2.ffn.l1.weight', 'encoder.layers.2.ffn.l2.weight', 'encoder.layers.2.ffn.l3.weight', 'encoder.layers.3.norm_attn.normalizer.weight', 'encoder.layers.3.attention.Wqkv.weight', 'encoder.layers.3.attention.Wqkv.bias', 'encoder.layers.3.attention.out_proj.weight', 'encoder.layers.3.attention.out_proj.bias', 'encoder.layers.3.norm_ffn.normalizer.weight', 'encoder.layers.3.ffn.l1.weight', 'encoder.layers.3.ffn.l2.weight', 'encoder.layers.3.ffn.l3.weight', 'encoder.layers.4.norm_attn.normalizer.weight', 'encoder.layers.4.attention.Wqkv.weight', 'encoder.layers.4.attention.Wqkv.bias', 'encoder.layers.4.attention.out_proj.weight', 'encoder.layers.4.attention.out_proj.bias', 'encoder.layers.4.norm_ffn.normalizer.weight', 'encoder.layers.4.ffn.l1.weight', 'encoder.layers.4.ffn.l2.weight', 'encoder.layers.4.ffn.l3.weight', 'encoder.layers.5.norm_attn.normalizer.weight', 'encoder.layers.5.attention.Wqkv.weight', 'encoder.layers.5.attention.Wqkv.bias', 'encoder.layers.5.attention.out_proj.weight', 'encoder.layers.5.attention.out_proj.bias', 'encoder.layers.5.norm_ffn.normalizer.weight', 'encoder.layers.5.ffn.l1.weight', 'encoder.layers.5.ffn.l2.weight', 'encoder.layers.5.ffn.l3.weight', 'encoder.post_layers_norm.normalizer.weight', 'decoder.context_embedding.project_context.weight', 'decoder.pointer.project_out.weight', 'decoder.project_node_embeddings.weight', 'decoder.project_fixed_context.weight']
+    encoder.init_embedding.project_global_feats.weight -> Tensor
+    encoder.init_embedding.project_customers_feats.weight -> Tensor
+    encoder.layers.0.norm_attn.normalizer.weight -> Tensor
+    encoder.layers.0.attention.Wqkv.weight -> Tensor
+    encoder.layers.0.attention.Wqkv.bias -> Tensor
+    encoder.layers.0.attention.out_proj.weight -> Tensor
+    encoder.layers.0.attention.out_proj.bias -> Tensor
+    encoder.layers.0.norm_ffn.normalizer.weight -> Tensor
+    encoder.layers.0.ffn.l1.weight -> Tensor
+    encoder.layers.0.ffn.l2.weight -> Tensor
+    encoder.layers.0.ffn.l3.weight -> Tensor
+    encoder.layers.1.norm_attn.normalizer.weight -> Tensor
+    encoder.layers.1.attention.Wqkv.weight -> Tensor
+    encoder.layers.1.attention.Wqkv.bias -> Tensor
+    encoder.layers.1.attention.out_proj.weight -> Tensor
+    encoder.layers.1.attention.out_proj.bias -> Tensor
+    encoder.layers.1.norm_ffn.normalizer.weight -> Tensor
+    encoder.layers.1.ffn.l1.weight -> Tensor
+    encoder.layers.1.ffn.l2.weight -> Tensor
+    encoder.layers.1.ffn.l3.weight -> Tensor
+    encoder.layers.2.norm_attn.normalizer.weight -> Tensor
+    encoder.layers.2.attention.Wqkv.weight -> Tensor
+    encoder.layers.2.attention.Wqkv.bias -> Tensor
+    encoder.layers.2.attention.out_proj.weight -> Tensor
+    encoder.layers.2.attention.out_proj.bias -> Tensor
+    encoder.layers.2.norm_ffn.normalizer.weight -> Tensor
+    encoder.layers.2.ffn.l1.weight -> Tensor
+    encoder.layers.2.ffn.l2.weight -> Tensor
+    encoder.layers.2.ffn.l3.weight -> Tensor
+    encoder.layers.3.norm_attn.normalizer.weight -> Tensor
+    encoder.layers.3.attention.Wqkv.weight -> Tensor
+    encoder.layers.3.attention.Wqkv.bias -> Tensor
+    encoder.layers.3.attention.out_proj.weight -> Tensor
+    encoder.layers.3.attention.out_proj.bias -> Tensor
+    encoder.layers.3.norm_ffn.normalizer.weight -> Tensor
+    encoder.layers.3.ffn.l1.weight -> Tensor
+    encoder.layers.3.ffn.l2.weight -> Tensor
+    encoder.layers.3.ffn.l3.weight -> Tensor
+    encoder.layers.4.norm_attn.normalizer.weight -> Tensor
+    encoder.layers.4.attention.Wqkv.weight -> Tensor
+    encoder.layers.4.attention.Wqkv.bias -> Tensor
+    encoder.layers.4.attention.out_proj.weight -> Tensor
+    encoder.layers.4.attention.out_proj.bias -> Tensor
+    encoder.layers.4.norm_ffn.normalizer.weight -> Tensor
+    encoder.layers.4.ffn.l1.weight -> Tensor
+    encoder.layers.4.ffn.l2.weight -> Tensor
+    encoder.layers.4.ffn.l3.weight -> Tensor
+    encoder.layers.5.norm_attn.normalizer.weight -> Tensor
+    encoder.layers.5.attention.Wqkv.weight -> Tensor
+    encoder.layers.5.attention.Wqkv.bias -> Tensor
+    encoder.layers.5.attention.out_proj.weight -> Tensor
+    encoder.layers.5.attention.out_proj.bias -> Tensor
+    encoder.layers.5.norm_ffn.normalizer.weight -> Tensor
+    encoder.layers.5.ffn.l1.weight -> Tensor
+    encoder.layers.5.ffn.l2.weight -> Tensor
+    encoder.layers.5.ffn.l3.weight -> Tensor
+    encoder.post_layers_norm.normalizer.weight -> Tensor
+    decoder.context_embedding.project_context.weight -> Tensor
+    decoder.pointer.project_out.weight -> Tensor
+    decoder.project_node_embeddings.weight -> Tensor
+    decoder.project_fixed_context.weight -> Tensor
+  rng/extra: {'encoder.init_embedding.project_global_feats.weight': 'Tensor', 'encoder.init_embedding.project_customers_feats.weight': 'Tensor', 'encoder.layers.0.norm_attn.normalizer.weight': 'Tensor', 'encoder.layers.0.attention.Wqkv.weight': 'Tensor', 'encoder.layers.0.attention.Wqkv.bias': 'Tensor', 'encoder.layers.0.attention.out_proj.weight': 'Tensor', 'encoder.layers.0.attention.out_proj.bias': 'Tensor', 'encoder.layers.0.norm_ffn.normalizer.weight': 'Tensor', 'encoder.layers.0.ffn.l1.weight': 'Tensor', 'encoder.layers.0.ffn.l2.weight': 'Tensor', 'encoder.layers.0.ffn.l3.weight': 'Tensor', 'encoder.layers.1.norm_attn.normalizer.weight': 'Tensor', 'encoder.layers.1.attention.Wqkv.weight': 'Tensor', 'encoder.layers.1.attention.Wqkv.bias': 'Tensor', 'encoder.layers.1.attention.out_proj.weight': 'Tensor', 'encoder.layers.1.attention.out_proj.bias': 'Tensor', 'encoder.layers.1.norm_ffn.normalizer.weight': 'Tensor', 'encoder.layers.1.ffn.l1.weight': 'Tensor', 'encoder.layers.1.ffn.l2.weight': 'Tensor', 'encoder.layers.1.ffn.l3.weight': 'Tensor', 'encoder.layers.2.norm_attn.normalizer.weight': 'Tensor', 'encoder.layers.2.attention.Wqkv.weight': 'Tensor', 'encoder.layers.2.attention.Wqkv.bias': 'Tensor', 'encoder.layers.2.attention.out_proj.weight': 'Tensor', 'encoder.layers.2.attention.out_proj.bias': 'Tensor', 'encoder.layers.2.norm_ffn.normalizer.weight': 'Tensor', 'encoder.layers.2.ffn.l1.weight': 'Tensor', 'encoder.layers.2.ffn.l2.weight': 'Tensor', 'encoder.layers.2.ffn.l3.weight': 'Tensor', 'encoder.layers.3.norm_attn.normalizer.weight': 'Tensor', 'encoder.layers.3.attention.Wqkv.weight': 'Tensor', 'encoder.layers.3.attention.Wqkv.bias': 'Tensor', 'encoder.layers.3.attention.out_proj.weight': 'Tensor', 'encoder.layers.3.attention.out_proj.bias': 'Tensor', 'encoder.layers.3.norm_ffn.normalizer.weight': 'Tensor', 'encoder.layers.3.ffn.l1.weight': 'Tensor', 'encoder.layers.3.ffn.l2.weight': 'Tensor', 'encoder.layers.3.ffn.l3.weight': 'Tensor', 'encoder.layers.4.norm_attn.normalizer.weight': 'Tensor', 'encoder.layers.4.attention.Wqkv.weight': 'Tensor', 'encoder.layers.4.attention.Wqkv.bias': 'Tensor', 'encoder.layers.4.attention.out_proj.weight': 'Tensor', 'encoder.layers.4.attention.out_proj.bias': 'Tensor', 'encoder.layers.4.norm_ffn.normalizer.weight': 'Tensor', 'encoder.layers.4.ffn.l1.weight': 'Tensor', 'encoder.layers.4.ffn.l2.weight': 'Tensor', 'encoder.layers.4.ffn.l3.weight': 'Tensor', 'encoder.layers.5.norm_attn.normalizer.weight': 'Tensor', 'encoder.layers.5.attention.Wqkv.weight': 'Tensor', 'encoder.layers.5.attention.Wqkv.bias': 'Tensor', 'encoder.layers.5.attention.out_proj.weight': 'Tensor', 'encoder.layers.5.attention.out_proj.bias': 'Tensor', 'encoder.layers.5.norm_ffn.normalizer.weight': 'Tensor', 'encoder.layers.5.ffn.l1.weight': 'Tensor', 'encoder.layers.5.ffn.l2.weight': 'Tensor', 'encoder.layers.5.ffn.l3.weight': 'Tensor', 'encoder.post_layers_norm.normalizer.weight': 'Tensor', 'decoder.context_embedding.project_context.weight': 'Tensor', 'decoder.pointer.project_out.weight': 'Tensor', 'decoder.project_node_embeddings.weight': 'Tensor', 'decoder.project_fixed_context.weight': 'Tensor'}
+PROBE_DONE

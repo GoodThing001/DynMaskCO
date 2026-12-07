@@ -1,0 +1,157 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "enabled": false,
+  "historical_experiment_balances_modified": false,
+  "new_training": 0,
+  "fits": 0,
+  "labels": 0,
+  "unit": {
+    "neural_core": 12000000,
+    "ALNS_core": 11000000,
+    "logical_core_absolute": 30000000,
+    "neural_online_independent": 8000,
+    "ALNS_online_independent": 7000,
+    "closing_strict": 100,
+    "post_states": 200,
+    "post_strict": 20000,
+    "post_independent": 20000,
+    "neural_forward_attempts": 15000,
+    "ALNS_forward_attempts": 0,
+    "online_s": 60,
+    "outer_s": 75,
+    "split_limit": 8,
+    "main_condition_arc_bound": 1134,
+    "general_arc_bound": 5050
+  },
+  "global_caps": {
+    "prep_strict": 1000000,
+    "core_strict": 21263000000,
+    "post_closing_strict": 36000000,
+    "independent": 50100000,
+    "forward_attempts": 23600000,
+    "total_requests": 21350100000
+  },
+  "stages": [
+    {
+      "stage": "A",
+      "cells": 380,
+      "neural": 304,
+      "ALNS": 76,
+      "core_strict": 4484000000,
+      "online_independent": 2964000,
+      "closing_strict": 38000,
+      "post_strict": 7600000,
+      "post_independent": 7600000,
+      "forwards": 4560000,
+      "online_s": 22800,
+      "outer_s": 28500
+    },
+    {
+      "stage": "B",
+      "cells": 1410,
+      "neural": 1269,
+      "ALNS": 141,
+      "core_strict": 16779000000,
+      "online_independent": 11139000,
+      "closing_strict": 141000,
+      "post_strict": 28200000,
+      "post_independent": 28200000,
+      "forwards": 19035000,
+      "online_s": 84600,
+      "outer_s": 105750
+    }
+  ],
+  "minimum_integration": {
+    "contexts": [
+      {
+        "fold": 0,
+        "role": "train",
+        "case": "r101"
+      },
+      {
+        "fold": 1,
+        "role": "train",
+        "case": "rc101"
+      },
+      {
+        "fold": 2,
+        "role": "train",
+        "case": "c105"
+      },
+      {
+        "fold": 3,
+        "role": "train",
+        "case": "c205"
+      }
+    ],
+    "original_B_repairs": 4,
+    "adapter_B_off_repairs": 4,
+    "split_calls": 12,
+    "shared_integration_heatmaps": 4,
+    "independent_audited_states_max": 20,
+    "counted_search_slots": 0,
+    "context_strict_cap": 150000,
+    "context_independent_cap": 15000,
+    "repair_strict_cap": 50000
+  },
+  "loading": {
+    "maximum_load_sessions": 13,
+    "per_load_and_JIT_s": 600,
+    "total_load_JIT_s": 7800,
+    "warmup_forwards_per_session": 2,
+    "warmup_strict_per_session": 20000,
+    "warmup_independent_per_session": 1000,
+    "extra_forward_attempts_total": 30
+  },
+  "preparation_pool": {
+    "strict_formula": "4*150000+13*20000=860000 <= 1000000",
+    "independent_formula": "4*15000+13*1000=73000 <= 100000"
+  },
+  "independent_allocated": 50003000,
+  "post_allocated": 35979000,
+  "split_cells": 1074,
+  "maximum_split_calls": 8592,
+  "maximum_main_segment_requests": 9743328,
+  "maximum_general_segment_requests": 43389600,
+  "overhead_bounds_s": {
+    "transport_preflight": 3600,
+    "resource_admission": 1800,
+    "loading_JIT": 7800,
+    "integration": 1800,
+    "all_cell_outer": 134250,
+    "post_audit_recovery_report": 7200
+  },
+  "cumulative_e2e_s": 172800,
+  "cumulative_GPU_allocation_s": 172800,
+  "resource": {
+    "cpu_threads": 1,
+    "process_tree_RSS_bytes": 4294967296,
+    "GPU": "shared_RTX5090_not_currently_queried",
+    "admission_free_GPU_MiB": 5120,
+    "output_total_bytes": 10737418240,
+    "output_cell_B_ALNS_bytes": 2097152,
+    "output_cell_Split_bytes": 6291456,
+    "output_primary_cell_total_MiB": 7876,
+    "post_artifacts_MiB": 512,
+    "source_metadata_MiB": 256,
+    "reports_and_configuration_MiB": 256,
+    "resource_logs_MiB": 256,
+    "recovery_temporary_MiB": 1024
+  },
+  "request_estimate": {
+    "B_margin": "2*5469431 + 8*(5050+200) = 10980862 < 12000000",
+    "ALNS_margin": "2*5047628 = 10095256 < 11000000",
+    "independent_margin": "B 2*3367+8*100=7534 < 8000; ALNS 2*3078=6156 < 7000",
+    "forward_margin": "2*7260=14520 < 15000; Split extra forwards zero"
+  },
+  "completion_guaranteed": false,
+  "unknowns": [
+    "strict/independent demand on C1/C2 and full38 not measured",
+    "new-workspace loading/cache behavior not measured",
+    "actual final raw evidence volume and compression not measured"
+  ],
+  "execute_requires_explicit_authorization": true,
+  "preparation_active_bound_s": 7200,
+  "cumulative_time_includes_current_preparation": true,
+  "stage_protection_sum_with_preparation_s": 163650
+}

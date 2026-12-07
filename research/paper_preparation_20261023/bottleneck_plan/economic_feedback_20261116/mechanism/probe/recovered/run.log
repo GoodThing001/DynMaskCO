@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py", line 162, in run
+    best,cur,trace=advance(engine,best,cur,selector,accept,64,tracker,nominal,
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/fork_engine.py", line 118, in advance
+    candidate=repair(destroyed,engine._rng)
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 266, in restore
+    return State(repair(task,state.routes,state.pending,regret=use_regret,deadline=deadline))
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 114, in repair
+    choices = insertion_options(task,routes,i,heatmap,topk,deadline=deadline,stats=stats,fallback=fallback) if index is None else index.options(i)
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 53, in insertion_options
+    inspect(shortlist)
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py", line 46, in inspect
+    check_time(deadline)
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/fork_engine.py", line 41, in checked
+    check(deadline,now)
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/fork_engine.py", line 11, in check
+    raise TimeoutError('Fixed-iteration block deadline reached')
+TimeoutError: Fixed-iteration block deadline reached
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py", line 209, in <module>
+    main(Path(sys.argv[1]),Path(sys.argv[2]))
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py", line 205, in main
+    run(root,out,plan)
+  File "/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py", line 151, in run
+    with ticket(cell) as (folder,bridge,meter),ExitStack() as stack:
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/contextlib.py", line 533, in __exit__
+    def __exit__(self, *exc_details):
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py", line 176, in alarm
+    def alarm(*_): raise TimeoutError('stage/outer protection reached')
+TimeoutError: stage/outer protection reached

@@ -1,0 +1,22 @@
+# attempt03 连续执行命令：DISABLED
+
+本轮无数值启动授权。下列批准文件目前不存在；只有用户随后明确批准 attempt03 单次执行，才可建立该文件并运行这一条命令。不得运行 execution_DISABLED.json 或直接调用 entry.py/run_cell。
+
+python -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_execution_v3_20261104\dispatch.py" --authorize AUTHORIZED_ECONOMIC_ROUTE_PRICING_ATTEMPT03_ONCE --approval-file "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_execution_v3_20261104\authorization_attempt03_PENDING.json" --engineering-ledger "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_execution_v3_20261104\activity.json"
+
+绝对入口：D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_execution_v3_20261104\dispatch.py
+唯一远端数值入口：/home/hzeng/project/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/economic_route_pricing_execution_v3_20261104/entry.py
+远端新输出：/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_route_pricing_20261104/attempt03
+本地回收：D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\economic_route_pricing_20261104\attempt03
+固定检查点：/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint
+许可 artifact.path：/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint/checkpoint.json
+
+启动后由同一调度器连续完成：一次远端资格及人工传输往返（计入900秒）→依赖/资源/fold0原数据/原检查点元数据和许可核对→单次启动entry.py→按原序380项→独立后处理审计→逐记录费用闭合→确认本批工作器退出→一次打包、本地下载核对与报告→唯一业务判定。资格失败不读取权重或搜索，不排队、不降门槛。远端依赖、资源和实际传输当前均为PENDING。
+
+矩阵为38例fold0/train×种子8100/8101×B60/G/P/Z/ALNS60。f0_r0训练种子2000、1440步。每臂独立60秒；G/P/Z原B前缀45秒、扩展15秒。邻居12、束宽32、最长5客、两轮，每轮2000扩展/96精确请求/24新列。单元与全局调用上限沿用原BUDGET_DRAFT；独立任务、缓存、时钟和随机流，不共享前缀。
+
+总保护39600秒，先扣历史4780.500秒和本次工程实际耗时。未来阶段900/1800/22800/1200/1800/1800秒分别限额，打包、下载、核对、报告共用最后1800秒。保护余量2457.453秒不能换新单元、延长60秒、重试或扩额。跨机器只传剩余秒数，各自建立本机截止，不比较monotonic值。
+
+完整380项且审计、费用及回收闭合后，按每例两种子平均、R/RC内实例等权、两几何等权判定：G−B≥25 U且R/RC均正、至少20/38例改善、最差≥−25 U；G−P/G−Z均正；G−ALNS≥25 U且R/RC均正。完整未通过为STOP_FIXED_RECIPE；工程、缺项、审计、费用或回收失败为NOT_COMPLETE，原失败和回收失败分列。数值启动后零自动重试、零修复重启、零扩额。
+
+METHOD_FINAL、12终点、16/5/4/4及旧STOP保持。正式测试与监控关闭；不提交或推送。

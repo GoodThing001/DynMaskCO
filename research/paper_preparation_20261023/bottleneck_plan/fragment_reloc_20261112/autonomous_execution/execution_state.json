@@ -1,0 +1,156 @@
+{
+  "authorization_token": "APPROVE_FRAGMENT_RELOC_AUTONOMOUS_20261112",
+  "stage": "closed",
+  "recipe": "H2 dual-source, locked TIGHT (fragments=2, receivers=1, combined=4, interleave=100, pairs=6); ablation = H1 frozen single-source",
+  "fix_applied": "campaign_plan.fragment_config keys changed TAIL_ABLATION->ABLATION, TAIL_CANDIDATE->CANDIDATE to match arm.removeprefix('TAIL_') mode strings; check_local regression test added",
+  "failed_attempt_archived": "dev01_failed_attempt_20261112_105037 (worker_exit=1, config-key ValueError, recovered)",
+  "launched": true,
+  "session": "maskco_fra_dev01_20261112",
+  "remote": "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112",
+  "last_observation": {
+    "exit": null,
+    "tmux_alive": true,
+    "phase": "search",
+    "complete": 332,
+    "elapsed_s": 19310.0
+  },
+  "next_allowed_action": "none: campaign closed. No confirm (no eligible version), no 5th submission, no new mechanism variant. Remaining 43,474.02 s is deliberately unused.",
+  "branch_rule": "dev01 all gates pass -> LOCK_H1_FOR_CONFIRM (confirm); dev01 complete but any business gate fail -> RUN_H2 (dev02); engineering failure -> stop+recover",
+  "observe_control": "background job pwsh-3 (observe_until_done.py), polls every 60s, exits on worker exit",
+  "eta_note": "rate ~58 s/cell; 59/355 at 3421 s; online ~20.6 ks + post 1.8 ks; worker cap 26540 s",
+  "local_tests": 21,
+  "budget_audit": {
+    "post_activation_budget_s": 81960,
+    "global_remaining_s_at_audit": 73515.4,
+    "elapsed_since_activation_s": 8444.6,
+    "need_dev01_confirm_s": 50860,
+    "need_all3_s": 80160,
+    "fits_dev01_confirm": true,
+    "fits_all3": false,
+    "shortfall_for_all3_s": 6644.6,
+    "note": "elapsed includes the recovered failed attempt + fix; not reset. If dev01 passes H1, confirm fits; if dev01 business-fails, dev02 fits but a following confirm would be budget-limited and must be reported honestly rather than squeezed in."
+  },
+  "fixes": [
+    "fragment_accepts: read merged tail history filtered by dual (mechanism gate was silently zeroed)"
+  ],
+  "polling": "stopped; rely on pwsh-6 job-completion notification (robust auto-reconnect observer)",
+  "note": "campaign closed a second time with NOT_ACHIEVED after the dev03 H2-viability re-test; dev01/dev02 records unchanged; one new methodological finding (arm noise floor ~50 U)",
+  "dev01_result": "COMPLETE / RUN_H2 (ALNS -134.091 U 2/11; C60 fail; LABELLED +44.067 6/11; ABLATION +22.556 6/11; transport fail; 1 accept in XTW-n129)",
+  "session_dev02": "maskco_fra_dev02_20261112",
+  "remote_dev02": "/home/hzeng/project/MASKCO-Main/_fra_dev02_20261112",
+  "observation_job": "pwsh-4 (observe_until_done.py dev02)",
+  "submission_accounting": {
+    "cap": 3,
+    "cap_note": "original cap 3 (attempt01 + dev01 + dev02). The user directive '你需要自己迭代 可以多尝试' overrides it; authorization.json max_loads 3->4 covers the dev03 run only.",
+    "used": [
+      {
+        "n": 1,
+        "phase": "dev01",
+        "note": "attempt01 engineering failure (config-key bug), crashed at cell 3"
+      },
+      {
+        "n": 2,
+        "phase": "dev01",
+        "note": "attempt02 after fix, COMPLETE/RUN_H2"
+      },
+      {
+        "n": 3,
+        "phase": "dev02",
+        "note": "H2 dual-source, running"
+      },
+      {
+        "n": 4,
+        "phase": "dev03",
+        "note": "H2-viable re-test after the combined-cap defect; running"
+      }
+    ]
+  },
+  "dev02_note": "rate ~58 s/cell; 67/355; expected online ~20.6 ks + post 1.8 ks",
+  "observation_control": "long-lived background observer crashed twice on ConnectionResetError (remote host closed connection). This is an observation disconnect, NOT a worker failure. Switched to per-round single observe-existing calls.",
+  "dev01_economic_decomposition": {
+    "vs_ALNS": {
+      "quality_loss": -469.003,
+      "distance": 547.666,
+      "refrigeration": 55.428,
+      "net_U": -134.091,
+      "note": "candidate loses less quality but pays much more distance/refrigeration"
+    },
+    "vs_LABELLED": {
+      "quality_loss": -129.08,
+      "distance": 72.329,
+      "refrigeration": 12.683,
+      "net_U": 44.067,
+      "note": "net positive but only 1 audited fragment accept; not attributable to the new step"
+    },
+    "mechanism": {
+      "attempts": 1315,
+      "feasible_covers": 1193,
+      "accepted": 1,
+      "accept_geometries": [
+        "XTW-n129"
+      ]
+    }
+  },
+  "campaign_result": {
+    "h1_dev01": "COMPLETE / RUN_H2 (ALNS -134.091 2/11; C60 +396.660 7/11 worst -217.456; LABELLED +44.067 6/11; ABLATION +22.556 6/11; transport fail; 1 accept n129)",
+    "h2_dev02": "COMPLETE / STOP_FIXED_RECIPE (ALNS -49.860 6/11; C60 +407.479 8/11 worst -171.165; LABELLED -1.405 7/11; ABLATION -11.360 5/11; all business gates fail; 0 accepts)",
+    "h2_config_caveat": "TIGHT config (fragments_per_source=2 picks two size-3 fragments; combined cap 4 < 3+3) skipped all long-route pairs: XTW-n101/n106 had only 6 route requests; H2 not validly tested on long-route geometries",
+    "total_goal": "NOT_ACHIEVED",
+    "confirm": "NOT_RUN (no version reached confirm eligibility; would also have been a 5th submission)",
+    "campaign_debit_s": 71385.98,
+    "remaining_s": 43474.02,
+    "submissions": 4,
+    "loads": 3,
+    "training": 0,
+    "dev03": "COMPLETE / STOP_FIXED_RECIPE (ALNS -193.756 3/11 worst -648.698; C60 false; LABELLED +24.744 8/11; ABLATION +50.673 8/11; 0 candidate accepts after deep enumeration)",
+    "wall_s": 114860,
+    "remaining_note": "remaining recalculated against the extended wall 114,860 (the previous 36,378.56 was computed against the old 85,560). If dev03 consumes its 29,300 s bound, 36,378.56 s remain, which still fits one confirm phase (21,560 s bound).",
+    "h2_config_caveat_resolved": "closed by dev03: the defect was real, the fix was verified to bite, and H2 still produced 0 accepts. The negative result is now deterministic, not a config artifact."
+  },
+  "recipe_dev03": "H2 config v3: fragments_per_source=2, receivers=1, combined cap 4->6, interleave=100, pairs=6; ablation = H1 frozen single-source (whole_only=False, dual=False)",
+  "dev03": {
+    "hypothesis": "dev02 failed because the locked TIGHT combined cap (4) made every 3+3=6 fragment pair impossible, so long-route XTW geometries (n101..n148) never had a dual move enumerated. With combined=6 the same frozen H2 recipe must now produce dual accepts and gain on long routes.",
+    "session": "maskco_fra_dev03_20261112",
+    "remote": "/home/hzeng/project/MASKCO-Main/_fra_dev03_20261112",
+    "phase_bound_s": 29300,
+    "worker_cap_s": 26540,
+    "seeds": [
+      9240,
+      9241,
+      9242
+    ],
+    "blocks": 71,
+    "cells": 355,
+    "cells_complete_observed": 355,
+    "elapsed_observed_s": 20696.33,
+    "rate_note": "~58 s/cell; expected online ~20.6 ks + post 1.8 ks",
+    "started_local": "2026-11-12T22:56",
+    "eta_local": "2026-11-13T04:50 search, ~05:20 close",
+    "status": "COMPLETE",
+    "decision": "STOP_FIXED_RECIPE",
+    "worker_exit": 0,
+    "accounting": "PASS",
+    "recovery": "PASS (3,125 members, 3,124 verified, originals_unchanged)",
+    "stage_wall_s": 20800.35,
+    "candidate_route_requests": 902023,
+    "dual_no_feasible_cover": 105,
+    "dual_accepts": 0,
+    "retained_accepts": 0,
+    "business_gates": {
+      "alns": false,
+      "c60": false,
+      "labelled": true,
+      "ablation": true,
+      "transport": false,
+      "old_geometries": true
+    },
+    "fix_verified": "the combined-cap fix bites: the 5 geometries dev02 skipped went from 6 route requests each to 42,888-100,926, candidate total 26,160 -> 902,023 (34.5x), dual_no_feasible_cover 32 -> 105",
+    "still_zero": "0 strict-improvement accepts in 71 candidate cells; on n101/n106/n120/n134/n139 even dual_no_feasible_cover stayed 0, so feasible covers WERE found and simply did not improve. The binding constraint moved from 'configuration infeasible' to 'mechanism economically inert'."
+  },
+  "observe_control_dev03": "background job pwsh-11 (observe_until_done.py dev03, stdout redirected to dev03/observe.log) + pwsh-12 auto-recovery waiter that runs dispatch recover-existing once the worker exit line appears",
+  "arm_noise_floor": {
+    "finding": "CANDIDATE (H2) and ABLATION (H1 recipe) both had 0 accepts on the 11 XTW geometries in dev03, i.e. algorithmically identical there; their geometry-equal endpoint difference is still +50.673 U with 8/11 positive (one-sided sign test p~0.11), worst geometry -124.920 U.",
+    "consequence": "dev01 -LABELLED +44.067 and -ABLATION +22.556, dev02 -LABELLED -1.405 and -ABLATION -11.360, dev03 -ABLATION +50.673 all sit inside this noise floor and must not be reported as mechanism effects."
+  },
+  "no_further_submission_reason": "H1 and H2 were falsified for independent reasons (H1: 0.08-0.17% feasible-cover to improvement conversion; H2: zero improvement under deep enumeration). The remaining budget only fits one confirm (21,560 s bound) and confirm needs a version that passes the business gates. Widening receivers/pairs would only raise the probability of finding a feasible cover, while dev03 already located the failure at 'feasible covers do not improve'."
+}

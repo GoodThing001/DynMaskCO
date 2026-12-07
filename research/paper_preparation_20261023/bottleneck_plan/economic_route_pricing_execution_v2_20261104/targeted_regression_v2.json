@@ -1,0 +1,37 @@
+{
+  "acceptance": "NOT_CLOSED",
+  "covered": [
+    "four-phase single-event Budget counts",
+    "cell and global count limits",
+    "artificial LP objective and reduced-cost sign",
+    "strict versus independent audit mismatch",
+    "entry.execute control callback chain",
+    "stop before next artificial unit",
+    "controller recovery nonzero",
+    "decision NOT_COMPLETE",
+    "atomic progress replacement",
+    "local command timeout and exit code",
+    "closed-distance proxy sorting"
+  ],
+  "first_round": {
+    "cases": 5,
+    "command": "python -B -X utf8 test_v2.py",
+    "exit_code": 1,
+    "failed": 1,
+    "failure": "pricing proxy test expected (2,1); actual and correct lowest proxy is (2,3)",
+    "passed": 4
+  },
+  "rounds_used": 2,
+  "second_round": {
+    "cases": 1,
+    "command": "python -B -X utf8 -m unittest test_v2.InterfaceAcceptance.test_pricing_proxy_uses_closed_distance_units",
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 1
+  },
+  "uncovered_required": [
+    "entry.main from arbitrary working directory with absolute paths",
+    "real_worker failure cost artifact and independent event reconciliation",
+    "dispatch to remote entry to local artifact recovery"
+  ]
+}

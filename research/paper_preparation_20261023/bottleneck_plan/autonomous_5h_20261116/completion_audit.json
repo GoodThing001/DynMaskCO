@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "scope": "closed numerical delivery, aggregation, gate and receipt audit",
+  "utc": "2026-11-16T14:07:13.750392+00:00",
+  "total_cells": 222,
+  "post_audited_states": 12925,
+  "maximum_absolute_error": 5.820766091346741e-11,
+  "total_requests": 422154224,
+  "request_categories": {
+    "prep_strict": 3700,
+    "core_strict": 421477420,
+    "post_closing_strict": 217928,
+    "independent": 455176,
+    "forward_attempts": 0
+  },
+  "numerical_campaign_elapsed_s": 15832.627333,
+  "new_mechanism_confirmed": false,
+  "anchor_stability_gate_passed": false,
+  "formal_outer_test_started": false,
+  "stages": [
+    {
+      "package": "autonomous_5h_20261116",
+      "phase": "screen",
+      "status": "COMPLETE",
+      "cells": 66,
+      "decision": "STOP_SCREEN",
+      "receipts": 143,
+      "post_audited_states": 4266,
+      "maximum_absolute_error": 5.820766091346741e-11,
+      "requests": {
+        "prep_strict": 1100,
+        "core_strict": 148530579,
+        "post_closing_strict": 72080,
+        "independent": 150011,
+        "forward_attempts": 0
+      },
+      "stage_wall_s": 4063.0930560999986,
+      "metrics": {
+        "RR_RESERVE": {
+          "mean_U": 5.200210841627929,
+          "improved": 7,
+          "geometries": 11,
+          "worst_U": -97.41682093173586,
+          "seed_means_U": {
+            "21600": 12.93573697310719,
+            "21601": -2.535315289851331
+          }
+        },
+        "REHEAT": {
+          "mean_U": 28.89350584643729,
+          "improved": 6,
+          "geometries": 11,
+          "worst_U": -58.609215273962036,
+          "seed_means_U": {
+            "21600": 15.942929927099447,
+            "21601": 41.84408176577513
+          }
+        }
+      }
+    },
+    {
+      "package": "autonomous_gain_scaled_20261116",
+      "phase": "screen",
+      "status": "COMPLETE",
+      "cells": 36,
+      "decision": "STOP_SCREEN",
+      "receipts": 78,
+      "post_audited_states": 1679,
+      "maximum_absolute_error": 5.820766091346741e-11,
+      "requests": {
+        "prep_strict": 600,
+        "core_strict": 45201584,
+        "post_closing_strict": 28192,
+        "independent": 60224,
+        "forward_attempts": 0
+      },
+      "stage_wall_s": 2241.7099014999985,
+      "metrics": {
+        "REHEAT": {
+          "mean_U": 41.59272246880543,
+          "improved": 4,
+          "geometries": 6,
+          "worst_U": -205.17130514379824,
+          "seed_means_U": {
+            "21900": -8.242307666059787,
+            "21901": 91.42775260367064
+          }
+        },
+        "GAIN_REHEAT": {
+          "mean_U": 41.98762256886342,
+          "improved": 4,
+          "geometries": 6,
+          "worst_U": -153.83547128879582,
+          "seed_means_U": {
+            "21900": 9.275230640704043,
+            "21901": 74.70001449702279
+          }
+        },
+        "GAIN_MINUS_REHEAT": {
+          "mean_U": 0.39490010005799075,
+          "improved": 3,
+          "geometries": 6,
+          "worst_U": -60.1238475138307,
+          "seed_means_U": {
+            "21900": 17.51753830676383,
+            "21901": -16.72773810664785
+          }
+        }
+      }
+    },
+    {
+      "package": "autonomous_anchor_validation_20261116",
+      "phase": "screen",
+      "status": "COMPLETE",
+      "cells": 66,
+      "decision": "RUN_CONFIRMATION",
+      "receipts": 143,
+      "post_audited_states": 3659,
+      "maximum_absolute_error": 5.820766091346741e-11,
+      "requests": {
+        "prep_strict": 1100,
+        "core_strict": 129562256,
+        "post_closing_strict": 63789,
+        "independent": 133127,
+        "forward_attempts": 0
+      },
+      "stage_wall_s": 4150.307797199996,
+      "metrics": {
+        "ALNS": {
+          "mean_U": 56.436215821778276,
+          "improved": 9,
+          "geometries": 11,
+          "worst_U": -81.35664664305477,
+          "seed_means_U": {
+            "22200": 75.20599765759393,
+            "22201": 75.7948521440413,
+            "22202": 18.307797663699603
+          }
+        }
+      }
+    },
+    {
+      "package": "autonomous_anchor_validation_20261116",
+      "phase": "confirm",
+      "status": "COMPLETE",
+      "cells": 54,
+      "decision": "STOP_ANCHOR_CONFIRMATION",
+      "receipts": 117,
+      "post_audited_states": 3321,
+      "maximum_absolute_error": 5.820766091346741e-11,
+      "requests": {
+        "prep_strict": 900,
+        "core_strict": 98183001,
+        "post_closing_strict": 53867,
+        "independent": 111814,
+        "forward_attempts": 0
+      },
+      "stage_wall_s": 3377.9790957000005,
+      "metrics": {
+        "ALNS": {
+          "mean_U": 60.529508288582896,
+          "improved": 7,
+          "geometries": 9,
+          "worst_U": -74.13442507256211,
+          "seed_means_U": {
+            "22300": 122.63161283817378,
+            "22301": -0.28809883471330977,
+            "22302": 59.24501086228823
+          }
+        }
+      }
+    }
+  ]
+}

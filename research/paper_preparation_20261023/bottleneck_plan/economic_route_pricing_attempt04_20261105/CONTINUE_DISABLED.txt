@@ -1,0 +1,41 @@
+attempt04 单次连续执行指令（待用户另行明确批准；本文件不构成启动授权）
+
+工作区：D:\PyCharm_\MASKCO-Main
+执行包：D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_attempt04_20261105
+
+只执行既定经济路线定价380项：38个fold0/train实例、8100/8101两个搜索种子、B60/G/P/Z/ALNS60五臂。配方、矩阵、评价口径、统计及继续/停止门槛沿用包内固定文件，不选新版本、不训练、不扩大数据范围。
+
+一、授权与入口
+本次准备不授权数值执行。收到用户明确批准attempt04单次执行后，读取当前AGENTS.md、包内README.md、activity.json、LOCAL_ACCEPTANCE.json、execution_DISABLED.json及EXEC_TOOL_REQUEST_DISABLED.json；无需重跑已经通过且源码未改变的本地测试。若当前执行工具不支持受审批的require_escalated，停止在启动之前，不降回默认受限上下文，不修改全局权限或防火墙。
+
+由执行端在包目录创建此前不存在的authorization_attempt04_PENDING.json，内容必须包括：
+{"authorization":"AUTHORIZED_ECONOMIC_ROUTE_PRICING_ATTEMPT04_ONCE","status":"AUTHORIZED"}
+另外记录本次明确批准的来源和时间。不得复用attempt03批准记录，不得在没有明确批准时创建该文件。
+
+实际启动必须使用EXEC_TOOL_REQUEST_DISABLED.json中的完整工具参数对象调用exec_command一次：sandbox_permissions="require_escalated"，workdir="D:\PyCharm_\MASKCO-Main"，Python="D:\AA_Py\A_Anaconda\python.exe"。require_escalated属于工具参数，不是PowerShell参数或环境变量。该文件中的justification用于本次审批，不代表已经获批。若审批拒绝，不尝试绕过权限。
+
+实际cmd为：
+& "D:\AA_Py\A_Anaconda\python.exe" -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_attempt04_20261105\dispatch.py" --authorize AUTHORIZED_ECONOMIC_ROUTE_PRICING_ATTEMPT04_ONCE --approval-file "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_attempt04_20261105\authorization_attempt04_PENDING.json" --engineering-ledger "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_route_pricing_attempt04_20261105\activity.json"
+
+如果工具返回session_id，只通过write_stdin继续等待同一会话；禁止再次调用dispatch。不另行跑SSH探针，不重新运行attempt03。调度器连续完成远端资格、上传、唯一工作器、380项、审计、费用汇总及回收，不逐阶段等待转发。
+
+二、固定身份和远端资格
+远端项目：/home/hzeng/project/MASKCO-Main
+远端Python：/home/hzeng/envs/MASKCO_env/bin/python
+远端执行包：/home/hzeng/project/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/economic_route_pricing_attempt04_20261105
+远端输出：/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_route_pricing_20261104/attempt04
+本地回收：D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\economic_route_pricing_20261104\attempt04
+
+只读使用归档目录中f0_r0、训练种子2000、1440步终点。检查点许可对象必须是该remote_directory下的checkpoint.json文件，保持原元数据和训练任务身份，不扩大到其他检查点。授权scope只包含38个fold0/train实例和既定操作。远端路径用POSIX绝对路径；生成的job.sh必须LF；脚本和supervise保留退出码传播。已有SSH_ACCESS_PASS不替代资源、依赖、检查点可读性和传输资格。由现有调度器执行唯一资格阶段；任一资格不满足即停止，不安装或临时替换依赖、不降低门槛、不另择服务器。
+
+三、累计预算
+全包保护39,600秒，不重置。继承历史扣账7,017.930秒，本次准备精确扣账读取activity.json的engineering_actual_s。累计为两者之和；总剩余=39,600−累计；旧工程未用35.188秒继续锁定，可用剩余=总剩余−35.188。不得把本次准备费用漏扣或重复扣入；准备之后、启动之前的新增活动如有发生，应单列并保守从剩余额度扣除，不得冒称已包含在历史实测中。若现有入口无法准确接入新增费用，停止交接而非带错账启动。
+
+资格阶段剩余上限689.429秒；加载/JIT 1,800秒；在线380×60=22,800秒；矩阵开销1,200秒；审计和费用1,800秒；打包、下载与报告共用1,800秒。各阶段上限与累计截止同时生效，不可相加后突破总保护。现有严格请求、收尾请求、独立复算、前向及其他计数上限按原配方保留，失败单元计入消耗。历史准备实测UNKNOWN保持，继承的保守上界不冒称实测。
+
+四、停止与回收
+仅启动一次；工程错误、资源不合格、预算触限、业务审计失败都停止后续单元；零自动重试、零修复重启、零扩额。不重跑成功单元，不删除历史失败。若远端未创建输出，不伪造回收；若远端已产生原件，沿原调度器确认自有工作器退出后在共用回收时限内收回已有原件。恢复连接仅用于停止确认和回收，不用于重新启动业务工作器，不触碰其他作业。
+
+分别记录首个失败、工作器退出码、回收失败及费用闭合状态。下载/解包/费用闭合失败或判定不完整，整体NOT_COMPLETE，保留远端原件，不以部分矩阵判断业务收益。完整380项、独立审计及费用闭合后才按decision.py冻结规则判断；未过门槛则停止该固定配方，禁止临时降低门槛、补种子、换配方或扩展验证。
+
+交付完整结果、逐单元费用分解、各预算池累计、审计、原件回收状态和最终判定。METHOD_FINAL、12份终点、基础16/5/4/4、全部既有STOP保持；正式测试关闭、监控PAUSED，无提交推送。允许连续完成本次获准工作，不另建周期监控。

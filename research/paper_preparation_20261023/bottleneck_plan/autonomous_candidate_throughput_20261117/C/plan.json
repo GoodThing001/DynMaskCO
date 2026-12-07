@@ -1,0 +1,2382 @@
+{
+  "frozen_root": "/home/hzeng/project/MASKCO-Main/_ofs01r/w",
+  "dependencies": {
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/project_paths.py": "3afd25befe673c05318489b83ae259971b0da8b894a8efe7b88e1c8ad84f6658",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py": "429b83de92b0a6463776cdbe2b90e5f4d2c0badf486425f699d5457f6ec4578c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py": "1ad0ea0205b16fe3c418fa1d773e39728fdbfdaa85ba335cc9fb2901905fa153",
+    "C-VRP_Cold-chainVehicleRoutingProblem/tools/preflight_publication_model_v1.py": "8e222cc663031e47341537f0265808ab90d45cc9d9c24f614b4e59c7228895fa",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py": "6cbde57c52174555c4238dfb8945eeae285b5ff84d355c03d7721860b8c93d57",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1_strict.py": "2df3be6fa63db3a5efbb31671560d8416b4081121e396cb38394a0c8b3bab556",
+    "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/publication_protocol_v1_preflight_20261021/geometry_folds.json": "9c9d0086eb585c9ac2ace33e88fb50fbc935e9d4b7595b28e952f20cf11663f4",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_accounting.py": "7cce486dc72f4d9e0317c8315a35ac89e1cf0e21854f35104e709e9aa6d01758",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_search.py": "b24aa1f26af4d10af6af85ee40c6cd988a9e36567e2828d2f0aca42a6e203f0f",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py": "943b6e73640bf4e90dfad1b2c7486ff4c1ae00daef44fc6b6c705187937dceb2",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py": "a904db23588e8c1f0b44c1f5aefa9558c8f865fc4f3fba8c3fc7c79fd3d58db8",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_bindings.py": "5b4ef5acab7d4120ed9c5f414571378a59978452011f689dbf7d4ff71dfe9809",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_report.py": "4fe4a0bb27724a8e2c07a336842663ea0e86e81454366356c7db582e4bd46dda",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_budget.py": "3be3a113be7024451e8f296da190f9ae058246c372fec0220a0f5e68aefc3e65",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_search.py": "be00abe73908a19e850e1ba2a0cda779938ad0496c241be6375f19a271ed3035",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_core.py": "145c9b62ac77f8d955f845951b979d887848de5287de9dee76f623e49eb2babb",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/c_search.py": "7894223db17d4de178b3ee632ccfeb3cc70b5c7249a28958f7e3f8d1f6bea34c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_core.py": "0143fa4d081e5c13e1dcf7204e3b84edec2acad17e78f61246e76d1a94cb9563",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_records.py": "4750fc2aa8b0c0eaee9d0ca6cfc64df3d8ac1729315b242d138bb6d30d6d6941",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py": "825cd95d38545efa18a3b1f1b793baff71a9ab30465aa3e6fe83e1111c10aa64",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py": "4e82b3ac8fb379d03221b3ed482ef5d8826817ff844c1067c1af8cb08a0d4dbd",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py": "56a6c9ed6cfc4ef28550bc1640f2497e5186854980c9d61c777a49b57991199c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism_v2.py": "d5c71bfd5472d0cca79348416fdde80fa8e9656bd605d91a32e2f63bf5195fbb",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/economic_shortlist_phaseA.py": "f2f2ac257eb1a7266730a0a7e044b499f0e4237a832443e298632f4699599367"
+  },
+  "phase": "C",
+  "cells": [
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n167_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n167_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n167_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n153_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n153_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n153_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n181_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n181_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n181_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n190_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n190_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n190_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n162_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n162_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n162_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n176_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n176_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n176_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n157_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n157_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n157_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n186_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n186_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n186_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n172_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n172_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n172_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n153_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n153_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n153_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n186_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n186_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n186_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n167_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n167_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n167_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n186_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n186_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n186_p100",
+      "geometry": "XTW-n186",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n186_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+        "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n186_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n186_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n162_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n162_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n162_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n167_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n167_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n167_p100",
+      "geometry": "XTW-n167",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n167_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+        "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n167_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n167_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n153_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n153_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n153_p100",
+      "geometry": "XTW-n153",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n153_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+        "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n153_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n153_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n190_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n190_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n190_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n172_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n172_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n172_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n181_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n181_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n181_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n157_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n157_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n157_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n157_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n157_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n157_p100",
+      "geometry": "XTW-n157",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n157_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+        "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n157_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n157_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n181_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n181_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n181_p100",
+      "geometry": "XTW-n181",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n181_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+        "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n181_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n181_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22802_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n172_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22802_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n172_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n172_p100",
+      "geometry": "XTW-n172",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n172_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+        "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n172_22802_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n172_22802",
+      "block_seed": 22802,
+      "search_seed": 228020,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22800_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n176_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22800_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n176_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22800_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n176_22800",
+      "block_seed": 22800,
+      "search_seed": 228000,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n162_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n162_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n162_p100",
+      "geometry": "XTW-n162",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n162_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+        "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n162_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n162_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n176_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n176_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n176_p100",
+      "geometry": "XTW-n176",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n176_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+        "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n176_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n176_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22801_REFERENCE",
+      "arm": "REFERENCE",
+      "block_id": "TP_C_XTW-n190_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "REFERENCE",
+      "policy": "SPLIT"
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22801_ALNS",
+      "arm": "ALNS",
+      "block_id": "TP_C_XTW-n190_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "ALNS",
+      "policy": null
+    },
+    {
+      "case": "xtw_n190_p100",
+      "geometry": "XTW-n190",
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n190_p100",
+        "fold": 0,
+        "role": "validation",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+        "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "TP_C_XTW-n190_22801_PREFILTER",
+      "arm": "PREFILTER",
+      "block_id": "TP_C_XTW-n190_22801",
+      "block_seed": 22801,
+      "search_seed": 228010,
+      "seconds": 60,
+      "variant": "PREFILTER",
+      "policy": "SPLIT"
+    }
+  ],
+  "runtime": {
+    "cpu": 0,
+    "gpu": null,
+    "threads": 1
+  },
+  "limits": {
+    "prep_strict": 900,
+    "core_strict": 648000000,
+    "post_closing_strict": 2438100,
+    "independent": 4860900,
+    "forward_attempts": 0,
+    "total": 655299900
+  },
+  "stage_limits": {
+    "load": {
+      "prep_strict": 900,
+      "independent": 900,
+      "forward_attempts": 0
+    },
+    "online": {
+      "prep_strict": 0,
+      "core_strict": 648000000,
+      "post_closing_strict": 8100,
+      "independent": 2430000,
+      "forward_attempts": 0
+    },
+    "post": {
+      "prep_strict": 0,
+      "core_strict": 0,
+      "post_closing_strict": 2430000,
+      "independent": 2430000,
+      "forward_attempts": 0
+    }
+  },
+  "cell_limits": {
+    "PREFILTER": {
+      "core_strict": 8000000,
+      "post_closing_strict": 100,
+      "independent": 30000,
+      "forward_attempts": 0
+    },
+    "ALNS": {
+      "core_strict": 8000000,
+      "post_closing_strict": 100,
+      "independent": 30000,
+      "forward_attempts": 0
+    },
+    "REFERENCE": {
+      "core_strict": 8000000,
+      "post_closing_strict": 100,
+      "independent": 30000,
+      "forward_attempts": 0
+    }
+  },
+  "post_limits": {
+    "PREFILTER": {
+      "post_closing_strict": 30000,
+      "independent": 30000,
+      "forward_attempts": 0
+    },
+    "ALNS": {
+      "post_closing_strict": 30000,
+      "independent": 30000,
+      "forward_attempts": 0
+    },
+    "REFERENCE": {
+      "post_closing_strict": 30000,
+      "independent": 30000,
+      "forward_attempts": 0
+    }
+  },
+  "state_limits": {
+    "PREFILTER": 300,
+    "ALNS": 300,
+    "REFERENCE": 300
+  },
+  "derived_instances": {
+    "xtw_n153_p100": {
+      "file": "xtw_n153_p100.json",
+      "sha256": "30cd40e0ae1e02987d8cc248d9a3e0a55d564fbe3408f8e47e3ab2cf0ec79a3c",
+      "source_name": "XTW-n153",
+      "geometry_sha256": "3e8723a020803c09d32c170623c646a0c9510a03bf9218b1725f658ff2b6ed51"
+    },
+    "xtw_n157_p100": {
+      "file": "xtw_n157_p100.json",
+      "sha256": "51771cb4321347057108950c392d64e7cdea862d3c616698682e6af32fcbd762",
+      "source_name": "XTW-n157",
+      "geometry_sha256": "0a0593eb9e699e50ec58a14ab493760fe097a8544341c2820af11b3d4803f0c3"
+    },
+    "xtw_n162_p100": {
+      "file": "xtw_n162_p100.json",
+      "sha256": "0107b4328f2374305910f4d5fee4244cc6b6800d7b46b62afc589a41ff0a4cbc",
+      "source_name": "XTW-n162",
+      "geometry_sha256": "df5cbae74bc0aa6e2d75b8fdc1624d5260fa868adeec4dcaac6ce7fc975abf24"
+    },
+    "xtw_n167_p100": {
+      "file": "xtw_n167_p100.json",
+      "sha256": "6438ce4421794c1a529d5e5ac97ca92bb66ac0c1e0b5cdbbb9a9421e916439ec",
+      "source_name": "XTW-n167",
+      "geometry_sha256": "a5a9c7fb62402bab9ea92a5d05927d118f9d33a3dcfbf5fea7e63fb6273b9e5d"
+    },
+    "xtw_n172_p100": {
+      "file": "xtw_n172_p100.json",
+      "sha256": "91b00eb2be4fdedf5a8236a553da9c43dc4e3fe33b90a66b88db930c65a148a3",
+      "source_name": "XTW-n172",
+      "geometry_sha256": "38e8fe5fedf9a3871892d1434612d8553bb199d78036f025fa0dc79c03f07139"
+    },
+    "xtw_n176_p100": {
+      "file": "xtw_n176_p100.json",
+      "sha256": "e5f2945f6997c608146584cea7da869844d65a343adcbb359966ba8fd471310b",
+      "source_name": "XTW-n176",
+      "geometry_sha256": "55470f93999f3095faa1cf616434d52c729c96df9f3853403c053fdd13e28e6e"
+    },
+    "xtw_n181_p100": {
+      "file": "xtw_n181_p100.json",
+      "sha256": "547e9c55d2fdc5f7124b795dd9d4346238856d7db9675fdee9422be2a51982d2",
+      "source_name": "XTW-n181",
+      "geometry_sha256": "773c8332ba3e701b7b8aa0f88046a258b45b2dc56814537e5dc095f753653982"
+    },
+    "xtw_n186_p100": {
+      "file": "xtw_n186_p100.json",
+      "sha256": "f03016264bd7777de5842550501bf3ade2c953d524e68f71df7e9bb1e59ea955",
+      "source_name": "XTW-n186",
+      "geometry_sha256": "57e8087a09fb24f23a3f0211a5b35caae94da3ff50369547494a9b8bef801d93"
+    },
+    "xtw_n190_p100": {
+      "file": "xtw_n190_p100.json",
+      "sha256": "9d1b449495e9209f94c1770efccba298db1a0fca32ae554b1263166f1ed6ed3f",
+      "source_name": "XTW-n190",
+      "geometry_sha256": "7291103f78120fcccffc1e1409eb244e78f46f1331a1f770ebf75f31795f590e"
+    }
+  },
+  "paths": {
+    "root": "/home/hzeng/project/MASKCO-Main/_throughput_C_20261117",
+    "workspace": "/home/hzeng/project/MASKCO-Main/_throughput_C_20261117"
+  },
+  "scope_file": "/home/hzeng/project/MASKCO-Main/_throughput_C_20261117/scope.json",
+  "checkpoints": {},
+  "worker_entry": "/home/hzeng/project/MASKCO-Main/_throughput_C_20261117/online_worker.py",
+  "worker_s": 6600,
+  "post_s": 300,
+  "shell_s": 6630,
+  "stage_s": 6900,
+  "cell_protection_s": 75,
+  "selected_component": "FULL",
+  "timing_contract": {
+    "policy_windows": {
+      "SPLIT": [
+        [
+          29,
+          30
+        ],
+        [
+          58,
+          59
+        ]
+      ]
+    }
+  },
+  "source_campaign": "CURRENT_STATE_ECONOMIC_20261117",
+  "candidate": "PREFILTER",
+  "interpretation": "SEED_AND_SEEN_GEOMETRY_REPLICATION"
+}

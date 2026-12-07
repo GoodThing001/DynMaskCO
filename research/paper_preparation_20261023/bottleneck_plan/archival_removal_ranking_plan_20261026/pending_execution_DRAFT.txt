@@ -1,0 +1,21 @@
+固定B修复下移除候选排序：待审批执行指令
+
+状态：PREPARED_NOT_AUTHORIZED；当前不执行。
+
+拟请求一次本地train归档离线验证：严格沿plan_DRAFT.json，U-only、四实例留出、主/组内打乱各4次、同一四参数岭模型、λ=1.0，不搜索特征/模型/参数。
+
+审批必须明确：热图冻结指原H_B(s,R;θ)生成规则，不是所有removed共用同一数值H。若要求后者，应NOT_READY，不通过当前归档标签验证。
+
+授权后先补最小数值工作器和受影响接口检查，锁定实际文件/版本。下面仅为预定命令；run_archival_removal_ranking_v1.py当前不存在，不能把它当作已准备的数值入口，也没有执行该命令：
+
+python -B "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\archival_removal_ranking_plan_20261026\run_archival_removal_ranking_v1.py" --request "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\archival_removal_ranking_plan_20261026\plan_DRAFT.json" --output "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\archival_removal_ranking_20261026\a01"
+
+工作器只读同源索引及指向的原JSON；不重跑统计脚本。先过滤、同mask去重、整组隔离并做标签字段核对。每个评估实例≥20组、每组≥4个不同removed，三个训练实例隔离后各≥20组；不足或冲突即NOT_READY并退出，不能拟合、放宽或补标签。
+
+准入通过才运行8次预定拟合，模型及尺度只用训练侧；主/打乱各4份，仅对应留出实例，不增加全数据重拟合。随机选择用组内原标签期望，不执行随机试验。任何失败停止后续，零自动重试。
+
+报告主要a(y)改善机会、完整ΔU排序遗憾、相对随机的原完整ΔU、三费用、车辆数、覆盖、审计层级、重复/平分/表示碰撞和时间。通过全部固定门槛也只提交下一次申请，不接在线生成、搜索、强基线或正式测试。
+
+上限：900秒、单CPU/线程1、GPU禁用、2GiB工作集/100MiB输出；8次拟合，每次≤30秒。权重/前向/路线评价/独立复算/求解/repair/搜索/新增标签/远端连接均0。
+
+本文件不是启动授权，不register/start、不启用预算。METHOD_FINAL、12终点、16/5/4/4、旧STOP、正式测试关闭及监控PAUSED保持，不提交推送。

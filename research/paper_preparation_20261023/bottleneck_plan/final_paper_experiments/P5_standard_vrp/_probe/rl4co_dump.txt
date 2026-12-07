@@ -1,0 +1,2461 @@
+site-packages: /home/hzeng/envs/cc_compare/lib/python3.11/site-packages
+===== rl4co METADATA =====
+Name: rl4co
+Version: 0.6.0
+Requires-Python: >=3.10
+Requires-Dist: torchrl>=0.6.0
+Requires-Dist: torch-geometric; extra == 'graph'
+===== tensordict METADATA =====
+Name: tensordict
+Version: 0.13.0
+Requires-Python: >=3.10
+Requires-Dist: torch
+===== torchrl METADATA =====
+Name: torchrl
+Version: 0.13.3
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.1.0
+Requires-Dist: torch>=2.7.0; extra == "replay-buffer"
+Requires-Dist: torchcodec>=0.10.0; extra == "video"
+Requires-Dist: torchcodec>=0.10.0; extra == "rendering"
+Requires-Dist: torchsnapshot; extra == "checkpointing"
+Requires-Dist: torchvision; extra == "offline-data"
+Requires-Dist: torchrl[llm]; extra == "llm-vllm"
+Requires-Dist: torchrl[llm]; extra == "llm-sglang"
+Requires-Dist: torchrl[llm]; extra == "llm-all"
+Requires-Dist: torchrl[llm-vllm]; extra == "grpo"
+===== lightning METADATA =====
+Name: lightning-utilities
+Version: 0.15.3
+Requires-Python: >=3.10
+======== rl4co/models/zoo/am/policy.py ========
+from typing import Callable
+
+import torch.nn as nn
+
+from rl4co.models.common.constructive.autoregressive.policy import AutoregressivePolicy
+from rl4co.models.zoo.am.decoder import AttentionModelDecoder
+from rl4co.models.zoo.am.encoder import AttentionModelEncoder
+
+
+class AttentionModelPolicy(AutoregressivePolicy):
+    """
+    Attention Model Policy based on Kool et al. (2019): https://arxiv.org/abs/1803.08475.
+    This model first encodes the input graph using a Graph Attention Network (GAT) (:class:`AttentionModelEncoder`)
+    and then decodes the solution using a pointer network (:class:`AttentionModelDecoder`). Cache is used to store the
+    embeddings of the nodes to be used by the decoder to save computation.
+    See :class:`rl4co.models.common.constructive.autoregressive.policy.AutoregressivePolicy` for more details on the inference process.
+
+    Args:
+        encoder: Encoder module, defaults to :class:`AttentionModelEncoder`
+        decoder: Decoder module, defaults to :class:`AttentionModelDecoder`
+        embed_dim: Dimension of the node embeddings
+        num_encoder_layers: Number of layers in the encoder
+        num_heads: Number of heads in the attention layers
+        normalization: Normalization type in the attention layers
+        feedforward_hidden: Dimension of the hidden layer in the feedforward network
+        env_name: Name of the environment used to initialize embeddings
+        encoder_network: Network to use for the encoder
+        init_embedding: Module to use for the initialization of the embeddings
+        context_embedding: Module to use for the context embedding
+        dynamic_embedding: Module to use for the dynamic embedding
+        use_graph_context: Whether to use the graph context
+        linear_bias_decoder: Whether to use a bias in the linear layer of the decoder
+        sdpa_fn_encoder: Function to use for the scaled dot product attention in the encoder
+        sdpa_fn_decoder: Function to use for the scaled dot product attention in the decoder
+        sdpa_fn: (deprecated) Function to use for the scaled dot product attention
+        mask_inner: Whether to mask the inner product
+        out_bias_pointer_attn: Whether to use a bias in the pointer attention
+        check_nan: Whether to check for nan values during decoding
+        temperature: Temperature for the softmax
+        tanh_clipping: Tanh clipping value (see Bello et al., 2016)
+        mask_logits: Whether to mask the logits during decoding
+        train_decode_type: Type of decoding to use during training
+        val_decode_type: Type of decoding to use during validation
+        test_decode_type: Type of decoding to use during testing
+        moe_kwargs: Keyword arguments for MoE,
+            e.g., {"encoder": {"hidden_act": "ReLU", "num_experts": 4, "k": 2, "noisy_gating": True},
+                   "decoder": {"light_version": True, ...}}
+    """
+
+    def __init__(
+        self,
+        encoder: nn.Module = None,
+        decoder: nn.Module = None,
+        embed_dim: int = 128,
+        num_encoder_layers: int = 3,
+        num_heads: int = 8,
+        normalization: str = "batch",
+        feedforward_hidden: int = 512,
+        env_name: str = "tsp",
+        encoder_network: nn.Module = None,
+        init_embedding: nn.Module = None,
+        context_embedding: nn.Module = None,
+        dynamic_embedding: nn.Module = None,
+        use_graph_context: bool = True,
+        linear_bias_decoder: bool = False,
+        sdpa_fn: Callable = None,
+        sdpa_fn_encoder: Callable = None,
+        sdpa_fn_decoder: Callable = None,
+        mask_inner: bool = True,
+        out_bias_pointer_attn: bool = False,
+        check_nan: bool = True,
+        temperature: float = 1.0,
+        tanh_clipping: float = 10.0,
+        mask_logits: bool = True,
+        train_decode_type: str = "sampling",
+        val_decode_type: str = "greedy",
+        test_decode_type: str = "greedy",
+        moe_kwargs: dict = {"encoder": None, "decoder": None},
+        **unused_kwargs,
+    ):
+        if encoder is None:
+            encoder = AttentionModelEncoder(
+                embed_dim=embed_dim,
+                num_heads=num_heads,
+                num_layers=num_encoder_layers,
+                env_name=env_name,
+                normalization=normalization,
+                feedforward_hidden=feedforward_hidden,
+                net=encoder_network,
+                init_embedding=init_embedding,
+                sdpa_fn=sdpa_fn if sdpa_fn_encoder is None else sdpa_fn_encoder,
+                moe_kwargs=moe_kwargs["encoder"],
+            )
+
+        if decoder is None:
+            decoder = AttentionModelDecoder(
+                embed_dim=embed_dim,
+                num_heads=num_heads,
+                env_name=env_name,
+                context_embedding=context_embedding,
+                dynamic_embedding=dynamic_embedding,
+                sdpa_fn=sdpa_fn if sdpa_fn_decoder is None else sdpa_fn_decoder,
+                mask_inner=mask_inner,
+                out_bias_pointer_attn=out_bias_pointer_attn,
+                linear_bias=linear_bias_decoder,
+                use_graph_context=use_graph_context,
+                check_nan=check_nan,
+                moe_kwargs=moe_kwargs["decoder"],
+            )
+
+        super(AttentionModelPolicy, self).__init__(
+            encoder=encoder,
+            decoder=decoder,
+            env_name=env_name,
+            temperature=temperature,
+            tanh_clipping=tanh_clipping,
+            mask_logits=mask_logits,
+            train_decode_type=train_decode_type,
+            val_decode_type=val_decode_type,
+            test_decode_type=test_decode_type,
+            **unused_kwargs,
+        )
+
+======== rl4co/models/zoo/am/decoder.py ========
+from dataclasses import dataclass, fields
+from typing import Tuple
+
+import torch
+import torch.nn as nn
+
+from einops import rearrange
+from tensordict import TensorDict
+from torch import Tensor
+
+from rl4co.envs import RL4COEnvBase
+from rl4co.models.common.constructive.autoregressive.decoder import AutoregressiveDecoder
+from rl4co.models.nn.attention import PointerAttention, PointerAttnMoE
+from rl4co.models.nn.env_embeddings import env_context_embedding, env_dynamic_embedding
+from rl4co.models.nn.env_embeddings.dynamic import StaticEmbedding
+from rl4co.utils.ops import batchify, unbatchify
+from rl4co.utils.pylogger import get_pylogger
+
+log = get_pylogger(__name__)
+
+
+@dataclass
+class PrecomputedCache:
+    node_embeddings: Tensor
+    graph_context: Tensor | float
+    glimpse_key: Tensor
+    glimpse_val: Tensor
+    logit_key: Tensor
+
+    @property
+    def fields(self):
+        return tuple(getattr(self, x.name) for x in fields(self))
+
+    def batchify(self, num_starts):
+        new_embs = []
+        for emb in self.fields:
+            if isinstance(emb, Tensor) or isinstance(emb, TensorDict):
+                new_embs.append(batchify(emb, num_starts))
+            else:
+                new_embs.append(emb)
+        return PrecomputedCache(*new_embs)
+
+
+class AttentionModelDecoder(AutoregressiveDecoder):
+    """
+    Auto-regressive decoder based on Kool et al. (2019): https://arxiv.org/abs/1803.08475.
+    Given the environment state and the embeddings, compute the logits and sample actions autoregressively until
+    all the environments in the batch have reached a terminal state.
+    In this case we additionally have a `pre_decoder_hook` method that allows to precompute the embeddings before
+    the decoder is called, which saves a lot of computation.
+
+
+    Args:
+        embed_dim: Embedding dimension
+        num_heads: Number of attention heads
+        env_name: Name of the environment used to initialize embeddings
+        context_embedding: Context embedding module
+        dynamic_embedding: Dynamic embedding module
+        mask_inner: Whether to mask the inner loop
+        out_bias_pointer_attn: Whether to use a bias in the pointer attention
+        linear_bias: Whether to use a bias in the linear layer
+        use_graph_context: Whether to use the graph context
+        check_nan: Whether to check for nan values during decoding
+        sdpa_fn: scaled_dot_product_attention function
+        pointer: Module implementing the pointer logic (defaults to PointerAttention)
+        moe_kwargs: Keyword arguments for MoE
+    """
+
+    def __init__(
+        self,
+        embed_dim: int = 128,
+        num_heads: int = 8,
+        env_name: str = "tsp",
+        context_embedding: nn.Module = None,
+        dynamic_embedding: nn.Module = None,
+        mask_inner: bool = True,
+        out_bias_pointer_attn: bool = False,
+        linear_bias: bool = False,
+        use_graph_context: bool = True,
+        check_nan: bool = True,
+        sdpa_fn: callable = None,
+        pointer: nn.Module = None,
+        moe_kwargs: dict = None,
+    ):
+        super().__init__()
+
+        if isinstance(env_name, RL4COEnvBase):
+            env_name = env_name.name
+        self.env_name = env_name
+        self.embed_dim = embed_dim
+        self.num_heads = num_heads
+
+        assert embed_dim % num_heads == 0
+
+        self.context_embedding = (
+            env_context_embedding(self.env_name, {"embed_dim": embed_dim})
+            if context_embedding is None
+            else context_embedding
+        )
+        self.dynamic_embedding = (
+            env_dynamic_embedding(self.env_name, {"embed_dim": embed_dim})
+            if dynamic_embedding is None
+            else dynamic_embedding
+        )
+        self.is_dynamic_embedding = (
+            False if isinstance(self.dynamic_embedding, StaticEmbedding) else True
+        )
+
+        if pointer is None:
+            # MHA with Pointer mechanism (https://arxiv.org/abs/1506.03134)
+            pointer_attn_class = (
+                PointerAttention if moe_kwargs is None else PointerAttnMoE
+            )
+            pointer = pointer_attn_class(
+                embed_dim,
+                num_heads,
+                mask_inner=mask_inner,
+                out_bias=out_bias_pointer_attn,
+                check_nan=check_nan,
+                sdpa_fn=sdpa_fn,
+                moe_kwargs=moe_kwargs,
+            )
+
+        self.pointer = pointer
+
+        # For each node we compute (glimpse key, glimpse value, logit key) so 3 * embed_dim
+        self.project_node_embeddings = nn.Linear(
+            embed_dim, 3 * embed_dim, bias=linear_bias
+        )
+        self.project_fixed_context = nn.Linear(embed_dim, embed_dim, bias=linear_bias)
+        self.use_graph_context = use_graph_context
+
+    def _compute_q(self, cached: PrecomputedCache, td: TensorDict):
+        node_embeds_cache = cached.node_embeddings
+        graph_context_cache = cached.graph_context
+
+        if td.dim() == 2 and isinstance(graph_context_cache, Tensor):
+            graph_context_cache = graph_context_cache.unsqueeze(1)
+
+        step_context = self.context_embedding(node_embeds_cache, td)
+        glimpse_q = step_context + graph_context_cache
+        # add seq_len dim if not present
+        glimpse_q = glimpse_q.unsqueeze(1) if glimpse_q.ndim == 2 else glimpse_q
+
+        return glimpse_q
+
+    def _compute_kvl(self, cached: PrecomputedCache, td: TensorDict):
+        glimpse_k_stat, glimpse_v_stat, logit_k_stat = (
+            cached.glimpse_key,
+            cached.glimpse_val,
+            cached.logit_key,
+        )
+        # Compute dynamic embeddings and add to static embeddings
+        glimpse_k_dyn, glimpse_v_dyn, logit_k_dyn = self.dynamic_embedding(td)
+        glimpse_k = glimpse_k_stat + glimpse_k_dyn
+        glimpse_v = glimpse_v_stat + glimpse_v_dyn
+        logit_k = logit_k_stat + logit_k_dyn
+
+        return glimpse_k, glimpse_v, logit_k
+
+    def forward(
+        self,
+        td: TensorDict,
+        cached: PrecomputedCache,
+        num_starts: int = 0,
+    ) -> Tuple[Tensor, Tensor]:
+        """Compute the logits of the next actions given the current state
+
+        Args:
+            cache: Precomputed embeddings
+            td: TensorDict with the current environment state
+            num_starts: Number of starts for the multi-start decoding
+        """
+
+        has_dyn_emb_multi_start = self.is_dynamic_embedding and num_starts > 1
+
+        # Handle efficient multi-start decoding
+        if has_dyn_emb_multi_start:
+            # if num_starts > 0 and we have some dynamic embeddings, we need to reshape them to [B*S, ...]
+            # since keys and values are not shared across starts (i.e. the episodes modify these embeddings at each step)
+            cached = cached.batchify(num_starts=num_starts)
+
+        elif num_starts > 1:
+            td = unbatchify(td, num_starts)
+
+        glimpse_q = self._compute_q(cached, td)
+        glimpse_k, glimpse_v, logit_k = self._compute_kvl(cached, td)
+
+        # Compute logits
+        mask = td["action_mask"]
+        logits = self.pointer(glimpse_q, glimpse_k, glimpse_v, logit_k, mask)
+
+        # Now we need to reshape the logits and mask to [B*S,N,...] is num_starts > 1 without dynamic embeddings
+        # note that rearranging order is important here
+        if num_starts > 1 and not has_dyn_emb_multi_start:
+            logits = rearrange(logits, "b s l -> (s b) l", s=num_starts)
+            mask = rearrange(mask, "b s l -> (s b) l", s=num_starts)
+        return logits, mask
+
+    def pre_decoder_hook(
+        self, td, env, embeddings, num_starts: int = 0
+    ) -> Tuple[TensorDict, RL4COEnvBase, PrecomputedCache]:
+        """Precompute the embeddings cache before the decoder is called"""
+        return td, env, self._precompute_cache(embeddings, num_starts=num_starts)
+
+    def _precompute_cache(
+        self, embeddings: torch.Tensor, num_starts: int = 0
+    ) -> PrecomputedCache:
+        """Compute the cached embeddings for the pointer attention.
+
+        Args:
+            embeddings: Precomputed embeddings for the nodes
+            num_starts: Number of starts for the multi-start decoding
+        """
+        # The projection of the node embeddings for the attention is calculated once up front
+        (
+            glimpse_key_fixed,
+            glimpse_val_fixed,
+            logit_key_fixed,
+        ) = self.project_node_embeddings(embeddings).chunk(3, dim=-1)
+
+        # Optionally disable the graph context from the initial embedding as done in POMO
+        if self.use_graph_context:
+            graph_context = self.project_fixed_context(embeddings.mean(1))
+        else:
+            graph_context = 0
+
+        # Organize in a dataclass for easy access
+        return PrecomputedCache(
+            node_embeddings=embeddings,
+            graph_context=graph_context,
+            glimpse_key=glimpse_key_fixed,
+            glimpse_val=glimpse_val_fixed,
+            logit_key=logit_key_fixed,
+        )
+
+======== rl4co/models/nn/attention.py ========
+import itertools
+import math
+import warnings
+
+from typing import Callable, Optional
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from einops import rearrange
+
+from rl4co.models.nn.moe import MoE
+from rl4co.utils import get_pylogger
+
+log = get_pylogger(__name__)
+
+
+def scaled_dot_product_attention_simple(
+    q, k, v, attn_mask=None, dropout_p=0.0, is_causal=False
+):
+    """Simple (exact) Scaled Dot-Product Attention in RL4CO without customized kernels (i.e. no Flash Attention)."""
+
+    # Check for causal and attn_mask conflict
+    if is_causal and attn_mask is not None:
+        raise ValueError("Cannot set both is_causal and attn_mask")
+
+    # Calculate scaled dot product
+    scores = torch.matmul(q, k.transpose(-2, -1)) / (k.size(-1) ** 0.5)
+
+    # Apply the provided attention mask
+    if attn_mask is not None:
+        if attn_mask.dtype == torch.bool:
+            scores.masked_fill_(~attn_mask, float("-inf"))
+        else:
+            scores += attn_mask
+
+    # Apply causal mask
+    if is_causal:
+        s, l_ = scores.size(-2), scores.size(-1)
+        mask = torch.triu(torch.ones((s, l_), device=scores.device), diagonal=1)
+        scores.masked_fill_(mask.bool(), float("-inf"))
+
+    # Softmax to get attention weights
+    attn_weights = F.softmax(scores, dim=-1)
+
+    # Apply dropout
+    if dropout_p > 0.0:
+        attn_weights = F.dropout(attn_weights, p=dropout_p)
+
+    # Compute the weighted sum of values
+    return torch.matmul(attn_weights, v)
+
+
+try:
+    from torch.nn.functional import scaled_dot_product_attention
+except ImportError:
+    log.warning(
+        "torch.nn.functional.scaled_dot_product_attention not found. Make sure you are using PyTorch >= 2.0.0."
+        "Alternatively, install Flash Attention https://github.com/HazyResearch/flash-attention ."
+        "Using custom implementation of scaled_dot_product_attention without Flash Attention. "
+    )
+    scaled_dot_product_attention = scaled_dot_product_attention_simple
+
+
+class MultiHeadAttention(nn.Module):
+    """PyTorch native implementation of Flash Multi-Head Attention with automatic mixed precision support.
+    Uses PyTorch's native `scaled_dot_product_attention` implementation, available from 2.0
+
+    Note:
+        If `scaled_dot_product_attention` is not available, use custom implementation of `scaled_dot_product_attention` without Flash Attention.
+
+    Args:
+        embed_dim: total dimension of the model
+        num_heads: number of heads
+        bias: whether to use bias
+        attention_dropout: dropout rate for attention weights
+        causal: whether to apply causal mask to attention scores
+        device: torch device
+        dtype: torch dtype
+        sdpa_fn: scaled dot product attention function (SDPA) implementation
+    """
+
+    def __init__(
+        self,
+        embed_dim: int,
+        num_heads: int,
+        bias: bool = True,
+        attention_dropout: float = 0.0,
+        causal: bool = False,
+        device: str = None,
+        dtype: torch.dtype = None,
+        sdpa_fn: Optional[Callable] = None,
+    ) -> None:
+        factory_kwargs = {"device": device, "dtype": dtype}
+        super().__init__()
+        self.embed_dim = embed_dim
+        self.causal = causal
+        self.attention_dropout = attention_dropout
+        self.sdpa_fn = sdpa_fn if sdpa_fn is not None else scaled_dot_product_attention
+
+        self.num_heads = num_heads
+        assert self.embed_dim % num_heads == 0, "self.kdim must be divisible by num_heads"
+        self.head_dim = self.embed_dim // num_heads
+        assert (
+            self.head_dim % 8 == 0 and self.head_dim <= 128
+        ), "Only support head_dim <= 128 and divisible by 8"
+
+        self.Wqkv = nn.Linear(embed_dim, 3 * embed_dim, bias=bias, **factory_kwargs)
+        self.out_proj = nn.Linear(embed_dim, embed_dim, bias=bias, **factory_kwargs)
+
+    def forward(self, x, attn_mask=None):
+        """x: (batch, seqlen, hidden_dim) (where hidden_dim = num heads * head dim)
+        attn_mask: bool tensor of shape (batch, seqlen)
+        """
+        # Project query, key, value
+        q, k, v = rearrange(
+            self.Wqkv(x), "b s (three h d) -> three b h s d", three=3, h=self.num_heads
+        ).unbind(dim=0)
+
+        if attn_mask is not None:
+            attn_mask = (
+                attn_mask.unsqueeze(1)
+                if attn_mask.ndim == 3
+                else attn_mask.unsqueeze(1).unsqueeze(2)
+            )
+
+        # Scaled dot product attention
+        out = self.sdpa_fn(
+            q,
+            k,
+            v,
+            attn_mask=attn_mask,
+            dropout_p=self.attention_dropout,
+        )
+        return self.out_proj(rearrange(out, "b h s d -> b s (h d)"))
+
+
+def sdpa_fn_wrapper(q, k, v, attn_mask=None, dmat=None, dropout_p=0.0, is_causal=False):
+    if dmat is not None:
+        log.warning(
+            "Edge weights passed to simple attention-fn, which is not supported. Weights will be ignored..."
+        )
+    return scaled_dot_product_attention(
+        q, k, v, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal
+    )
+
+
+class MultiHeadCrossAttention(nn.Module):
+    """PyTorch native implementation of Flash Multi-Head Cross Attention with automatic mixed precision support.
+    Uses PyTorch's native `scaled_dot_product_attention` implementation, available from 2.0
+
+    Note:
+        If `scaled_dot_product_attention` is not available, use custom implementation of `scaled_dot_product_attention` without Flash Attention.
+
+    Args:
+        embed_dim: total dimension of the model
+        num_heads: number of heads
+        bias: whether to use bias
+        attention_dropout: dropout rate for attention weights
+        device: torch device
+        dtype: torch dtype
+        sdpa_fn: scaled dot product attention function (SDPA)
+    """
+
+    def __init__(
+        self,
+        embed_dim: int,
+        num_heads: int,
+        bias: bool = False,
+        attention_dropout: float = 0.0,
+        device: str = None,
+        dtype: torch.dtype = None,
+        sdpa_fn: Optional[Callable | nn.Module] = None,
+    ) -> None:
+        factory_kwargs = {"device": device, "dtype": dtype}
+        super().__init__()
+        self.embed_dim = embed_dim
+        self.attention_dropout = attention_dropout
+
+        # Default to `scaled_dot_product_attention` if `sdpa_fn` is not provided
+        if sdpa_fn is None:
+            sdpa_fn = sdpa_fn_wrapper
+        self.sdpa_fn = sdpa_fn
+
+        self.num_heads = num_heads
+        assert self.embed_dim % num_heads == 0, "self.kdim must be divisible by num_heads"
+        self.head_dim = self.embed_dim // num_heads
+        assert (
+            self.head_dim % 8 == 0 and self.head_dim <= 128
+        ), "Only support head_dim <= 128 and divisible by 8"
+
+        self.Wq = nn.Linear(embed_dim, embed_dim, bias=bias, **factory_kwargs)
+        self.Wkv = nn.Linear(embed_dim, 2 * embed_dim, bias=bias, **factory_kwargs)
+        self.out_proj = nn.Linear(embed_dim, embed_dim, bias=bias, **factory_kwargs)
+
+    def forward(self, q_input, kv_input, cross_attn_mask=None, dmat=None):
+        # Project query, key, value
+        q = rearrange(
+            self.Wq(q_input), "b m (h d) -> b h m d", h=self.num_heads
+        )  # [b, h, m, d]
+        k, v = rearrange(
+            self.Wkv(kv_input), "b n (two h d) -> two b h n d", two=2, h=self.num_heads
+        ).unbind(
+            dim=0
+        )  # [b, h, n, d]
+
+        if cross_attn_mask is not None:
+            # add head dim
+            cross_attn_mask = cross_attn_mask.unsqueeze(1)
+
+        # Scaled dot product attention
+        out = self.sdpa_fn(
+            q,
+            k,
+            v,
+            attn_mask=cross_attn_mask,
+            dmat=dmat,
+            dropout_p=self.attention_dropout,
+        )
+        return self.out_proj(rearrange(out, "b h s d -> b s (h d)"))
+
+
+class PointerAttention(nn.Module):
+    """Calculate logits given query, key and value and logit key.
+    This follows the pointer mechanism of Vinyals et al. (2015) (https://arxiv.org/abs/1506.03134).
+
+    Note:
+        With Flash Attention, masking is not supported
+
+    Performs the following:
+        1. Apply cross attention to get the heads
+        2. Project heads to get glimpse
+        3. Compute attention score between glimpse and logit key
+
+    Args:
+        embed_dim: total dimension of the model
+        num_heads: number of heads
+        mask_inner: whether to mask inner attention
+        linear_bias: whether to use bias in linear projection
+        check_nan: whether to check for NaNs in logits
+        sdpa_fn: scaled dot product attention function (SDPA) implementation
+    """
+
+    def __init__(
+        self,
+        embed_dim: int,
+        num_heads: int,
+        mask_inner: bool = True,
+        out_bias: bool = False,
+        check_nan: bool = True,
+        sdpa_fn: Callable | str = "default",
+        **kwargs,
+    ):
+        super(PointerAttention, self).__init__()
+        self.num_heads = num_heads
+        self.mask_inner = mask_inner
+
+        # Projection - query, key, value already include projections
+        self.project_out = nn.Linear(embed_dim, embed_dim, bias=out_bias)
+        self.check_nan = check_nan
+
+        # Defaults for sdpa_fn implementation
+        # see https://github.com/ai4co/rl4co/issues/228
+        if isinstance(sdpa_fn, str):
+            if sdpa_fn == "default":
+                sdpa_fn = scaled_dot_product_attention
+            elif sdpa_fn == "simple":
+                sdpa_fn = scaled_dot_product_attention_simple
+            else:
+                raise ValueError(
+                    f"Unknown sdpa_fn: {sdpa_fn}. Available options: ['default', 'simple']"
+                )
+        else:
+            if sdpa_fn is None:
+                sdpa_fn = scaled_dot_product_attention
+                log.info(
+                    "Using default scaled_dot_product_attention for PointerAttention"
+                )
+        self.sdpa_fn = sdpa_fn
+
+    def forward(self, query, key, value, logit_key, attn_mask=None):
+        """Compute attention logits given query, key, value, logit key and attention mask.
+
+        Args:
+            query: query tensor of shape [B, ..., L, E]
+            key: key tensor of shape [B, ..., S, E]
+            value: value tensor of shape [B, ..., S, E]
+            logit_key: logit key tensor of shape [B, ..., S, E]
+            attn_mask: attention mask tensor of shape [B, ..., S]. Note that `True` means that the value _should_ take part in attention
+                as described in the [PyTorch Documentation](https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
+        """
+        # Compute inner multi-head attention with no projections.
+        heads = self._inner_mha(query, key, value, attn_mask)
+        glimpse = self._project_out(heads, attn_mask)
+
+        # Batch matrix multiplication to compute logits (batch_size, num_steps, graph_size)
+        # bmm is slightly faster than einsum and matmul
+        logits = (torch.bmm(glimpse, logit_key.squeeze(-2).transpose(-2, -1))).squeeze(
+            -2
+        ) / math.sqrt(glimpse.size(-1))
+
+        if self.check_nan:
+            assert not torch.isnan(logits).any(), "Logits contain NaNs"
+
+        return logits
+
+    def _inner_mha(self, query, key, value, attn_mask):
+        q = self._make_heads(query)
+        k = self._make_heads(key)
+        v = self._make_heads(value)
+        if self.mask_inner:
+            # make mask the same number of dimensions as q
+            attn_mask = (
+                attn_mask.unsqueeze(1)
+                if attn_mask.ndim == 3
+                else attn_mask.unsqueeze(1).unsqueeze(2)
+            )
+        else:
+            attn_mask = None
+        heads = self.sdpa_fn(q, k, v, attn_mask=attn_mask)
+        return rearrange(heads, "... h n g -> ... n (h g)", h=self.num_heads)
+
+    def _make_heads(self, v):
+        return rearrange(v, "... g (h s) -> ... h g s", h=self.num_heads)
+
+    def _project_out(self, out, *kwargs):
+        return self.project_out(out)
+
+
+class PointerAttnMoE(PointerAttention):
+    """Calculate logits given query, key and value and logit key.
+    This follows the pointer mechanism of Vinyals et al. (2015) <https://arxiv.org/abs/1506.03134>,
+        and the MoE gating mechanism of Zhou et al. (2024) <https://arxiv.org/abs/2405.01029>.
+
+    Note:
+        With Flash Attention, masking is not supported
+
+    Performs the following:
+        1. Apply cross attention to get the heads
+        2. Project heads to get glimpse
+        3. Compute attention score between glimpse and logit key
+
+    Args:
+        embed_dim: total dimension of the model
+        num_heads: number of heads
+        mask_inner: whether to mask inner attention
+        linear_bias: whether to use bias in linear projection
+        check_nan: whether to check for NaNs in logits
+        sdpa_fn: scaled dot product attention function (SDPA) implementation
+        moe_kwargs: Keyword arguments for MoE
+    """
+
+    def __init__(
+        self,
+        embed_dim: int,
+        num_heads: int,
+        mask_inner: bool = True,
+        out_bias: bool = False,
+        check_nan: bool = True,
+        sdpa_fn: Optional[Callable] = None,
+        moe_kwargs: Optional[dict] = None,
+    ):
+        super(PointerAttnMoE, self).__init__(
+            embed_dim, num_heads, mask_inner, out_bias, check_nan, sdpa_fn
+        )
+        self.moe_kwargs = moe_kwargs
+
+        self.project_out = None
+        self.project_out_moe = MoE(
+            embed_dim, embed_dim, num_neurons=[], out_bias=out_bias, **moe_kwargs
+        )
+        if self.moe_kwargs["light_version"]:
+            self.dense_or_moe = nn.Linear(embed_dim, 2, bias=False)
+            self.project_out = nn.Linear(embed_dim, embed_dim, bias=out_bias)
+
+    def _project_out(self, out, attn_mask):
+        """Implementation of Hierarchical Gating based on Zhou et al. (2024) <https://arxiv.org/abs/2405.01029>."""
+        if self.moe_kwargs["light_version"]:
+            num_nodes, num_available_nodes = attn_mask.size(-1), attn_mask.sum(-1)
+            # only do this at the "second" step, which is depot -> pomo -> first select
+            if (num_available_nodes >= num_nodes - 1).any():
+                self.probs = F.softmax(
+                    self.dense_or_moe(
+                        out.view(-1, out.size(-1)).mean(dim=0, keepdim=True)
+                    ),
+                    dim=-1,
+                )
+            selected = self.probs.multinomial(1).squeeze(0)
+            out = (
+                self.project_out_moe(out)
+                if selected.item() == 1
+                else self.project_out(out)
+            )
+            glimpse = out * self.probs.squeeze(0)[selected]
+        else:
+            glimpse = self.project_out_moe(out)
+        return glimpse
+
+
+# Deprecated
+class LogitAttention(PointerAttention):
+    def __init__(self, *args, **kwargs):
+        warnings.simplefilter("always", DeprecationWarning)
+        warnings.warn(
+            "LogitAttention is deprecated and will be removed in a future release. "
+            "Please use PointerAttention instead."
+            "Note that several components of the previous LogitAttention have moved to `rl4co.models.nn.dec_strategies`.",
+            category=DeprecationWarning,
+        )
+        super(LogitAttention, self).__init__(*args, **kwargs)
+
+
+# MultiHeadCompat
+class MultiHeadCompat(nn.Module):
+    def __init__(self, n_heads, input_dim, embed_dim=None, val_dim=None, key_dim=None):
+        super(MultiHeadCompat, self).__init__()
+
+        if val_dim is None:
+            # assert embed_dim is not None, "Provide either embed_dim or val_dim"
+            val_dim = embed_dim // n_heads
+        if key_dim is None:
+            key_dim = val_dim
+
+        self.n_heads = n_heads
+        self.input_dim = input_dim
+        self.embed_dim = embed_dim
+        self.val_dim = val_dim
+        self.key_dim = key_dim
+
+        self.W_query = nn.Parameter(torch.Tensor(n_heads, input_dim, key_dim))
+        self.W_key = nn.Parameter(torch.Tensor(n_heads, input_dim, key_dim))
+
+        self.init_parameters()
+
+    # used for init nn.Parameter
+    def init_parameters(self):
+        for param in self.parameters():
+            stdv = 1.0 / math.sqrt(param.size(-1))
+            param.data.uniform_(-stdv, stdv)
+
+    def forward(self, q, h=None, mask=None):
+        """
+
+        :param q: queries (batch_size, n_query, input_dim)
+        :param h: data (batch_size, graph_size, input_dim)
+        :param mask: mask (batch_size, n_query, graph_size) or viewable as that (i.e. can be 2 dim if n_query == 1)
+        Mask should contain 1 if attention is not possible (i.e. mask is negative adjacency)
+        :return:
+        """
+
+        if h is None:
+            h = q  # compute self-attention
+
+        # h should be (batch_size, graph_size, input_dim)
+        batch_size, graph_size, input_dim = h.size()
+        n_query = q.size(1)
+
+        hflat = h.contiguous().view(-1, input_dim)  #################   reshape
+        qflat = q.contiguous().view(-1, input_dim)
+
+        # last dimension can be different for keys and values
+        shp = (self.n_heads, batch_size, graph_size, -1)
+        shp_q = (self.n_heads, batch_size, n_query, -1)
+
+        # Calculate queries, (n_heads, n_query, graph_size, key/val_size)
+        Q = torch.matmul(qflat, self.W_query).view(shp_q)
+        K = torch.matmul(hflat, self.W_key).view(shp)
+
+        # Calculate compatibility (n_heads, batch_size, n_query, graph_size)
+        compatibility_s2n = torch.matmul(Q, K.transpose(2, 3))
+
+        return compatibility_s2n
+
+
+class PolyNetAttention(PointerAttention):
+    """Calculate logits given query, key and value and logit key.
+    This implements a modified version the pointer mechanism of Vinyals et al. (2015) (https://arxiv.org/abs/1506.03134)
+    as described in Hottung et al. (2024) (https://arxiv.org/abs/2402.14048) PolyNetAttention conditions the attention logits on
+    a set of k different binary vectors allowing to learn k different solution strategies.
+
+    Note:
+        With Flash Attention, masking is not supported
+
+    Performs the following:
+        1. Apply cross attention to get the heads
+        2. Project heads to get glimpse
+        3. Apply PolyNet layers
+        4. Compute attention score between glimpse and logit key
+
+    Args:
+        k: Number unique bit vectors used to compute attention score
+        embed_dim: total dimension of the model
+        poly_layer_dim: Dimension of the PolyNet layers
+        num_heads: number of heads
+        mask_inner: whether to mask inner attention
+        linear_bias: whether to use bias in linear projection
+        check_nan: whether to check for NaNs in logits
+        sdpa_fn: scaled dot product attention function (SDPA) implementation
+    """
+
+    def __init__(
+        self, k: int, embed_dim: int, poly_layer_dim: int, num_heads: int, **kwargs
+    ):
+        super(PolyNetAttention, self).__init__(embed_dim, num_heads, **kwargs)
+
+        self.k = k
+        self.binary_vector_dim = math.ceil(math.log2(k))
+        self.binary_vectors = torch.nn.Parameter(
+            torch.Tensor(
+                list(itertools.product([0, 1], repeat=self.binary_vector_dim))[:k]
+            ),
+            requires_grad=False,
+        )
+
+        self.poly_layer_1 = nn.Linear(embed_dim + self.binary_vector_dim, poly_layer_dim)
+        self.poly_layer_2 = nn.Linear(poly_layer_dim, embed_dim)
+
+    def forward(self, query, key, value, logit_key, attn_mask=None):
+        """Compute attention logits given query, key, value, logit key and attention mask.
+
+        Args:
+            query: query tensor of shape [B, ..., L, E]
+            key: key tensor of shape [B, ..., S, E]
+            value: value tensor of shape [B, ..., S, E]
+            logit_key: logit key tensor of shape [B, ..., S, E]
+            attn_mask: attention mask tensor of shape [B, ..., S]. Note that `True` means that the value _should_ take part in attention
+                as described in the [PyTorch Documentation](https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
+        """
+        # Compute inner multi-head attention with no projections.
+        heads = self._inner_mha(query, key, value, attn_mask)
+        glimpse = self.project_out(heads)
+
+        num_solutions = glimpse.shape[1]
+        z = self.binary_vectors.repeat(math.ceil(num_solutions / self.k), 1)[
+            :num_solutions
+        ]
+        z = z[None].expand(glimpse.shape[0], num_solutions, self.binary_vector_dim)
+
+        # PolyNet layers
+        poly_out = self.poly_layer_1(torch.cat((glimpse, z), dim=2))
+        poly_out = F.relu(poly_out)
+        poly_out = self.poly_layer_2(poly_out)
+
+        glimpse += poly_out
+
+        # Batch matrix multiplication to compute logits (batch_size, num_steps, graph_size)
+        # bmm is slightly faster than einsum and matmul
+        logits = (torch.bmm(glimpse, logit_key.squeeze(-2).transpose(-2, -1))).squeeze(
+            -2
+        ) / math.sqrt(glimpse.size(-1))
+
+        if self.check_nan:
+            assert not torch.isnan(logits).any(), "Logits contain NaNs"
+
+        return logits
+
+======== rl4co/models/nn/env_embeddings/dynamic.py ========
+import torch
+import torch.nn as nn
+
+from rl4co.utils.ops import gather_by_index
+from rl4co.utils.pylogger import get_pylogger
+
+log = get_pylogger(__name__)
+
+
+def env_dynamic_embedding(env_name: str, config: dict) -> nn.Module:
+    """Get environment dynamic embedding. The dynamic embedding is used to modify query, key and value vectors of the attention mechanism
+    based on the current state of the environment (which is changing during the rollout).
+    Consists of a linear layer that projects the node features to the embedding space.
+
+    Args:
+        env: Environment or its name.
+        config: A dictionary of configuration options for the environment.
+    """
+    embedding_registry = {
+        "tsp": StaticEmbedding,
+        "atsp": StaticEmbedding,
+        "cvrp": StaticEmbedding,
+        "cvrptw": StaticEmbedding,
+        "ffsp": StaticEmbedding,
+        "svrp": StaticEmbedding,
+        "sdvrp": SDVRPDynamicEmbedding,
+        "pctsp": StaticEmbedding,
+        "spctsp": StaticEmbedding,
+        "op": StaticEmbedding,
+        "dpp": StaticEmbedding,
+        "mdpp": StaticEmbedding,
+        "pdp": StaticEmbedding,
+        "mtsp": StaticEmbedding,
+        "smtwtp": StaticEmbedding,
+        "jssp": JSSPDynamicEmbedding,
+        "fjsp": JSSPDynamicEmbedding,
+        "mtvrp": StaticEmbedding,
+    }
+
+    if env_name not in embedding_registry:
+        log.warning(
+            f"Unknown environment name '{env_name}'. Available dynamic embeddings: {embedding_registry.keys()}. Defaulting to StaticEmbedding."
+        )
+    return embedding_registry.get(env_name, StaticEmbedding)(**config)
+
+
+class StaticEmbedding(nn.Module):
+    """Static embedding for general problems.
+    This is used for problems that do not have any dynamic information, except for the
+    information regarding the current action (e.g. the current node in TSP). See context embedding for more details.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super(StaticEmbedding, self).__init__()
+
+    def forward(self, td):
+        return 0, 0, 0
+
+
+class SDVRPDynamicEmbedding(nn.Module):
+    """Dynamic embedding for the Split Delivery Vehicle Routing Problem (SDVRP).
+    Embed the following node features to the embedding space:
+        - demand_with_depot: demand of the customers and the depot
+    The demand with depot is used to modify the query, key and value vectors of the attention mechanism
+    based on the current state of the environment (which is changing during the rollout).
+    """
+
+    def __init__(self, embed_dim, linear_bias=False):
+        super(SDVRPDynamicEmbedding, self).__init__()
+        self.projection = nn.Linear(1, 3 * embed_dim, bias=linear_bias)
+
+    def forward(self, td):
+        demands_with_depot = td["demand_with_depot"][..., None].clone()
+        demands_with_depot[..., 0, :] = 0
+        glimpse_key_dynamic, glimpse_val_dynamic, logit_key_dynamic = self.projection(
+            demands_with_depot
+        ).chunk(3, dim=-1)
+        return glimpse_key_dynamic, glimpse_val_dynamic, logit_key_dynamic
+
+
+class JSSPDynamicEmbedding(nn.Module):
+    def __init__(self, embed_dim, linear_bias=False, scaling_factor: int = 1000) -> None:
+        super().__init__()
+        self.embed_dim = embed_dim
+        self.project_node_step = nn.Linear(2, 3 * embed_dim, bias=linear_bias)
+        self.project_edge_step = nn.Linear(1, 3, bias=linear_bias)
+        self.scaling_factor = scaling_factor
+
+    def forward(self, td, cache):
+        ma_emb = cache.node_embeddings["machine_embeddings"]
+        bs, _, emb_dim = ma_emb.shape
+        num_jobs = td["next_op"].size(1)
+        # updates
+        updates = ma_emb.new_zeros((bs, num_jobs, 3 * emb_dim))
+
+        lbs = torch.clip(td["lbs"] - td["time"][:, None], 0) / self.scaling_factor
+        update_feat = torch.stack((lbs, td["is_ready"]), dim=-1)
+        job_update_feat = gather_by_index(update_feat, td["next_op"], dim=1)
+        updates = updates + self.project_node_step(job_update_feat)
+
+        ma_busy = td["busy_until"] > td["time"][:, None]
+        # mask machines currently busy
+        masked_proc_times = td["proc_times"].clone() / self.scaling_factor
+        # bs, ma, ops
+        masked_proc_times[ma_busy] = 0.0
+        # bs, ops, ma, 3
+        edge_feat = self.project_edge_step(masked_proc_times.unsqueeze(-1)).transpose(
+            1, 2
+        )
+        job_edge_feat = gather_by_index(edge_feat, td["next_op"], dim=1)
+        # bs, nodes, 3*emb
+        edge_upd = torch.einsum("ijkl,ikm->ijlm", job_edge_feat, ma_emb).view(
+            bs, num_jobs, 3 * emb_dim
+        )
+        updates = updates + edge_upd
+
+        # (bs, nodes, emb)
+        glimpse_key_dynamic, glimpse_val_dynamic, logit_key_dynamic = updates.chunk(
+            3, dim=-1
+        )
+        return glimpse_key_dynamic, glimpse_val_dynamic, logit_key_dynamic
+
+======== rl4co/models/nn/env_embeddings/context.py ========
+import torch
+import torch.nn as nn
+
+from tensordict import TensorDict
+
+from rl4co.utils.ops import batched_scatter_sum, gather_by_index
+
+
+def env_context_embedding(env_name: str, config: dict) -> nn.Module:
+    """Get environment context embedding. The context embedding is used to modify the
+    query embedding of the problem node of the current partial solution.
+    Usually consists of a projection of gathered node embeddings and features to the embedding space.
+
+    Args:
+        env: Environment or its name.
+        config: A dictionary of configuration options for the environment.
+    """
+    embedding_registry = {
+        "tsp": TSPContext,
+        "atsp": TSPContext,
+        "cvrp": VRPContext,
+        "cvrptw": VRPTWContext,
+        "cvrpmvc": VRPContext,
+        "ffsp": FFSPContext,
+        "svrp": SVRPContext,
+        "sdvrp": VRPContext,
+        "pctsp": PCTSPContext,
+        "spctsp": PCTSPContext,
+        "op": OPContext,
+        "dpp": DPPContext,
+        "mdpp": DPPContext,
+        "pdp": PDPContext,
+        "mdcpdp": MDCPDPContext,
+        "mtsp": MTSPContext,
+        "smtwtp": SMTWTPContext,
+        "mtvrp": MTVRPContext,
+        "shpp": TSPContext,
+        "flp": FLPContext,
+        "mcp": MCPContext,
+    }
+
+    if env_name not in embedding_registry:
+        raise ValueError(
+            f"Unknown environment name '{env_name}'. Available context embeddings: {embedding_registry.keys()}"
+        )
+
+    return embedding_registry[env_name](**config)
+
+
+class EnvContext(nn.Module):
+    """Base class for environment context embeddings. The context embedding is used to modify the
+    query embedding of the problem node of the current partial solution.
+    Consists of a linear layer that projects the node features to the embedding space."""
+
+    def __init__(self, embed_dim, step_context_dim=None, linear_bias=False):
+        super(EnvContext, self).__init__()
+        self.embed_dim = embed_dim
+        step_context_dim = step_context_dim if step_context_dim is not None else embed_dim
+        self.project_context = nn.Linear(step_context_dim, embed_dim, bias=linear_bias)
+
+    def _cur_node_embedding(self, embeddings, td):
+        """Get embedding of current node"""
+        cur_node_embedding = gather_by_index(embeddings, td["current_node"])
+        return cur_node_embedding
+
+    def _state_embedding(self, embeddings, td):
+        """Get state embedding"""
+        raise NotImplementedError("Implement for each environment")
+
+    def forward(self, embeddings, td):
+        cur_node_embedding = self._cur_node_embedding(embeddings, td)
+        state_embedding = self._state_embedding(embeddings, td)
+        context_embedding = torch.cat([cur_node_embedding, state_embedding], -1)
+        return self.project_context(context_embedding)
+
+
+class FFSPContext(EnvContext):
+    def __init__(self, embed_dim, stage_cnt=None):
+        self.has_stage_emb = stage_cnt is not None
+        step_context_dim = (1 + int(self.has_stage_emb)) * embed_dim
+        super().__init__(embed_dim=embed_dim, step_context_dim=step_context_dim)
+        if self.has_stage_emb:
+            self.stage_emb = nn.Parameter(torch.rand(stage_cnt, embed_dim))
+
+    def _cur_node_embedding(self, embeddings: TensorDict, td):
+        cur_node_embedding = gather_by_index(
+            embeddings["machine_embeddings"], td["stage_machine_idx"]
+        )
+        return cur_node_embedding
+
+    def forward(self, embeddings, td):
+        cur_node_embedding = self._cur_node_embedding(embeddings, td)
+        if self.has_stage_emb:
+            state_embedding = self._state_embedding(embeddings, td)
+            context_embedding = torch.cat([cur_node_embedding, state_embedding], -1)
+            return self.project_context(context_embedding)
+        else:
+            return self.project_context(cur_node_embedding)
+
+    def _state_embedding(self, _, td):
+        cur_stage_emb = self.stage_emb[td["stage_idx"]]
+        return cur_stage_emb
+
+
+class TSPContext(EnvContext):
+    """Context embedding for the Traveling Salesman Problem (TSP).
+    Project the following to the embedding space:
+        - first node embedding
+        - current node embedding
+    """
+
+    def __init__(self, embed_dim):
+        super(TSPContext, self).__init__(embed_dim, 2 * embed_dim)
+        self.W_placeholder = nn.Parameter(
+            torch.Tensor(2 * self.embed_dim).uniform_(-1, 1)
+        )
+
+    def forward(self, embeddings, td):
+        batch_size = embeddings.size(0)
+        # By default, node_dim = -1 (we only have one node embedding per node)
+        node_dim = (
+            (-1,) if td["first_node"].dim() == 1 else (td["first_node"].size(-1), -1)
+        )
+        if td["i"][(0,) * td["i"].dim()].item() < 1:  # get first item fast
+            if len(td.batch_size) < 2:
+                context_embedding = self.W_placeholder[None, :].expand(
+                    batch_size, self.W_placeholder.size(-1)
+                )
+            else:
+                context_embedding = self.W_placeholder[None, None, :].expand(
+                    batch_size, td.batch_size[1], self.W_placeholder.size(-1)
+                )
+        else:
+            context_embedding = gather_by_index(
+                embeddings,
+                torch.stack([td["first_node"], td["current_node"]], -1).view(
+                    batch_size, -1
+                ),
+            ).view(batch_size, *node_dim)
+        return self.project_context(context_embedding)
+
+
+class VRPContext(EnvContext):
+    """Context embedding for the Capacitated Vehicle Routing Problem (CVRP).
+    Project the following to the embedding space:
+        - current node embedding
+        - remaining capacity (vehicle_capacity - used_capacity)
+    """
+
+    def __init__(self, embed_dim):
+        super(VRPContext, self).__init__(
+            embed_dim=embed_dim, step_context_dim=embed_dim + 1
+        )
+
+    def _state_embedding(self, embeddings, td):
+        state_embedding = td["vehicle_capacity"] - td["used_capacity"]
+        return state_embedding
+
+
+class VRPTWContext(VRPContext):
+    """Context embedding for the Capacitated Vehicle Routing Problem (CVRP).
+    Project the following to the embedding space:
+        - current node embedding
+        - remaining capacity (vehicle_capacity - used_capacity)
+        - current time
+    """
+
+    def __init__(self, embed_dim):
+        super(VRPContext, self).__init__(
+            embed_dim=embed_dim, step_context_dim=embed_dim + 2
+        )
+
+    def _state_embedding(self, embeddings, td):
+        capacity = super()._state_embedding(embeddings, td)
+        current_time = td["current_time"]
+        return torch.cat([capacity, current_time], -1)
+
+
+class SVRPContext(EnvContext):
+    """Context embedding for the Skill Vehicle Routing Problem (SVRP).
+    Project the following to the embedding space:
+        - current node embedding
+        - current technician
+    """
+
+    def __init__(self, embed_dim):
+        super(SVRPContext, self).__init__(embed_dim=embed_dim, step_context_dim=embed_dim)
+
+    def forward(self, embeddings, td):
+        cur_node_embedding = self._cur_node_embedding(embeddings, td).squeeze()
+        return self.project_context(cur_node_embedding)
+
+
+class PCTSPContext(EnvContext):
+    """Context embedding for the Prize Collecting TSP (PCTSP).
+    Project the following to the embedding space:
+        - current node embedding
+        - remaining prize (prize_required - cur_total_prize)
+    """
+
+    def __init__(self, embed_dim):
+        super(PCTSPContext, self).__init__(embed_dim, embed_dim + 1)
+
+    def _state_embedding(self, embeddings, td):
+        state_embedding = torch.clamp(
+            td["prize_required"] - td["cur_total_prize"], min=0
+        )[..., None]
+        return state_embedding
+
+
+class OPContext(EnvContext):
+    """Context embedding for the Orienteering Problem (OP).
+    Project the following to the embedding space:
+        - current node embedding
+        - remaining distance (max_length - tour_length)
+    """
+
+    def __init__(self, embed_dim):
+        super(OPContext, self).__init__(embed_dim, embed_dim + 1)
+
+    def _state_embedding(self, embeddings, td):
+        state_embedding = td["max_length"][..., 0] - td["tour_length"]
+        return state_embedding[..., None]
+
+
+class DPPContext(EnvContext):
+    """Context embedding for the Decap Placement Problem (DPP), EDA (electronic design automation).
+    Project the following to the embedding space:
+        - current cell embedding
+    """
+
+    def __init__(self, embed_dim):
+        super(DPPContext, self).__init__(embed_dim)
+
+    def forward(self, embeddings, td):
+        """Context cannot be defined by a single node embedding for DPP, hence 0.
+        We modify the dynamic embedding instead to capture placed items
+        """
+        return embeddings.new_zeros(embeddings.size(0), self.embed_dim)
+
+
+class PDPContext(EnvContext):
+    """Context embedding for the Pickup and Delivery Problem (PDP).
+    Project the following to the embedding space:
+        - current node embedding
+    """
+
+    def __init__(self, embed_dim):
+        super(PDPContext, self).__init__(embed_dim, embed_dim)
+
+    def forward(self, embeddings, td):
+        cur_node_embedding = self._cur_node_embedding(embeddings, td).squeeze()
+        return self.project_context(cur_node_embedding)
+
+
+class MTSPContext(EnvContext):
+    """Context embedding for the Multiple Traveling Salesman Problem (mTSP).
+    Project the following to the embedding space:
+        - current node embedding
+        - remaining_agents
+        - current_length
+        - max_subtour_length
+        - distance_from_depot
+    """
+
+    def __init__(self, embed_dim, linear_bias=False):
+        super(MTSPContext, self).__init__(embed_dim, 2 * embed_dim)
+        proj_in_dim = (
+            4  # remaining_agents, current_length, max_subtour_length, distance_from_depot
+        )
+        self.proj_dynamic_feats = nn.Linear(proj_in_dim, embed_dim, bias=linear_bias)
+
+    def _cur_node_embedding(self, embeddings, td):
+        cur_node_embedding = gather_by_index(embeddings, td["current_node"])
+        return cur_node_embedding.squeeze()
+
+    def _state_embedding(self, embeddings, td):
+        dynamic_feats = torch.stack(
+            [
+                (td["num_agents"] - td["agent_idx"]).float(),
+                td["current_length"],
+                td["max_subtour_length"],
+                self._distance_from_depot(td),
+            ],
+            dim=-1,
+        )
+        return self.proj_dynamic_feats(dynamic_feats)
+
+    def _distance_from_depot(self, td):
+        # Euclidean distance from the depot (loc[..., 0, :])
+        cur_loc = gather_by_index(td["locs"], td["current_node"])
+        return torch.norm(cur_loc - td["locs"][..., 0, :], dim=-1)
+
+
+class SMTWTPContext(EnvContext):
+    """Context embedding for the Single Machine Total Weighted Tardiness Problem (SMTWTP).
+    Project the following to the embedding space:
+        - current node embedding
+        - current time
+    """
+
+    def __init__(self, embed_dim):
+        super(SMTWTPContext, self).__init__(embed_dim, embed_dim + 1)
+
+    def _cur_node_embedding(self, embeddings, td):
+        cur_node_embedding = gather_by_index(embeddings, td["current_job"])
+        return cur_node_embedding
+
+    def _state_embedding(self, embeddings, td):
+        state_embedding = td["current_time"]
+        return state_embedding
+
+
+class MDCPDPContext(EnvContext):
+    """Context embedding for the MDCPDP.
+    Project the following to the embedding space:
+        - current node embedding
+    """
+
+    def __init__(self, embed_dim):
+        super(MDCPDPContext, self).__init__(embed_dim, embed_dim * 2 + 5)
+
+    def _state_embedding(self, embeddings, td):
+        # get number of visited cities over total
+        num_agents = td["capacity"].shape[-1]
+        num_cities = td["locs"].shape[-2] - num_agents
+        unvisited_number = td["available"][..., num_agents:].sum(-1)
+        agent_capacity = td["capacity"].gather(-1, td["current_depot"])
+        current_to_deliver = td["to_deliver"][..., num_agents + num_cities // 2 :]
+
+        context_feats = torch.cat(
+            [
+                agent_capacity - td["current_carry"],  # current available capacity
+                td["current_length"].gather(-1, td["current_depot"]),
+                unvisited_number[..., None] / num_cities,
+                current_to_deliver.sum(-1)[..., None],  # current to deliver number
+                td["current_length"].max(-1)[0][..., None],  # max length
+            ],
+            -1,
+        )
+        return context_feats
+
+    def _cur_agent_embedding(self, embeddings, td):
+        """Get embedding of current agent"""
+        cur_agent_embedding = gather_by_index(embeddings, td["current_depot"])
+        return cur_agent_embedding
+
+    def forward(self, embeddings, td):
+        cur_node_embedding = self._cur_node_embedding(embeddings, td)
+        cur_agent_embedding = self._cur_agent_embedding(embeddings, td)
+        state_embedding = self._state_embedding(embeddings, td)
+        context_embedding = torch.cat(
+            [cur_node_embedding, cur_agent_embedding, state_embedding], -1
+        )
+        return self.project_context(context_embedding)
+
+
+class SchedulingContext(nn.Module):
+    def __init__(self, embed_dim: int, scaling_factor: int = 1000):
+        super().__init__()
+        self.scaling_factor = scaling_factor
+        self.proj_busy = nn.Linear(1, embed_dim, bias=False)
+
+    def forward(self, h, td):
+        busy_for = (td["busy_until"] - td["time"].unsqueeze(1)) / self.scaling_factor
+        busy_proj = self.proj_busy(busy_for.unsqueeze(-1))
+        # (b m e)
+        return h + busy_proj
+
+
+class MTVRPContext(VRPContext):
+    """Context embedding for Multi-Task VRPEnv.
+    Project the following to the embedding space:
+        - current node embedding
+        - remaining_linehaul_capacity (vehicle_capacity - used_capacity_linehaul)
+        - remaining_backhaul_capacity (vehicle_capacity - used_capacity_backhaul)
+        - current time
+        - current_route_length
+        - open route indicator
+    """
+
+    def __init__(self, embed_dim):
+        super(VRPContext, self).__init__(
+            embed_dim=embed_dim, step_context_dim=embed_dim + 5
+        )
+
+    def _state_embedding(self, embeddings, td):
+        remaining_linehaul_capacity = (
+            td["vehicle_capacity"] - td["used_capacity_linehaul"]
+        )
+        remaining_backhaul_capacity = (
+            td["vehicle_capacity"] - td["used_capacity_backhaul"]
+        )
+        current_time = td["current_time"]
+        current_route_length = td["current_route_length"]
+        open_route = td["open_route"]
+        return torch.cat(
+            [
+                remaining_linehaul_capacity,
+                remaining_backhaul_capacity,
+                current_time,
+                current_route_length,
+                open_route,
+            ],
+            -1,
+        )
+
+
+class FLPContext(EnvContext):
+    """Context embedding for the Facility Location Problem (FLP)."""
+
+    def __init__(self, embed_dim: int):
+        super(FLPContext, self).__init__(embed_dim=embed_dim)
+        self.embed_dim = embed_dim
+        self.project_context = nn.Linear(embed_dim, embed_dim, bias=True)
+
+    def forward(self, embeddings, td):
+        cur_dist = td["distances"].unsqueeze(-2)  # (batch_size, 1, n_points)
+        dist_improve = cur_dist - td["orig_distances"]  # (batch_size, n_points, n_points)
+        dist_improve = torch.clamp(dist_improve, min=0).sum(-1)  # (batch_size, n_points)
+
+        # softmax
+        loc_best_soft = torch.softmax(dist_improve, dim=-1)  # (batch_size, n_points)
+        context_embedding = (embeddings * loc_best_soft[..., None]).sum(-2)
+        return self.project_context(context_embedding)
+
+
+class MCPContext(EnvContext):
+    """Context embedding for the Maximum Coverage Problem (MCP)."""
+
+    def __init__(self, embed_dim: int):
+        super(MCPContext, self).__init__(embed_dim=embed_dim)
+        self.embed_dim = embed_dim
+        self.project_context = nn.Linear(embed_dim, embed_dim, bias=True)
+
+    def forward(self, embeddings, td):
+        membership_weighted = batched_scatter_sum(
+            td["weights"].unsqueeze(-1), td["membership"].long()
+        )
+        membership_weighted.squeeze_(-1)
+        # membership_weighted: [batch_size, n_sets]
+
+        # softmax; higher weights for better sets
+        membership_weighted = torch.softmax(
+            membership_weighted, dim=-1
+        )  # (batch_size, n_sets)
+        context_embedding = (membership_weighted.unsqueeze(-1) * embeddings).sum(1)
+        return self.project_context(context_embedding)
+
+======== rl4co/utils/ops.py ========
+from functools import lru_cache
+from typing import Optional
+
+import torch
+
+from einops import rearrange
+from tensordict import TensorDict
+from torch import Tensor
+
+
+def _batchify_single(x: Tensor | TensorDict, repeats: int) -> Tensor | TensorDict:
+    """Same as repeat on dim=0 for Tensordicts as well"""
+    s = x.shape
+    return x.expand(repeats, *s).contiguous().view(s[0] * repeats, *s[1:])
+
+
+def batchify(x: Tensor | TensorDict, shape: tuple | int) -> Tensor | TensorDict:
+    """Same as `einops.repeat(x, 'b ... -> (b r) ...', r=repeats)` but ~1.5x faster and supports TensorDicts.
+    Repeats batchify operation `n` times as specified by each shape element.
+    If shape is a tuple, iterates over each element and repeats that many times to match the tuple shape.
+
+    Example:
+    >>> x.shape: [a, b, c, ...]
+    >>> shape: [a, b, c]
+    >>> out.shape: [a*b*c, ...]
+    """
+    shape = [shape] if isinstance(shape, int) else shape
+    for s in reversed(shape):
+        x = _batchify_single(x, s) if s > 0 else x
+    return x
+
+
+def _unbatchify_single(x: Tensor | TensorDict, repeats: int) -> Tensor | TensorDict:
+    """Undoes batchify operation for Tensordicts as well"""
+    s = x.shape
+    return x.view(repeats, s[0] // repeats, *s[1:]).permute(1, 0, *range(2, len(s) + 1))
+
+
+def unbatchify(x: Tensor | TensorDict, shape: tuple | int) -> Tensor | TensorDict:
+    """Same as `einops.rearrange(x, '(r b) ... -> b r ...', r=repeats)` but ~2x faster and supports TensorDicts
+    Repeats unbatchify operation `n` times as specified by each shape element
+    If shape is a tuple, iterates over each element and unbatchifies that many times to match the tuple shape.
+
+    Example:
+    >>> x.shape: [a*b*c, ...]
+    >>> shape: [a, b, c]
+    >>> out.shape: [a, b, c, ...]
+    """
+    shape = [shape] if isinstance(shape, int) else shape
+    for s in reversed(
+        shape
+    ):  # we need to reverse the shape to unbatchify in the right order
+        x = _unbatchify_single(x, s) if s > 0 else x
+    return x
+
+
+def gather_by_index(src, idx, dim=1, squeeze=True):
+    """Gather elements from src by index idx along specified dim
+
+    Example:
+    >>> src: shape [64, 20, 2]
+    >>> idx: shape [64, 3)] # 3 is the number of idxs on dim 1
+    >>> Returns: [64, 3, 2]  # get the 3 elements from src at idx
+    """
+    expanded_shape = list(src.shape)
+    expanded_shape[dim] = -1
+    idx = idx.view(idx.shape + (1,) * (src.dim() - idx.dim())).expand(expanded_shape)
+    squeeze = idx.size(dim) == 1 and squeeze
+    return src.gather(dim, idx).squeeze(dim) if squeeze else src.gather(dim, idx)
+
+
+def unbatchify_and_gather(x: Tensor, idx: Tensor, n: int):
+    """first unbatchify a tensor by n and then gather (usually along the unbatchified dimension)
+    by the specified index
+    """
+    x = unbatchify(x, n)
+    return gather_by_index(x, idx, dim=idx.dim())
+
+
+def get_distance(x: Tensor, y: Tensor):
+    """Euclidean distance between two tensors of shape `[..., n, dim]`"""
+    return (x - y).norm(p=2, dim=-1)
+
+
+def get_tour_length(ordered_locs):
+    """Compute the total tour distance for a batch of ordered tours.
+    Computes the L2 norm between each pair of consecutive nodes in the tour and sums them up.
+
+    Args:
+        ordered_locs: Tensor of shape [batch_size, num_nodes, 2] containing the ordered locations of the tour
+    """
+    ordered_locs_next = torch.roll(ordered_locs, -1, dims=-2)
+    return get_distance(ordered_locs_next, ordered_locs).sum(-1)
+
+
+def get_distance_matrix(locs: Tensor):
+    """Compute the euclidean distance matrix for the given coordinates.
+
+    Args:
+        locs: Tensor of shape [..., n, dim]
+    """
+    distance = (locs[..., :, None, :] - locs[..., None, :, :]).norm(p=2, dim=-1)
+    return distance
+
+
+def calculate_entropy(logprobs: Tensor):
+    """Calculate the entropy of the log probabilities distribution
+    logprobs: Tensor of shape [batch, decoder_steps, num_actions]
+    """
+    logprobs = torch.nan_to_num(logprobs, nan=0.0)
+    entropy = -(logprobs.exp() * logprobs).sum(dim=-1)  # [batch, decoder steps]
+    entropy = entropy.sum(dim=1)  # [batch] -- sum over decoding steps
+    assert entropy.isfinite().all(), "Entropy is not finite"
+    return entropy
+
+
+# TODO: modularize inside the envs
+def get_num_starts(td, env_name=None):
+    """Returns the number of possible start nodes for the environment based on the action mask"""
+    num_starts = td["action_mask"].shape[-1]
+    if env_name == "pdp":
+        num_starts = (
+            num_starts - 1
+        ) // 2  # only half of the nodes (i.e. pickup nodes) can be start nodes
+    elif env_name in ["cvrp", "cvrptw", "sdvrp", "mtsp", "op", "pctsp", "spctsp"]:
+        num_starts = num_starts - 1  # depot cannot be a start node
+
+    return num_starts
+
+
+def select_start_nodes(td, env, num_starts):
+    """Node selection strategy as proposed in POMO (Kwon et al. 2020)
+    and extended in SymNCO (Kim et al. 2022).
+    Selects different start nodes for each batch element
+
+    Args:
+        td: TensorDict containing the data. We may need to access the available actions to select the start nodes
+        env: Environment may determine the node selection strategy
+        num_starts: Number of nodes to select. This may be passed when calling the policy directly. See :class:`rl4co.models.AutoregressiveDecoder`
+    """
+    num_loc = env.generator.num_loc if hasattr(env.generator, "num_loc") else 0xFFFFFFFF
+    if env.name in ["tsp", "atsp", "flp", "mcp"]:
+        selected = (
+            torch.arange(num_starts, device=td.device).repeat_interleave(td.shape[0])
+            % num_loc
+        )
+    elif env.name in ["jssp", "fjsp"]:
+        raise NotImplementedError("Multistart not yet supported for FJSP/JSSP")
+    else:
+        # Environments with depot: we do not select the depot as a start node
+        selected = (
+            torch.arange(num_starts, device=td.device).repeat_interleave(td.shape[0])
+            % num_loc
+            + 1
+        )
+        if env.name == "op":
+            if (td["action_mask"][..., 1:].float().sum(-1) < num_starts).any():
+                # for the orienteering problem, we may have some nodes that are not available
+                # so we need to resample from the distribution of available nodes
+                selected = (
+                    torch.multinomial(
+                        td["action_mask"][..., 1:].float(), num_starts, replacement=True
+                    )
+                    + 1
+                )  # re-add depot index
+                selected = rearrange(selected, "b n -> (n b)")
+    return selected
+
+
+def get_best_actions(actions, max_idxs):
+    actions = unbatchify(actions, max_idxs.shape[0])
+    return actions.gather(0, max_idxs[..., None, None])
+
+
+def sparsify_graph(cost_matrix: Tensor, k_sparse: Optional[int] = None, self_loop=False):
+    """Generate a sparsified graph for the cost_matrix by selecting k edges with the lowest cost for each node.
+
+    Args:
+        cost_matrix: Tensor of shape [m, n]
+        k_sparse: Number of edges to keep for each node. Defaults to max(n//5, 10) if not provided.
+        self_loop: Include self-loop edges in the generated graph when m==n. Defaults to False.
+    """
+    m, n = cost_matrix.shape
+    k_sparse = max(n // 5, 10) if k_sparse is None else k_sparse
+
+    # fill diagonal value with +inf to exclude them from topk results
+    if not self_loop and m == n:
+        # k_sparse should not exceed n-1 in this occasion
+        k_sparse = min(k_sparse, n - 1)
+        cost_matrix.fill_diagonal_(torch.inf)
+
+    # select top-k edges with least cost
+    topk_values, topk_indices = torch.topk(
+        cost_matrix, k=k_sparse, dim=-1, largest=False, sorted=False
+    )
+
+    # generate PyG-compatiable edge_index
+    edge_index_u = torch.repeat_interleave(
+        torch.arange(m, device=cost_matrix.device), topk_indices.shape[1]
+    )
+    edge_index_v = topk_indices.flatten()
+    edge_index = torch.stack([edge_index_u, edge_index_v])
+
+    edge_attr = topk_values.flatten().unsqueeze(-1)
+    return edge_index, edge_attr
+
+
+@lru_cache(5)
+def get_full_graph_edge_index(num_node: int, self_loop=False) -> Tensor:
+    adj_matrix = torch.ones(num_node, num_node)
+    if not self_loop:
+        adj_matrix.fill_diagonal_(0)
+    edge_index = torch.permute(torch.nonzero(adj_matrix), (1, 0))
+    return edge_index
+
+
+def adj_to_pyg_edge_index(adj: Tensor) -> Tensor:
+    """transforms an adjacency matrix (boolean) to a Tensor with the respective edge
+    indices (in the format required by the pytorch geometric module).
+
+    :param Tensor adj: shape=(bs, num_nodes, num_nodes)
+    :return Tensor: shape=(2, num_edges)
+    """
+    assert adj.size(1) == adj.size(2), "only symmetric adjacency matrices are supported"
+    num_nodes = adj.size(1)
+    # (num_edges, 3)
+    edge_idx = adj.nonzero()
+    batch_idx = edge_idx[:, 0] * num_nodes
+    # PyG expects a "single, flat graph", in which the graphs of the batch are not connected.
+    # Therefore, add the batch_idx to edge_idx to have unique indices
+    flat_edge_idx = edge_idx[:, 1:] + batch_idx[:, None]
+    # (2, num_edges)
+    flat_edge_idx = torch.permute(flat_edge_idx, (1, 0))
+    return flat_edge_idx
+
+
+def sample_n_random_actions(td: TensorDict, n: int):
+    """Helper function to sample n random actions from available actions. If
+    number of valid actions is less then n, we sample with replacement from the
+    valid actions
+    """
+    action_mask = td["action_mask"]
+    # check whether to use replacement or not
+    n_valid_actions = torch.sum(action_mask[:, 1:], 1).min()
+    if n_valid_actions < n:
+        replace = True
+    else:
+        replace = False
+    ps = torch.rand((action_mask.shape))
+    ps[~action_mask] = -torch.inf
+    ps = torch.softmax(ps, dim=1)
+    selected = torch.multinomial(ps, n, replacement=replace).squeeze(1)
+    selected = rearrange(selected, "b n -> (n b)")
+    return selected.to(td.device)
+
+
+def cartesian_to_polar(cartesian: torch.Tensor, origin: Optional[torch.Tensor] = None):
+    """Convert Cartesian coordinates to polar coordinates.
+
+    Args:
+        cartesian: Tensor of shape [..., 2] containing Cartesian coordinates (x, y)
+        origin: Optional origin point to subtract from coordinates before conversion
+    """
+
+    if origin is not None:
+        cartesian = cartesian - origin
+    x, y = cartesian[..., 0], cartesian[..., 1]
+    rho = torch.norm(cartesian, dim=-1)
+    theta = torch.atan2(y, x)
+    polar = torch.stack((rho, theta), dim=-1)
+    return polar
+
+
+def select_start_nodes_by_distance(td, env, num_starts, exclude_depot=True):
+    """Select start nodes based on their distance from the origin."""
+    polar_locs = td.get("polar_locs", None)
+    if polar_locs is None:
+        radius = torch.norm(td["locs"], dim=-1)
+    else:
+        radius = polar_locs[..., 0]
+    _, node_index = torch.topk(
+        radius, k=num_starts + 1, dim=-1, sorted=True, largest=False
+    )
+    selected_nodes = node_index[:, 1:] if exclude_depot else node_index[:, :-1]
+    return rearrange(selected_nodes, "b n -> (n b)")
+
+
+def batched_scatter_sum(src, idx):
+    """Performs a batched scatter and sum operation on the source tensor using the provided indices.
+
+    Parameters:
+        src (Tensor): A tensor of shape [batch_size, N, h].
+                      Contains the data to be scattered and summed.
+        idx (Tensor): A tensor of shape [batch_size, M, K] with zero-padding.
+                      Each non-zero element in idx represents an index (offset by 1)
+                      into src. A zero value indicates a padded (invalid) index.
+    
+    Returns:
+        Tensor: A tensor of shape [batch_size, M, h] where for each batch and each index j,
+                the output is computed as:
+                    Output[batch, j] = sum(src[batch, k - 1] for k in idx[batch, j] if k != 0)
+                The subtraction of 1 is applied because 0 is used as the padding value.
+
+    Details:
+        - A temporary target tensor (tgt) of shape [batch_size, N+1, h] is created,
+          where tgt[:, 1:] is populated with src.
+        - The function reshapes idx to gather the corresponding values and then reshapes
+          the result back to [batch_size, M, K, h] before summing over the scattering dimension.    
+    """
+    bs, N, h = src.shape
+    bs, M, K = idx.shape
+    tgt = torch.zeros(bs, N + 1, h, device=src.device)
+    tgt[:, 1:] = src
+    tgt = gather_by_index(tgt, idx.long().reshape(bs, -1), squeeze=False)
+    return tgt.reshape(bs, M, K, h).sum(-2)    
+======== rl4co/utils/pylogger.py ========
+import logging
+
+from lightning.pytorch.utilities.rank_zero import rank_zero_only
+
+
+def get_pylogger(name=__name__) -> logging.Logger:
+    """Initializes multi-GPU-friendly python command line logger."""
+
+    logger = logging.getLogger(name)
+
+    # this ensures all logging levels get marked with the rank zero decorator
+    # otherwise logs would get multiplied for each GPU process in multi-GPU setup
+    logging_levels = (
+        "debug",
+        "info",
+        "warning",
+        "error",
+        "exception",
+        "fatal",
+        "critical",
+    )
+    for level in logging_levels:
+        setattr(logger, level, rank_zero_only(getattr(logger, level)))
+
+    return logger
+
+======== rl4co/envs/common/utils.py ========
+import abc
+
+from typing import Callable
+
+import torch
+
+from tensordict.tensordict import TensorDict
+from torch.distributions import Exponential, Normal, Poisson, Uniform
+
+from rl4co.envs.common.distribution_utils import (
+    Cluster,
+    Gaussian_Mixture,
+    Mix_Distribution,
+    Mix_Multi_Distributions,
+    Mixed,
+)
+
+
+class Generator(metaclass=abc.ABCMeta):
+    """Base data generator class, to be called with `env.generator(batch_size)`"""
+
+    def __init__(self, **kwargs):
+        self.kwargs = kwargs
+
+    def __call__(self, batch_size) -> TensorDict:
+        batch_size = [batch_size] if isinstance(batch_size, int) else batch_size
+        return self._generate(batch_size)
+
+    @abc.abstractmethod
+    def _generate(self, batch_size, **kwargs) -> TensorDict:
+        raise NotImplementedError
+
+
+def get_sampler(
+    val_name: str,
+    distribution: int | float | str | type | Callable,
+    low: float = 0,
+    high: float = 1.0,
+    **kwargs,
+):
+    """Get the sampler for the variable with the given distribution.
+    If kwargs are passed, they will be parsed e.g. with `val_name` + `_dist_arg` (e.g. `loc_std` for Normal distribution).
+
+    Args:
+        val_name: Name of the variable
+        distribution: int/float value (as constant distribution), or string with the distribution name (supporting
+            uniform, normal, exponential, and poisson) or PyTorch Distribution type or a callable function that
+            returns a PyTorch Distribution
+        low: Minimum value for the variable, used for Uniform distribution
+        high: Maximum value for the variable, used for Uniform distribution
+        kwargs: Additional arguments for the distribution
+
+    Example:
+        ```python
+        sampler_uniform = get_sampler("loc", "uniform", 0, 1)
+        sampler_normal = get_sampler("loc", "normal", loc_mean=0.5, loc_std=.2)
+        ```
+    """
+    if isinstance(distribution, (int, float)):
+        return Uniform(low=distribution, high=distribution)
+    elif distribution == Uniform or distribution == "uniform":
+        return Uniform(low=low, high=high)
+    elif distribution == Normal or distribution == "normal" or distribution == "gaussian":
+        assert (
+            kwargs.get(val_name + "_mean", None) is not None
+        ), "mean is required for Normal distribution"
+        assert (
+            kwargs.get(val_name + "_std", None) is not None
+        ), "std is required for Normal distribution"
+        return Normal(loc=kwargs[val_name + "_mean"], scale=kwargs[val_name + "_std"])
+    elif distribution == Exponential or distribution == "exponential":
+        assert (
+            kwargs.get(val_name + "_rate", None) is not None
+        ), "rate is required for Exponential/Poisson distribution"
+        return Exponential(rate=kwargs[val_name + "_rate"])
+    elif distribution == Poisson or distribution == "poisson":
+        assert (
+            kwargs.get(val_name + "_rate", None) is not None
+        ), "rate is required for Exponential/Poisson distribution"
+        return Poisson(rate=kwargs[val_name + "_rate"])
+    elif distribution == "center":
+        return Uniform(low=(high - low) / 2, high=(high - low) / 2)
+    elif distribution == "corner":
+        return Uniform(
+            low=low, high=low
+        )  # todo: should be also `low, high` and any other corner
+    elif isinstance(distribution, Callable):
+        return distribution(**kwargs)
+    elif distribution == "gaussian_mixture":
+        return Gaussian_Mixture(num_modes=kwargs["num_modes"], cdist=kwargs["cdist"])
+    elif distribution == "cluster":
+        return Cluster(kwargs["n_cluster"])
+    elif distribution == "mixed":
+        return Mixed(kwargs["n_cluster_mix"])
+    elif distribution == "mix_distribution":
+        return Mix_Distribution(kwargs["n_cluster"], kwargs["n_cluster_mix"])
+    elif distribution == "mix_multi_distributions":
+        return Mix_Multi_Distributions()
+    else:
+        raise ValueError(f"Invalid distribution type of {distribution}")
+
+
+def batch_to_scalar(param):
+    """Return first element if in batch. Used for batched parameters that are the same for all elements in the batch."""
+    if len(param.shape) > 0:
+        return param[0].item()
+    if isinstance(param, torch.Tensor):
+        return param.item()
+    return param
+
+======== rl4co/envs/common/base.py ========
+import abc
+
+from os.path import join as pjoin
+from typing import Iterable, Optional
+
+import torch
+
+from tensordict.tensordict import TensorDict
+from torchrl.envs import EnvBase
+
+from rl4co.data.dataset import TensorDictDataset
+from rl4co.data.utils import load_npz_to_tensordict
+from rl4co.utils.ops import get_num_starts, select_start_nodes
+from rl4co.utils.pylogger import get_pylogger
+
+log = get_pylogger(__name__)
+
+
+class RL4COEnvBase(EnvBase, metaclass=abc.ABCMeta):
+    """Base class for RL4CO environments based on TorchRL EnvBase.
+    The environment has the usual methods for stepping, resetting, and getting the specifications of the environment
+    that shoud be implemented by the subclasses of this class.
+    It also has methods for getting the reward, action mask, and checking the validity of the solution, and
+    for generating and loading the datasets (supporting multiple dataloaders as well for validation and testing).
+
+    Args:
+        data_dir: Root directory for the dataset
+        train_file: Name of the training file
+        val_file: Name of the validation file
+        test_file: Name of the test file
+        val_dataloader_names: Names of the dataloaders to use for validation
+        test_dataloader_names: Names of the dataloaders to use for testing
+        check_solution: Whether to check the validity of the solution at the end of the episode
+        dataset_cls: Dataset class to use for the environment (which can influence performance)
+        seed: Seed for the environment
+        device: Device to use. Generally, no need to set as tensors are updated on the fly
+        batch_size: Batch size to use for the environment. Generally, no need to set as tensors are updated on the fly
+        run_type_checks: If True, run type checks on the TensorDicts at each step
+        allow_done_after_reset: If True, an environment can be done after a reset
+        _torchrl_mode: Whether to use the TorchRL mode (see :meth:`step` for more details)
+    """
+
+    batch_locked = False
+
+    def __init__(
+        self,
+        *,
+        data_dir: str = "data/",
+        train_file: str = None,
+        val_file: str = None,
+        test_file: str = None,
+        val_dataloader_names: list = None,
+        test_dataloader_names: list = None,
+        check_solution: bool = True,
+        dataset_cls: callable = TensorDictDataset,
+        seed: int = None,
+        device: str = "cpu",
+        batch_size: torch.Size = None,
+        run_type_checks: bool = False,
+        allow_done_after_reset: bool = False,
+        _torchrl_mode: bool = False,
+        **kwargs,
+    ):
+        super().__init__(
+            device=device,
+            batch_size=batch_size,
+            run_type_checks=run_type_checks,
+            allow_done_after_reset=allow_done_after_reset,
+        )
+        # if any kwargs are left, we want to warn the user
+        kwargs.pop("name", None)  # we remove the name for checking
+        if kwargs:
+            log.error(
+                f"Unused keyword arguments: {', '.join(kwargs.keys())}. "
+                "Please check the base class documentation at https://rl4co.readthedocs.io/en/latest/_content/api/envs/base.html. "
+                "In case you would like to pass data generation arguments, please pass a `generator` method instead "
+                "or for example: `generator_kwargs=dict(num_loc=50)` to the constructor."
+            )
+        self.data_dir = data_dir
+        self.train_file = pjoin(data_dir, train_file) if train_file is not None else None
+        self._torchrl_mode = _torchrl_mode
+        self.dataset_cls = dataset_cls
+
+        def get_files(f):
+            if f is not None:
+                if isinstance(f, Iterable) and not isinstance(f, str):
+                    return [pjoin(data_dir, _f) for _f in f]
+                else:
+                    return pjoin(data_dir, f)
+            return None
+
+        def get_multiple_dataloader_names(f, names):
+            if f is not None:
+                if isinstance(f, Iterable) and not isinstance(f, str):
+                    if names is None:
+                        names = [f"{i}" for i in range(len(f))]
+                    else:
+                        assert len(names) == len(
+                            f
+                        ), "Number of dataloader names must match number of files"
+                else:
+                    if names is not None:
+                        log.warning(
+                            "Ignoring dataloader names since only one dataloader is provided"
+                        )
+            return names
+
+        self.val_file = get_files(val_file)
+        self.test_file = get_files(test_file)
+        self.val_dataloader_names = get_multiple_dataloader_names(
+            self.val_file, val_dataloader_names
+        )
+        self.test_dataloader_names = get_multiple_dataloader_names(
+            self.test_file, test_dataloader_names
+        )
+        self.check_solution = check_solution
+        if seed is None:
+            seed = torch.empty((), dtype=torch.int64).random_().item()
+        self.set_seed(seed)
+
+    def step(self, td: TensorDict) -> TensorDict:
+        """Step function to call at each step of the episode containing an action.
+        If `_torchrl_mode` is True, we call `_torchrl_step` instead which set the
+        `next` key of the TensorDict to the next state - this is the usual way to do it in TorchRL,
+        but inefficient in our case
+        """
+        if not self._torchrl_mode:
+            # Default: just return the TensorDict without farther checks etc is faster
+            td = self._step(td)
+            return {"next": td}
+        else:
+            # Since we simplify the syntax
+            return self._torchrl_step(td)
+
+    def reset(self, td: Optional[TensorDict] = None, batch_size=None) -> TensorDict:
+        """Reset function to call at the beginning of each episode"""
+        if batch_size is None:
+            batch_size = self.batch_size if td is None else td.batch_size
+        if td is None or td.is_empty():
+            td = self.generator(batch_size=batch_size)
+        batch_size = [batch_size] if isinstance(batch_size, int) else batch_size
+        self.to(td.device)
+        return super().reset(td, batch_size=batch_size)
+
+    def _torchrl_step(self, td: TensorDict) -> TensorDict:
+        """See :meth:`super().step` for more details.
+        This is the usual way to do it in TorchRL, but inefficient in our case
+
+        Note:
+            Here we clone the TensorDict to avoid recursion error, since we allow
+            for directly updating the TensorDict in the step function
+        """
+        # sanity check
+        self._assert_tensordict_shape(td)
+        next_preset = td.get("next", None)
+
+        next_tensordict = self._step(
+            td.clone()
+        )  # NOTE: we clone to avoid recursion error
+        next_tensordict = self._step_proc_data(next_tensordict)
+        if next_preset is not None:
+            next_tensordict.update(next_preset.exclude(*next_tensordict.keys(True, True)))
+        td.set("next", next_tensordict)
+        return td
+
+    @abc.abstractmethod
+    def _step(self, td: TensorDict) -> TensorDict:
+        """Step function to call at each step of the episode containing an action.
+        Gives the next observation, reward, done
+        """
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def _reset(self, td: Optional[TensorDict] = None, batch_size=None) -> TensorDict:
+        """Reset function to call at the beginning of each episode"""
+        raise NotImplementedError
+
+    def _make_spec(self, td_params: TensorDict = None):
+        """Make the specifications of the environment (observation, action, reward, done)"""
+        raise NotImplementedError
+
+    def get_reward(
+        self, td: TensorDict, actions: torch.Tensor, check_solution: Optional[bool] = None
+    ) -> torch.Tensor:
+        """Function to compute the reward. Can be called by the agent to compute the reward of the current state
+        This is faster than calling step() and getting the reward from the returned TensorDict at each time for CO tasks
+        """
+        # Fallback to env setting if not assigned
+        check_solution = self.check_solution if check_solution is None else check_solution
+        if check_solution:
+            self.check_solution_validity(td, actions)
+        return self._get_reward(td, actions)
+
+    @abc.abstractmethod
+    def _get_reward(self, td, actions) -> TensorDict:
+        """Function to compute the reward. Can be called by the agent to compute the reward of the current state
+        This is faster than calling step() and getting the reward from the returned TensorDict at each time for CO tasks
+        """
+        raise NotImplementedError
+
+    def get_action_mask(self, td: TensorDict) -> torch.Tensor:
+        """Function to compute the action mask (feasible actions) for the current state
+        Action mask is 1 if the action is feasible, 0 otherwise
+        """
+        raise NotImplementedError
+
+    def get_num_starts(self, td):
+        return get_num_starts(td, self.name)
+
+    def select_start_nodes(self, td, num_starts):
+        return select_start_nodes(td, self, num_starts)
+
+    def check_solution_validity(self, td: TensorDict, actions: torch.Tensor) -> None:
+        """Function to check whether the solution is valid. Can be called by the agent to check the validity of the current state
+        This is called with the full solution (i.e. all actions) at the end of the episode
+        """
+        raise NotImplementedError
+
+    def replace_selected_actions(
+        self,
+        cur_actions: torch.Tensor,
+        new_actions: torch.Tensor,
+        selection_mask: torch.Tensor,
+    ) -> torch.Tensor:
+        """
+        Replace selected current actions with updated actions based on `selection_mask`.
+        """
+        raise NotImplementedError
+
+    def local_search(
+        self, td: TensorDict, actions: torch.Tensor, **kwargs
+    ) -> torch.Tensor:
+        """Function to improve the solution. Can be called by the agent to improve the current state
+        This is called with the full solution (i.e. all actions) at the end of the episode
+        """
+        raise NotImplementedError(
+            f"Local is not implemented yet for {self.name} environment"
+        )
+
+    def dataset(self, batch_size=[], phase="train", filename=None):
+        """Return a dataset of observations
+        Generates the dataset if it does not exist, otherwise loads it from file
+        """
+        if filename is not None:
+            log.info(f"Overriding dataset filename from {filename}")
+        f = getattr(self, f"{phase}_file") if filename is None else filename
+        if f is None:
+            if phase != "train":
+                log.warning(f"{phase}_file not set. Generating dataset instead")
+            td = self.generator(batch_size)
+        else:
+            log.info(f"Loading {phase} dataset from {f}")
+            if phase == "train":
+                log.warning(
+                    "Loading training dataset from file. This may not be desired in RL since "
+                    "the dataset is fixed and the agent will not be able to explore new states"
+                )
+            try:
+                if isinstance(f, Iterable) and not isinstance(f, str):
+                    names = getattr(self, f"{phase}_dataloader_names")
+                    return {
+                        name: self.dataset_cls(self.load_data(_f, batch_size))
+                        for name, _f in zip(names, f)
+                    }
+                else:
+                    td = self.load_data(f, batch_size)
+            except FileNotFoundError:
+                log.error(
+                    f"Provided file name {f} not found. Make sure to provide a file in the right path first or "
+                    f"unset {phase}_file to generate data automatically instead"
+                )
+                td = self.generator(batch_size)
+
+        return self.dataset_cls(td)
+
+    def transform(self):
+        """Used for converting TensorDict variables (such as with torch.cat) efficiently
+        https://pytorch.org/rl/reference/generated/torchrl.envs.transforms.Transform.html
+        By default, we do not need to transform the environment since we use specific embeddings
+        """
+        return self
+
+    def render(self, *args, **kwargs):
+        """Render the environment"""
+        raise NotImplementedError(
+            f"Render is not implemented for {self.name} environment. Please implement the `render` method in the subclass."
+        )
+
+    @staticmethod
+    def load_data(fpath, batch_size=[]):
+        """Dataset loading from file"""
+        return load_npz_to_tensordict(fpath)
+
+    def _set_seed(self, seed: Optional[int]):
+        """Set the seed for the environment"""
+        rng = torch.manual_seed(seed)
+        self.rng = rng
+
+    def to(self, device):
+        """Override `to` device method for safety against `None` device (may be found in `TensorDict`)"""
+        if device is None:
+            return self
+        else:
+            return super().to(device)
+
+    @staticmethod
+    def solve(
+        instances: TensorDict,
+        max_runtime: float,
+        num_procs: int = 1,
+        **kwargs,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Classical solver for the environment. This is a wrapper for the baselines solver.
+
+        Args:
+            instances: The instances to solve
+            max_runtime: The maximum runtime for the solver
+            num_procs: The number of processes to use
+
+        Returns:
+            A tuple containing the action and the cost, respectively
+        """
+        raise NotImplementedError
+
+    def __getstate__(self):
+        """Return the state of the environment. By default, we want to avoid pickling
+        the random number generator directly as it is not allowed by `deepcopy`
+        """
+        state = self.__dict__.copy()
+        state["rng"] = state["rng"].get_state()
+        return state
+
+    def __setstate__(self, state):
+        """Set the state of the environment. By default, we want to avoid pickling
+        the random number generator directly as it is not allowed by `deepcopy`
+        """
+        self.__dict__.update(state)
+        self.rng = torch.manual_seed(0)
+        self.rng.set_state(state["rng"])
+
+
+class ImprovementEnvBase(RL4COEnvBase, metaclass=abc.ABCMeta):
+    """Base class for Improvement environments based on RL4CO EnvBase.
+    Note that this class assumes that the solution is stored in a linked list format.
+    Here, if `rec[i] = j`, it means the node `i` is connected to node `j`, i.e., edge `i-j` is in the solution.
+    For example, if edge `0-1`, edge `1-5`, edge `2-10` are in the solution, so we have `rec[0]=1`, `rec[1]=5` and `rec[2]=10`.
+    Kindly see https://github.com/yining043/VRP-DACT/blob/new_version/Play_with_DACT.ipynb for an example at the end for TSP.
+    """
+
+    def __init__(
+        self,
+        **kwargs,
+    ):
+        super().__init__(**kwargs)
+
+    @abc.abstractmethod
+    def _step(self, td: TensorDict, solution_to=None) -> TensorDict:
+        raise NotImplementedError
+
+    def step_to_solution(self, td, solution) -> TensorDict:
+        return self._step(td, solution_to=solution)
+
+    @staticmethod
+    def _get_reward(td, actions) -> TensorDict:
+        raise NotImplementedError(
+            "This function is not used for improvement tasks since the reward is computed per step"
+        )
+
+    @staticmethod
+    def get_costs(coordinates, rec):
+        batch_size, size = rec.size()
+
+        # calculate the route length value
+        d1 = coordinates.gather(1, rec.long().unsqueeze(-1).expand(batch_size, size, 2))
+        d2 = coordinates
+        length = (d1 - d2).norm(p=2, dim=2).sum(1)
+
+        return length
+
+    @staticmethod
+    def _get_real_solution(rec):
+        batch_size, seq_length = rec.size()
+        visited_time = torch.zeros((batch_size, seq_length)).to(rec.device)
+        pre = torch.zeros((batch_size), device=rec.device).long()
+        for i in range(seq_length):
+            visited_time[torch.arange(batch_size), rec[torch.arange(batch_size), pre]] = (
+                i + 1
+            )
+            pre = rec[torch.arange(batch_size), pre]
+
+        visited_time = visited_time % seq_length
+        return visited_time.argsort()
+
+    @staticmethod
+    def _get_linked_list_solution(solution):
+        solution_pre = solution
+        solution_post = torch.cat((solution[:, 1:], solution[:, :1]), 1)
+
+        rec = solution.clone()
+        rec.scatter_(1, solution_pre, solution_post)
+        return rec
+
+    @classmethod
+    def get_best_solution(cls, td):
+        return cls._get_real_solution(td["rec_best"])
+
+    @classmethod
+    def get_current_solution(cls, td):
+        return cls._get_real_solution(td["rec_current"])
+
+======== rl4co/data/utils.py ========
+import os
+
+import numpy as np
+
+from tensordict.tensordict import TensorDict
+
+CURR_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_PATH = os.path.dirname(os.path.dirname(CURR_DIR))
+
+
+def load_npz_to_tensordict(filename):
+    """Load a npz file directly into a TensorDict
+    We assume that the npz file contains a dictionary of numpy arrays
+    This is at least an order of magnitude faster than pickle
+    """
+    x = np.load(filename)
+    x_dict = dict(x)
+    batch_size = x_dict[list(x_dict.keys())[0]].shape[0]
+    return TensorDict(x_dict, batch_size=batch_size)
+
+
+def save_tensordict_to_npz(tensordict, filename, compress: bool = False):
+    """Save a TensorDict to a npz file
+    We assume that the TensorDict contains a dictionary of tensors
+    """
+    x_dict = {k: v.numpy() for k, v in tensordict.items()}
+    if compress:
+        np.savez_compressed(filename, **x_dict)
+    else:
+        np.savez(filename, **x_dict)
+
+
+def check_extension(filename, extension=".npz"):
+    """Check that filename has extension, otherwise add it"""
+    if os.path.splitext(filename)[1] != extension:
+        return filename + extension
+    return filename
+
+
+def load_solomon_instance(name, path=None, edge_weights=False):
+    """Load solomon instance from a file"""
+    import vrplib
+
+    if not path:
+        path = "data/solomon/instances/"
+        path = os.path.join(ROOT_PATH, path)
+    if not os.path.isdir(path):
+        os.makedirs(path)
+    file_path = f"{path}{name}.txt"
+    if not os.path.isfile(file_path):
+        vrplib.download_instance(name=name, path=path)
+    return vrplib.read_instance(
+        path=file_path,
+        instance_format="solomon",
+        compute_edge_weights=edge_weights,
+    )
+
+
+def load_solomon_solution(name, path=None):
+    """Load solomon solution from a file"""
+    import vrplib
+
+    if not path:
+        path = "data/solomon/solutions/"
+        path = os.path.join(ROOT_PATH, path)
+    if not os.path.isdir(path):
+        os.makedirs(path)
+    file_path = f"{path}{name}.sol"
+    if not os.path.isfile(file_path):
+        vrplib.download_solution(name=name, path=path)
+    return vrplib.read_solution(path=file_path)
+
+PROBE_DONE

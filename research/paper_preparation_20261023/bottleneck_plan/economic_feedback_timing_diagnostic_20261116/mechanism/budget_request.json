@@ -1,0 +1,77 @@
+{
+  "stages": {
+    "probe": {
+      "wall_s": 900,
+      "worker_s": 650,
+      "shell_s": 680,
+      "blocks": 1,
+      "branches": 3,
+      "accounting_slots": 4,
+      "allocation": {
+        "qualification": 90,
+        "post": 100,
+        "recovery": 90,
+        "local_close": 40
+      },
+      "cell_limits": {
+        "COMMON": {
+          "core_strict": 6000000,
+          "post_closing_strict": 100,
+          "independent": 16000,
+          "forward_attempts": 0
+        },
+        "ARCHIVE_ONLY": {
+          "core_strict": 3000000,
+          "post_closing_strict": 100,
+          "independent": 7000,
+          "forward_attempts": 0
+        },
+        "BEST_ONLY": {
+          "core_strict": 3000000,
+          "post_closing_strict": 100,
+          "independent": 7000,
+          "forward_attempts": 0
+        },
+        "RESET_BOTH": {
+          "core_strict": 3000000,
+          "post_closing_strict": 100,
+          "independent": 7000,
+          "forward_attempts": 0
+        }
+      },
+      "post_limits": {
+        "COMMON": {
+          "post_closing_strict": 15000,
+          "independent": 15000,
+          "forward_attempts": 0
+        },
+        "ARCHIVE_ONLY": {
+          "post_closing_strict": 7000,
+          "independent": 7000,
+          "forward_attempts": 0
+        },
+        "BEST_ONLY": {
+          "post_closing_strict": 7000,
+          "independent": 7000,
+          "forward_attempts": 0
+        },
+        "RESET_BOTH": {
+          "post_closing_strict": 7000,
+          "independent": 7000,
+          "forward_attempts": 0
+        }
+      },
+      "state_limits": {
+        "COMMON": 150,
+        "ARCHIVE_ONLY": 70,
+        "BEST_ONLY": 70,
+        "RESET_BOTH": 70
+      },
+      "load_limits": {
+        "prep_strict": 200,
+        "independent": 100,
+        "forward_attempts": 0
+      }
+    }
+  }
+}

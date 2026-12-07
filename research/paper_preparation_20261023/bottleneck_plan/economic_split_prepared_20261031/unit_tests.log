@@ -1,0 +1,40 @@
+test_all_concatenation_rules_and_internal_order (test_economic_split.CoreTests.test_all_concatenation_rules_and_internal_order) ... ok
+test_arbitrary_infeasible_prefix_does_not_prune_extensions (test_economic_split.CoreTests.test_arbitrary_infeasible_prefix_does_not_prune_extensions) ... ok
+test_arc_timeout_and_exception_preserve_attempt_cost (test_economic_split.CoreTests.test_arc_timeout_and_exception_preserve_attempt_cost) ... ok
+test_capacity_tolerance_and_monotone_only_pruning (test_economic_split.CoreTests.test_capacity_tolerance_and_monotone_only_pruning) ... ok
+test_condition_derived_route_size_and_segment_bounds (test_economic_split.CoreTests.test_condition_derived_route_size_and_segment_bounds) ... ok
+test_coverage_rejected_before_oracle (test_economic_split.CoreTests.test_coverage_rejected_before_oracle) ... ok
+test_dag_matches_exhaustive_abstract_graphs (test_economic_split.CoreTests.test_dag_matches_exhaustive_abstract_graphs) ... ok
+test_dp_does_not_apply_acceptance_epsilon (test_economic_split.CoreTests.test_dp_does_not_apply_acceptance_epsilon) ... ok
+test_missing_original_arc_is_an_error (test_economic_split.CoreTests.test_missing_original_arc_is_an_error) ... ok
+test_multiple_boundaries_change_and_original_lower_bound (test_economic_split.CoreTests.test_multiple_boundaries_change_and_original_lower_bound) ... ok
+test_negative_rewards_and_ties_have_no_vehicle_priority (test_economic_split.CoreTests.test_negative_rewards_and_ties_have_no_vehicle_priority) ... ok
+test_quality_tolerance_is_retention_not_minutes (test_economic_split.CoreTests.test_quality_tolerance_is_retention_not_minutes) ... ok
+test_audit_completed_after_deadline_is_not_accepted (test_economic_split.HookAndStorageTests.test_audit_completed_after_deadline_is_not_accepted) ... ok
+test_audit_completed_exactly_at_deadline_is_accepted (test_economic_split.HookAndStorageTests.test_audit_completed_exactly_at_deadline_is_accepted) ... ok
+test_first_eight_b_events_only (test_economic_split.HookAndStorageTests.test_first_eight_b_events_only) ... ok
+test_first_write_progress_update_terminal_and_duplicate_directory (test_economic_split.HookAndStorageTests.test_first_write_progress_update_terminal_and_duplicate_directory) ... ok
+test_frozen_parameter_binding_uses_services_and_current_condition (test_economic_split.HookAndStorageTests.test_frozen_parameter_binding_uses_services_and_current_condition) ... ok
+test_input_b_is_saved_before_arc_failure_and_recovery_is_read_only (test_economic_split.HookAndStorageTests.test_input_b_is_saved_before_arc_failure_and_recovery_is_read_only) ... ok
+test_split_disabled_matches_actual_frozen_loop_and_rng (test_economic_split.HookAndStorageTests.test_split_disabled_matches_actual_frozen_loop_and_rng) ... FAIL
+test_split_reuses_heatmap_provenance_and_does_not_recurse (test_economic_split.HookAndStorageTests.test_split_reuses_heatmap_provenance_and_does_not_recurse) ... ok
+test_terminal_persistence_failure_is_not_success (test_economic_split.HookAndStorageTests.test_terminal_persistence_failure_is_not_success) ... ok
+
+======================================================================
+FAIL: test_split_disabled_matches_actual_frozen_loop_and_rng (test_economic_split.HookAndStorageTests.test_split_disabled_matches_actual_frozen_loop_and_rng)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_split_prepared_20261031\implementation\test_economic_split.py", line 288, in test_split_disabled_matches_actual_frozen_loop_and_rng
+    self.assertEqual(result['history'], old['history'])
+AssertionError: Lists differ: [{'el[53 chars]45.058788+00:00', 'iteration': 0, 'routes': [[[275 chars]ue}}] != [{'el[53 chars]45.055783+00:00', 'iteration': 0, 'routes': [[[275 chars]ue}}]
+
+First differing element 0:
+{'ela[52 chars]45.058788+00:00', 'iteration': 0, 'routes': [[[82 chars]rue}}
+{'ela[52 chars]45.055783+00:00', 'iteration': 0, 'routes': [[[82 chars]rue}}
+
+Diff is 754 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.126s
+
+FAILED (failures=1)

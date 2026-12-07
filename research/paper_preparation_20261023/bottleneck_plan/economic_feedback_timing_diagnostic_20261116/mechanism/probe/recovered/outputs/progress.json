@@ -1,0 +1,170 @@
+{
+  "phase": "complete",
+  "current": null,
+  "ledger": {
+    "load_sessions": 0,
+    "search_starts": 4,
+    "complete": 4,
+    "audited": 4,
+    "prefixes": 1,
+    "economic_calls": 1,
+    "blocks": 1,
+    "branches": 3
+  },
+  "quota": {
+    "prep_strict": 100,
+    "core_strict": 1682736,
+    "post_closing_strict": 1475,
+    "independent": 2948,
+    "forward_attempts": 0,
+    "total": 1687259,
+    "operations": {
+      "cache_miss": 180998,
+      "strict_actual_computation_attempts": 181800,
+      "independent_computation_attempts": 1473,
+      "native_prefixes": 500000,
+      "native_pruned": 310571,
+      "native_dominated": 5433,
+      "native_truncated": 13,
+      "native_groups": 30,
+      "cache_hit": 1502511
+    },
+    "logical_cells": {
+      "EF_A_xtw_n101_derived_17000_COMMON": 785108,
+      "EF_A_xtw_n101_derived_17000_ARCHIVE_ONLY": 337304,
+      "EF_A_xtw_n101_derived_17000_BEST_ONLY": 327982,
+      "EF_A_xtw_n101_derived_17000_RESET_BOTH": 232342
+    },
+    "merged_children": [],
+    "phase": "between",
+    "domain": "post",
+    "ticket": null,
+    "first_failure": null,
+    "stages": {
+      "load": {
+        "prep_strict": 100,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 100,
+        "forward_attempts": 0
+      },
+      "online": {
+        "prep_strict": 0,
+        "core_strict": 1682736,
+        "post_closing_strict": 0,
+        "independent": 1373,
+        "forward_attempts": 0
+      },
+      "post": {
+        "prep_strict": 0,
+        "core_strict": 0,
+        "post_closing_strict": 1475,
+        "independent": 1475,
+        "forward_attempts": 0
+      }
+    }
+  },
+  "elapsed_s": 119.92509140539914,
+  "runtime": {
+    "worker_wall_s": 119.92492884397507,
+    "worker_process_cpu_s": 119.428684507,
+    "active": null,
+    "phases": [
+      {
+        "ticket": "EF_A_xtw_n101_derived_17000_COMMON",
+        "phase": "prefix",
+        "status": "COMPLETE",
+        "expected_iterations": 128,
+        "completed_iterations": 128,
+        "attempted_iteration": 128,
+        "last_completed_iteration": 128,
+        "offset": 0,
+        "operation": "current_audit",
+        "started_wall": 3542640.71702549,
+        "started_cpu": 1.82282129,
+        "deadline_wall": 3542820.716836781,
+        "wall_s": 69.50686449417844,
+        "process_cpu_s": 69.188516895,
+        "cpu_wall_ratio": 0.9954199113786077,
+        "non_cpu_wall_s": 0.3183475991784377,
+        "error": null
+      },
+      {
+        "ticket": "EF_A_xtw_n101_derived_17000_COMMON",
+        "phase": "economic",
+        "status": "COMPLETE",
+        "expected_iterations": 0,
+        "completed_iterations": 0,
+        "attempted_iteration": null,
+        "last_completed_iteration": 0,
+        "offset": 0,
+        "operation": "economic_pipeline",
+        "started_wall": 3542710.316131178,
+        "started_cpu": 71.103425649,
+        "deadline_wall": 3542711.31774793,
+        "wall_s": 0.9025492700748146,
+        "process_cpu_s": 0.8984607299999965,
+        "cpu_wall_ratio": 0.9954700089952107,
+        "non_cpu_wall_s": 0.00408854007481807,
+        "error": null
+      },
+      {
+        "ticket": "EF_A_xtw_n101_derived_17000_ARCHIVE_ONLY",
+        "phase": "branch",
+        "status": "COMPLETE",
+        "expected_iterations": 64,
+        "completed_iterations": 64,
+        "attempted_iteration": 192,
+        "last_completed_iteration": 192,
+        "offset": 128,
+        "operation": "iteration_complete",
+        "started_wall": 3542711.477707948,
+        "started_cpu": 72.259690395,
+        "deadline_wall": 3542801.477683013,
+        "wall_s": 21.27025135792792,
+        "process_cpu_s": 21.188179743999996,
+        "cpu_wall_ratio": 0.9961414835891287,
+        "non_cpu_wall_s": 0.08207161392792273,
+        "error": null
+      },
+      {
+        "ticket": "EF_A_xtw_n101_derived_17000_BEST_ONLY",
+        "phase": "branch",
+        "status": "COMPLETE",
+        "expected_iterations": 64,
+        "completed_iterations": 64,
+        "attempted_iteration": 192,
+        "last_completed_iteration": 192,
+        "offset": 128,
+        "operation": "iteration_complete",
+        "started_wall": 3542732.822290228,
+        "started_cpu": 93.522199355,
+        "deadline_wall": 3542822.822263344,
+        "wall_s": 13.883614801801741,
+        "process_cpu_s": 13.845110836000003,
+        "cpu_wall_ratio": 0.997226661330539,
+        "non_cpu_wall_s": 0.03850396580173765,
+        "error": null
+      },
+      {
+        "ticket": "EF_A_xtw_n101_derived_17000_RESET_BOTH",
+        "phase": "branch",
+        "status": "COMPLETE",
+        "expected_iterations": 64,
+        "completed_iterations": 64,
+        "attempted_iteration": 192,
+        "last_completed_iteration": 192,
+        "offset": 128,
+        "operation": "iteration_complete",
+        "started_wall": 3542746.734088303,
+        "started_cpu": 107.395489377,
+        "deadline_wall": 3542836.734080693,
+        "wall_s": 12.223871522117406,
+        "process_cpu_s": 12.179449482999999,
+        "cpu_wall_ratio": 0.9963659599140067,
+        "non_cpu_wall_s": 0.04442203911740705,
+        "error": null
+      }
+    ]
+  }
+}

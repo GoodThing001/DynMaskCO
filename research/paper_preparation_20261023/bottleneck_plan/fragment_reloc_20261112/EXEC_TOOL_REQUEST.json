@@ -1,0 +1,29 @@
+{
+  "status": "PENDING_APPROVAL",
+  "approval_token": "APPROVE_FRAGMENT_RELOC_20261112",
+  "submit_dev01": {
+    "cmd": "& \"D:\\AA_Py\\A_Anaconda\\python.exe\" -B -X utf8 \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\fragment_reloc_20261112\\dispatch.py\" submit-once --phase dev01",
+    "workdir": "D:\\PyCharm_\\MASKCO-Main",
+    "sandbox_permissions": "require_escalated",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "justification": "根据用户对 FRAGMENT_RELOC_20261112 总预算的明确批准，单次提交首轮 355 项并保留审计与回收额度。"
+  },
+  "observe_dev01": {
+    "cmd": "& \"D:\\AA_Py\\A_Anaconda\\python.exe\" -B -X utf8 \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\fragment_reloc_20261112\\dispatch.py\" observe-existing --phase dev01",
+    "workdir": "D:\\PyCharm_\\MASKCO-Main",
+    "sandbox_permissions": "require_escalated",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "justification": "仅查询 FRAGMENT_RELOC_20261112 已登记的同一作业和退出状态。"
+  },
+  "recover_dev01": {
+    "cmd": "& \"D:\\AA_Py\\A_Anaconda\\python.exe\" -B -X utf8 \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\fragment_reloc_20261112\\dispatch.py\" recover-existing --phase dev01",
+    "workdir": "D:\\PyCharm_\\MASKCO-Main",
+    "sandbox_permissions": "require_escalated",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "justification": "回收 FRAGMENT_RELOC_20261112 已退出工作器的原件，核对并独立重建费用。"
+  },
+  "conditional_phase_rule": "只有已闭合结果准许时，将 --phase dev01 替换为 --phase dev02 或 --phase confirm。工具返回 session_id 时等待同一会话。"
+}

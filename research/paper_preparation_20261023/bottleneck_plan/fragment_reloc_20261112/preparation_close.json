@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE",
+  "upper_bound_s": 3600,
+  "conservative_debit_s": 900,
+  "debit_basis": "保守借记：本会话未建立从第一项读操作起的独立单调时钟，实耗未精确实测。按活动量取保守上界 900 秒，覆盖只读归档诊断、针对性文献定位、单一主线与方法定义、新目录实现、无数据接口验收（11 项测试两轮）及文档/预算编制。只计一次，写入新预算首轮准备池，不借用旧 DEPOT_COVER 余额。",
+  "activities": [
+    "读取交接文档、启动指令、项目当前状态、AGENTS.md",
+    "读取 DEPOT_COVER dev01 RESULTS/搜索范围诊断/机制与文献定位/执行计划与预算",
+    "读取上一轮 tail_labelled 交接、fixed_count_regroup PAPER_EVIDENCE、split_trigger 复盘",
+    "读取 depot_cover.py/native_tail.py/regroup.cpp/pilot_worker/cover_worker/tail_kernel/check_local/campaign_plan/dispatch",
+    "针对性原始文献核对（Taillard CROSS、Nagata-Bräysy、Toffolo-Vidal-Wauters、Žunić、Deng、Hülagü）",
+    "编写 fragment_reloc.py 与 check_local.py 并本地运行 12 项无数据验收",
+    "编写 make_matrix.py 只读生成预注册矩阵并校验 budget_request.json 自洽",
+    "编写 stage_report.py 锁定业务门槛与分支决策",
+    "编写证据诊断、机制与文献定位、执行计划与总预算申请、budget_request.json、EXEC_TOOL_REQUEST.json、dispatch.py"
+  ],
+  "numerical_activity": {
+    "server_connection": 0,
+    "weight_load": 0,
+    "real_route_evaluation": 0,
+    "problem_candidate_generation": 0,
+    "training": 0,
+    "performance_search": 0,
+    "local_acceptance_tests": 12
+  },
+  "frozen_invariants": "METHOD_FINAL、12 终点、基础 16/5/4/4、第三方原件、全部旧 STOP、正式测试关闭、监控 PAUSED、无提交推送保持。"
+}

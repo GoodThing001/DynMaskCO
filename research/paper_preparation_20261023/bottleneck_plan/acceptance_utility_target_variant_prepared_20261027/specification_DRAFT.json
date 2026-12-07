@@ -1,0 +1,237 @@
+{
+  "proposal_id": "ARCHIVAL_ACCEPTANCE_UTILITY_TARGET_V1_20261027",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "enabled": false,
+  "registered": false,
+  "numerical_execution_authorized": false,
+  "execution_entry_prepared": false,
+  "parent_lineage": "maskco_base",
+  "variant_of": "ARCHIVAL_REMOVAL_RANKING_LOO4_V1_20261026/a02",
+  "stopped_parent_recipe": "STOP_FIXED_FOUR_FEATURE_RIDGE_RULE",
+  "parent_STOP_released": false,
+  "single_change": {
+    "original_target": "raw complete delta y",
+    "variant_target": "u=a(y)=y if y>1e-7 else 0",
+    "target_threshold_U": 1e-07,
+    "centering": "training source-group mean of a(y)",
+    "target_scale": "unchanged original a02 raw-y target_RMS; no a(y) renormalization"
+  },
+  "features": {
+    "names": [
+      "touched_route_fraction",
+      "removed_route_HHI",
+      "emptied_route_fraction",
+      "removed_adjacent_pair_fraction"
+    ],
+    "dimensions": 4,
+    "allowed_input_keys": [
+      "source_routes",
+      "removed"
+    ],
+    "forbidden_predictors": [
+      "candidate_routes",
+      "candidate_costs",
+      "accepted",
+      "completion_time",
+      "visit_index",
+      "future_trajectory",
+      "instance_ID",
+      "customer_ID_values",
+      "seed",
+      "arm",
+      "source_group",
+      "group_size",
+      "source_U"
+    ],
+    "original_customers": 100,
+    "remove_count": 10,
+    "real_features_extracted_in_preparation": 0
+  },
+  "model": {
+    "family": "source-group-centered ridge regression",
+    "parameters": 4,
+    "intercept": false,
+    "dtype": "float64",
+    "ridge_lambda": 1.0,
+    "feature_search": false,
+    "hyperparameter_search": false,
+    "fit": "one 4x4 normal equation per fit; no iterative checkpoint selection",
+    "loss": "case/group/candidate-balanced squared centered a(y) using original raw-y target_RMS + 1.0*l2",
+    "zero_feature_std": 1.0,
+    "zero_centered_target_RMS": 1.0,
+    "scaling_policy": "reuse stored a02 statistics; no new target RMS or fallback estimation"
+  },
+  "data": {
+    "source": "D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/archival_removal_ranking_20261026/a02/admitted_candidates.jsonl",
+    "filter": "existing group_supported=true only",
+    "groups": 146,
+    "candidates": 15864,
+    "fold": 0,
+    "role": "train",
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "search_seeds": [
+      1006,
+      1007
+    ],
+    "weight_identity": "f0_r0:seed2000:step1440",
+    "condition": "main_Product1/.8/value1",
+    "read_neural_checkpoint": false,
+    "re_admission": false,
+    "new_deduplication": false,
+    "new_purging": false,
+    "candidate_order": "a02 R group selected_evidence_ids; item refs[0] exact identity"
+  },
+  "training": {
+    "arms": [
+      "A",
+      "S_A"
+    ],
+    "fits": 8,
+    "dtype": "float64",
+    "parameters": 4,
+    "intercept": false,
+    "ridge_lambda": 1.0,
+    "loss": "case/group/candidate weighted squared centered a(y)/old_s_y error + 1.0*||w||^2",
+    "statistics_source": "reference_inventory.json; a02 heldout-specific L records",
+    "shuffle_source": "a02 heldout-specific S stored permutations; no new draws",
+    "train_group_and_candidate_order": "same as a02; use explicit evidence identity mapping",
+    "matrix": "matrix8_DRAFT.csv",
+    "all_data_refit": false,
+    "search_hyperparameters": false,
+    "predictions": "w^T((x-old_mean)/old_std); do not clip scores or use heldout group label means"
+  },
+  "controls": {
+    "inherited": [
+      "L",
+      "R",
+      "F",
+      "O"
+    ],
+    "refit_inherited": false,
+    "rescore_inherited": false,
+    "new_negative": "S_A",
+    "old_S_not_substitute_for_new_S_A": true,
+    "T_reference": "D:/PyCharm_/MASKCO-Main/research/paper_preparation_20261023/bottleneck_plan/four_feature_ceiling_review_20261026/README.md",
+    "O_and_T_retrospective_only": true
+  },
+  "metrics": {
+    "primary": "D_accept(A-R), source groups -> case -> four cases equal",
+    "additional": [
+      "A-L",
+      "A-F",
+      "A-S_A",
+      "raw complete delta",
+      "raw delta regret",
+      "quality/distance/refrigeration",
+      "vehicles",
+      "coverage",
+      "original audit levels",
+      "ties",
+      "feature collisions",
+      "per-case results"
+    ],
+    "acceptance_components": "same 1[y>1e-7] on original cost gains, same chosen candidate weights",
+    "raw_y_and_cost_labels_preserved": true,
+    "tie_absolute_score_tolerance": 1e-12,
+    "tie_policy": "uniform expectation over all top-score ties; no label/ID/order tie break"
+  },
+  "continuation": {
+    "all_four_holdouts_eight_fits_complete": true,
+    "no_leakage_or_scope_change": true,
+    "mean_A_minus_R_strictly_gt_U": 1.0,
+    "positive_cases_min": 3,
+    "mean_A_minus_F_ge_U": 0.0,
+    "mean_A_minus_S_A_strictly_gt_U": 0.0,
+    "raw_regret_A_le_R": true,
+    "A_minus_L": "report only; not a replacement or extra tuned gate",
+    "fail": "STOP_ACCEPTANCE_UTILITY_TARGET_VARIANT_RULE",
+    "pass_action": "request only; no automatic online stage"
+  },
+  "requested_limits": {
+    "raw_index_rows": 0,
+    "unique_U_candidates": 20000,
+    "source_groups": 1000,
+    "main_fits": 4,
+    "negative_fits": 4,
+    "total_fits": 8,
+    "fit_row_exposures": 160000,
+    "heldout_linear_scores": 40000,
+    "neural_weight_reads": 0,
+    "neural_forwards": 0,
+    "neural_updates": 0,
+    "route_requests": 0,
+    "independent_recomputations": 0,
+    "solver_calls": 0,
+    "searches": 0,
+    "label_collection": 0,
+    "CPU_count": 1,
+    "numeric_threads": 1,
+    "GPU": false,
+    "working_set_GiB": 2,
+    "output_MiB": 100,
+    "total_s": 900,
+    "prepare_s": 180,
+    "fit_each_s": 30,
+    "score_s": 120,
+    "export_s": 60,
+    "remaining_guard_s": 300,
+    "automatic_retries": 0,
+    "install_dependencies": false,
+    "remote_access": false,
+    "real_feature_extractions": 0,
+    "admitted_jsonl_rows_read_max": 20000,
+    "supported_candidates_exact": 15864,
+    "supported_source_groups_exact": 146
+  },
+  "reference_integrity_failure": "NOT_READY; no re-admission, scale repair, membership change or fallback",
+  "runtime_failure": "NOT_COMPLETE; stop and preserve; no retries",
+  "current_actual": {
+    "real_target_arrays": 0,
+    "model_fits": 0,
+    "linear_scores": 0,
+    "new_interface_tests": 0,
+    "old_tests_rerun": 0,
+    "ceiling_reruns": 0,
+    "neural_weight_reads": 0,
+    "forwards": 0,
+    "route_evaluations": 0,
+    "independent_recomputations": 0,
+    "solvers": 0,
+    "repair": 0,
+    "searches": 0,
+    "new_labels": 0,
+    "remote_connections": 0
+  },
+  "budget": {
+    "base_before": [
+      16,
+      5,
+      4,
+      4
+    ],
+    "base_after": [
+      16,
+      5,
+      4,
+      4
+    ],
+    "new_registration": 0,
+    "new_reservation": 0,
+    "new_validation_configurations": 0,
+    "requested_variant_fits_only": 8
+  },
+  "closure": {
+    "METHOD_FINAL_unchanged": true,
+    "original12_checkpoints_unchanged": true,
+    "all_old_STOPs_preserved": true,
+    "monitor": "PAUSED",
+    "formal_tests": false,
+    "commit": false,
+    "push": false
+  }
+}

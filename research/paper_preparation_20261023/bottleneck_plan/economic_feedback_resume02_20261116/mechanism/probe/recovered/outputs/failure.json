@@ -1,0 +1,62 @@
+{
+  "status": "NOT_COMPLETE",
+  "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/probe_worker.py\", line 114, in run\n    best,cur,trace=advance(engine,state['best'],state['current'],state['selector'],\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py\", line 125, in advance\n    candidate=repair(destroyed,engine._rng)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 266, in restore\n    return State(repair(task,state.routes,state.pending,regret=use_regret,deadline=deadline))\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 114, in repair\n    choices = insertion_options(task,routes,i,heatmap,topk,deadline=deadline,stats=stats,fallback=fallback) if index is None else index.options(i)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 53, in insertion_options\n    inspect(shortlist)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 46, in inspect\n    check_time(deadline)\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py\", line 48, in checked\n    check(deadline,now)\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py\", line 18, in check\n    raise TimeoutError('Fixed-iteration phase deadline reached')\nTimeoutError: Fixed-iteration phase deadline reached\n",
+  "phase": "search",
+  "current": "EF_A_xtw_n101_derived_17000_COMMON",
+  "ledger": {
+    "load_sessions": 0,
+    "search_starts": 1,
+    "complete": 0,
+    "audited": 0,
+    "prefixes": 0,
+    "economic_calls": 0,
+    "blocks": 0,
+    "branches": 0
+  },
+  "quota": {
+    "prep_strict": 1100,
+    "core_strict": 678230,
+    "post_closing_strict": 0,
+    "independent": 1976,
+    "forward_attempts": 0,
+    "total": 681306,
+    "operations": {
+      "cache_miss": 78344,
+      "strict_actual_computation_attempts": 79146,
+      "independent_computation_attempts": 1976,
+      "cache_hit": 600184
+    },
+    "logical_cells": {
+      "EF_A_xtw_n101_derived_17000_COMMON": 678230
+    },
+    "merged_children": [],
+    "phase": "between",
+    "domain": "online",
+    "ticket": null,
+    "first_failure": null,
+    "stages": {
+      "load": {
+        "prep_strict": 1100,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 1100,
+        "forward_attempts": 0
+      },
+      "online": {
+        "prep_strict": 0,
+        "core_strict": 678230,
+        "post_closing_strict": 0,
+        "independent": 876,
+        "forward_attempts": 0
+      },
+      "post": {
+        "prep_strict": 0,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 0,
+        "forward_attempts": 0
+      }
+    }
+  },
+  "elapsed_s": 70.72585699381307
+}

@@ -1,0 +1,104 @@
+{
+  "status": "NOT_COMPLETE",
+  "decision": "NOT_COMPLETE",
+  "expected_tickets": 84,
+  "valid_tickets": 0,
+  "valid_blocks": 0,
+  "request_totals": {
+    "prep_strict": 600,
+    "core_strict": 0,
+    "post_closing_strict": 0,
+    "independent": 600,
+    "forward_attempts": 0
+  },
+  "comparisons": null,
+  "failure": {
+    "status": "NOT_COMPLETE",
+    "phase": "search",
+    "current": "CACHE_n134_22401_PREFIX",
+    "ledger": {
+      "load_sessions": 0,
+      "prefixes": 0,
+      "probes": 0,
+      "branches": 0,
+      "blocks": 0,
+      "complete": 0,
+      "audited": 0
+    },
+    "quota": {
+      "prep_strict": 600,
+      "core_strict": 0,
+      "post_closing_strict": 0,
+      "independent": 600,
+      "forward_attempts": 0,
+      "total": 1200,
+      "operations": {
+        "cache_miss": 600,
+        "strict_actual_computation_attempts": 600,
+        "independent_computation_attempts": 600,
+        "cache_hit": 0
+      },
+      "logical_cells": {},
+      "merged_children": [],
+      "phase": "between",
+      "domain": "online",
+      "ticket": null,
+      "first_failure": null,
+      "stages": {
+        "load": {
+          "prep_strict": 600,
+          "core_strict": 0,
+          "post_closing_strict": 0,
+          "independent": 600,
+          "forward_attempts": 0
+        },
+        "online": {
+          "prep_strict": 0,
+          "core_strict": 0,
+          "post_closing_strict": 0,
+          "independent": 0,
+          "forward_attempts": 0
+        },
+        "post": {
+          "prep_strict": 0,
+          "core_strict": 0,
+          "post_closing_strict": 0,
+          "independent": 0,
+          "forward_attempts": 0
+        }
+      }
+    },
+    "elapsed_s": 0.023140496108680964,
+    "runtime": {
+      "worker_wall_s": 0.023042215034365654,
+      "worker_process_cpu_s": 0.022908121000000392,
+      "active": null,
+      "phases": [
+        {
+          "ticket": "CACHE_n134_22401_PREFIX",
+          "phase": "prefix",
+          "status": "FAILED",
+          "expected_iterations": 0,
+          "completed_iterations": 0,
+          "attempted_iteration": null,
+          "last_completed_iteration": 0,
+          "offset": 0,
+          "operation": "setup",
+          "started_wall": 3617282.329930485,
+          "started_cpu": 14.141239885,
+          "deadline_wall": 3617327.329391507,
+          "wall_s": 0.001130006741732359,
+          "process_cpu_s": 0.0011308790000015279,
+          "cpu_wall_ratio": 1.0007719053674244,
+          "non_cpu_wall_s": 0.0,
+          "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/diagnostic_worker.py\", line 111, in ticket\n    yield folder,bridge,meter\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/diagnostic_worker.py\", line 231, in run\n    frozen=capture(task,block['search_seed'],block_start+44)\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/check_fullpath.py\", line 129, in fail_capture\n    def fail_capture(*args,**kwargs):raise ValueError('intentional NO_DATA capture failure')\nValueError: intentional NO_DATA capture failure\n"
+        }
+      ]
+    },
+    "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/diagnostic_worker.py\", line 231, in run\n    frozen=capture(task,block['search_seed'],block_start+44)\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/check_fullpath.py\", line 129, in fail_capture\n    def fail_capture(*args,**kwargs):raise ValueError('intentional NO_DATA capture failure')\nValueError: intentional NO_DATA capture failure\n"
+  },
+  "failure_cost_reconciled": true,
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/report.py\", line 44, in close\n    raise RuntimeError(failure['error'])\nRuntimeError: Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/diagnostic_worker.py\", line 231, in run\n    frozen=capture(task,block['search_seed'],block_start+44)\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_resume01_20261117/check_fullpath.py\", line 129, in fail_capture\n    def fail_capture(*args,**kwargs):raise ValueError('intentional NO_DATA capture failure')\nValueError: intentional NO_DATA capture failure\n\n"
+  ]
+}

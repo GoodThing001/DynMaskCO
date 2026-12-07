@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_feedback_resume03_20261116\mechanism\dispatch.py", line 240, in <module>
+    raise SystemExit(run())
+                     ^^^^^
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_feedback_resume03_20261116\mechanism\dispatch.py", line 224, in run
+    save(HERE/"execution_started.json", dict(utc=utc().isoformat(), preparation_debit_s=debit))
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_feedback_resume03_20261116\mechanism\stage_plan.py", line 22, in save
+    with path.open('x',encoding='utf8') as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\economic_feedback_resume03_20261116\\mechanism\\execution_started.json'
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_feedback_resume03_20261116\dispatch.py", line 108, in <module>
+    main()
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_feedback_resume03_20261116\dispatch.py", line 74, in main
+    run('mechanism/dispatch.py')
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\economic_feedback_resume03_20261116\dispatch.py", line 39, in run
+    subprocess.run([sys.executable, '-B', '-X', 'utf8', str(ROOT/relative), *args],
+  File "D:\AA_Py\A_Anaconda\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\AA_Py\\A_Anaconda\\python.exe', '-B', '-X', 'utf8', 'D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\economic_feedback_resume03_20261116\\mechanism\\dispatch.py']' returned non-zero exit status 1.

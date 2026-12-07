@@ -1,0 +1,78 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "enabled": false,
+  "registered": false,
+  "A_authorized": false,
+  "B_authorized": false,
+  "research": "MASKCO-guided economic Split joint route boundaries",
+  "candidate": "S_H",
+  "mechanism_controls": [
+    "S_C",
+    "S_D"
+  ],
+  "baseline": "frozen_MASKCO_B",
+  "classical": "frozen_ALNS",
+  "recipe": {
+    "checkpoint_policy": "A=f0_r0; B=repeat03 validation fold mapping x all three repeats",
+    "trigger": "first_8_independently_audited_and_saved_B_improvement_events",
+    "trigger_limit": 8,
+    "recursive": false,
+    "extra_backbone_forwards": 0,
+    "extra_B_rng_draws": 0,
+    "within_route_order": "preserved_directed",
+    "arc_objective": "frozen_strict_route_net_benefit",
+    "main_condition": {
+      "profile": "main_Product1",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    "acceptance_eps": 1e-07,
+    "online_seconds": 60,
+    "outer_seconds": 75,
+    "online_entry": "implementation/split_search.py:run_online_cell",
+    "input_time_origin": "after_pre_solve_sync_before_task_factory",
+    "ALNS_clock": "same_anchored_online_origin_CPU",
+    "proposal_after_online_deadline": false
+  },
+  "matrices": {
+    "A": "development_matrix_DISABLED.csv",
+    "B": "historical_review_matrix_DISABLED.csv"
+  },
+  "limits": "budget_application_DISABLED.json",
+  "continuous_contract": "CONTINUOUS_EXECUTION_DRAFT.md",
+  "gates": {
+    "A": [
+      "H-B_geometry_macro>=25",
+      "all_train_geometry_H-B_means>0",
+      "H-D_geometry_macro>0",
+      "matrix_audit_cost_complete"
+    ],
+    "B": [
+      "H-B_geometry_macro>=25",
+      "H-ALNS_geometry_macro>=25",
+      "both_comparators_positive_geometries>=3/4",
+      "both_comparators_worst_geometry>=-25",
+      "all_three_training_repeats_H-B_macro>0",
+      "H-D_geometry_macro>0",
+      "matrix_audit_cost_complete"
+    ]
+  },
+  "stop_rule": "STOP_ECONOMIC_SPLIT_RULE",
+  "failure_status": "NOT_COMPLETE",
+  "automatic_retries": 0,
+  "scope_amendment_required": "A full38 train and conditional B full47 repeat03 validation; no fold.test",
+  "current_numerical_calls": 0,
+  "old_budget_unchanged": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "formal_tests_enabled": false,
+  "outer_test_enabled": false,
+  "CPU_qualification_enabled": false,
+  "unified_108_enabled": false,
+  "monitor": "PAUSED",
+  "commit": false,
+  "push": false
+}

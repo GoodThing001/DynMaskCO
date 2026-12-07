@@ -1,0 +1,1645 @@
+{
+  "frozen_root": "/home/hzeng/project/MASKCO-Main/_ofs01r/w",
+  "dependencies": {
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/project_paths.py": "3afd25befe673c05318489b83ae259971b0da8b894a8efe7b88e1c8ad84f6658",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py": "429b83de92b0a6463776cdbe2b90e5f4d2c0badf486425f699d5457f6ec4578c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py": "1ad0ea0205b16fe3c418fa1d773e39728fdbfdaa85ba335cc9fb2901905fa153",
+    "C-VRP_Cold-chainVehicleRoutingProblem/tools/preflight_publication_model_v1.py": "8e222cc663031e47341537f0265808ab90d45cc9d9c24f614b4e59c7228895fa",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py": "6cbde57c52174555c4238dfb8945eeae285b5ff84d355c03d7721860b8c93d57",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1_strict.py": "2df3be6fa63db3a5efbb31671560d8416b4081121e396cb38394a0c8b3bab556",
+    "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/publication_protocol_v1_preflight_20261021/geometry_folds.json": "9c9d0086eb585c9ac2ace33e88fb50fbc935e9d4b7595b28e952f20cf11663f4",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_accounting.py": "7cce486dc72f4d9e0317c8315a35ac89e1cf0e21854f35104e709e9aa6d01758",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_search.py": "b24aa1f26af4d10af6af85ee40c6cd988a9e36567e2828d2f0aca42a6e203f0f",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py": "943b6e73640bf4e90dfad1b2c7486ff4c1ae00daef44fc6b6c705187937dceb2",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py": "a904db23588e8c1f0b44c1f5aefa9558c8f865fc4f3fba8c3fc7c79fd3d58db8",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_bindings.py": "5b4ef5acab7d4120ed9c5f414571378a59978452011f689dbf7d4ff71dfe9809",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_report.py": "4fe4a0bb27724a8e2c07a336842663ea0e86e81454366356c7db582e4bd46dda",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_budget.py": "3be3a113be7024451e8f296da190f9ae058246c372fec0220a0f5e68aefc3e65",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_search.py": "be00abe73908a19e850e1ba2a0cda779938ad0496c241be6375f19a271ed3035",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_core.py": "145c9b62ac77f8d955f845951b979d887848de5287de9dee76f623e49eb2babb",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/c_search.py": "7894223db17d4de178b3ee632ccfeb3cc70b5c7249a28958f7e3f8d1f6bea34c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_core.py": "0143fa4d081e5c13e1dcf7204e3b84edec2acad17e78f61246e76d1a94cb9563",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_records.py": "4750fc2aa8b0c0eaee9d0ca6cfc64df3d8ac1729315b242d138bb6d30d6d6941",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py": "825cd95d38545efa18a3b1f1b793baff71a9ab30465aa3e6fe83e1111c10aa64",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py": "4e82b3ac8fb379d03221b3ed482ef5d8826817ff844c1067c1af8cb08a0d4dbd",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py": "56a6c9ed6cfc4ef28550bc1640f2497e5186854980c9d61c777a49b57991199c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism_v2.py": "d5c71bfd5472d0cca79348416fdde80fa8e9656bd605d91a32e2f63bf5195fbb",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/economic_shortlist_phaseA.py": "f2f2ac257eb1a7266730a0a7e044b499f0e4237a832443e298632f4699599367"
+  },
+  "cells": [
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n101_derived",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "7c30455c2603189d830a005d13ab2d0f94e5b91f3cc11a6c7b14aed1bf81a937",
+        "geometry_sha256": "b24f5fc326c3cd817d6dcc3332c487d31c0724a56629dcb7b01843e118ffff94",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n101_derived_13200",
+      "case": "xtw_n101_derived",
+      "geometry": "XTW-n101",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n101_derived_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n101_derived_13200_ALNS.json",
+      "source_elapsed_s": 44.92052351310849,
+      "archived60_score": {
+        "net_benefit_U": 246111.52199081884,
+        "equivalent_loss_cost_U": 24498.362341463042,
+        "quality_loss_value_U": 13668.484589467818,
+        "distance_km": 9620.473648209138,
+        "refrigeration_cost_U": 1209.4041037860309,
+        "used_vehicles": 21,
+        "minimum_quality": 0.8713871283613179,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 6455.761075811134,
+        "customer_internal_km": 3164.7125723980034,
+        "total_km": 9620.473648209138
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n101_derived",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "7c30455c2603189d830a005d13ab2d0f94e5b91f3cc11a6c7b14aed1bf81a937",
+        "geometry_sha256": "b24f5fc326c3cd817d6dcc3332c487d31c0724a56629dcb7b01843e118ffff94",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n101_derived_13201",
+      "case": "xtw_n101_derived",
+      "geometry": "XTW-n101",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n101_derived_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n101_derived_13201_ALNS.json",
+      "source_elapsed_s": 51.25293944776058,
+      "archived60_score": {
+        "net_benefit_U": 246074.9175028587,
+        "equivalent_loss_cost_U": 24534.96682942318,
+        "quality_loss_value_U": 14089.773170548515,
+        "distance_km": 9269.868386524317,
+        "refrigeration_cost_U": 1175.3252723502662,
+        "used_vehicles": 20,
+        "minimum_quality": 0.8713871283613179,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 6122.242060906464,
+        "customer_internal_km": 3147.6263256178518,
+        "total_km": 9269.868386524315
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n101_derived",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "7c30455c2603189d830a005d13ab2d0f94e5b91f3cc11a6c7b14aed1bf81a937",
+        "geometry_sha256": "b24f5fc326c3cd817d6dcc3332c487d31c0724a56629dcb7b01843e118ffff94",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n101_derived_13202",
+      "case": "xtw_n101_derived",
+      "geometry": "XTW-n101",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n101_derived_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n101_derived_13202_ALNS.json",
+      "source_elapsed_s": 17.477751792874187,
+      "archived60_score": {
+        "net_benefit_U": 246037.02037289934,
+        "equivalent_loss_cost_U": 24572.86395938255,
+        "quality_loss_value_U": 13816.89862453385,
+        "distance_km": 9553.109068235988,
+        "refrigeration_cost_U": 1202.8562666126409,
+        "used_vehicles": 20,
+        "minimum_quality": 0.8528878600412946,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 6339.26661354485,
+        "customer_internal_km": 3213.8424546911383,
+        "total_km": 9553.109068235988
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n106_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "e4a850fc7db46014f65ec5944400c3eb6f71823a7570dea5539fcbaa6be0df5c",
+        "geometry_sha256": "10b1aea1a4aaf1fada380fc58a949f8577dafb338b5088e8654b14995141b60a",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n106_p100_13200",
+      "case": "xtw_n106_p100",
+      "geometry": "XTW-n106",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n106_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n106_p100_13200_ALNS.json",
+      "source_elapsed_s": 54.50705358013511,
+      "archived60_score": {
+        "net_benefit_U": 93694.82647763945,
+        "equivalent_loss_cost_U": 13389.216679657577,
+        "quality_loss_value_U": 8641.263879254635,
+        "distance_km": 3873.574864521838,
+        "refrigeration_cost_U": 874.3779358810676,
+        "used_vehicles": 10,
+        "minimum_quality": 0.8305708025555504,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 2681.4117082891535,
+        "customer_internal_km": 1192.1631562326843,
+        "total_km": 3873.5748645218378
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n106_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "e4a850fc7db46014f65ec5944400c3eb6f71823a7570dea5539fcbaa6be0df5c",
+        "geometry_sha256": "10b1aea1a4aaf1fada380fc58a949f8577dafb338b5088e8654b14995141b60a",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n106_p100_13201",
+      "case": "xtw_n106_p100",
+      "geometry": "XTW-n106",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n106_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n106_p100_13201_ALNS.json",
+      "source_elapsed_s": 40.7673518829979,
+      "archived60_score": {
+        "net_benefit_U": 93794.67293091654,
+        "equivalent_loss_cost_U": 13289.370226380488,
+        "quality_loss_value_U": 8619.83406934927,
+        "distance_km": 3802.1050838330684,
+        "refrigeration_cost_U": 867.4310731981193,
+        "used_vehicles": 10,
+        "minimum_quality": 0.8399049165855264,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 2684.834116559301,
+        "customer_internal_km": 1117.270967273767,
+        "total_km": 3802.105083833068
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n106_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "e4a850fc7db46014f65ec5944400c3eb6f71823a7570dea5539fcbaa6be0df5c",
+        "geometry_sha256": "10b1aea1a4aaf1fada380fc58a949f8577dafb338b5088e8654b14995141b60a",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n106_p100_13202",
+      "case": "xtw_n106_p100",
+      "geometry": "XTW-n106",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n106_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n106_p100_13202_ALNS.json",
+      "source_elapsed_s": 49.3425568039529,
+      "archived60_score": {
+        "net_benefit_U": 93782.6257951583,
+        "equivalent_loss_cost_U": 13301.41736213873,
+        "quality_loss_value_U": 8609.777889752695,
+        "distance_km": 3822.2502855782495,
+        "refrigeration_cost_U": 869.3891868077509,
+        "used_vehicles": 10,
+        "minimum_quality": 0.8369478072363494,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 2782.021457781136,
+        "customer_internal_km": 1040.2288277971138,
+        "total_km": 3822.25028557825
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n110_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "e2c76a1f4e42bd65fa26e20d0485b35afefceaef68deb6af55ddc4783c0ddf88",
+        "geometry_sha256": "7cfcee453fd76e63955bded388cc61a8f848ed43916fba4b48ff1ee1bc3137fd",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n110_p100_13200",
+      "case": "xtw_n110_p100",
+      "geometry": "XTW-n110",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n110_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n110_p100_13200_ALNS.json",
+      "source_elapsed_s": 27.22456070361659,
+      "archived60_score": {
+        "net_benefit_U": 3030.4048479277676,
+        "equivalent_loss_cost_U": 27892.797766451346,
+        "quality_loss_value_U": 2852.776814480408,
+        "distance_km": 22475.331771313424,
+        "refrigeration_cost_U": 2564.689180657489,
+        "used_vehicles": 27,
+        "minimum_quality": 0.8081745385905345,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 15620.853845593789,
+        "customer_internal_km": 6854.477925719634,
+        "total_km": 22475.331771313424
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n110_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "e2c76a1f4e42bd65fa26e20d0485b35afefceaef68deb6af55ddc4783c0ddf88",
+        "geometry_sha256": "7cfcee453fd76e63955bded388cc61a8f848ed43916fba4b48ff1ee1bc3137fd",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n110_p100_13201",
+      "case": "xtw_n110_p100",
+      "geometry": "XTW-n110",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n110_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n110_p100_13201_ALNS.json",
+      "source_elapsed_s": 25.999064242001623,
+      "archived60_score": {
+        "net_benefit_U": 3303.4523338372683,
+        "equivalent_loss_cost_U": 27619.750280541844,
+        "quality_loss_value_U": 2734.3068598514606,
+        "distance_km": 22272.89034915086,
+        "refrigeration_cost_U": 2612.553071539498,
+        "used_vehicles": 28,
+        "minimum_quality": 0.8197871447783742,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 16287.287609111814,
+        "customer_internal_km": 5985.6027400390485,
+        "total_km": 22272.89034915086
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n110_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "e2c76a1f4e42bd65fa26e20d0485b35afefceaef68deb6af55ddc4783c0ddf88",
+        "geometry_sha256": "7cfcee453fd76e63955bded388cc61a8f848ed43916fba4b48ff1ee1bc3137fd",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n110_p100_13202",
+      "case": "xtw_n110_p100",
+      "geometry": "XTW-n110",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n110_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n110_p100_13202_ALNS.json",
+      "source_elapsed_s": 35.447641753125936,
+      "archived60_score": {
+        "net_benefit_U": 2966.390539329088,
+        "equivalent_loss_cost_U": 27956.812075050024,
+        "quality_loss_value_U": 2799.006519164737,
+        "distance_km": 22539.259118200545,
+        "refrigeration_cost_U": 2618.5464376847194,
+        "used_vehicles": 28,
+        "minimum_quality": 0.8197871447783742,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 16061.403147607785,
+        "customer_internal_km": 6477.855970592761,
+        "total_km": 22539.259118200545
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n115_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "33c1252f901cb7b55b9d095e41a3ef6b129656c736b2a927a4a190c8a835a323",
+        "geometry_sha256": "a6fb41fcb9957f6cb46d719e17600a4905bbc0b8701f984307f3297316fcae98",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n115_p100_13200",
+      "case": "xtw_n115_p100",
+      "geometry": "XTW-n115",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n115_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n115_p100_13200_ALNS.json",
+      "source_elapsed_s": 20.110769665334374,
+      "archived60_score": {
+        "net_benefit_U": 125502.21421378368,
+        "equivalent_loss_cost_U": 19678.508677782636,
+        "quality_loss_value_U": 9076.242263050735,
+        "distance_km": 9610.400871715443,
+        "refrigeration_cost_U": 991.8655430164217,
+        "used_vehicles": 12,
+        "minimum_quality": 0.8123455730205221,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3967.86063913543,
+        "customer_internal_km": 5642.540232580012,
+        "total_km": 9610.400871715443
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n115_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "33c1252f901cb7b55b9d095e41a3ef6b129656c736b2a927a4a190c8a835a323",
+        "geometry_sha256": "a6fb41fcb9957f6cb46d719e17600a4905bbc0b8701f984307f3297316fcae98",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n115_p100_13201",
+      "case": "xtw_n115_p100",
+      "geometry": "XTW-n115",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n115_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n115_p100_13201_ALNS.json",
+      "source_elapsed_s": 39.383126301225275,
+      "archived60_score": {
+        "net_benefit_U": 125304.956846885,
+        "equivalent_loss_cost_U": 19875.76604468131,
+        "quality_loss_value_U": 8963.869031631475,
+        "distance_km": 9919.055710569977,
+        "refrigeration_cost_U": 992.8413024798305,
+        "used_vehicles": 12,
+        "minimum_quality": 0.8235893698955938,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3896.9828109942237,
+        "customer_internal_km": 6022.072899575755,
+        "total_km": 9919.055710569979
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n115_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "33c1252f901cb7b55b9d095e41a3ef6b129656c736b2a927a4a190c8a835a323",
+        "geometry_sha256": "a6fb41fcb9957f6cb46d719e17600a4905bbc0b8701f984307f3297316fcae98",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n115_p100_13202",
+      "case": "xtw_n115_p100",
+      "geometry": "XTW-n115",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n115_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n115_p100_13202_ALNS.json",
+      "source_elapsed_s": 42.6840231330134,
+      "archived60_score": {
+        "net_benefit_U": 125256.33002703942,
+        "equivalent_loss_cost_U": 19924.39286452689,
+        "quality_loss_value_U": 8639.388286788104,
+        "distance_km": 10254.993751263779,
+        "refrigeration_cost_U": 1030.0108264749756,
+        "used_vehicles": 13,
+        "minimum_quality": 0.8149232956854096,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 4386.13287077942,
+        "customer_internal_km": 5868.860880484357,
+        "total_km": 10254.993751263777
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n120_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "def458fa649ce8bbf3a8187c96b4f394b72b4e9d766583e8dfa12456946dda31",
+        "geometry_sha256": "b18be8ddee464a1bc4b9bedaf84fda98564acbef255409e9df367a2e53a1a1fb",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n120_p100_13200",
+      "case": "xtw_n120_p100",
+      "geometry": "XTW-n120",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n120_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n120_p100_13200_ALNS.json",
+      "source_elapsed_s": 32.40939032891765,
+      "archived60_score": {
+        "net_benefit_U": 22936.696200858667,
+        "equivalent_loss_cost_U": 5074.508280934071,
+        "quality_loss_value_U": 1578.1835340435441,
+        "distance_km": 2926.750131939952,
+        "refrigeration_cost_U": 569.5746149505558,
+        "used_vehicles": 9,
+        "minimum_quality": 0.8050944969711742,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 1093.624548812174,
+        "customer_internal_km": 1833.125583127778,
+        "total_km": 2926.750131939952
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n120_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "def458fa649ce8bbf3a8187c96b4f394b72b4e9d766583e8dfa12456946dda31",
+        "geometry_sha256": "b18be8ddee464a1bc4b9bedaf84fda98564acbef255409e9df367a2e53a1a1fb",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n120_p100_13201",
+      "case": "xtw_n120_p100",
+      "geometry": "XTW-n120",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n120_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n120_p100_13201_ALNS.json",
+      "source_elapsed_s": 31.097183988895267,
+      "archived60_score": {
+        "net_benefit_U": 23117.07081303166,
+        "equivalent_loss_cost_U": 4894.133668761078,
+        "quality_loss_value_U": 1560.6396777480597,
+        "distance_km": 2823.997422403814,
+        "refrigeration_cost_U": 509.49656860918384,
+        "used_vehicles": 9,
+        "minimum_quality": 0.8333715279930763,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 1115.6486042525937,
+        "customer_internal_km": 1708.3488181512205,
+        "total_km": 2823.997422403814
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n120_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "def458fa649ce8bbf3a8187c96b4f394b72b4e9d766583e8dfa12456946dda31",
+        "geometry_sha256": "b18be8ddee464a1bc4b9bedaf84fda98564acbef255409e9df367a2e53a1a1fb",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n120_p100_13202",
+      "case": "xtw_n120_p100",
+      "geometry": "XTW-n120",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n120_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n120_p100_13202_ALNS.json",
+      "source_elapsed_s": 41.249745230190456,
+      "archived60_score": {
+        "net_benefit_U": 23158.84453858193,
+        "equivalent_loss_cost_U": 4852.359943210809,
+        "quality_loss_value_U": 1567.6247991681612,
+        "distance_km": 2776.728711986547,
+        "refrigeration_cost_U": 508.0064320560795,
+        "used_vehicles": 9,
+        "minimum_quality": 0.8527930630807663,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 930.0077040621876,
+        "customer_internal_km": 1846.7210079243594,
+        "total_km": 2776.728711986547
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n125_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "ccaa924a64e1ac9d3dbd9865e6352f870ca94769b8b79ecb867ced3466df7f7a",
+        "geometry_sha256": "e89b36dcbb707d443e39fed9c3baade0c696b50417fb739cea1e79237ca9de62",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n125_p100_13200",
+      "case": "xtw_n125_p100",
+      "geometry": "XTW-n125",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n125_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n125_p100_13200_ALNS.json",
+      "source_elapsed_s": 50.96576867811382,
+      "archived60_score": {
+        "net_benefit_U": 384297.0283166162,
+        "equivalent_loss_cost_U": 87287.67113693577,
+        "quality_loss_value_U": 43023.5080000671,
+        "distance_km": 39507.41187968235,
+        "refrigeration_cost_U": 4756.751257186263,
+        "used_vehicles": 44,
+        "minimum_quality": 0.8026634020336051,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 37303.45325327661,
+        "customer_internal_km": 2203.958626405744,
+        "total_km": 39507.41187968235
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n125_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "ccaa924a64e1ac9d3dbd9865e6352f870ca94769b8b79ecb867ced3466df7f7a",
+        "geometry_sha256": "e89b36dcbb707d443e39fed9c3baade0c696b50417fb739cea1e79237ca9de62",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n125_p100_13201",
+      "case": "xtw_n125_p100",
+      "geometry": "XTW-n125",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n125_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n125_p100_13201_ALNS.json",
+      "source_elapsed_s": 51.097615470178425,
+      "archived60_score": {
+        "net_benefit_U": 384809.45050905406,
+        "equivalent_loss_cost_U": 86775.2489444979,
+        "quality_loss_value_U": 42520.45796031159,
+        "distance_km": 39558.69466549869,
+        "refrigeration_cost_U": 4696.096318687562,
+        "used_vehicles": 44,
+        "minimum_quality": 0.8026289005817328,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 37210.756340547225,
+        "customer_internal_km": 2347.938324951449,
+        "total_km": 39558.694665498675
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n125_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "ccaa924a64e1ac9d3dbd9865e6352f870ca94769b8b79ecb867ced3466df7f7a",
+        "geometry_sha256": "e89b36dcbb707d443e39fed9c3baade0c696b50417fb739cea1e79237ca9de62",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n125_p100_13202",
+      "case": "xtw_n125_p100",
+      "geometry": "XTW-n125",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n125_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n125_p100_13202_ALNS.json",
+      "source_elapsed_s": 45.16022987803444,
+      "archived60_score": {
+        "net_benefit_U": 384697.19013554807,
+        "equivalent_loss_cost_U": 86887.5093180039,
+        "quality_loss_value_U": 43157.131293918064,
+        "distance_km": 39087.721237327874,
+        "refrigeration_cost_U": 4642.656786757921,
+        "used_vehicles": 43,
+        "minimum_quality": 0.8026536042480343,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 36570.33898915921,
+        "customer_internal_km": 2517.3822481686693,
+        "total_km": 39087.721237327874
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n129_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "3cf0de555c4cb0937c0c97a906dcec45caa928c72dd0a6492531e55fb07619bf",
+        "geometry_sha256": "2849cbe6935bc018d71a6c4a442384c4b1d20cc6f07a2ee2a0066ca90ab70ae5",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n129_p100_13200",
+      "case": "xtw_n129_p100",
+      "geometry": "XTW-n129",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n129_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n129_p100_13200_ALNS.json",
+      "source_elapsed_s": 54.17849820014089,
+      "archived60_score": {
+        "net_benefit_U": 15106.720957988926,
+        "equivalent_loss_cost_U": 11610.071021960955,
+        "quality_loss_value_U": 2746.8187580235426,
+        "distance_km": 7643.325274496645,
+        "refrigeration_cost_U": 1219.92698944076,
+        "used_vehicles": 11,
+        "minimum_quality": 0.8027200937848474,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3816.243998119241,
+        "customer_internal_km": 3827.0812763774034,
+        "total_km": 7643.325274496645
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n129_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "3cf0de555c4cb0937c0c97a906dcec45caa928c72dd0a6492531e55fb07619bf",
+        "geometry_sha256": "2849cbe6935bc018d71a6c4a442384c4b1d20cc6f07a2ee2a0066ca90ab70ae5",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n129_p100_13201",
+      "case": "xtw_n129_p100",
+      "geometry": "XTW-n129",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n129_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n129_p100_13201_ALNS.json",
+      "source_elapsed_s": 46.711552516091615,
+      "archived60_score": {
+        "net_benefit_U": 14705.401982324,
+        "equivalent_loss_cost_U": 12011.389997625882,
+        "quality_loss_value_U": 2572.5368645869057,
+        "distance_km": 8163.286851844575,
+        "refrigeration_cost_U": 1275.5662811943948,
+        "used_vehicles": 12,
+        "minimum_quality": 0.8013148432754149,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 4047.2032002541955,
+        "customer_internal_km": 4116.083651590379,
+        "total_km": 8163.286851844575
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n129_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "3cf0de555c4cb0937c0c97a906dcec45caa928c72dd0a6492531e55fb07619bf",
+        "geometry_sha256": "2849cbe6935bc018d71a6c4a442384c4b1d20cc6f07a2ee2a0066ca90ab70ae5",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n129_p100_13202",
+      "case": "xtw_n129_p100",
+      "geometry": "XTW-n129",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n129_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n129_p100_13202_ALNS.json",
+      "source_elapsed_s": 23.08066513435915,
+      "archived60_score": {
+        "net_benefit_U": 15325.256741186742,
+        "equivalent_loss_cost_U": 11391.53523876314,
+        "quality_loss_value_U": 2728.490477115415,
+        "distance_km": 7460.853981852017,
+        "refrigeration_cost_U": 1202.1907797957022,
+        "used_vehicles": 11,
+        "minimum_quality": 0.8041031536629234,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 4003.75157926173,
+        "customer_internal_km": 3457.102402590287,
+        "total_km": 7460.853981852017
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n134_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "358276b85e3e40fff87e83fd0fa7a2af8c60c84185a4b430c36fefed8638e133",
+        "geometry_sha256": "6fc1148fe2ba0e802336cd8879f72c5b14d24022919f237fcb322c634c692ad2",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n134_p100_13200",
+      "case": "xtw_n134_p100",
+      "geometry": "XTW-n134",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n134_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n134_p100_13200_ALNS.json",
+      "source_elapsed_s": 54.7289807619527,
+      "archived60_score": {
+        "net_benefit_U": 46285.032575046374,
+        "equivalent_loss_cost_U": 4969.262957599676,
+        "quality_loss_value_U": 2135.033332008471,
+        "distance_km": 2469.5054783456976,
+        "refrigeration_cost_U": 364.7241472455114,
+        "used_vehicles": 6,
+        "minimum_quality": 0.844697122339827,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 801.8033319960367,
+        "customer_internal_km": 1667.7021463496608,
+        "total_km": 2469.5054783456976
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n134_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "358276b85e3e40fff87e83fd0fa7a2af8c60c84185a4b430c36fefed8638e133",
+        "geometry_sha256": "6fc1148fe2ba0e802336cd8879f72c5b14d24022919f237fcb322c634c692ad2",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n134_p100_13201",
+      "case": "xtw_n134_p100",
+      "geometry": "XTW-n134",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n134_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n134_p100_13201_ALNS.json",
+      "source_elapsed_s": 30.171832282096148,
+      "archived60_score": {
+        "net_benefit_U": 46550.252959316436,
+        "equivalent_loss_cost_U": 4704.042573329614,
+        "quality_loss_value_U": 1947.8611994133908,
+        "distance_km": 2405.9054413390627,
+        "refrigeration_cost_U": 350.2759325771682,
+        "used_vehicles": 6,
+        "minimum_quality": 0.8523711297656421,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 813.9945564684595,
+        "customer_internal_km": 1591.9108848706032,
+        "total_km": 2405.9054413390627
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n134_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "358276b85e3e40fff87e83fd0fa7a2af8c60c84185a4b430c36fefed8638e133",
+        "geometry_sha256": "6fc1148fe2ba0e802336cd8879f72c5b14d24022919f237fcb322c634c692ad2",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n134_p100_13202",
+      "case": "xtw_n134_p100",
+      "geometry": "XTW-n134",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n134_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n134_p100_13202_ALNS.json",
+      "source_elapsed_s": 53.76291058398783,
+      "archived60_score": {
+        "net_benefit_U": 46610.828009744226,
+        "equivalent_loss_cost_U": 4643.467522901825,
+        "quality_loss_value_U": 2064.148063120957,
+        "distance_km": 2239.239858410461,
+        "refrigeration_cost_U": 340.07960137041545,
+        "used_vehicles": 6,
+        "minimum_quality": 0.8258946866481778,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 763.8514676717477,
+        "customer_internal_km": 1475.388390738713,
+        "total_km": 2239.239858410461
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n139_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "d7726ef17cec86994f385c79ebd09c1af41747423598c9edabc112bb600c1b9c",
+        "geometry_sha256": "fb7b38bb1d80c384cac2ca3cac84c866f60a4c1987efd832f3578a1975330e96",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n139_p100_13200",
+      "case": "xtw_n139_p100",
+      "geometry": "XTW-n139",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n139_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n139_p100_13200_ALNS.json",
+      "source_elapsed_s": 41.62604724802077,
+      "archived60_score": {
+        "net_benefit_U": 90563.78751656009,
+        "equivalent_loss_cost_U": 9702.879150106586,
+        "quality_loss_value_U": 4647.081036085552,
+        "distance_km": 4406.688644185971,
+        "refrigeration_cost_U": 649.1094698350628,
+        "used_vehicles": 16,
+        "minimum_quality": 0.8820723019849956,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 1782.934456273623,
+        "customer_internal_km": 2623.7541879123487,
+        "total_km": 4406.6886441859715
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n139_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "d7726ef17cec86994f385c79ebd09c1af41747423598c9edabc112bb600c1b9c",
+        "geometry_sha256": "fb7b38bb1d80c384cac2ca3cac84c866f60a4c1987efd832f3578a1975330e96",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n139_p100_13201",
+      "case": "xtw_n139_p100",
+      "geometry": "XTW-n139",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n139_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n139_p100_13201_ALNS.json",
+      "source_elapsed_s": 22.703456370159984,
+      "archived60_score": {
+        "net_benefit_U": 90813.26190276121,
+        "equivalent_loss_cost_U": 9453.404763905462,
+        "quality_loss_value_U": 4280.586001905845,
+        "distance_km": 4483.512421051006,
+        "refrigeration_cost_U": 689.3063409486177,
+        "used_vehicles": 16,
+        "minimum_quality": 0.8897218791851285,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 2096.671052132391,
+        "customer_internal_km": 2386.8413689186145,
+        "total_km": 4483.512421051006
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n139_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "d7726ef17cec86994f385c79ebd09c1af41747423598c9edabc112bb600c1b9c",
+        "geometry_sha256": "fb7b38bb1d80c384cac2ca3cac84c866f60a4c1987efd832f3578a1975330e96",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n139_p100_13202",
+      "case": "xtw_n139_p100",
+      "geometry": "XTW-n139",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n139_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n139_p100_13202_ALNS.json",
+      "source_elapsed_s": 19.567004204262048,
+      "archived60_score": {
+        "net_benefit_U": 90575.4275818732,
+        "equivalent_loss_cost_U": 9691.239084793473,
+        "quality_loss_value_U": 4799.9543018848635,
+        "distance_km": 4249.473794718596,
+        "refrigeration_cost_U": 641.8109881900173,
+        "used_vehicles": 15,
+        "minimum_quality": 0.8658649997856924,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 1865.5497642086104,
+        "customer_internal_km": 2383.924030509986,
+        "total_km": 4249.473794718597
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n143_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "f795bb11d4fbba1496ea0d49f00796f1bfe17bac7307a5b023597350c3b73bab",
+        "geometry_sha256": "f73e7bb24e220c9d7337e68add05ed3ebf0b87e17e735f87657c759ae8041506",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n143_p100_13200",
+      "case": "xtw_n143_p100",
+      "geometry": "XTW-n143",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n143_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n143_p100_13200_ALNS.json",
+      "source_elapsed_s": 49.10870275320485,
+      "archived60_score": {
+        "net_benefit_U": 11728.607174970886,
+        "equivalent_loss_cost_U": 9618.104084783845,
+        "quality_loss_value_U": 1835.5644692630585,
+        "distance_km": 6651.850472404364,
+        "refrigeration_cost_U": 1130.6891431164292,
+        "used_vehicles": 11,
+        "minimum_quality": 0.8009820396288357,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3020.483885533531,
+        "customer_internal_km": 3631.3665868708326,
+        "total_km": 6651.850472404363
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n143_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "f795bb11d4fbba1496ea0d49f00796f1bfe17bac7307a5b023597350c3b73bab",
+        "geometry_sha256": "f73e7bb24e220c9d7337e68add05ed3ebf0b87e17e735f87657c759ae8041506",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n143_p100_13201",
+      "case": "xtw_n143_p100",
+      "geometry": "XTW-n143",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n143_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n143_p100_13201_ALNS.json",
+      "source_elapsed_s": 42.05585588281974,
+      "archived60_score": {
+        "net_benefit_U": 11607.519213918642,
+        "equivalent_loss_cost_U": 9739.19204583609,
+        "quality_loss_value_U": 1837.8057954037854,
+        "distance_km": 6770.056702609802,
+        "refrigeration_cost_U": 1131.3295478225093,
+        "used_vehicles": 11,
+        "minimum_quality": 0.8014340309292883,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3102.478162276116,
+        "customer_internal_km": 3667.5785403336863,
+        "total_km": 6770.056702609802
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n143_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "f795bb11d4fbba1496ea0d49f00796f1bfe17bac7307a5b023597350c3b73bab",
+        "geometry_sha256": "f73e7bb24e220c9d7337e68add05ed3ebf0b87e17e735f87657c759ae8041506",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n143_p100_13202",
+      "case": "xtw_n143_p100",
+      "geometry": "XTW-n143",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n143_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n143_p100_13202_ALNS.json",
+      "source_elapsed_s": 39.913572097662836,
+      "archived60_score": {
+        "net_benefit_U": 11578.856722200338,
+        "equivalent_loss_cost_U": 9767.854537554393,
+        "quality_loss_value_U": 1933.0967333809863,
+        "distance_km": 6716.910993621132,
+        "refrigeration_cost_U": 1117.8468105522838,
+        "used_vehicles": 11,
+        "minimum_quality": 0.8015790516309717,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3157.6971107480394,
+        "customer_internal_km": 3559.213882873092,
+        "total_km": 6716.910993621132
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n148_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "6ddfbdd41145d73ab8d3fd7ba72138d9ccf971f514c01a0312d2709265723c1d",
+        "geometry_sha256": "91f42424fe4e9ea5b87a636e1c4025af16eb6c1bd86b44fd2f02c99776806e8d",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n148_p100_13200",
+      "case": "xtw_n148_p100",
+      "geometry": "XTW-n148",
+      "block_seed": 13200,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132000,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n148_p100_13200_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n148_p100_13200_ALNS.json",
+      "source_elapsed_s": 11.642764709424227,
+      "archived60_score": {
+        "net_benefit_U": 88844.64933393947,
+        "equivalent_loss_cost_U": 12879.488597095027,
+        "quality_loss_value_U": 4794.350706786332,
+        "distance_km": 7247.2597844247875,
+        "refrigeration_cost_U": 837.8781058839058,
+        "used_vehicles": 13,
+        "minimum_quality": 0.8231769110029251,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3392.6764694445733,
+        "customer_internal_km": 3854.583314980214,
+        "total_km": 7247.259784424787
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n148_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "6ddfbdd41145d73ab8d3fd7ba72138d9ccf971f514c01a0312d2709265723c1d",
+        "geometry_sha256": "91f42424fe4e9ea5b87a636e1c4025af16eb6c1bd86b44fd2f02c99776806e8d",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n148_p100_13201",
+      "case": "xtw_n148_p100",
+      "geometry": "XTW-n148",
+      "block_seed": 13201,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132010,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n148_p100_13201_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n148_p100_13201_ALNS.json",
+      "source_elapsed_s": 16.757674857974052,
+      "archived60_score": {
+        "net_benefit_U": 88550.78107394233,
+        "equivalent_loss_cost_U": 13173.356857092163,
+        "quality_loss_value_U": 5467.229147878388,
+        "distance_km": 6916.402415151129,
+        "refrigeration_cost_U": 789.7252940626362,
+        "used_vehicles": 12,
+        "minimum_quality": 0.809102291471776,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3020.810299535433,
+        "customer_internal_km": 3895.5921156156965,
+        "total_km": 6916.402415151129
+      }
+    },
+    {
+      "fold": 0,
+      "role": "validation",
+      "task_identity": {
+        "case": "xtw_n148_p100",
+        "fold": 0,
+        "role": "validation",
+        "source_sha256": "6ddfbdd41145d73ab8d3fd7ba72138d9ccf971f514c01a0312d2709265723c1d",
+        "geometry_sha256": "91f42424fe4e9ea5b87a636e1c4025af16eb6c1bd86b44fd2f02c99776806e8d",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AT_xtw_n148_p100_13202",
+      "case": "xtw_n148_p100",
+      "geometry": "XTW-n148",
+      "block_seed": 13202,
+      "arm": "ALNS_TAIL",
+      "seconds": 5,
+      "search_seed": 132020,
+      "group": "alns_tail",
+      "depth": 0,
+      "repeat": 0,
+      "source_cell": "AO_dev_xtw_n148_p100_13202_ALNS",
+      "source": "originals/alns55_AO_dev_xtw_n148_p100_13202_ALNS.json",
+      "source_elapsed_s": 40.592982503119856,
+      "archived60_score": {
+        "net_benefit_U": 88507.51521555896,
+        "equivalent_loss_cost_U": 13216.622715475532,
+        "quality_loss_value_U": 4720.8934505964935,
+        "distance_km": 7679.833708462307,
+        "refrigeration_cost_U": 815.8955564167268,
+        "used_vehicles": 15,
+        "minimum_quality": 0.8209920656126293,
+        "independently_audited": true
+      },
+      "archived60_distance": {
+        "roundtrip_depot_km": 3505.8344851311927,
+        "customer_internal_km": 4173.999223331115,
+        "total_km": 7679.833708462307
+      }
+    }
+  ],
+  "checkpoints": {},
+  "depth": 0,
+  "runtime": {
+    "cpu": 0,
+    "gpu": null,
+    "threads": 1
+  },
+  "limits": {
+    "prep_strict": 20000,
+    "core_strict": 13365000,
+    "post_closing_strict": 42900,
+    "independent": 81200,
+    "forward_attempts": 0,
+    "total": 13509100
+  },
+  "stage_limits": {
+    "load": {
+      "prep_strict": 20000,
+      "independent": 2000,
+      "forward_attempts": 0
+    },
+    "online": {
+      "prep_strict": 0,
+      "core_strict": 13365000,
+      "post_closing_strict": 3300,
+      "independent": 39600,
+      "forward_attempts": 0
+    },
+    "post": {
+      "prep_strict": 0,
+      "core_strict": 0,
+      "post_closing_strict": 39600,
+      "independent": 39600,
+      "forward_attempts": 0
+    }
+  },
+  "cell_limits": {
+    "ALNS_TAIL": {
+      "core_strict": 405000,
+      "post_closing_strict": 100,
+      "independent": 1200,
+      "forward_attempts": 0
+    }
+  },
+  "post_limits": {
+    "ALNS_TAIL": {
+      "post_closing_strict": 1200,
+      "independent": 1200,
+      "forward_attempts": 0
+    }
+  },
+  "state_limits": {
+    "ALNS_TAIL": 12
+  },
+  "paths": {
+    "root": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alns_tail_probe_20261115",
+    "workspace": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alns_tail_probe_20261115"
+  },
+  "scope_file": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alns_tail_probe_20261115/scope.json",
+  "derived_instances": {
+    "xtw_n106_p100": {
+      "file": "xtw_n106_p100.json",
+      "sha256": "e4a850fc7db46014f65ec5944400c3eb6f71823a7570dea5539fcbaa6be0df5c",
+      "geometry_sha256": "10b1aea1a4aaf1fada380fc58a949f8577dafb338b5088e8654b14995141b60a",
+      "source_name": "XTW-n106"
+    },
+    "xtw_n110_p100": {
+      "file": "xtw_n110_p100.json",
+      "sha256": "e2c76a1f4e42bd65fa26e20d0485b35afefceaef68deb6af55ddc4783c0ddf88",
+      "geometry_sha256": "7cfcee453fd76e63955bded388cc61a8f848ed43916fba4b48ff1ee1bc3137fd",
+      "source_name": "XTW-n110"
+    },
+    "xtw_n115_p100": {
+      "file": "xtw_n115_p100.json",
+      "sha256": "33c1252f901cb7b55b9d095e41a3ef6b129656c736b2a927a4a190c8a835a323",
+      "geometry_sha256": "a6fb41fcb9957f6cb46d719e17600a4905bbc0b8701f984307f3297316fcae98",
+      "source_name": "XTW-n115"
+    },
+    "xtw_n120_p100": {
+      "file": "xtw_n120_p100.json",
+      "sha256": "def458fa649ce8bbf3a8187c96b4f394b72b4e9d766583e8dfa12456946dda31",
+      "geometry_sha256": "b18be8ddee464a1bc4b9bedaf84fda98564acbef255409e9df367a2e53a1a1fb",
+      "source_name": "XTW-n120"
+    },
+    "xtw_n125_p100": {
+      "file": "xtw_n125_p100.json",
+      "sha256": "ccaa924a64e1ac9d3dbd9865e6352f870ca94769b8b79ecb867ced3466df7f7a",
+      "geometry_sha256": "e89b36dcbb707d443e39fed9c3baade0c696b50417fb739cea1e79237ca9de62",
+      "source_name": "XTW-n125"
+    },
+    "xtw_n129_p100": {
+      "file": "xtw_n129_p100.json",
+      "sha256": "3cf0de555c4cb0937c0c97a906dcec45caa928c72dd0a6492531e55fb07619bf",
+      "geometry_sha256": "2849cbe6935bc018d71a6c4a442384c4b1d20cc6f07a2ee2a0066ca90ab70ae5",
+      "source_name": "XTW-n129"
+    },
+    "xtw_n134_p100": {
+      "file": "xtw_n134_p100.json",
+      "sha256": "358276b85e3e40fff87e83fd0fa7a2af8c60c84185a4b430c36fefed8638e133",
+      "geometry_sha256": "6fc1148fe2ba0e802336cd8879f72c5b14d24022919f237fcb322c634c692ad2",
+      "source_name": "XTW-n134"
+    },
+    "xtw_n139_p100": {
+      "file": "xtw_n139_p100.json",
+      "sha256": "d7726ef17cec86994f385c79ebd09c1af41747423598c9edabc112bb600c1b9c",
+      "geometry_sha256": "fb7b38bb1d80c384cac2ca3cac84c866f60a4c1987efd832f3578a1975330e96",
+      "source_name": "XTW-n139"
+    },
+    "xtw_n143_p100": {
+      "file": "xtw_n143_p100.json",
+      "sha256": "f795bb11d4fbba1496ea0d49f00796f1bfe17bac7307a5b023597350c3b73bab",
+      "geometry_sha256": "f73e7bb24e220c9d7337e68add05ed3ebf0b87e17e735f87657c759ae8041506",
+      "source_name": "XTW-n143"
+    },
+    "xtw_n148_p100": {
+      "file": "xtw_n148_p100.json",
+      "sha256": "6ddfbdd41145d73ab8d3fd7ba72138d9ccf971f514c01a0312d2709265723c1d",
+      "geometry_sha256": "91f42424fe4e9ea5b87a636e1c4025af16eb6c1bd86b44fd2f02c99776806e8d",
+      "source_name": "XTW-n148"
+    },
+    "xtw_n101_derived": {
+      "file": "derived_instance.json",
+      "source_name": "XTW-n101",
+      "sha256": "7c30455c2603189d830a005d13ab2d0f94e5b91f3cc11a6c7b14aed1bf81a937",
+      "geometry_sha256": "b24f5fc326c3cd817d6dcc3332c487d31c0724a56629dcb7b01843e118ffff94"
+    }
+  },
+  "worker_entry": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alns_tail_probe_20261115/probe_worker.py"
+}

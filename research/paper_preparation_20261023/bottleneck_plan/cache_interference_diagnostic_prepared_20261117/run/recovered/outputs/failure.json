@@ -1,0 +1,87 @@
+{
+  "status": "NOT_COMPLETE",
+  "phase": "search",
+  "current": "CACHE_n134_22401_PREFIX",
+  "ledger": {
+    "load_sessions": 0,
+    "prefixes": 0,
+    "probes": 0,
+    "branches": 0,
+    "blocks": 0,
+    "complete": 0,
+    "audited": 0
+  },
+  "quota": {
+    "prep_strict": 600,
+    "core_strict": 683913,
+    "post_closing_strict": 0,
+    "independent": 842,
+    "forward_attempts": 0,
+    "total": 685355,
+    "operations": {
+      "cache_miss": 108330,
+      "strict_actual_computation_attempts": 108738,
+      "independent_computation_attempts": 842,
+      "cache_hit": 575775
+    },
+    "logical_cells": {
+      "CACHE_n134_22401_PREFIX": 683913
+    },
+    "merged_children": [],
+    "phase": "between",
+    "domain": "online",
+    "ticket": null,
+    "first_failure": null,
+    "stages": {
+      "load": {
+        "prep_strict": 600,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 600,
+        "forward_attempts": 0
+      },
+      "online": {
+        "prep_strict": 0,
+        "core_strict": 683913,
+        "post_closing_strict": 0,
+        "independent": 242,
+        "forward_attempts": 0
+      },
+      "post": {
+        "prep_strict": 0,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 0,
+        "forward_attempts": 0
+      }
+    }
+  },
+  "elapsed_s": 29.364310648292303,
+  "runtime": {
+    "worker_wall_s": 29.36422108579427,
+    "worker_process_cpu_s": 29.301260176,
+    "active": null,
+    "phases": [
+      {
+        "ticket": "CACHE_n134_22401_PREFIX",
+        "phase": "prefix",
+        "status": "COMPLETE",
+        "expected_iterations": 0,
+        "completed_iterations": 94,
+        "attempted_iteration": 94,
+        "last_completed_iteration": 94,
+        "offset": 0,
+        "operation": "iteration_complete",
+        "started_wall": 3612447.366793356,
+        "started_cpu": 0.613112568,
+        "deadline_wall": 3612492.365218411,
+        "wall_s": 29.196775509044528,
+        "process_cpu_s": 29.134781052999998,
+        "cpu_wall_ratio": 0.9978766677154014,
+        "non_cpu_wall_s": 0.061994456044530466,
+        "error": null
+      }
+    ]
+  },
+  "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_20261117/diagnostic_worker.py\", line 243, in run\n    write(folder/'terminal.json.gz',result,new=True)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py\", line 25, in write\n    text = json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + '\\n'\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 201, in encode\n    chunks = list(chunks)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 431, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 325, in _iterencode_list\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 438, in _iterencode\n    o = _default(o)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 179, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type int64 is not JSON serializable\n"
+}

@@ -1,0 +1,29 @@
+# 登记执行路径审阅
+
+审阅根dispatch.py和online中的dispatch.py、stage_plan.py、report.py、online_report_base.py、budget_request.json，并读取review_decisions_result.json。当前已落盘的B/C派发、门禁、期限和关账路径未发现尚需处理的阻塞或误推进问题。本结论不覆盖尚在完成中的mechanism执行器与根write_results。
+
+## 派发与门禁
+
+根控制器先单次运行mechanism/dispatch.py；仅A为COMPLETE／RUN_DEVELOPMENT且选中ARCHIVE_ONLY或BEST_ONLY时，写入component=FULL的在线选版。B不是COMPLETE／RUN_CONFIRMATION则不会启动C。在线入口再次核对A判定、选版一致与本地验收；确认还逐件比较开发快照中的锁定模块，selected.json也在锁定清单中。
+
+stage_plan与transport分别使用同一_economic_feedback_dev_20261116／confirm路径，worker入口、上传目录与计划路径相符。ALNS臂由pilot_worker原launch_alns处理，RESET_BOTH／SELECTED才进入反馈求解器；SELECTED映射到A锁定模式，FULL固定。stage_plan据99／81矩阵逐臂累加请求池并比较登记总量。
+
+已有16项人工结果为PASS，覆盖开发／确认门槛、缺种子／缺臂、矩阵／请求池、停止开发阻断确认及锁版失败；本次未重跑这些已通过用例。
+
+## 阶段与全局期限
+
+根控制器启动B前要求剩余≥6700+5600+500秒，启动C前要求≥5600+500秒。在线控制器再要求阶段额度加500秒关账；remaining取全局保留500秒与阶段期限的较小值。
+
+B为资格60＋shell6520＋回收90＋本地关账30=6700秒；C为60＋5420＋90＋30=5600秒。观察截止预留90秒回收及30秒本地关账，正常和重连等待均有观察余额限制；回收截止同时受自身90秒、阶段末前30秒和全局末前530秒约束，close前后检查阶段期限。没有把完整观察额度耗尽后重新追加一段回收预算。工作器6490／5390秒与shell之间另有30秒保护余量。
+
+阶段启动后缺summary时，根关账按phase_start标记NOT_COMPLETE；未启动才为NOT_RUN。independent_confirmation回退到C的实际状态。异常分支总体关账NOT_COMPLETE，后续阶段不推进。
+
+## 收据与经济调用计数
+
+完整关账要求全部单元控制器、在线收据、独立审计收据完成，终点按时且已审计，回收PASS／退出0，并要求请求账本记录集合及条数与计划一致。缺失单元或账本不会触发收益推进判定。
+
+matrix_status的最终字段含义为：scheduled_windows是登记窗口记录数；economic_calls只计status=COMPLETE的实际调用；skipped_windows计skipped标志。接受动作与best/current替换分别从实际调用记录累加。这样允许错过窗口的合法单元不会被写成实际执行两次经济调用。
+
+新增人工JSON终点用例覆盖MISSED_WINDOW和SEARCH_ENDED_BEFORE_WINDOW两条记录，经真实close路径得到：scheduled_windows=2、economic_calls=0、skipped_windows=2、accepted=0、best_replacements=0、current_replacements=0。结果见review_economic_calls_fixture.json，状态PASS。该用例只验证报表计数，收益门槛使用人工占位判定，未伪造真实实验交付。
+
+本次0真实路线评价、0候选生成、0服务器连接，未修改执行源码。

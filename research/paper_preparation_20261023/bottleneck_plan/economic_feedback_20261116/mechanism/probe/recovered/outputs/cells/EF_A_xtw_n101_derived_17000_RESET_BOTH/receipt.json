@@ -1,0 +1,35 @@
+{
+  "status": "FAILED",
+  "id": "EF_A_xtw_n101_derived_17000_RESET_BOTH",
+  "cost": {
+    "prep_strict": 0,
+    "core_strict": 265770,
+    "post_closing_strict": 0,
+    "independent": 100,
+    "forward_attempts": 0
+  },
+  "counts": {
+    "route_requests": 265770,
+    "direct_model_requests": 0,
+    "cache_hit": 241454,
+    "cache_miss": 24316,
+    "online_independent_routes": 100,
+    "independent_route_requests": 100,
+    "forward_attempts": 0,
+    "forward_completed": 0,
+    "independent_route_recomputations": 0,
+    "strict_actual_computation_attempts": 24316
+  },
+  "phase_seconds": {
+    "route_oracle_inclusive_s": 3.5463269813917577,
+    "evaluation_s": 0.12903765961527824,
+    "online_independent_audit_s": 0.01195167051628232,
+    "evaluation_with_audit_s": 0.018847990315407515
+  },
+  "history": null,
+  "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py\", line 162, in run\n    best,cur,trace=advance(engine,best,cur,selector,accept,64,tracker,nominal,\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/fork_engine.py\", line 118, in advance\n    candidate=repair(destroyed,engine._rng)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 266, in restore\n    return State(repair(task,state.routes,state.pending,regret=use_regret,deadline=deadline))\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 114, in repair\n    choices = insertion_options(task,routes,i,heatmap,topk,deadline=deadline,stats=stats,fallback=fallback) if index is None else index.options(i)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 53, in insertion_options\n    inspect(shortlist)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 46, in inspect\n    check_time(deadline)\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/fork_engine.py\", line 41, in checked\n    check(deadline,now)\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/fork_engine.py\", line 11, in check\n    raise TimeoutError('Fixed-iteration block deadline reached')\nTimeoutError: Fixed-iteration block deadline reached\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py\", line 70, in ticket\n    yield folder,bridge,meter\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_mechanism_20261116/probe_worker.py\", line 151, in run\n    with ticket(cell) as (folder,bridge,meter),ExitStack() as stack:\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/contextlib.py\", line 533, in __exit__\n    def __exit__(self, *exc_details):\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py\", line 176, in alarm\n    def alarm(*_): raise TimeoutError('stage/outer protection reached')\nTimeoutError: stage/outer protection reached\n",
+  "phase": "core",
+  "utc": "2026-11-16T05:24:05.609160+00:00",
+  "block_id": "EF_A_xtw_n101_derived_17000",
+  "accounting_unit": "RESET_BOTH"
+}

@@ -1,0 +1,60 @@
+test_01_actual_monetary_adapter_rejects_conflict_and_missing (__main__.IntegrationChecks.test_01_actual_monetary_adapter_rejects_conflict_and_missing) ... ok
+test_02_actual_duplicate_adapter_does_not_choose_conflicting_label (__main__.IntegrationChecks.test_02_actual_duplicate_adapter_does_not_choose_conflicting_label) ... ok
+test_03_actual_child_blocks_all_fits_and_persists_not_ready (__main__.IntegrationChecks.test_03_actual_child_blocks_all_fits_and_persists_not_ready) ... ERROR
+test_04_entry_and_reference_sections_are_explicit (__main__.IntegrationChecks.test_04_entry_and_reference_sections_are_explicit) ... ok
+test_05_metric_ties_and_accept_components_use_same_candidates (__main__.IntegrationChecks.test_05_metric_ties_and_accept_components_use_same_candidates) ... ok
+
+======================================================================
+ERROR: test_03_actual_child_blocks_all_fits_and_persists_not_ready (__main__.IntegrationChecks.test_03_actual_child_blocks_all_fits_and_persists_not_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\archival_removal_ranking_plan_20261026\test_worker_integration.py", line 29, in test_03_actual_child_blocks_all_fits_and_persists_not_ready
+    out=Path(folder);request=out/'request.json';request.write_text('{}',encoding='utf-8')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\archival_removal_ranking_plan_20261026\\tmphlyyk5ao\\request.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen os>", line 366, in walk
+PermissionError: [WinError 5] 拒绝访问。: 'D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\archival_removal_ranking_plan_20261026\\tmphlyyk5ao'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\archival_removal_ranking_plan_20261026\test_worker_integration.py", line 28, in test_03_actual_child_blocks_all_fits_and_persists_not_ready
+    with tempfile.TemporaryDirectory(dir=HERE) as folder:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 623, in _rmtree_unsafe
+    for dirpath, dirnames, filenames in results:
+                                        ^^^^^^^
+  File "<frozen os>", line 369, in walk
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 621, in onerror
+    onexc(os.scandir, err.filename, err)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] 拒绝访问。: 'D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\archival_removal_ranking_plan_20261026\\tmphlyyk5ao'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+FAILED (errors=1)

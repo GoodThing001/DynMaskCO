@@ -1,0 +1,34 @@
+{
+  "status": "FAILED",
+  "id": "CACHE_n134_22401_PREFIX",
+  "cost": {
+    "prep_strict": 0,
+    "core_strict": 683913,
+    "post_closing_strict": 0,
+    "independent": 242,
+    "forward_attempts": 0
+  },
+  "counts": {
+    "route_requests": 683505,
+    "direct_model_requests": 408,
+    "cache_hit": 575775,
+    "cache_miss": 107730,
+    "online_independent_routes": 242,
+    "independent_route_requests": 242,
+    "forward_attempts": 0,
+    "forward_completed": 0,
+    "independent_route_recomputations": 0,
+    "strict_actual_computation_attempts": 108138
+  },
+  "phase_seconds": {
+    "direct_model_s": 0.033864650409668684,
+    "route_oracle_inclusive_s": 11.495055114850402,
+    "online_independent_audit_s": 0.02652046177536249,
+    "evaluation_with_audit_s": 0.03612144058570266,
+    "evaluation_s": 0.04562522331252694
+  },
+  "history": null,
+  "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_20261117/diagnostic_worker.py\", line 111, in ticket\n    yield folder,bridge,meter\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_20261117/diagnostic_worker.py\", line 243, in run\n    write(folder/'terminal.json.gz',result,new=True)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py\", line 25, in write\n    text = json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + '\\n'\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 201, in encode\n    chunks = list(chunks)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 431, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 325, in _iterencode_list\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 438, in _iterencode\n    o = _default(o)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 179, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type int64 is not JSON serializable\n",
+  "phase": "core",
+  "utc": "2026-11-17T01:27:23.721038+00:00"
+}

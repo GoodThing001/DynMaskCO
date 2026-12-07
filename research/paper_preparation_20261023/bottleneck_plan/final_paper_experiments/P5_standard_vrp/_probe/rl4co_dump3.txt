@@ -1,0 +1,1155 @@
+======== rl4co/models/common/constructive/base.py ========
+import abc
+
+from typing import Any, Callable, Optional, Tuple
+
+import torch.nn as nn
+
+from tensordict import TensorDict
+from torch import Tensor
+
+from rl4co.envs import RL4COEnvBase, get_env
+from rl4co.utils.decoding import (
+    DecodingStrategy,
+    get_decoding_strategy,
+    get_log_likelihood,
+)
+from rl4co.utils.ops import calculate_entropy
+from rl4co.utils.pylogger import get_pylogger
+
+log = get_pylogger(__name__)
+
+
+class ConstructiveEncoder(nn.Module, metaclass=abc.ABCMeta):
+    """Base class for the encoder of constructive models"""
+
+    @abc.abstractmethod
+    def forward(self, td: TensorDict) -> Tuple[Any, Tensor]:
+        """Forward pass for the encoder
+
+        Args:
+            td: TensorDict containing the input data
+
+        Returns:
+            Tuple containing:
+              - latent representation (any type)
+              - initial embeddings (from feature space to embedding space)
+        """
+        raise NotImplementedError("Implement me in subclass!")
+
+
+class ConstructiveDecoder(nn.Module, metaclass=abc.ABCMeta):
+    """Base decoder model for constructive models. The decoder is responsible for generating the logits for the action"""
+
+    @abc.abstractmethod
+    def forward(
+        self, td: TensorDict, hidden: Any = None, num_starts: int = 0
+    ) -> Tuple[Tensor, Tensor]:
+        """Obtain logits for current action to the next ones
+
+        Args:
+            td: TensorDict containing the input data
+            hidden: Hidden state from the encoder. Can be any type
+            num_starts: Number of starts for multistart decoding
+
+        Returns:
+            Tuple containing the logits and the action mask
+        """
+        raise NotImplementedError("Implement me in subclass!")
+
+    def pre_decoder_hook(
+        self, td: TensorDict, env: RL4COEnvBase, hidden: Any = None, num_starts: int = 0
+    ) -> Tuple[TensorDict, RL4COEnvBase, Any]:
+        """By default, we don't need to do anything here.
+
+        Args:
+            td: TensorDict containing the input data
+            hidden: Hidden state from the encoder
+            env: Environment for decoding
+            num_starts: Number of starts for multistart decoding
+
+        Returns:
+            Tuple containing the updated Tensordict, environment, and hidden state
+        """
+        return td, env, hidden
+
+
+class NoEncoder(ConstructiveEncoder):
+    """Default encoder decoder-only models, i.e. autoregressive models that re-encode all the state at each decoding step."""
+
+    def forward(self, td: TensorDict) -> Tuple[Tensor, Tensor]:
+        """Return Nones for the hidden state and initial embeddings"""
+        return None, None
+
+
+class ConstructivePolicy(nn.Module):
+    """
+    Base class for constructive policies. Constructive policies take as input and instance and output a solution (sequence of actions).
+    "Constructive" means that a solution is created from scratch by the model.
+
+    The structure follows roughly the following steps:
+        1. Create a hidden state from the encoder
+        2. Initialize decoding strategy (such as greedy, sampling, etc.)
+        3. Decode the action given the hidden state and the environment state at the current step
+        4. Update the environment state with the action. Repeat 3-4 until all sequences are done
+        5. Obtain log likelihood, rewards etc.
+
+    Note that an encoder is not strictly needed (see :class:`NoEncoder`).). A decoder however is always needed either in the form of a
+    network or a function.
+
+    Note:
+        There are major differences between this decoding and most RL problems. The most important one is
+        that reward may not defined for partial solutions, hence we have to wait for the environment to reach a terminal
+        state before we can compute the reward with `env.get_reward()`.
+
+    Warning:
+        We suppose environments in the `done` state are still available for sampling. This is because in NCO we need to
+        wait for all the environments to reach a terminal state before we can stop the decoding process. This is in
+        contrast with the TorchRL framework (at the moment) where the `env.rollout` function automatically resets.
+        You may follow tighter integration with TorchRL here: https://github.com/ai4co/rl4co/issues/72.
+
+    Args:
+        encoder: Encoder to use
+        decoder: Decoder to use
+        env_name: Environment name to solve (used for automatically instantiating networks)
+        temperature: Temperature for the softmax during decoding
+        tanh_clipping: Clipping value for the tanh activation (see Bello et al. 2016) during decoding
+        mask_logits: Whether to mask the logits or not during decoding
+        train_decode_type: Decoding strategy for training
+        val_decode_type: Decoding strategy for validation
+        test_decode_type: Decoding strategy for testing
+    """
+
+    def __init__(
+        self,
+        encoder: ConstructiveEncoder | Callable,
+        decoder: ConstructiveDecoder | Callable,
+        env_name: str = "tsp",
+        temperature: float = 1.0,
+        tanh_clipping: float = 0,
+        mask_logits: bool = True,
+        train_decode_type: str = "sampling",
+        val_decode_type: str = "greedy",
+        test_decode_type: str = "greedy",
+        **unused_kw,
+    ):
+        super(ConstructivePolicy, self).__init__()
+
+        if len(unused_kw) > 0:
+            log.error(f"Found {len(unused_kw)} unused kwargs: {unused_kw}")
+
+        self.env_name = env_name
+
+        # Encoder and decoder
+        if encoder is None:
+            log.warning("`None` was provided as encoder. Using `NoEncoder`.")
+            encoder = NoEncoder()
+        self.encoder = encoder
+        self.decoder = decoder
+
+        # Decoding strategies
+        self.temperature = temperature
+        self.tanh_clipping = tanh_clipping
+        self.mask_logits = mask_logits
+        self.train_decode_type = train_decode_type
+        self.val_decode_type = val_decode_type
+        self.test_decode_type = test_decode_type
+
+    def forward(
+        self,
+        td: TensorDict,
+        env: Optional[str | RL4COEnvBase] = None,
+        phase: str = "train",
+        calc_reward: bool = True,
+        return_actions: bool = True,
+        return_entropy: bool = False,
+        return_hidden: bool = False,
+        return_init_embeds: bool = False,
+        return_sum_log_likelihood: bool = True,
+        actions=None,
+        max_steps=1_000_000,
+        **decoding_kwargs,
+    ) -> dict:
+        """Forward pass of the policy.
+
+        Args:
+            td: TensorDict containing the environment state
+            env: Environment to use for decoding. If None, the environment is instantiated from `env_name`. Note that
+                it is more efficient to pass an already instantiated environment each time for fine-grained control
+            phase: Phase of the algorithm (train, val, test)
+            calc_reward: Whether to calculate the reward
+            return_actions: Whether to return the actions
+            return_entropy: Whether to return the entropy
+            return_hidden: Whether to return the hidden state
+            return_init_embeds: Whether to return the initial embeddings
+            return_sum_log_likelihood: Whether to return the sum of the log likelihood
+            actions: Actions to use for evaluating the policy.
+                If passed, use these actions instead of sampling from the policy to calculate log likelihood
+            max_steps: Maximum number of decoding steps for sanity check to avoid infinite loops if envs are buggy (i.e. do not reach `done`)
+            decoding_kwargs: Keyword arguments for the decoding strategy. See :class:`rl4co.utils.decoding.DecodingStrategy` for more information.
+
+        Returns:
+            out: Dictionary containing the reward, log likelihood, and optionally the actions and entropy
+        """
+
+        # Encoder: get encoder output and initial embeddings from initial state
+        hidden, init_embeds = self.encoder(td)
+
+        # Instantiate environment if needed
+        if isinstance(env, str) or env is None:
+            env_name = self.env_name if env is None else env
+            log.info(f"Instantiated environment not provided; instantiating {env_name}")
+            env = get_env(env_name)
+
+        # Get decode type depending on phase and whether actions are passed for evaluation
+        decode_type = decoding_kwargs.pop("decode_type", None)
+        if actions is not None:
+            decode_type = "evaluate"
+        elif decode_type is None:
+            decode_type = getattr(self, f"{phase}_decode_type")
+
+        # Setup decoding strategy
+        # we pop arguments that are not part of the decoding strategy
+        decode_strategy: DecodingStrategy = get_decoding_strategy(
+            decode_type,
+            temperature=decoding_kwargs.pop("temperature", self.temperature),
+            tanh_clipping=decoding_kwargs.pop("tanh_clipping", self.tanh_clipping),
+            mask_logits=decoding_kwargs.pop("mask_logits", self.mask_logits),
+            store_all_logp=decoding_kwargs.pop("store_all_logp", return_entropy),
+            **decoding_kwargs,
+        )
+
+        # Pre-decoding hook: used for the initial step(s) of the decoding strategy
+        td, env, num_starts = decode_strategy.pre_decoder_hook(td, env)
+
+        # Additionally call a decoder hook if needed before main decoding
+        td, env, hidden = self.decoder.pre_decoder_hook(td, env, hidden, num_starts)
+
+        # Main decoding: loop until all sequences are done
+        step = 0
+        while not td["done"].all():
+            logits, mask = self.decoder(td, hidden, num_starts)
+            td = decode_strategy.step(
+                logits,
+                mask,
+                td,
+                action=actions[..., step] if actions is not None else None,
+            )
+            td = env.step(td)["next"]
+            step += 1
+            if step > max_steps:
+                log.error(
+                    f"Exceeded maximum number of steps ({max_steps}) duing decoding"
+                )
+                break
+
+        # Post-decoding hook: used for the final step(s) of the decoding strategy
+        logprobs, actions, td, env = decode_strategy.post_decoder_hook(td, env)
+
+        # Output dictionary construction
+        if calc_reward:
+            td.set("reward", env.get_reward(td, actions))
+
+        outdict = {
+            "reward": td["reward"],
+            "log_likelihood": get_log_likelihood(
+                logprobs, actions, td.get("mask", None), return_sum_log_likelihood
+            ),
+        }
+
+        if return_actions:
+            outdict["actions"] = actions
+        if return_entropy:
+            outdict["entropy"] = calculate_entropy(logprobs)
+        if return_hidden:
+            outdict["hidden"] = hidden
+        if return_init_embeds:
+            outdict["init_embeds"] = init_embeds
+
+        return outdict
+
+======== rl4co/models/nn/env_embeddings/init.py ========
+import torch
+import torch.nn as nn
+
+from tensordict.tensordict import TensorDict
+
+from rl4co.models.nn.ops import PositionalEncoding
+from rl4co.utils.ops import batched_scatter_sum, cartesian_to_polar
+
+
+def env_init_embedding(env_name: str, config: dict) -> nn.Module:
+    """Get environment initial embedding. The init embedding is used to initialize the
+    general embedding of the problem nodes without any solution information.
+    Consists of a linear layer that projects the node features to the embedding space.
+
+    Args:
+        env: Environment or its name.
+        config: A dictionary of configuration options for the environment.
+    """
+    embedding_registry = {
+        "tsp": TSPInitEmbedding,
+        "atsp": TSPInitEmbedding,
+        "matnet": MatNetInitEmbedding,
+        "cvrp": VRPInitEmbedding,
+        "cvrptw": VRPTWInitEmbedding,
+        "cvrpmvc": VRPInitEmbedding,
+        "svrp": SVRPInitEmbedding,
+        "sdvrp": VRPInitEmbedding,
+        "pctsp": PCTSPInitEmbedding,
+        "spctsp": PCTSPInitEmbedding,
+        "op": OPInitEmbedding,
+        "dpp": DPPInitEmbedding,
+        "mdpp": MDPPInitEmbedding,
+        "pdp": PDPInitEmbedding,
+        "pdp_ruin_repair": TSPInitEmbedding,
+        "tsp_kopt": TSPInitEmbedding,
+        "mtsp": MTSPInitEmbedding,
+        "smtwtp": SMTWTPInitEmbedding,
+        "mdcpdp": MDCPDPInitEmbedding,
+        "fjsp": FJSPInitEmbedding,
+        "jssp": FJSPInitEmbedding,
+        "mtvrp": MTVRPInitEmbedding,
+        "shpp": TSPInitEmbedding,
+        "flp": FLPInitEmbedding,
+        "mcp": MCPInitEmbedding,
+    }
+
+    if env_name not in embedding_registry:
+        raise ValueError(
+            f"Unknown environment name '{env_name}'. Available init embeddings: {embedding_registry.keys()}"
+        )
+
+    return embedding_registry[env_name](**config)
+
+
+class TSPInitEmbedding(nn.Module):
+    """Initial embedding for the Traveling Salesman Problems (TSP).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the cities
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(TSPInitEmbedding, self).__init__()
+        node_dim = 2  # x, y
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+
+    def forward(self, td):
+        out = self.init_embed(td["locs"])
+        return out
+
+
+class MatNetInitEmbedding(nn.Module):
+    """
+    Preparing the initial row and column embeddings for MatNet.
+
+    Reference:
+    https://github.com/yd-kwon/MatNet/blob/782698b60979effe2e7b61283cca155b7cdb727f/ATSP/ATSP_MatNet/ATSPModel.py#L51
+
+
+    """
+
+    def __init__(self, embed_dim: int, mode: str = "RandomOneHot") -> None:
+        super().__init__()
+
+        self.embed_dim = embed_dim
+        assert mode in {
+            "RandomOneHot",
+            "Random",
+        }, "mode must be one of ['RandomOneHot', 'Random']"
+        self.mode = mode
+
+    def forward(self, td: TensorDict):
+        dmat = td["cost_matrix"]
+        b, r, c = dmat.shape
+
+        row_emb = torch.zeros(b, r, self.embed_dim, device=dmat.device)
+
+        if self.mode == "RandomOneHot":
+            # MatNet uses one-hot encoding for column embeddings
+            # https://github.com/yd-kwon/MatNet/blob/782698b60979effe2e7b61283cca155b7cdb727f/ATSP/ATSP_MatNet/ATSPModel.py#L60
+            col_emb = torch.zeros(b, c, self.embed_dim, device=dmat.device)
+            rand = torch.rand(b, c)
+            rand_idx = rand.argsort(dim=1)
+            b_idx = torch.arange(b)[:, None].expand(b, c)
+            n_idx = torch.arange(c)[None, :].expand(b, c)
+            col_emb[b_idx, n_idx, rand_idx] = 1.0
+
+        elif self.mode == "Random":
+            col_emb = torch.rand(b, c, self.embed_dim, device=dmat.device)
+        else:
+            raise NotImplementedError
+
+        return row_emb, col_emb, dmat
+
+
+class VRPInitEmbedding(nn.Module):
+    """Initial embedding for the Vehicle Routing Problems (VRP).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (depot and customers separately)
+        - demand: demand of the customers
+    """
+
+    def __init__(self, embed_dim, linear_bias=True, node_dim: int = 3):
+        super(VRPInitEmbedding, self).__init__()
+        node_dim = node_dim  # 3: x, y, demand
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)  # depot embedding
+
+    def forward(self, td):
+        # [batch, 1, 2]-> [batch, 1, embed_dim]
+        depot, cities = td["locs"][:, :1, :], td["locs"][:, 1:, :]
+        depot_embedding = self.init_embed_depot(depot)
+        # [batch, n_city, 2, batch, n_city, 1]  -> [batch, n_city, embed_dim]
+        node_embeddings = self.init_embed(
+            torch.cat((cities, td["demand"][..., None]), -1)
+        )
+        # [batch, n_city+1, embed_dim]
+        out = torch.cat((depot_embedding, node_embeddings), -2)
+        return out
+
+
+class VRPTWInitEmbedding(VRPInitEmbedding):
+    def __init__(self, embed_dim, linear_bias=True, node_dim: int = 6):
+        # node_dim = 6: x, y, demand, tw start, tw end, service time
+        super(VRPTWInitEmbedding, self).__init__(embed_dim, linear_bias, node_dim)
+
+    def forward(self, td):
+        depot, cities = td["locs"][:, :1, :], td["locs"][:, 1:, :]
+        durations = td["durations"][..., 1:]
+        time_windows = td["time_windows"][..., 1:, :]
+        # embeddings
+        depot_embedding = self.init_embed_depot(depot)
+        node_embeddings = self.init_embed(
+            torch.cat(
+                (cities, td["demand"][..., None], time_windows, durations[..., None]), -1
+            )
+        )
+        return torch.cat((depot_embedding, node_embeddings), -2)
+
+
+class VRPPolarInitEmbedding(nn.Module):
+    """Initial embedding for the Vehicle Routing Problems (VRP).
+    Embed the following node features to the embedding space, based on polar coordinates:
+        - locs: r, theta coordinates of the nodes, with the depot as the origin
+        - demand: demand of the customers
+    """
+
+    def __init__(
+        self,
+        embed_dim,
+        linear_bias=True,
+        node_dim: int = 3,
+        attach_cartesian_coords=False,
+    ):
+        super(VRPPolarInitEmbedding, self).__init__()
+        self.node_dim = node_dim + (
+            2 if attach_cartesian_coords else 0
+        )  # 3: r, theta, demand; 5: r, theta, demand, x, y;
+        self.attach_cartesian_coords = attach_cartesian_coords
+        self.init_embed = nn.Linear(self.node_dim, embed_dim, linear_bias)
+        self.init_embed_depot = nn.Linear(
+            self.node_dim, embed_dim, linear_bias
+        )  # depot embedding
+
+    def forward(self, td):
+        with torch.no_grad():
+            locs = td["locs"]
+            polar_locs = cartesian_to_polar(locs, locs[..., 0:1, :])
+            td["polar_locs"] = polar_locs
+
+            demand = td["demand"]
+            demand_with_depot = torch.concat(
+                (torch.zeros(demand.shape[0], 1, device=demand.device), demand),
+                dim=-1,
+            ).unsqueeze(-1)
+
+            if self.attach_cartesian_coords:
+                x = torch.concat((polar_locs, demand_with_depot, locs), dim=-1)
+            else:
+                x = torch.concat((polar_locs, demand_with_depot), dim=-1)
+
+        depot, cities = x[:, :1, :], x[:, 1:, :]
+        depot_embedding = self.init_embed_depot(depot)
+        node_embeddings = self.init_embed(cities)
+
+        out = torch.cat((depot_embedding, node_embeddings), -2)
+        return out
+
+
+class SVRPInitEmbedding(nn.Module):
+    def __init__(self, embed_dim, linear_bias=True, node_dim: int = 3):
+        super(SVRPInitEmbedding, self).__init__()
+        node_dim = node_dim  # 3: x, y, skill
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)  # depot embedding
+
+    def forward(self, td):
+        # [batch, 1, 2]-> [batch, 1, embed_dim]
+        depot, cities = td["locs"][:, :1, :], td["locs"][:, 1:, :]
+        depot_embedding = self.init_embed_depot(depot)
+        # [batch, n_city, 2, batch, n_city, 1]  -> [batch, n_city, embed_dim]
+        node_embeddings = self.init_embed(torch.cat((cities, td["skills"]), -1))
+        # [batch, n_city+1, embed_dim]
+        out = torch.cat((depot_embedding, node_embeddings), -2)
+        return out
+
+
+class PCTSPInitEmbedding(nn.Module):
+    """Initial embedding for the Prize Collecting Traveling Salesman Problems (PCTSP).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (depot and customers separately)
+        - expected_prize: expected prize for visiting the customers.
+            In PCTSP, this is the actual prize. In SPCTSP, this is the expected prize.
+        - penalty: penalty for not visiting the customers
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(PCTSPInitEmbedding, self).__init__()
+        node_dim = 4  # x, y, prize, penalty
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)
+
+    def forward(self, td):
+        depot, cities = td["locs"][:, :1, :], td["locs"][:, 1:, :]
+        depot_embedding = self.init_embed_depot(depot)
+        node_embeddings = self.init_embed(
+            torch.cat(
+                (
+                    cities,
+                    td["expected_prize"][..., None],
+                    td["penalty"][..., 1:, None],
+                ),
+                -1,
+            )
+        )
+        # batch, n_city+1, embed_dim
+        out = torch.cat((depot_embedding, node_embeddings), -2)
+        return out
+
+
+class OPInitEmbedding(nn.Module):
+    """Initial embedding for the Orienteering Problems (OP).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (depot and customers separately)
+        - prize: prize for visiting the customers
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(OPInitEmbedding, self).__init__()
+        node_dim = 3  # x, y, prize
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)  # depot embedding
+
+    def forward(self, td):
+        depot, cities = td["locs"][:, :1, :], td["locs"][:, 1:, :]
+        depot_embedding = self.init_embed_depot(depot)
+        node_embeddings = self.init_embed(
+            torch.cat(
+                (
+                    cities,
+                    td["prize"][..., 1:, None],  # exclude depot
+                ),
+                -1,
+            )
+        )
+        out = torch.cat((depot_embedding, node_embeddings), -2)
+        return out
+
+
+class DPPInitEmbedding(nn.Module):
+    """Initial embedding for the Decap Placement Problem (DPP), EDA (electronic design automation).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (cells)
+        - probe: index of the (single) probe cell. We embed the euclidean distance from the probe to all cells.
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(DPPInitEmbedding, self).__init__()
+        node_dim = 2  # x, y
+        self.init_embed = nn.Linear(node_dim, embed_dim // 2, linear_bias)  # locs
+        self.init_embed_probe = nn.Linear(1, embed_dim // 2, linear_bias)  # probe
+
+    def forward(self, td):
+        node_embeddings = self.init_embed(td["locs"])
+        probe_embedding = self.init_embed_probe(
+            self._distance_probe(td["locs"], td["probe"])
+        )
+        return torch.cat([node_embeddings, probe_embedding], -1)
+
+    def _distance_probe(self, locs, probe):
+        # Euclidean distance from probe to all locations
+        probe_loc = torch.gather(locs, 1, probe.unsqueeze(-1).expand(-1, -1, 2))
+        return torch.norm(locs - probe_loc, dim=-1).unsqueeze(-1)
+
+
+class MDPPInitEmbedding(nn.Module):
+    """Initial embedding for the Multi-port Placement Problem (MDPP), EDA (electronic design automation).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (cells)
+        - probe: indexes of the probe cells (multiple). We embed the euclidean distance of each cell to the closest probe.
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(MDPPInitEmbedding, self).__init__()
+        node_dim = 2  # x, y
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)  # locs
+        self.init_embed_probe_distance = nn.Linear(
+            1, embed_dim, linear_bias
+        )  # probe_distance
+        self.project_out = nn.Linear(embed_dim * 2, embed_dim, linear_bias)
+
+    def forward(self, td):
+        probes = td["probe"]
+        locs = td["locs"]
+        node_embeddings = self.init_embed(locs)
+
+        # Get the shortest distance from any probe
+        dist = torch.cdist(locs, locs, p=2)
+        dist[~probes] = float("inf")
+        min_dist, _ = torch.min(dist, dim=1)
+        min_probe_dist_embedding = self.init_embed_probe_distance(min_dist[..., None])
+
+        return self.project_out(
+            torch.cat([node_embeddings, min_probe_dist_embedding], -1)
+        )
+
+
+class PDPInitEmbedding(nn.Module):
+    """Initial embedding for the Pickup and Delivery Problem (PDP).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (depot, pickups and deliveries separately)
+           Note that pickups and deliveries are interleaved in the input.
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(PDPInitEmbedding, self).__init__()
+        node_dim = 2  # x, y
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)
+        self.init_embed_pick = nn.Linear(node_dim * 2, embed_dim, linear_bias)
+        self.init_embed_delivery = nn.Linear(node_dim, embed_dim, linear_bias)
+
+    def forward(self, td):
+        depot, locs = td["locs"][..., 0:1, :], td["locs"][..., 1:, :]
+        num_locs = locs.size(-2)
+        pick_feats = torch.cat(
+            [locs[:, : num_locs // 2, :], locs[:, num_locs // 2 :, :]], -1
+        )  # [batch_size, graph_size//2, 4]
+        delivery_feats = locs[:, num_locs // 2 :, :]  # [batch_size, graph_size//2, 2]
+        depot_embeddings = self.init_embed_depot(depot)
+        pick_embeddings = self.init_embed_pick(pick_feats)
+        delivery_embeddings = self.init_embed_delivery(delivery_feats)
+        # concatenate on graph size dimension
+        return torch.cat([depot_embeddings, pick_embeddings, delivery_embeddings], -2)
+
+
+class MTSPInitEmbedding(nn.Module):
+    """Initial embedding for the Multiple Traveling Salesman Problem (mTSP).
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (depot, cities)
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        """NOTE: new made by Fede. May need to be checked"""
+        super(MTSPInitEmbedding, self).__init__()
+        node_dim = 2  # x, y
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)  # depot embedding
+
+    def forward(self, td):
+        depot_embedding = self.init_embed_depot(td["locs"][..., 0:1, :])
+        node_embedding = self.init_embed(td["locs"][..., 1:, :])
+        return torch.cat([depot_embedding, node_embedding], -2)
+
+
+class SMTWTPInitEmbedding(nn.Module):
+    """Initial embedding for the Single Machine Total Weighted Tardiness Problem (SMTWTP).
+    Embed the following node features to the embedding space:
+        - job_due_time: due time of the jobs
+        - job_weight: weights of the jobs
+        - job_process_time: the processing time of jobs
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(SMTWTPInitEmbedding, self).__init__()
+        node_dim = 3  # job_due_time, job_weight, job_process_time
+        self.init_embed = nn.Linear(node_dim, embed_dim, linear_bias)
+
+    def forward(self, td):
+        job_due_time = td["job_due_time"]
+        job_weight = td["job_weight"]
+        job_process_time = td["job_process_time"]
+        feat = torch.stack((job_due_time, job_weight, job_process_time), dim=-1)
+        out = self.init_embed(feat)
+        return out
+
+
+class MDCPDPInitEmbedding(nn.Module):
+    """Initial embedding for the MDCPDP environment
+    Embed the following node features to the embedding space:
+        - locs: x, y coordinates of the nodes (depot, pickups and deliveries separately)
+           Note that pickups and deliveries are interleaved in the input.
+    """
+
+    def __init__(self, embed_dim, linear_bias=True):
+        super(MDCPDPInitEmbedding, self).__init__()
+        node_dim = 2  # x, y
+        self.init_embed_depot = nn.Linear(2, embed_dim, linear_bias)
+        self.init_embed_pick = nn.Linear(node_dim * 2, embed_dim, linear_bias)
+        self.init_embed_delivery = nn.Linear(node_dim, embed_dim, linear_bias)
+
+    def forward(self, td):
+        num_agents = td["capacity"].size(-1)
+        depot, locs = td["locs"][..., 0:num_agents, :], td["locs"][..., num_agents:, :]
+        num_locs = locs.size(-2)
+        pick_feats = torch.cat(
+            [locs[:, : num_locs // 2, :], locs[:, num_locs // 2 :, :]], -1
+        )  # [batch_size, graph_size//2, 4]
+        delivery_feats = locs[:, num_locs // 2 :, :]  # [batch_size, graph_size//2, 2]
+        depot_embeddings = self.init_embed_depot(depot)
+        pick_embeddings = self.init_embed_pick(pick_feats)
+        delivery_embeddings = self.init_embed_delivery(delivery_feats)
+        # concatenate on graph size dimension
+        return torch.cat([depot_embeddings, pick_embeddings, delivery_embeddings], -2)
+
+
+class JSSPInitEmbedding(nn.Module):
+    def __init__(
+        self,
+        embed_dim,
+        linear_bias: bool = True,
+        scaling_factor: int = 1000,
+        num_op_feats=5,
+    ):
+        super(JSSPInitEmbedding, self).__init__()
+        self.embed_dim = embed_dim
+        self.scaling_factor = scaling_factor
+        self.init_ops_embed = nn.Linear(num_op_feats, embed_dim, linear_bias)
+        self.pos_encoder = PositionalEncoding(embed_dim, dropout=0.0)
+
+    def _op_features(self, td):
+        proc_times = td["proc_times"]
+        mean_durations = proc_times.sum(1) / (proc_times.gt(0).sum(1) + 1e-9)
+        feats = [
+            mean_durations / self.scaling_factor,
+            # td["lbs"] / self.scaling_factor,
+            td["is_ready"],
+            td["num_eligible"],
+            td["ops_job_map"],
+            td["op_scheduled"],
+        ]
+        return torch.stack(feats, dim=-1)
+
+    def _init_ops_embed(self, td: TensorDict):
+        ops_feat = self._op_features(td)
+        ops_emb = self.init_ops_embed(ops_feat)
+        ops_emb = self.pos_encoder(ops_emb, td["ops_sequence_order"])
+
+        # zero out padded and finished ops
+        mask = td["pad_mask"]  # NOTE dont mask scheduled - leads to instable training
+        ops_emb[mask.unsqueeze(-1).expand_as(ops_emb)] = 0
+        return ops_emb
+
+    def forward(self, td):
+        return self._init_ops_embed(td)
+
+
+class FJSPInitEmbedding(JSSPInitEmbedding):
+    def __init__(self, embed_dim, linear_bias=False, scaling_factor: int = 100):
+        super().__init__(embed_dim, linear_bias, scaling_factor)
+        self.init_ma_embed = nn.Linear(1, self.embed_dim, bias=linear_bias)
+        self.edge_embed = nn.Linear(1, embed_dim, bias=linear_bias)
+
+    def forward(self, td: TensorDict):
+        ops_emb = self._init_ops_embed(td)
+        ma_emb = self._init_machine_embed(td)
+        edge_emb = self._init_edge_embed(td)
+        # get edges between operations and machines
+        # (bs, ops, ma)
+        edges = td["ops_ma_adj"].transpose(1, 2)
+        return ops_emb, ma_emb, edge_emb, edges
+
+    def _init_edge_embed(self, td: TensorDict):
+        proc_times = td["proc_times"].transpose(1, 2) / self.scaling_factor
+        edge_embed = self.edge_embed(proc_times.unsqueeze(-1))
+        return edge_embed
+
+    def _init_machine_embed(self, td: TensorDict):
+        busy_for = (td["busy_until"] - td["time"].unsqueeze(1)) / self.scaling_factor
+        ma_embeddings = self.init_ma_embed(busy_for.unsqueeze(2))
+        return ma_embeddings
+
+
+class FJSPMatNetInitEmbedding(JSSPInitEmbedding):
+    def __init__(
+        self,
+        embed_dim,
+        linear_bias: bool = False,
+        scaling_factor: int = 1000,
+    ):
+        super().__init__(embed_dim, linear_bias, scaling_factor)
+        self.init_ma_embed = nn.Linear(1, self.embed_dim, bias=linear_bias)
+
+    def _init_machine_embed(self, td: TensorDict):
+        busy_for = (td["busy_until"] - td["time"].unsqueeze(1)) / self.scaling_factor
+        ma_embeddings = self.init_ma_embed(busy_for.unsqueeze(2))
+        return ma_embeddings
+
+    def forward(self, td: TensorDict):
+        proc_times = td["proc_times"]
+        ops_emb = self._init_ops_embed(td)
+        # encoding machines
+        ma_emb = self._init_machine_embed(td)
+        # edgeweights for matnet
+        matnet_edge_weights = proc_times.transpose(1, 2) / self.scaling_factor
+        return ops_emb, ma_emb, matnet_edge_weights
+
+
+class MTVRPInitEmbedding(VRPInitEmbedding):
+    def __init__(self, embed_dim, linear_bias=True, node_dim: int = 7):
+        # node_dim = 7: x, y, demand_linehaul, demand_backhaul, tw start, tw end, service time
+        super(MTVRPInitEmbedding, self).__init__(embed_dim, linear_bias, node_dim)
+
+    def forward(self, td):
+        depot, cities = td["locs"][:, :1, :], td["locs"][:, 1:, :]
+        demand_linehaul, demand_backhaul = (
+            td["demand_linehaul"][..., 1:],
+            td["demand_backhaul"][..., 1:],
+        )
+        service_time = td["service_time"][..., 1:]
+        time_windows = td["time_windows"][..., 1:, :]
+        # [!] convert [0, inf] -> [0, 0] if a problem does not include the time window constraint, do not modify in-place
+        time_windows = torch.nan_to_num(time_windows, posinf=0.0)
+        # embeddings
+        depot_embedding = self.init_embed_depot(depot)
+        node_embeddings = self.init_embed(
+            torch.cat(
+                (
+                    cities,
+                    demand_linehaul[..., None],
+                    demand_backhaul[..., None],
+                    time_windows,
+                    service_time[..., None],
+                ),
+                -1,
+            )
+        )
+        return torch.cat((depot_embedding, node_embeddings), -2)
+
+
+class FLPInitEmbedding(nn.Module):
+    def __init__(self, embed_dim: int):
+        super().__init__()
+        self.projection = nn.Linear(2, embed_dim, bias=True)
+
+    def forward(self, td: TensorDict):
+        hdim = self.projection(td["locs"])
+        return hdim
+
+
+class MCPInitEmbedding(nn.Module):
+    def __init__(self, embed_dim: int):
+        super().__init__()
+        self.projection_items = nn.Linear(1, embed_dim, bias=True)
+
+    def forward(self, td: TensorDict):
+        items_embed = self.projection_items(td["weights"].unsqueeze(-1))
+        # sum pooling
+        membership_emb = batched_scatter_sum(items_embed, td["membership"].long())
+        return membership_emb
+
+======== rl4co/models/nn/env_embeddings/edge.py ========
+from typing import Callable, Union
+
+import torch
+import torch.nn as nn
+
+from torch import Tensor
+
+try:
+    from torch_geometric.data import Batch, Data
+except ImportError:
+    Batch = Data = None
+
+from rl4co.utils.ops import get_distance_matrix, get_full_graph_edge_index, sparsify_graph
+from rl4co.utils.pylogger import get_pylogger
+
+log = get_pylogger(__name__)
+
+
+def env_edge_embedding(env_name: str, config: dict) -> nn.Module:
+    """Retrieve the edge embedding module specific to the environment. Edge embeddings are crucial for
+    transforming the raw edge features into a format suitable for the neural network, especially in
+    graph neural networks where edge features can significantly impact the model's performance.
+
+    Args:
+        env: Environment or its name.
+        config: A dictionary of configuration options for the environment.
+    """
+    embedding_registry = {
+        "tsp": TSPEdgeEmbedding,
+        "atsp": ATSPEdgeEmbedding,
+        "cvrp": CVRPEdgeEmbedding,
+        "cvrpmvc": CVRPEdgeEmbedding,
+        "sdvrp": TSPEdgeEmbedding,
+        "pctsp": CVRPEdgeEmbedding,
+        "spctsp": TSPEdgeEmbedding,
+        "op": CVRPEdgeEmbedding,
+        "dpp": TSPEdgeEmbedding,
+        "mdpp": TSPEdgeEmbedding,
+        "pdp": TSPEdgeEmbedding,
+        "mtsp": TSPEdgeEmbedding,
+        "smtwtp": NoEdgeEmbedding,
+        "shpp": TSPEdgeEmbedding,
+    }
+
+    if env_name not in embedding_registry:
+        raise ValueError(
+            f"Unknown environment name '{env_name}'. Available init embeddings: {embedding_registry.keys()}"
+        )
+
+    return embedding_registry[env_name](**config)
+
+
+class TSPEdgeEmbedding(nn.Module):
+    """Edge embedding module for the Traveling Salesman Problem (TSP) and related problems.
+    This module converts the cost matrix or the distances between nodes into embeddings that can be
+    used by the neural network. It supports sparsification to focus on a subset of relevant edges,
+    which is particularly useful for large graphs.
+    """
+
+    node_dim = 1
+
+    def __init__(
+        self,
+        embed_dim,
+        linear_bias=True,
+        sparsify=True,
+        k_sparse: Union[int, Callable[[int], int], None] = None,
+    ):
+        assert Batch is not None, (
+            "torch_geometric not found. Please install torch_geometric using instructions from "
+            "https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html."
+        )
+
+        super(TSPEdgeEmbedding, self).__init__()
+
+        if k_sparse is None:
+            self._get_k_sparse = lambda n: max(n // 5, 10)
+        elif isinstance(k_sparse, int):
+            self._get_k_sparse = lambda n: k_sparse
+        elif callable(k_sparse):
+            self._get_k_sparse = k_sparse
+        else:
+            raise ValueError("k_sparse must be an int or a callable")
+
+        self.sparsify = sparsify
+        self.edge_embed = nn.Linear(self.node_dim, embed_dim, linear_bias)
+
+    def forward(self, td, init_embeddings: Tensor):
+        cost_matrix = get_distance_matrix(td["locs"])
+        batch = self._cost_matrix_to_graph(cost_matrix, init_embeddings)
+        return batch
+
+    def _cost_matrix_to_graph(self, batch_cost_matrix: Tensor, init_embeddings: Tensor):
+        """Convert batched cost_matrix to batched PyG graph, and calculate edge embeddings.
+
+        Args:
+            batch_cost_matrix: Tensor of shape [batch_size, n, n]
+            init_embedding: init embeddings
+        """
+        k_sparse = self._get_k_sparse(batch_cost_matrix.shape[-1])
+        graph_data = []
+        for index, cost_matrix in enumerate(batch_cost_matrix):
+            if self.sparsify:
+                edge_index, edge_attr = sparsify_graph(
+                    cost_matrix, k_sparse, self_loop=False
+                )
+            else:
+                edge_index = get_full_graph_edge_index(
+                    cost_matrix.shape[0], self_loop=False
+                ).to(cost_matrix.device)
+                edge_attr = cost_matrix[edge_index[0], edge_index[1]].unsqueeze(-1)
+
+            graph = Data(
+                x=init_embeddings[index], edge_index=edge_index, edge_attr=edge_attr
+            )
+            graph_data.append(graph)
+
+        batch = Batch.from_data_list(graph_data)
+        batch.edge_attr = self.edge_embed(batch.edge_attr)
+        return batch
+
+
+class CVRPEdgeEmbedding(TSPEdgeEmbedding):
+    """Edge embedding module for the Capacitated Vehicle Routing Problem (CVRP).
+    Unlike the TSP, all nodes in the CVRP should be connected to the depot,
+    so each node will have k_sparse + 1 edges.
+    """
+
+    def _cost_matrix_to_graph(self, batch_cost_matrix: Tensor, init_embeddings: Tensor):
+        """Convert batched cost_matrix to batched PyG graph, and calculate edge embeddings.
+
+        Args:
+            batch_cost_matrix: Tensor of shape [batch_size, n, n]
+            init_embedding: init embeddings
+        """
+        k_sparse = self._get_k_sparse(batch_cost_matrix.shape[-1])
+        graph_data = []
+        for index, cost_matrix in enumerate(batch_cost_matrix):
+            if self.sparsify:
+                edge_index, edge_attr = sparsify_graph(
+                    cost_matrix[1:, 1:], k_sparse, self_loop=False
+                )
+                edge_index = edge_index + 1  # because we removed the depot
+                # Note here
+                edge_index = torch.cat(
+                    [
+                        edge_index,
+                        # All nodes should be connected to the depot
+                        torch.stack(
+                            [
+                                torch.arange(1, cost_matrix.shape[0]),
+                                torch.zeros(cost_matrix.shape[0] - 1, dtype=torch.long),
+                            ]
+                        ).to(edge_index.device),
+                        # Depot should be connected to all nodes
+                        torch.stack(
+                            [
+                                torch.zeros(cost_matrix.shape[0] - 1, dtype=torch.long),
+                                torch.arange(1, cost_matrix.shape[0]),
+                            ]
+                        ).to(edge_index.device),
+                    ],
+                    dim=1,
+                )
+                edge_attr = torch.cat(
+                    [edge_attr, cost_matrix[1:, [0]], cost_matrix[[0], 1:].t()], dim=0
+                )
+
+            else:
+                edge_index = get_full_graph_edge_index(
+                    cost_matrix.shape[0], self_loop=False
+                ).to(cost_matrix.device)
+                edge_attr = cost_matrix[edge_index[0], edge_index[1]].unsqueeze(-1)
+
+            graph = Data(
+                x=init_embeddings[index], edge_index=edge_index, edge_attr=edge_attr
+            )
+            graph_data.append(graph)
+
+        batch = Batch.from_data_list(graph_data)  # type: ignore
+        batch.edge_attr = self.edge_embed(batch.edge_attr)  # type: ignore
+        return batch
+
+
+class VRPPolarEdgeEmbedding(TSPEdgeEmbedding):
+    """Edge embedding module for VRPs using polar coordinates, with the depot as the origin.
+
+    This class extends TSPEdgeEmbedding to handle VRP problems by incorporating polar coordinate
+    information for edge embeddings.
+    """
+
+    node_dim = 2
+
+    def forward(self, td, init_embeddings: Tensor):
+        with torch.no_grad():
+            if "polar_locs" in td.keys():
+                theta = td["polar_locs"][..., 1]
+            else:
+                shifted_locs = td["locs"] - td["locs"][..., 0:1, :]
+                x, y = shifted_locs[..., 0], shifted_locs[..., 1]
+                theta = torch.atan2(y, x)
+
+            delta_theta_matrix = theta[..., :, None] - theta[..., None, :]
+            edge_attr1 = 1 - torch.cos(delta_theta_matrix)
+            edge_attr2 = get_distance_matrix(td["locs"])
+            cost_matrix = torch.stack((edge_attr1, edge_attr2), dim=-1)
+            del edge_attr1, edge_attr2, delta_theta_matrix
+
+            batch = self._cost_matrix_to_graph(cost_matrix, init_embeddings)
+            del cost_matrix
+
+        batch.edge_attr = self.edge_embed(batch.edge_attr)  # type: ignore
+        return batch
+
+    @torch.no_grad()
+    def _cost_matrix_to_graph(self, batch_cost_matrix: Tensor, init_embeddings: Tensor):
+        """Convert batched cost_matrix to batched PyG graph, and calculate edge embeddings.
+
+        Args:
+            batch_cost_matrix: Tensor of shape [batch_size, n, n, m]
+            init_embedding: init embeddings of shape [batch_size, n, m]
+        """
+        k_sparse = self._get_k_sparse(batch_cost_matrix.shape[-1])
+        graph_data = []
+        for index, cost_matrix in enumerate(batch_cost_matrix):
+            edge_index, _ = sparsify_graph(cost_matrix[..., 0], k_sparse, self_loop=False)
+            edge_index = edge_index.T[torch.all(edge_index != 0, dim=0)].T
+            _, depot_edge_index = torch.topk(
+                cost_matrix[0, :, 1], k=k_sparse, largest=False, sorted=False
+            )
+            depot_edge_index = depot_edge_index[depot_edge_index != 0]
+            depot_edge_index = torch.stack(
+                (torch.zeros_like(depot_edge_index), depot_edge_index), dim=0
+            )
+            edge_index = torch.concat((depot_edge_index, edge_index), dim=-1).detach()
+            edge_attr = cost_matrix[edge_index[0], edge_index[1]].detach()
+
+            graph = Data(
+                x=init_embeddings[index],
+                edge_index=edge_index,
+                edge_attr=edge_attr,
+            )  # type: ignore
+            graph_data.append(graph)
+
+        batch = Batch.from_data_list(graph_data)  # type: ignore
+        return batch
+
+
+class ATSPEdgeEmbedding(TSPEdgeEmbedding):
+    """Edge embedding module for the Asymmetric Traveling Salesman Problem (ATSP).
+    Inherits from TSPEdgeEmbedding and adapts the edge embedding process to handle
+    asymmetric cost matrices, where the cost from node i to node j may not be the same as from j to i.
+    """
+
+    def forward(self, td, init_embeddings: Tensor):
+        batch = self._cost_matrix_to_graph(td["cost_matrix"], init_embeddings)
+        return batch
+
+
+class NoEdgeEmbedding(nn.Module):
+    """A module for environments that do not require edge embeddings, or where edge features
+    are not used. This can be useful for simplifying models in problems where only node
+    features are relevant.
+    """
+
+    def __init__(self, embed_dim, self_loop=False, **kwargs):
+        assert Batch is not None, (
+            "torch_geometric not found. Please install torch_geometric using instructions from "
+            "https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html."
+        )
+
+        super(NoEdgeEmbedding, self).__init__()
+        self.embed_dim = embed_dim
+        self.self_loop = self_loop
+
+    def forward(self, td, init_embeddings: Tensor):
+        data_list = []
+        n = init_embeddings.shape[1]
+        device = init_embeddings.device
+        edge_index = get_full_graph_edge_index(n, self_loop=self.self_loop).to(device)
+        m = edge_index.shape[1]
+
+        for node_embed in init_embeddings:
+            data = Data(
+                x=node_embed,
+                edge_index=edge_index,
+                edge_attr=torch.zeros((m, self.embed_dim), device=device),
+            )  # type: ignore
+            data_list.append(data)
+
+        batch = Batch.from_data_list(data_list)  # type: ignore
+        return batch
+
+PROBE_DONE

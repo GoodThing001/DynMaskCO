@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_final_paper_p5/external01/unified_worker.py", line 217, in <module>
+    main(*sys.argv[1:])
+  File "/home/hzeng/project/MASKCO-Main/_maskco_final_paper_p5/external01/unified_worker.py", line 210, in main
+    check(row, method, block, sorted(os.sched_getaffinity(0)))
+  File "/home/hzeng/project/MASKCO-Main/_maskco_final_paper_p5/external01/unified_worker.py", line 72, in check
+    raise ValueError("P5 infeasible/unaudited endpoint")
+ValueError: P5 infeasible/unaudited endpoint
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_final_paper_p5/external01/unified_runner.py", line 64, in lane
+    subprocess.run(["taskset","-c",str(core),cfg["interpreters"][m],"-B",str(HERE/"unified_worker.py"),str(idx),m],
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskset', '-c', '9', '/home/hzeng/envs/MASKCO_env/bin/python', '-B', '/home/hzeng/project/MASKCO-Main/_maskco_final_paper_p5/external01/unified_worker.py', '10', 'CaDA']' returned non-zero exit status 1.

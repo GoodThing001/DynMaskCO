@@ -1,0 +1,25 @@
+{
+  "status": "NOT_COMPLETE",
+  "decision": "NOT_COMPLETE",
+  "expected_tickets": 84,
+  "valid_tickets": 0,
+  "valid_blocks": 0,
+  "request_totals": {
+    "prep_strict": 600,
+    "core_strict": 683913,
+    "post_closing_strict": 0,
+    "independent": 842,
+    "forward_attempts": 0
+  },
+  "comparisons": null,
+  "errors": [
+    "Traceback (most recent call last):\n  File \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\cache_interference_diagnostic_prepared_20261117\\report.py\", line 39, in close\n    recovery=read(folder/'RECOVERY.json');completion=read(out/'completion.json')\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\cache_interference_diagnostic_prepared_20261117\\report.py\", line 16, in read\n    return json.loads(path.read_text(encoding='utf-8-sig'))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AA_Py\\A_Anaconda\\Lib\\pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\AA_Py\\A_Anaconda\\Lib\\pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\PyCharm_\\\\MASKCO-Main\\\\research\\\\paper_preparation_20261023\\\\bottleneck_plan\\\\cache_interference_diagnostic_prepared_20261117\\\\run\\\\recovered\\\\outputs\\\\completion.json'\n"
+  ],
+  "failure_accounting": "failure_accounting.json",
+  "accounting": "FAILURE_COST_RECONCILED",
+  "primary_error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_cache_diagnostic_20261117/diagnostic_worker.py\", line 243, in run\n    write(folder/'terminal.json.gz',result,new=True)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py\", line 25, in write\n    text = json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2) + '\\n'\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/__init__.py\", line 238, in dumps\n    **kw).encode(obj)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 201, in encode\n    chunks = list(chunks)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 431, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 325, in _iterencode_list\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 438, in _iterencode\n    o = _default(o)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/json/encoder.py\", line 179, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type int64 is not JSON serializable\n",
+  "probes": "NOT_RUN",
+  "branches": "NOT_RUN",
+  "post_audit": "NOT_RUN",
+  "cache_effect": "UNKNOWN"
+}

@@ -1,0 +1,407 @@
+{
+  "frozen_root": "/home/hzeng/project/MASKCO-Main/_ofs01r/w",
+  "dependencies": {
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/project_paths.py": "3afd25befe673c05318489b83ae259971b0da8b894a8efe7b88e1c8ad84f6658",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py": "429b83de92b0a6463776cdbe2b90e5f4d2c0badf486425f699d5457f6ec4578c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py": "1ad0ea0205b16fe3c418fa1d773e39728fdbfdaa85ba335cc9fb2901905fa153",
+    "C-VRP_Cold-chainVehicleRoutingProblem/tools/preflight_publication_model_v1.py": "8e222cc663031e47341537f0265808ab90d45cc9d9c24f614b4e59c7228895fa",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py": "6cbde57c52174555c4238dfb8945eeae285b5ff84d355c03d7721860b8c93d57",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1_strict.py": "2df3be6fa63db3a5efbb31671560d8416b4081121e396cb38394a0c8b3bab556",
+    "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/publication_protocol_v1_preflight_20261021/geometry_folds.json": "9c9d0086eb585c9ac2ace33e88fb50fbc935e9d4b7595b28e952f20cf11663f4",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_accounting.py": "7cce486dc72f4d9e0317c8315a35ac89e1cf0e21854f35104e709e9aa6d01758",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_search.py": "b24aa1f26af4d10af6af85ee40c6cd988a9e36567e2828d2f0aca42a6e203f0f",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py": "943b6e73640bf4e90dfad1b2c7486ff4c1ae00daef44fc6b6c705187937dceb2",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_runtime.py": "a904db23588e8c1f0b44c1f5aefa9558c8f865fc4f3fba8c3fc7c79fd3d58db8",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_bindings.py": "5b4ef5acab7d4120ed9c5f414571378a59978452011f689dbf7d4ff71dfe9809",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_report.py": "4fe4a0bb27724a8e2c07a336842663ea0e86e81454366356c7db582e4bd46dda",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_budget.py": "3be3a113be7024451e8f296da190f9ae058246c372fec0220a0f5e68aefc3e65",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_search.py": "be00abe73908a19e850e1ba2a0cda779938ad0496c241be6375f19a271ed3035",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_core.py": "145c9b62ac77f8d955f845951b979d887848de5287de9dee76f623e49eb2babb",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/c_search.py": "7894223db17d4de178b3ee632ccfeb3cc70b5c7249a28958f7e3f8d1f6bea34c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_core.py": "0143fa4d081e5c13e1dcf7204e3b84edec2acad17e78f61246e76d1a94cb9563",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_records.py": "4750fc2aa8b0c0eaee9d0ca6cfc64df3d8ac1729315b242d138bb6d30d6d6941",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py": "825cd95d38545efa18a3b1f1b793baff71a9ab30465aa3e6fe83e1111c10aa64",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py": "4e82b3ac8fb379d03221b3ed482ef5d8826817ff844c1067c1af8cb08a0d4dbd",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py": "56a6c9ed6cfc4ef28550bc1640f2497e5186854980c9d61c777a49b57991199c",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/action_calibration_mechanism_v2.py": "d5c71bfd5472d0cca79348416fdde80fa8e9656bd605d91a32e2f63bf5195fbb",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/economic_shortlist_phaseA.py": "f2f2ac257eb1a7266730a0a7e044b499f0e4237a832443e298632f4699599367"
+  },
+  "cells": [
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "r101",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "eae8dc2cad510ad7ee5efa3c7f11f5c3fddd71fed236ba120c9d23d034869f69",
+        "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_r101_14400_EJECTION",
+      "case": "r101",
+      "geometry": "R",
+      "arm": "EJECTION",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "r101",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "eae8dc2cad510ad7ee5efa3c7f11f5c3fddd71fed236ba120c9d23d034869f69",
+        "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_r101_14400_ALNS",
+      "case": "r101",
+      "geometry": "R",
+      "arm": "ALNS",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "r101",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "eae8dc2cad510ad7ee5efa3c7f11f5c3fddd71fed236ba120c9d23d034869f69",
+        "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_r101_14400_E0",
+      "case": "r101",
+      "geometry": "R",
+      "arm": "E0",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "r201",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6f482f0d361e8759b4582a0da5e81a7e739634131c4ae8b0a8cca302a92b0ce6",
+        "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_r201_14400_EJECTION",
+      "case": "r201",
+      "geometry": "R",
+      "arm": "EJECTION",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "r201",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6f482f0d361e8759b4582a0da5e81a7e739634131c4ae8b0a8cca302a92b0ce6",
+        "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_r201_14400_ALNS",
+      "case": "r201",
+      "geometry": "R",
+      "arm": "ALNS",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "r201",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "6f482f0d361e8759b4582a0da5e81a7e739634131c4ae8b0a8cca302a92b0ce6",
+        "geometry_sha256": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_r201_14400_E0",
+      "case": "r201",
+      "geometry": "R",
+      "arm": "E0",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "rc101",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "4286456b826da8a2de263b3770e4c2ab1c56145d9cb391ade51aabc98dbbe660",
+        "geometry_sha256": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_rc101_14400_EJECTION",
+      "case": "rc101",
+      "geometry": "RC",
+      "arm": "EJECTION",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "rc101",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "4286456b826da8a2de263b3770e4c2ab1c56145d9cb391ade51aabc98dbbe660",
+        "geometry_sha256": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_rc101_14400_ALNS",
+      "case": "rc101",
+      "geometry": "RC",
+      "arm": "ALNS",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "rc101",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "4286456b826da8a2de263b3770e4c2ab1c56145d9cb391ade51aabc98dbbe660",
+        "geometry_sha256": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_rc101_14400_E0",
+      "case": "rc101",
+      "geometry": "RC",
+      "arm": "E0",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "rc201",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "dd56754d7d8a303fb359751ac8abbbe663ff93737dcb1d2d06ba8b00cdd2d59e",
+        "geometry_sha256": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_rc201_14400_EJECTION",
+      "case": "rc201",
+      "geometry": "RC",
+      "arm": "EJECTION",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "rc201",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "dd56754d7d8a303fb359751ac8abbbe663ff93737dcb1d2d06ba8b00cdd2d59e",
+        "geometry_sha256": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_rc201_14400_ALNS",
+      "case": "rc201",
+      "geometry": "RC",
+      "arm": "ALNS",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    },
+    {
+      "fold": 0,
+      "role": "train",
+      "task_identity": {
+        "case": "rc201",
+        "fold": 0,
+        "role": "train",
+        "condition": {
+          "profile": "main_Product1",
+          "minimum_quality": 0.8,
+          "value_multiplier": 1
+        },
+        "source_sha256": "dd56754d7d8a303fb359751ac8abbbe663ff93737dcb1d2d06ba8b00cdd2d59e",
+        "geometry_sha256": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "model_sha256": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6"
+      },
+      "id": "AOG_guard_rc201_14400_E0",
+      "case": "rc201",
+      "geometry": "RC",
+      "arm": "E0",
+      "block_seed": 14400,
+      "seconds": 60,
+      "search_seed": 144000
+    }
+  ],
+  "checkpoints": {},
+  "depth": 0,
+  "runtime": {
+    "cpu": 0,
+    "gpu": null,
+    "threads": 1
+  },
+  "limits": {
+    "prep_strict": 0,
+    "core_strict": 191200000,
+    "post_closing_strict": 313200,
+    "independent": 472000,
+    "forward_attempts": 0,
+    "total": 191985200
+  },
+  "stage_limits": {
+    "load": {
+      "prep_strict": 0,
+      "core_strict": 0,
+      "post_closing_strict": 0,
+      "independent": 0,
+      "forward_attempts": 0
+    },
+    "online": {
+      "prep_strict": 0,
+      "core_strict": 191200000,
+      "post_closing_strict": 1200,
+      "independent": 160000,
+      "forward_attempts": 0
+    },
+    "post": {
+      "prep_strict": 0,
+      "core_strict": 0,
+      "post_closing_strict": 312000,
+      "independent": 312000,
+      "forward_attempts": 0
+    }
+  },
+  "cell_limits": {
+    "E0": {
+      "core_strict": 16400000,
+      "post_closing_strict": 100,
+      "independent": 15000,
+      "forward_attempts": 0
+    },
+    "EJECTION": {
+      "core_strict": 16400000,
+      "post_closing_strict": 100,
+      "independent": 15000,
+      "forward_attempts": 0
+    },
+    "ALNS": {
+      "core_strict": 15000000,
+      "post_closing_strict": 100,
+      "independent": 10000,
+      "forward_attempts": 0
+    }
+  },
+  "post_limits": {
+    "E0": {
+      "post_closing_strict": 26000,
+      "independent": 26000,
+      "forward_attempts": 0
+    },
+    "EJECTION": {
+      "post_closing_strict": 26000,
+      "independent": 26000,
+      "forward_attempts": 0
+    },
+    "ALNS": {
+      "post_closing_strict": 26000,
+      "independent": 26000,
+      "forward_attempts": 0
+    }
+  },
+  "state_limits": {
+    "E0": 260,
+    "EJECTION": 260,
+    "ALNS": 260
+  },
+  "paths": {
+    "root": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alnslabelled_guard_guard_20261115",
+    "workspace": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alnslabelled_guard_guard_20261115"
+  },
+  "scope_file": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alnslabelled_guard_guard_20261115/scope.json",
+  "derived_instances": {},
+  "worker_entry": "/home/hzeng/project/MASKCO-Main/_autonomous5h_alnslabelled_guard_guard_20261115/ejection_worker.py"
+}

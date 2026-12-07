@@ -1,0 +1,36 @@
+{
+  "status": "FAILED",
+  "id": "EF_A_xtw_n101_derived_17000_COMMON",
+  "cost": {
+    "prep_strict": 0,
+    "core_strict": 678230,
+    "post_closing_strict": 0,
+    "independent": 876,
+    "forward_attempts": 0
+  },
+  "counts": {
+    "route_requests": 677428,
+    "direct_model_requests": 802,
+    "cache_hit": 600184,
+    "cache_miss": 77244,
+    "online_independent_routes": 876,
+    "independent_route_requests": 876,
+    "forward_attempts": 0,
+    "forward_completed": 0,
+    "independent_route_recomputations": 0,
+    "strict_actual_computation_attempts": 78046
+  },
+  "phase_seconds": {
+    "direct_model_s": 0.10127067798748612,
+    "route_oracle_inclusive_s": 15.201713494490832,
+    "online_independent_audit_s": 0.14937760774046183,
+    "evaluation_with_audit_s": 0.23340446408838034,
+    "evaluation_s": 0.39313048031181097
+  },
+  "history": null,
+  "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/probe_worker.py\", line 70, in ticket\n    yield folder,bridge,meter\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/probe_worker.py\", line 114, in run\n    best,cur,trace=advance(engine,state['best'],state['current'],state['selector'],\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py\", line 125, in advance\n    candidate=repair(destroyed,engine._rng)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 266, in restore\n    return State(repair(task,state.routes,state.pending,regret=use_regret,deadline=deadline))\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 114, in repair\n    choices = insertion_options(task,routes,i,heatmap,topk,deadline=deadline,stats=stats,fallback=fallback) if index is None else index.options(i)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 53, in insertion_options\n    inspect(shortlist)\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py\", line 46, in inspect\n    check_time(deadline)\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py\", line 48, in checked\n    check(deadline,now)\n  File \"/home/hzeng/project/MASKCO-Main/_economic_feedback_resume02_mechanism_20261116/fork_engine.py\", line 18, in check\n    raise TimeoutError('Fixed-iteration phase deadline reached')\nTimeoutError: Fixed-iteration phase deadline reached\n",
+  "phase": "core",
+  "utc": "2026-11-16T05:43:40.771433+00:00",
+  "block_id": "EF_A_xtw_n101_derived_17000",
+  "accounting_unit": "COMMON"
+}

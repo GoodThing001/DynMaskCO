@@ -1,0 +1,1607 @@
+========== CaDA/utils/functions.py ==========
+import math
+import torch
+import pickle
+import numpy as np
+from torch import Tensor
+from tensordict import TensorDict
+from einops import rearrange
+from typing import Optional, Union
+
+from utils.utils import *
+
+
+def _batchify_single(x: Union[Tensor, TensorDict], repeats: int) -> Union[Tensor, TensorDict]:
+    """Same as repeat on dim=0 for Tensordicts as well"""
+    # example: x: bs, return: bs*repeat
+    s = x.shape # = td.batch_size
+    out = x.expand(repeats, *s).contiguous().view(s[0] * repeats, *s[1:]) # (s[0] * repeats, *s[1:]) = (repeats*bs)
+    # out = x.expand(repeats, *s).reshape(s[0] * repeats, *s[1:])
+    return out
+
+
+def batchify(x: Union[Tensor, TensorDict], shape: Union[tuple, int]) -> Union[Tensor, TensorDict]:
+    """Same as `einops.repeat(x, 'b ... -> (b r) ...', r=repeats)` but ~1.5x faster and supports TensorDicts.
+    Repeats batchify operation `n` times as specified by each shape element.
+    If shape is a tuple, iterates over each element and repeats that many times to match the tuple shape.
+
+    Example:
+    >>> x.shape: [a, b, c, ...]
+    >>> shape: [a, b, c]
+    >>> out.shape: [a*b*c, ...]
+    """
+    shape = [shape] if isinstance(shape, int) else shape
+    for s in reversed(shape):
+        x = _batchify_single(x, s) if s > 0 else x
+    return x
+
+def _unbatchify_single(
+    x: Union[Tensor, TensorDict], repeats: int
+) -> Union[Tensor, TensorDict]:
+    """Undoes batchify operation for Tensordicts as well"""
+    s = x.shape
+    return x.view(repeats, s[0] // repeats, *s[1:]).permute(1, 0, *range(2, len(s) + 1))
+
+
+def unbatchify(
+    x: Union[Tensor, TensorDict], shape: Union[tuple, int]
+) -> Union[Tensor, TensorDict]:
+    """Same as `einops.rearrange(x, '(r b) ... -> b r ...', r=repeats)` but ~2x faster and supports TensorDicts
+    Repeats unbatchify operation `n` times as specified by each shape element
+    If shape is a tuple, iterates over each element and unbatchifies that many times to match the tuple shape.
+
+    Example:
+    >>> x.shape: [a*b*c, ...]
+    >>> shape: [a, b, c]
+    >>> out.shape: [a, b, c, ...]
+    """
+    shape = [shape] if isinstance(shape, int) else shape
+    for s in reversed(
+        shape
+    ):  # we need to reverse the shape to unbatchify in the right order
+        x = _unbatchify_single(x, s) if s > 0 else x
+    return x
+
+def unbatchify_and_gather(x: Tensor, idx: Tensor, n: int):
+    """first unbatchify a tensor by n and then gather (usually along the unbatchified dimension)
+    by the specified index
+    """
+    x = unbatchify(x, n)
+    return gather_by_index(x, idx, dim=idx.dim())
+
+
+def load_npz_to_tensordict(filename):
+    """Load a npz file directly into a TensorDict
+    We assume that the npz file contains a dictionary of numpy arrays
+    This is at least an order of magnitude faster than pickle
+    """
+    x = np.load(filename)
+    x_dict = dict(x)
+    batch_size = x_dict[list(x_dict.keys())[0]].shape[0]
+    return TensorDict(x_dict, batch_size=batch_size)
+
+
+def save_tensordict_to_npz(tensordict, filename, compress: bool = False):
+    """Save a TensorDict to a npz file
+    We assume that the TensorDict contains a dictionary of tensors
+    """
+    x_dict = {k: v.numpy() for k, v in tensordict.items()}
+    if compress:
+        np.savez_compressed(filename, **x_dict)
+    else:
+        np.savez(filename, **x_dict)
+
+def gather_by_index(src, idx, dim=1, squeeze=True):
+    """Gather elements from src by index idx along specified dim
+
+    Example:
+    >>> src: shape [64, 20, 2]
+    >>> idx: shape [64, 3)] # 3 is the number of idxs on dim 1
+    >>> Returns: [64, 3, 2]  # get the 3 elements from src at idx
+    """
+    expanded_shape = list(src.shape)
+    expanded_shape[dim] = -1
+    idx = idx.view(idx.shape + (1,) * (src.dim() - idx.dim())).expand(expanded_shape)
+    squeeze = idx.size(dim) == 1 and squeeze
+    return src.gather(dim, idx).squeeze(dim) if squeeze else src.gather(dim, idx)
+
+def get_distance(x: Tensor, y: Tensor):
+    """Euclidean distance between two tensors of shape `[..., n, dim]`"""
+    return (x - y).norm(p=2, dim=-1)
+
+def clip_grad_norms(param_groups, max_norm=math.inf):
+    # optimizer.param_groups
+    # Clips the norms for all param groups to max_norm and returns gradient norms before clipping
+    grad_norms = [
+        torch.nn.utils.clip_grad_norm_(
+            group['params'],
+            max_norm if max_norm > 0 else math.inf,  # Inf so no clipping but still call to calc
+            norm_type=2
+        )
+        for group in param_groups
+    ]
+    grad_norms_clipped = [min(g_norm, max_norm) for g_norm in grad_norms] if max_norm > 0 else grad_norms
+    return grad_norms, grad_norms_clipped
+
+def get_opt_sol_path(dir, problem, size):
+    all_opt_sol = {
+        'CVRP': {50: 'hgs_cvrp50_uniform.pkl', 100: 'hgs_cvrp100_uniform.pkl'},
+        'OVRP': {50: 'or_tools_200s_ovrp50_uniform.pkl', 100: 'lkh_ovrp100_uniform.pkl'},
+        'VRPB': {50: 'or_tools_200s_vrpb50_uniform.pkl', 100: 'or_tools_400s_vrpb100_uniform.pkl'},
+        'VRPL': {50: 'or_tools_200s_vrpl50_uniform.pkl', 100: 'lkh_vrpl100_uniform.pkl'},
+        'VRPTW': {50: 'hgs_vrptw50_uniform.pkl', 100: 'hgs_vrptw100_uniform.pkl'},
+        'OVRPTW': {50: 'or_tools_200s_ovrptw50_uniform.pkl', 100: 'or_tools_400s_ovrptw100_uniform.pkl'},
+        'OVRPB': {50: 'or_tools_200s_ovrpb50_uniform.pkl', 100: 'or_tools_400s_ovrpb100_uniform.pkl'},
+        'OVRPL': {50: 'or_tools_200s_ovrpl50_uniform.pkl', 100: 'or_tools_400s_ovrpl100_uniform.pkl'},
+        'VRPBL': {50: 'or_tools_200s_vrpbl50_uniform.pkl', 100: 'or_tools_400s_vrpbl100_uniform.pkl'},
+        'VRPBTW': {50: 'or_tools_200s_vrpbtw50_uniform.pkl', 100: 'or_tools_400s_vrpbtw100_uniform.pkl'},
+        'VRPLTW': {50: 'or_tools_200s_vrpltw50_uniform.pkl', 100: 'or_tools_400s_vrpltw100_uniform.pkl'},
+        'OVRPBL': {50: 'or_tools_200s_ovrpbl50_uniform.pkl', 100: 'or_tools_400s_ovrpbl100_uniform.pkl'},
+        'OVRPBTW': {50: 'or_tools_200s_ovrpbtw50_uniform.pkl', 100: 'or_tools_400s_ovrpbtw100_uniform.pkl'},
+        'OVRPLTW': {50: 'or_tools_200s_ovrpltw50_uniform.pkl', 100: 'or_tools_400s_ovrpltw100_uniform.pkl'},
+        'VRPBLTW': {50: 'or_tools_200s_vrpbltw50_uniform.pkl', 100: 'or_tools_400s_vrpbltw100_uniform.pkl'},
+        'OVRPBLTW': {50: 'or_tools_200s_ovrpbltw50_uniform.pkl', 100: 'or_tools_400s_ovrpbltw100_uniform.pkl'},
+    }
+    return os.path.join(dir, all_opt_sol[problem][size])
+
+def check_extension(filename):
+    if os.path.splitext(filename)[1] != ".pkl":
+        return filename + ".pkl"
+    return filename
+
+def load_dataset(filename, disable_print=False):
+    with open(check_extension(filename), 'rb') as f:
+        data = pickle.load(f)
+    if not disable_print:
+        print(">> Load {} data ({}) from {}".format(len(data), type(data), filename))
+    return data
+========== CaDA/utils/utils.py ==========
+
+"""
+The MIT License
+
+Copyright (c) 2021 Yeong-Dae Kwon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+"""
+
+import time
+import sys
+import os
+import logging
+import logging.config
+import shutil
+
+class AverageMeter:
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.sum = 0
+        self.count = 0
+
+    def update(self, val, n=1):
+        self.sum += (val * n)
+        self.count += n
+
+    @property
+    def avg(self):
+        return self.sum / self.count if self.count else 0
+
+class TimeEstimator:
+    def __init__(self):
+        self.logger = logging.getLogger('TimeEstimator')
+        self.start_time = time.time()
+        self.count_zero = 0
+
+    def reset(self, count=1):
+        self.start_time = time.time()
+        self.count_zero = count-1
+
+    def get_est(self, count, total):
+        curr_time = time.time()
+        elapsed_time = curr_time - self.start_time
+        remain = total-count
+        remain_time = elapsed_time * remain / (count - self.count_zero)
+
+        elapsed_time /= 3600.0
+        remain_time /= 3600.0
+
+        return elapsed_time, remain_time
+
+    def get_est_string(self, count, total):
+        elapsed_time, remain_time = self.get_est(count, total)
+
+        elapsed_time_str = "{:.2f}h".format(elapsed_time) if elapsed_time > 1.0 else "{:.2f}m".format(elapsed_time*60)
+        remain_time_str = "{:.2f}h".format(remain_time) if remain_time > 1.0 else "{:.2f}m".format(remain_time*60)
+
+        return elapsed_time_str, remain_time_str
+
+    def print_est_time(self, count, total):
+        elapsed_time_str, remain_time_str = self.get_est_string(count, total)
+
+        self.logger.info("Epoch {:3d}/{:3d}: Time Est.: Elapsed[{}], Remain[{}]".format(
+            count, total, elapsed_time_str, remain_time_str))
+
+
+def copy_all_src(dst_root):
+    # execution dir
+    if os.path.basename(sys.argv[0]).startswith('ipykernel_launcher'):
+        execution_path = os.getcwd()
+    else:
+        execution_path = os.path.dirname(sys.argv[0])
+
+    # home dir setting
+    tmp_dir1 = os.path.abspath(os.path.join(execution_path, sys.path[0]))
+    tmp_dir2 = os.path.abspath(os.path.join(execution_path, sys.path[1]))
+
+    if len(tmp_dir1) > len(tmp_dir2) and os.path.exists(tmp_dir2):
+        home_dir = tmp_dir2
+    else:
+        home_dir = tmp_dir1
+
+    # make target directory
+    dst_path = os.path.join(dst_root, 'src')
+
+    if not os.path.exists(dst_path):
+        os.makedirs(dst_path)
+
+    for key, value in list(sys.modules.items()):
+        if hasattr(value, '__file__') and value.__file__:
+            src_abspath = os.path.realpath(value.__file__)
+            if (os.path.isabs(value.__file__)and os.path.commonpath([home_dir, src_abspath]) == home_dir and 'site-packages' not in src_abspath):
+                
+                dst_filepath = os.path.join(dst_path, os.path.basename(src_abspath))
+                if os.path.exists(dst_filepath):
+                    split = list(os.path.splitext(dst_filepath))
+                    split.insert(1, '({})')
+                    filepath = ''.join(split)
+                    post_index = 0
+
+                    while os.path.exists(filepath.format(post_index)):
+                        post_index += 1
+
+                    dst_filepath = filepath.format(post_index)
+
+                shutil.copy(src_abspath, dst_filepath)
+
+
+========== CaDA/100/model.py ==========
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from einops import rearrange
+from typing import Tuple, Union
+from dataclasses import dataclass, fields
+from tensordict import TensorDict
+from torch import Tensor
+from entmax import entmax_bisect, entmax15, sparsemax #, normmax_bisect, budget_bisect
+
+from utils.functions import batchify,gather_by_index,unbatchify,unbatchify_and_gather
+
+def linear_layer(input_dim, output_dim, mean=0., std=1e-2, bias=True, bias_init_value=None):
+    """Generates a linear module and initializes it."""
+    linear = nn.Linear(input_dim, output_dim,bias=bias)
+    nn.init.normal_(linear.weight, mean=mean, std=std)
+    if bias and bias_init_value is not None:
+        nn.init.constant_(linear.bias, bias_init_value)
+    else:
+        nn.init.zeros_(linear.bias)
+    return linear
+
+@dataclass
+class PrecomputedCache:
+    node_embeddings: Tensor
+    glimpse_key: Tensor
+    glimpse_val: Tensor
+    logit_key: Tensor
+
+    @property
+    def fields(self):
+        return tuple(getattr(self, x.name) for x in fields(self))
+
+    def batchify(self, num_starts):
+        new_embs = []
+        for emb in self.fields:
+            if isinstance(emb, Tensor) or isinstance(emb, TensorDict):
+                new_embs.append(batchify(emb, num_starts))
+            else:
+                new_embs.append(emb)
+        return PrecomputedCache(*new_embs)
+
+class PromptNet(nn.Module):
+    def __init__(self, args):
+        super().__init__()
+        input_dim = 5 # C, O, TW, L, B, size
+        self.model_params = args.model_params
+        output_dim = args.model_params['embedding_dim']
+        layer1 = nn.Linear(input_dim, output_dim,bias=False)
+        nn.init.uniform_(layer1.weight)
+        self.model = nn.Sequential(
+            layer1,
+            nn.LayerNorm(output_dim),
+            linear_layer(output_dim,output_dim),
+            nn.ReLU(),
+            linear_layer(output_dim, output_dim//8), # task embedding
+            nn.LayerNorm(output_dim//8),
+            linear_layer(output_dim//8, output_dim),
+        )
+
+    def forward(self, td):
+        return {"prompt": self.model(td['p_s_tag'][:,:5]).view(td.batch_size[0], 1, -1)}
+
+class VRPModel(nn.Module):
+    def __init__(self, args):
+        super().__init__()
+        self.args = args
+        self.encoder = VRP_Encoder(**args.model_params)
+        self.decoder = VRP_Decoder(**args.model_params)
+        self.encoded_nodes = None  # (batch, problem+1, EMBEDDING_DIM)
+        self.now_p_type = None
+        self.prompt_net = PromptNet(args)
+
+    @staticmethod
+    def greedy(logprobs, mask=None):
+        """Select the action with the highest probability."""
+        # [BS], [BS]
+        selected = logprobs.argmax(dim=-1)
+        if mask is not None:
+            assert (not (~mask).gather(1, selected.unsqueeze(-1)).data.any()
+                    ), "infeasible action selected"
+        return selected
+
+    @staticmethod
+    def sampling(logprobs, log, mask=None):
+        """Sample an action with a multinomial distribution given by the log probabilities."""
+        probs = logprobs.exp()
+        selected = torch.multinomial(probs, 1).squeeze(1) #
+        if mask is not None:
+            while (~mask).gather(1, selected.unsqueeze(-1)).data.any():
+                log("Sampled bad values, resampling!")
+                selected = probs.multinomial(1).squeeze(1)
+            assert (not (~mask).gather(1, selected.unsqueeze(-1)).data.any()), "infeasible action selected"
+        return selected
+
+    def forward(self, td, env):
+        #  td = TensorDict(td, batch_size=[td['locs'].shape[0]],device=td['locs'].device)
+        args = self.args
+        # init prompt out
+        p_out = self.prompt_net(td)
+        prompt = p_out['prompt']
+        node_embed = self.encoder(td, prompt) 
+        # multi_start node
+        num_starts, action = env.select_start_nodes(td) # action repeat_num*bs   action num_starts*batch_size [1]*batch_size + [2]*batch_size + ...
+        td = batchify(td, num_starts) # = td.expand(num_starts, batch_size).contiguous().view(batch_size * num_starts,)  td['locs'][0] == td['locs'][batch_size]
+        logprobs_list = [torch.zeros_like(action, device=td.device)]
+        actions_list = [action]
+        # first node
+        td.set("action", action)
+        td = env.step(td)["next"]
+        # set decoder k v
+        decoder_k = reshape_by_heads(self.decoder.Wk(node_embed), head_num=args.model_params['head_num'])
+        decoder_v = reshape_by_heads(self.decoder.Wv(node_embed), head_num=args.model_params['head_num']) # (batch, head_num, problem+1, qkv_dim)v
+        decoder_single_head_k = node_embed.transpose(1, 2) # (batch, embedding, problem+1)
+        cache = PrecomputedCache(node_embed, decoder_k, decoder_v, decoder_single_head_k)
+        # Main decoding: loop until all sequences are done
+        step = 0
+        while not td["done"].all():
+            logprobs, mask = self.decoder(td, cache, num_starts)
+            # select
+            if self.training:
+                select = VRPModel.sampling(logprobs, args.log, mask)
+            else:
+                select = VRPModel.greedy(logprobs,mask)
+            logprobs = gather_by_index(logprobs, select, dim=1)
+            td.set("action", select)
+            actions_list.append(select)
+            logprobs_list.append(logprobs)
+            td = env.step(td)["next"]
+            step += 1
+        # post op
+        logprobs = torch.stack(logprobs_list, 1)
+        actions = torch.stack(actions_list, 1)
+        td.set("reward", env.get_reward(td, actions)) #
+        assert (logprobs > -1000).data.all(), "Logprobs should not be -inf, check sampling procedure!"
+        log_likelihood_sum = logprobs.sum(1)  # Calculate log_likelihood [batch]
+        outdict = {
+            "reward": td["reward"], "log_likelihood": log_likelihood_sum, # bs * repeat_num
+        }
+        return outdict
+
+class VRP_Encoder(nn.Module):
+    def __init__(self, **model_params):
+        super().__init__()
+        self.model_params = model_params
+        embedding_dim = self.model_params['embedding_dim']
+        encoder_layer_num = self.model_params['encoder_layer_num']
+        self.embedding_depot = nn.Linear(3, embedding_dim) # locs, distance_limit, time_windows # TODO:
+        self.embedding_node = nn.Linear(7, embedding_dim)  # 
+        self.layers = nn.ModuleList([EncoderLayer(**model_params) for _ in range(encoder_layer_num)])
+        self.layers2 = None
+        #
+        model_params_ = model_params.copy()
+        model_params_['use_sparse'] = False
+        self.layers2 = nn.ModuleList([EncoderLayer(**model_params_) for _ in range(encoder_layer_num)])
+        self.layers1combine = nn.ModuleList([nn.Linear(embedding_dim, embedding_dim) for _ in range(encoder_layer_num)]) 
+        self.layers2combine = nn.ModuleList([nn.Linear(embedding_dim, embedding_dim) for _ in range(encoder_layer_num-1)]) 
+
+
+    def forward(self, td, prompt):
+        """
+        :param depot_xy: (batch, 1, 2)
+        :param node_xy_demand: (batch, problem, 3)
+        :return: out # (batch, problem+1, embedding)
+        """
+        # depot_feats = td["locs"][:, :1, :] # (batch, 1, 2)
+        depot_feats = torch.cat(
+            [
+                td["locs"][:, :1, :],
+                td["distance_limit"][..., None],
+            ],
+            -1,
+        ) # (batch, 1, 4)
+        node_feats = torch.cat(
+            (
+                td["demand_linehaul"][..., 1:, None],
+                td["demand_backhaul"][..., 1:, None],
+                td["time_windows"][..., 1:, :],
+                td["service_time"][..., 1:, None],
+                td["locs"][:, 1:, :],
+            ), -1,) # (batch, N, 7)
+        depot_feats = torch.nan_to_num(depot_feats, nan=0.0, posinf=0.0, neginf=0.0)
+        node_feats = torch.nan_to_num(node_feats, nan=0.0, posinf=0.0, neginf=0.0)
+        bs, n, _7 = node_feats.shape
+        global_embeddings = self.embedding_depot(depot_feats)  # [batch, 1, embed_dim]
+        cust_embeddings = self.embedding_node(node_feats)  # [batch, N, embed_dim]
+        
+        out = torch.cat((global_embeddings, cust_embeddings), -2)  # [batch, N+1, embed_dim]
+        out2 = out
+      
+      
+        for i,layer in enumerate(self.layers):
+            if i == 0 and prompt is not None:
+                out2 = torch.cat((out2, prompt), dim=1) #[batch, N+2, embed_dim]
+            out = layer(out) ################# layer 1 (sparse)
+            if self.layers2 is not None:
+                out2 = self.layers2[i](out2) ############# layer 2 (global)
+                # combine global to sparse
+                out = out + self.layers1combine[i](out2[:,:n+1])
+                if i != len(self.layers)-1: 
+                    # combine sparse to global
+                    # add
+                    out2_ = out2[:,:n+1] + self.layers2combine[i](out)
+                    if prompt is not None: 
+                        out2_ = torch.cat((out2_, out2[:,-1:]),dim=1)
+                    out2 = out2_
+        return out[:,:n+1] # (batch, problem+1, embedding)
+    
+class EncoderLayer(nn.Module):
+    def __init__(self, **model_params):
+        super().__init__()
+        self.model_params = model_params
+        embedding_dim = self.model_params['embedding_dim']
+        head_num = self.model_params['head_num']
+        qkv_dim = self.model_params['qkv_dim']
+        # MHA parameter
+        self.Wq = nn.Linear(embedding_dim, head_num * qkv_dim, bias=False)
+        self.Wk = nn.Linear(embedding_dim, head_num * qkv_dim, bias=False)
+        self.Wv = nn.Linear(embedding_dim, head_num * qkv_dim, bias=False)
+        self.multi_head_combine = nn.Linear(head_num * qkv_dim, embedding_dim)
+        self.normalization_1 = Normalization(**model_params)
+        # FFD parameter
+        if model_params['ffd'] == 'ffd':
+            self.feed_forward = FeedForward(**model_params)
+        elif model_params['ffd'] == 'siglu':
+            assert embedding_dim == 128
+            self.feed_forward = ParallelGatedMLP()
+        else:
+            raise NotImplementedError
+        self.normalization_2 = Normalization(**model_params)
+
+    def multiheadattention(self, input1):
+        head_num = self.model_params['head_num']
+        q = reshape_by_heads(self.Wq(input1), head_num=head_num) # (batch, head_num, problem, qkv_dim)
+        k = reshape_by_heads(self.Wk(input1), head_num=head_num) # (batch, head_num, problem, qkv_dim)
+        v = reshape_by_heads(self.Wv(input1), head_num=head_num) # (batch, head_num, problem, qkv_dim)
+        # prepare aentmax parameter
+        out_concat = multi_head_attention(q, k, v, sparse=self.model_params['use_sparse']) # (batch, problem, head_num*qkv_dim)
+        multi_head_out = self.multi_head_combine(out_concat)# (batch, problem, embedding)
+        return multi_head_out
+
+    def forward(self, x):
+        # input1.shape: (batch, problem+1, embedding)
+        h = self.normalization_1(x + self.multiheadattention(x))
+        h = self.normalization_2(h + self.feed_forward(h))
+        return h # shape: (batch, problem, embedding)
+    
+class VRP_Decoder(nn.Module):
+    def __init__(self, **model_params):
+        super().__init__()
+        self.model_params = model_params
+        embedding_dim = self.model_params['embedding_dim']
+        head_num = self.model_params['head_num']
+        qkv_dim = self.model_params['qkv_dim']
+        self.Wq_last = nn.Linear(embedding_dim+5, head_num * qkv_dim, bias=False) # 
+        self.Wk = nn.Linear(embedding_dim, head_num * qkv_dim, bias=False)
+        self.Wv = nn.Linear(embedding_dim, head_num * qkv_dim, bias=False)
+        self.multi_head_combine = nn.Linear(head_num * qkv_dim, embedding_dim)
+
+    def forward(self, td, cache, num_starts, prompt=None):
+        td = unbatchify(td, num_starts) #  num_starts * bs -> bs , num_starts
+        # get last node
+        cur_node_embedding = gather_by_index(cache.node_embeddings, td["current_node"])
+        # get state original
+        remaining_linehaul_capacity = td["vehicle_capacity"] - td["used_capacity_linehaul"]
+        remaining_backhaul_capacity = td["vehicle_capacity"] - td["used_capacity_backhaul"]
+        state_embedding = torch.cat([
+            remaining_linehaul_capacity,remaining_backhaul_capacity,
+            td["current_time"], td["current_route_length"], td["open_route"]
+        ],-1) # bs, num start, 5
+        # get context
+        if prompt is None:
+            context_embedding = torch.cat([cur_node_embedding, state_embedding], -1) # bs,num_locs,embed+5
+        else:
+            prompt = unbatchify(prompt, num_starts)
+            prompt = rearrange(prompt, 'b n p e -> b n (p e)')
+            context_embedding = torch.cat([cur_node_embedding, state_embedding, prompt], -1) # bs,num_locs,embed+5+...
+        # get q
+        glimpse_q = reshape_by_heads(self.Wq_last(context_embedding), head_num=self.model_params['head_num'])
+        mask = td["action_mask"]
+        # mha
+        out_concat = multi_head_attention(glimpse_q, cache.glimpse_key, cache.glimpse_val, mask) # (batch, pomo, head_num*qkv_dim)
+        mh_atten_out = self.multi_head_combine(out_concat) # (batch, pomo, embedding)
+        # sha
+        score = torch.matmul(mh_atten_out, cache.logit_key) # (batch, pomo, problem)
+        score_scaled = score / self.model_params['sqrt_embedding_dim'] # (batch, pomo, problem)
+        # post op
+        logits = rearrange(score_scaled, "b s l -> (s b) l", s=num_starts)
+        mask = rearrange(mask, "b s l -> (s b) l", s=num_starts)
+
+        logits = torch.tanh(logits) * self.model_params['logit_clipping']
+        logits[~mask] = float("-inf")
+        # logits = logits / temperature  # temperature scaling
+        # probs = F.softmax(score_masked, dim=2)# (batch, pomo, problem)
+        return F.log_softmax(logits, dim=-1),mask # Compute log probabilities
+
+
+########################################
+# NN SUB CLASS / FUNCTIONS
+def reshape_by_heads(qkv, head_num):
+    # q.(batch, n, head_num*key_dim)   : n can be either 1 or PROBLEM_SIZE
+    batch_s = qkv.size(0)
+    n = qkv.size(1)
+    q_reshaped = qkv.reshape(batch_s, n, head_num, -1) # (batch, n, head_num, key_dim)
+    q_transposed = q_reshaped.transpose(1, 2) # (batch, head_num, n, key_dim)
+    return q_transposed
+
+def multi_head_attention(q, k, v, ninf_mask=None, sparse=False):
+    # q (batch, head_num, n, key_dim)   : n can be either 1 or PROBLEM_SIZE
+    # k,v (batch, head_num, problem, key_dim)
+    # rank2_ninf_mask.(batch, problem)
+    # rank3_ninf_mask.(batch, group, problem)
+    batch_s,head_num,n,key_dim = q.shape
+    input_s = k.size(2)
+    score = torch.matmul(q, k.transpose(2, 3)) # (batch, head_num, n, problem)
+    score_scaled = score / torch.sqrt(torch.tensor(key_dim, dtype=torch.float))
+    if ninf_mask is not None:
+        score_scaled = score_scaled + ninf_mask[:, None, :, :].expand(batch_s, head_num, n, input_s)
+    if sparse == 'topk':
+        out = 0 
+        k_ = int(n/2)
+        mask = torch.zeros(batch_s, head_num, n, n, device=score.device, requires_grad=False)
+        mask.scatter_(-1, torch.topk(score_scaled, k=k_, dim=-1, largest=True)[1], 1.)
+        attn = torch.where(mask > 0, score_scaled, torch.full_like(score_scaled, float('-inf')))
+        attn = attn.softmax(dim=-1)
+        out_ = (attn @ v)
+        out = out + out_ 
+        out_transposed = out.transpose(1, 2) # (batch, n, head_num, key_dim)
+        out_concat = out_transposed.reshape(batch_s, n, head_num * key_dim) # (batch, n, head_num*key_dim)
+        return out_concat
+    elif sparse is False:
+        weights = nn.Softmax(dim=3)(score_scaled) # (batch, head_num, n, problem)
+    elif sparse == 'relu':
+        weights = nn.ReLU()(score_scaled)**2 # (batch, head_num, n, problem)
+    elif sparse == 'entmax15':
+        weights = entmax15(score_scaled, dim=3) # (batch, head_num, n, problem)
+    elif sparse == 'sparsemax':
+        weights = sparsemax(score_scaled, dim=3) # (batch, head_num, n, problem)
+    else:
+        raise NotImplementedError
+    out = torch.matmul(weights, v) # (batch, head_num, n, key_dim)
+    out_transposed = out.transpose(1, 2) # (batch, n, head_num, key_dim)
+    out_concat = out_transposed.reshape(batch_s, n, head_num * key_dim) # (batch, n, head_num*key_dim)
+    return out_concat
+
+class Normalization(nn.Module): # post norm: first add, then norm
+    def __init__(self, **model_params):
+        super().__init__()
+        embedding_dim = model_params['embedding_dim']
+        self.norm_type = model_params['norm_type'] # instance or layer
+        if self.norm_type == 'instance':
+            self.norm = nn.InstanceNorm1d(embedding_dim, affine=True, track_running_stats=False)
+        elif self.norm_type == 'layer': # layer
+            self.norm = nn.LayerNorm(embedding_dim)
+        elif self.norm_type == 'rms': # layer
+            self.norm = RMSNorm(embedding_dim)
+        else:
+            raise NotImplementedError
+
+    def forward(self, x):
+        # input: (batch, problem, embedding)
+        if self.norm_type == 'instance':
+            out = self.norm(x.transpose(1, 2)).transpose(1, 2) # (batch, problem, embedding)
+        else:  # layer rms
+            out = self.norm(x) # (batch, problem, embedding)
+        return out
+
+class ParallelGatedMLP(nn.Module):
+    """From https://github.com/togethercomputer/stripedhyena"""
+
+    def __init__(
+        self,
+        hidden_size: int = 128,
+        inner_size_multiple_of: int = 256,
+        mlp_activation: str = "silu",
+        model_parallel_size: int = 1,
+    ):
+        super().__init__()
+        multiple_of = inner_size_multiple_of
+        self.act_type = mlp_activation
+        if self.act_type == "gelu":
+            self.act = F.gelu
+        elif self.act_type == "silu":
+            self.act = F.silu
+        else:
+            raise NotImplementedError
+        self.multiple_of = multiple_of * model_parallel_size
+        inner_size = int(2 * hidden_size * 4 / 3)
+        inner_size = self.multiple_of * (
+            (inner_size + self.multiple_of - 1) // self.multiple_of
+        ) # 512
+
+        self.l1 = nn.Linear(
+            in_features=hidden_size,
+            out_features=inner_size,
+            bias=False,
+        )
+        self.l2 = nn.Linear(
+            in_features=hidden_size,
+            out_features=inner_size,
+            bias=False,
+        )
+        self.l3 = nn.Linear(
+            in_features=inner_size,
+            out_features=hidden_size,
+            bias=False,
+        )
+
+    def forward(self, z):
+        z1, z2 = self.l1(z), self.l2(z)
+        return self.l3(self.act(z1) * z2)
+    
+class FeedForward(nn.Module):
+    def __init__(self, **model_params):
+        super().__init__()
+        embedding_dim = model_params['embedding_dim']
+        ff_hidden_dim = model_params['ff_hidden_dim']
+        self.W1 = nn.Linear(embedding_dim, ff_hidden_dim)
+        self.W2 = nn.Linear(ff_hidden_dim, embedding_dim)
+    def forward(self, input1):
+        # input.(batch, problem, embedding)
+        return self.W2(F.relu(self.W1(input1)))
+
+class GEGLU(nn.Module):
+    """
+    References:
+        Shazeer et al., "GLU Variants Improve Transformer," 2020.
+        https://arxiv.org/abs/2002.05202
+    """
+    def geglu(self, x: Tensor) -> Tensor:
+        assert x.shape[-1] % 2 == 0
+        a, b = x.chunk(2, dim=-1)
+        return a * F.gelu(b)
+
+    def forward(self, x: Tensor) -> Tensor:
+        return self.geglu(x)
+
+class RMSNorm(nn.Module):
+    """From https://github.com/meta-llama/llama-models"""
+    def __init__(self, dim: int, eps: float = 1e-5, **kwargs):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def _norm(self, x):
+        return x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+
+    def forward(self, x):
+        output = self._norm(x.float()).type_as(x)
+        return output * self.weight
+
+
+
+
+========== CaDA/100/config.yaml ==========
+# POMO
+model_params:
+   'embedding_dim': 128 
+   'encoder_layer_num': 6 #
+   'qkv_dim': 16 
+   'head_num': 8 
+   'logit_clipping': 10
+   'ff_hidden_dim': 512 
+   'ffd': 'siglu' 
+   'norm_type': 'rms' 
+   'use_sparse': 'topk'   # relu topk entmax15 sparsemax a-entmax False 
+
+
+
+optimizer_params:
+    'optimizer':
+        'weight_decay': 1e-6
+    'scheduler':
+        'name': 'MultiStepLR'
+        'milestones': [270, 295] # [8001,8051]
+        'gamma': 0.1
+
+trainer_params:
+    'epochs': 300 # 100000
+    'train_step': 391 
+    'model_save_interval': 100
+
+env:
+  generator_params: # train param
+    num_loc: 50 # will be reset in run.py based on args.n_size
+    variant_preset: "all" #
+  test_epoch: [50,100]  # 25 50 test in these epochs
+  test_interval: 100 
+  test_episodes: 1000 # need set to 1000
+  test_batch_size: 200 # will be reset in env.py, function get_dataloader 
+  data_dir: '../data/synthetic_data'
+  test_size_idx: [ # will be reset in run.py
+      0, # 50
+      # 1, # 100
+      # 2, # 200
+      # 3  # 300
+  ]
+  test_problem_idx: [
+   0, # "cvrp"
+   1, # "ovrp",
+   2, # "vrpb"
+   3, # "vrpl"
+   4, # "vrptw"
+   5, # "ovrptw"
+   6, # "ovrpb"
+   7, #  "ovrpl"
+   8, # "vrpbl"
+   9, # "vrpbtw"
+   10, # "vrpltw"
+   11, # "ovrpbl"
+   12, # "ovrpbtw"
+   13, # "ovrpltw"
+   14, # "vrpbltw"
+   15  # "ovrpbltw"
+  ]
+  test_distribution_idx: [
+  #   0, # "explosion"
+  #   1, # "implosion"
+  #   #2, # "cluster"
+  #  3, # "rotation",
+  #   4, # "linearprojection",
+  #   #5, # "axisprojection",
+  #   6, # "expansion",
+  #   #7, # "compression",
+  #   8 # "grid",
+    9 # "uniform",
+  ]
+##################################################################################################
+metric_label: [
+  '0l/0loss', 
+  '1c/0cost',
+  '3grad/0g',] 
+
+test_metric_label: [ # will be re set in run.py
+    '1g/0gap',
+    '2ag/0aug_gap',
+]
+
+all_test_size: [50, 100, 200, 300]
+
+# all_test_problem: [
+#   "cvrp",
+#   "ovrp",
+#   "vrpb",
+#   "vrpl",
+#   "vrptw",
+#   "ovrptw",
+#   "ovrpb",
+#   "ovrpl",
+#   "vrpbl",
+#   "vrpbtw",
+#   "vrpltw",
+#   "ovrpbl",
+#   "ovrpbtw",
+#   "ovrpltw",
+#   "vrpbltw",
+#   "ovrpbltw"
+# ]
+
+all_test_problem: [ # follow order in RF main result table
+  "cvrp",
+  "ovrp",
+  "vrpb",
+  "vrpbl",
+  "vrpbtw",
+  "ovrpb",
+  "ovrpbltw",
+  "ovrpl",
+  "vrptw",
+  "vrpl",
+  "ovrptw",  
+  "vrpbltw",
+  "vrpltw",
+  "ovrpbl",
+  "ovrpbtw",
+  "ovrpltw",
+]
+
+all_test_distribution : [
+  "explosion",
+  "implosion",
+  "cluster",
+  "rotation",
+  "linearprojection",
+  "axisprojection",
+  "expansion",
+  "compression",
+  "grid",
+  "uniform"
+
+]
+
+========== RouteFinder/configs/experiment/main/rf ==========
+  [file] rf-transformer-100.yaml 689
+========== RouteFinder/routefinder/models/model.py ==========
+from typing import Any, Optional
+
+import torch
+import torch.nn as nn
+
+from rl4co.envs.common.base import RL4COEnvBase
+from rl4co.models.zoo.pomo import POMO
+from rl4co.utils.ops import gather_by_index, unbatchify
+from rl4co.utils.pylogger import get_pylogger
+from tensordict import TensorDict
+
+from routefinder.models.reward_normalization import (
+    CumulativeMean,
+    ExponentialMean,
+    NoNormalization,
+    ZNormalization,
+)
+
+log = get_pylogger(__name__)
+
+
+class RouteFinderBase(POMO):
+    """
+    Main RouteFinder RL model based on POMO.
+    This automatically include the Mixed Batch Training (MBT) from the environment.
+    """
+
+    def __init__(
+        self,
+        env: RL4COEnvBase,
+        policy: nn.Module,
+        **kwargs,
+    ):
+        self.save_hyperparameters(logger=False)
+
+        alpha = kwargs.pop("alpha", 0.1)
+        epsilon = kwargs.pop("epsilon", 1e-5)
+        normalize_reward = kwargs.pop("normalize_reward", "none")
+        self.norm_operation = kwargs.pop("norm_operation", "div")  # "div" or "sub"
+
+        # Initialize with the shared baseline
+        super(RouteFinderBase, self).__init__(env, policy, **kwargs)
+
+        allowed_normalizations = [
+            "cumulative",
+            "exponential",
+            "none",
+            "normal",
+            "z",
+            "z-score",
+        ]
+        assert (
+            normalize_reward in allowed_normalizations
+        ), f"normalize_reward must lie in {allowed_normalizations}."
+
+        if normalize_reward == "cumulative":
+            self.normalization = CumulativeMean()
+        elif normalize_reward == "exponential":
+            self.normalization = ExponentialMean(alpha=alpha)
+        elif normalize_reward == "none":
+            self.normalization = NoNormalization()
+        elif normalize_reward in ["normal", "z", "z-score"]:
+            self.normalization = ZNormalization(alpha=alpha, epsilon=epsilon)
+        else:
+            raise NotImplementedError("Normalization not implemented")
+
+    def shared_step(
+        self, batch: Any, batch_idx: int, phase: str, dataloader_idx: int = None
+    ):
+        costs_bks = batch.get("costs_bks", None)
+
+        td = self.env.reset(batch)
+        n_aug, n_start = self.num_augment, self.num_starts
+        n_start = self.env.get_num_starts(td) if n_start is None else n_start
+
+        # During training, we do not augment the data
+        if phase == "train":
+            n_aug = 0
+        elif n_aug > 1:
+            td = self.augment(td)
+
+        # Evaluate policy
+        out = self.policy(
+            td, self.env, phase=phase, num_starts=n_start, return_actions=True
+        )
+
+        # Unbatchify reward to [batch_size, num_augment, num_starts].
+        reward = unbatchify(out["reward"], (n_aug, n_start))
+
+        # Training phase
+        if phase == "train":
+            assert n_start > 1, "num_starts must be > 1 during training"
+            log_likelihood = unbatchify(out["log_likelihood"], (n_aug, n_start))
+            normalized_reward, norm_vals = self.normalization(
+                td=unbatchify(x=td, shape=n_aug),
+                rewards=reward,
+                operation=self.norm_operation,
+            )
+            out.update({"norm_vals": norm_vals, "norm_reward": normalized_reward})
+            self.calculate_loss(td, batch, out, normalized_reward, log_likelihood)
+            max_reward, max_idxs = reward.max(dim=-1)
+            max_norm_reward, _ = normalized_reward.max(dim=-1)
+            out.update({"max_reward": max_reward, "max_norm_reward": max_norm_reward})
+        # Get multi-start (=POMO) rewards and best actions only during validation and test
+        else:
+            if n_start > 1:
+                # max multi-start reward
+                max_reward, max_idxs = reward.max(dim=-1)
+                out.update({"max_reward": max_reward})
+
+                if out.get("actions", None) is not None:
+                    # Reshape batch to [batch_size, num_augment, num_starts, ...]
+                    actions = unbatchify(out["actions"], (n_aug, n_start))
+                    out.update(
+                        {
+                            "best_multistart_actions": gather_by_index(
+                                actions, max_idxs, dim=max_idxs.dim()
+                            )
+                        }
+                    )
+                    out["actions"] = actions
+
+            # Get augmentation score only during inference
+            if n_aug > 1:
+                # If multistart is enabled, we use the best multistart rewards
+                reward_ = max_reward if n_start > 1 else reward
+                max_aug_reward, max_idxs = reward_.max(dim=1)
+                out.update({"max_aug_reward": max_aug_reward})
+
+                # If costs_bks is available, we calculate the gap to BKS
+                if costs_bks is not None:
+                    # note: torch.abs is here as a temporary fix, since we forgot to
+                    # convert rewards to costs. Does not affect the results.
+                    gap_to_bks = (
+                        100
+                        * (-max_aug_reward - torch.abs(costs_bks))
+                        / torch.abs(costs_bks)
+                    )
+                    out.update({"gap_to_bks": gap_to_bks})
+
+                if out.get("actions", None) is not None:
+                    actions_ = (
+                        out["best_multistart_actions"] if n_start > 1 else out["actions"]
+                    )
+                    out.update({"best_aug_actions": gather_by_index(actions_, max_idxs)})
+
+            if out.get("gap_to_bks", None) is None:
+                out.update({"gap_to_bks": 100})  # Dummy value
+
+        metrics = self.log_metrics(out, phase, dataloader_idx=dataloader_idx)
+        return {"loss": out.get("loss", None), **metrics}
+
+    def calculate_loss(
+        self,
+        td: TensorDict,
+        batch: TensorDict,
+        policy_out: dict,
+        reward: Optional[torch.Tensor] = None,
+        log_likelihood: Optional[torch.Tensor] = None,
+    ):
+        """Calculate loss for REINFORCE algorithm.
+
+        Args:
+            td: TensorDict containing the current state of the environment
+            batch: Batch of data. This is used to get the extra loss terms, e.g., REINFORCE baseline
+            policy_out: Output of the policy network
+            reward: Reward tensor. If None, it is taken from `policy_out`
+            log_likelihood: Log-likelihood tensor. If None, it is taken from `policy_out`
+        """
+        # Extra: this is used for additional loss terms, e.g., REINFORCE baseline
+        extra = batch.get("extra", None)
+        reward = reward if reward is not None else policy_out["reward"]
+        log_likelihood = (
+            log_likelihood if log_likelihood is not None else policy_out["log_likelihood"]
+        )
+
+        # REINFORCE baseline
+        bl_val, bl_loss = (
+            self.baseline.eval(td, reward, self.env) if extra is None else (extra, 0)
+        )
+
+        # Main loss function
+        advantage = reward - bl_val  # advantage = reward - baseline
+        advantage = self.advantage_scaler(advantage)
+        reinforce_loss = -(advantage * log_likelihood).mean()
+        loss = reinforce_loss + bl_loss
+        policy_out.update(
+            {
+                "loss": loss,
+                "reinforce_loss": reinforce_loss,
+                "bl_loss": bl_loss,
+                "bl_val": bl_val,
+            }
+        )
+        return policy_out
+
+
+class RouteFinderMoE(RouteFinderBase):
+    """RouteFinder with MoE model as the policy as in MVMoE (https://github.com/RoyalSkye/Routing-MVMoE).
+    This includes the Mixed Batch Training (MBT) from the environment.
+    Note that additional losses are added to the loss function for MoE during training.
+    Note that to use the new embeddings, you should pass them to the new policy via:
+    - init_embedding: MTVRPInitEmbeddingRouteFinder(embed_dim=embed_dim)
+    - context_embedding: MTVRPContextEmbeddingRouteFinder(embed_dim=embed_dim)
+
+    Ref for MVMoE:
+    """
+
+    def __init__(
+        self,
+        env: RL4COEnvBase,
+        policy: nn.Module,
+        **kwargs,
+    ):
+        from routefinder.models.baselines.mvmoe.policy import (
+            MVMoELightPolicy,
+            MVMoEPolicy,
+        )
+
+        assert isinstance(
+            policy, (MVMoEPolicy, MVMoELightPolicy)
+        ), "policy must be an instance of MVMoEPolicy or MVMoELightPolicy"
+
+        super(RouteFinderMoE, self).__init__(
+            env,
+            policy,
+            **kwargs,
+        )
+
+    def shared_step(
+        self, batch: Any, batch_idx: int, phase: str, dataloader_idx: int = None
+    ):
+        # Shared step from POMO
+        out = super(RouteFinderMoE, self).shared_step(
+            batch, batch_idx, phase, dataloader_idx
+        )
+
+        # Get loss
+        loss = out.get("loss", None)
+
+        if loss is not None:
+            # Init embeddings
+            # Option 1 in the code
+            if hasattr(self.policy.encoder.init_embedding, "moe_loss"):
+                moe_loss_init_embeds = self.policy.encoder.init_embedding.moe_loss
+            else:
+                moe_loss_init_embeds = 0
+
+            # Encoder layers
+            # Option 2 in the code
+            moe_loss_layers = 0
+            for layer in self.policy.encoder.net.layers:
+                if hasattr(layer, "moe_loss"):
+                    moe_loss_layers += layer.moe_loss
+                else:
+                    moe_loss_layers += 0
+
+            # Decoder layer
+            # Option 3 in the code
+            if hasattr(self.policy.decoder.pointer, "moe_loss"):
+                moe_loss_decoder = self.policy.decoder.pointer.moe_loss
+            else:
+                moe_loss_decoder = 0
+
+            # Sum losses and save in out for backpropagation
+            moe_loss = moe_loss_init_embeds + moe_loss_layers + moe_loss_decoder
+            out["loss"] = loss + moe_loss
+
+        return out
+
+
+class RouteFinderSingleVariantSampling(RouteFinderBase):
+    """This is the default sampling method for MVMoE and MTPOMO.
+    (without Mixed-Batch Training) as first proposed in MTPOMO (https://arxiv.org/abs/2402.16891)
+
+    The environment generates by default all the features,
+    and we subsample them at each batch to train the model (i.e. we select a subset of the features).
+
+    For example: we always sample OVRPBLTW (with all features) and we simply take a subset of them at each batch.
+
+    Note we removed the support for single_feat_otw (original MVMoE more restricted setting) since it is not used
+    in the experiments in Foundation Model settings, however it can be added back if needed
+    """
+
+    def __init__(
+        self,
+        env: RL4COEnvBase,
+        policy: nn.Module,
+        preset=None,  # unused
+        **kwargs,
+    ):
+        # assert that the env generator has all the features
+        assert (
+            env.generator.variant_preset == "all" or env.generator.variant_preset is None
+        ), "The env generator must have all the features since we are sampling them"
+
+        assert (
+            not env.generator.subsample
+        ), "The env generator must not subsample the features, this is done in the `shared_step` method"
+
+        super(RouteFinderSingleVariantSampling, self).__init__(
+            env,
+            policy,
+            **kwargs,
+        )
+
+    def shared_step(
+        self, batch: Any, batch_idx: int, phase: str, dataloader_idx: int = None
+    ):
+        td = batch
+
+        # variant subsampling: given a batch with *all* features, we subsample a part of them
+        if phase == "train":
+
+            # Sample single variant (i.e which features to *remove* with a certain probability)
+            variant_probabilities = list(self.env.generator.variant_probs.values())
+            indices = torch.bernoulli(torch.tensor(variant_probabilities))
+
+            # Process the indices
+            if indices[0] == 1:  # Remove open
+                td["open_route"] &= False
+            if indices[1] == 1:  # Remove time window
+                td["time_windows"][..., 0] *= 0
+                td["time_windows"][..., 1] += float("inf")
+                td["service_time"] *= 0
+            if indices[2] == 1:  # Remove distance limit
+                td["distance_limit"] += float("inf")
+            if indices[3] == 1:  # Remove backhaul
+                td.set("demand_linehaul", td["demand_linehaul"] + td["demand_backhaul"])
+                td.set("demand_backhaul", torch.zeros_like(td["demand_backhaul"]))
+
+        return super(RouteFinderSingleVariantSampling, self).shared_step(
+            td, batch_idx, phase, dataloader_idx
+        )
+
+========== RouteFinder/routefinder/models/policy.py ==========
+from rl4co.models.nn.env_embeddings.dynamic import StaticEmbedding
+from rl4co.models.zoo.am import AttentionModelPolicy
+from rl4co.utils.pylogger import get_pylogger
+
+from routefinder.models.encoder import RouteFinderEncoder
+from routefinder.models.env_embeddings.mtvrp import (
+    MTVRPContextEmbeddingRouteFinder,
+    MTVRPInitEmbeddingRouteFinder,
+)
+
+log = get_pylogger(__name__)
+
+
+class RouteFinderPolicy(AttentionModelPolicy):
+    """
+    Main RouteFinder policy based on the Transformer Architecture.
+    We use the base AttentionModelPolicy for decoding (i.e. masked attention + pointer network)
+    and our new RouteFinderEncoder for the encoder.
+    """
+
+    def __init__(
+        self,
+        embed_dim: int = 128,
+        num_encoder_layers: int = 6,
+        num_heads: int = 8,
+        normalization: str = "instance",
+        feedforward_hidden: int = 512,
+        parallel_gated_kwargs: dict = None,
+        encoder_use_post_layers_norm: bool = False,
+        encoder_use_prenorm: bool = False,
+        env_name: str = "mtvrp",
+        use_graph_context: bool = False,
+        init_embedding: MTVRPInitEmbeddingRouteFinder = None,
+        context_embedding: MTVRPContextEmbeddingRouteFinder = None,
+        extra_encoder_kwargs: dict = {},
+        **kwargs,
+    ):
+
+        encoder = RouteFinderEncoder(
+            init_embedding=init_embedding,
+            num_heads=num_heads,
+            embed_dim=embed_dim,
+            num_layers=num_encoder_layers,
+            feedforward_hidden=feedforward_hidden,
+            normalization=normalization,
+            use_prenorm=encoder_use_prenorm,
+            use_post_layers_norm=encoder_use_post_layers_norm,
+            parallel_gated_kwargs=parallel_gated_kwargs,
+            **extra_encoder_kwargs,
+        )
+
+        if context_embedding is None:
+            context_embedding = MTVRPContextEmbeddingRouteFinder(embed_dim=embed_dim)
+
+        # mtvrp does not use dynamic embedding (i.e. only modifies the query, not key or value)
+        dynamic_embedding = StaticEmbedding()
+
+        super(RouteFinderPolicy, self).__init__(
+            encoder=encoder,
+            embed_dim=embed_dim,
+            num_heads=num_heads,
+            normalization=normalization,
+            feedforward_hidden=feedforward_hidden,
+            env_name=env_name,
+            use_graph_context=use_graph_context,
+            context_embedding=context_embedding,
+            dynamic_embedding=dynamic_embedding,
+            **kwargs,
+        )
+
+========== RouteFinder/routefinder/models/encoder.py ==========
+from typing import Tuple, Union
+
+import torch.nn as nn
+
+from rl4co.utils.pylogger import get_pylogger
+from torch import Tensor
+
+from routefinder.models.env_embeddings.mtvrp import MTVRPInitEmbeddingRouteFinder
+from routefinder.models.nn.transformer import Normalization, TransformerBlock
+
+log = get_pylogger(__name__)
+
+
+class RouteFinderEncoder(nn.Module):
+    """
+    Encoder for RouteFinder model based on the Transformer Architecture.
+    Here we include additional embedding from raw to embedding space, as
+    well as more modern architecture options compared to the usual Attention Models
+    based on POMO (including multi-task VRP ones).
+    """
+
+    def __init__(
+        self,
+        init_embedding: nn.Module = None,
+        num_heads: int = 8,
+        embed_dim: int = 128,
+        num_layers: int = 6,
+        feedforward_hidden: int = 512,
+        normalization: str = "instance",
+        use_prenorm: bool = False,
+        use_post_layers_norm: bool = False,
+        parallel_gated_kwargs: dict = None,
+        **transformer_kwargs,
+    ):
+        super(RouteFinderEncoder, self).__init__()
+
+        if init_embedding is None:
+            init_embedding = MTVRPInitEmbeddingRouteFinder(embed_dim=embed_dim)
+        else:
+            log.warning("Using custom init_embedding")
+        self.init_embedding = init_embedding
+
+        self.layers = nn.Sequential(
+            *(
+                TransformerBlock(
+                    embed_dim=embed_dim,
+                    num_heads=num_heads,
+                    normalization=normalization,
+                    use_prenorm=use_prenorm,
+                    feedforward_hidden=feedforward_hidden,
+                    parallel_gated_kwargs=parallel_gated_kwargs,
+                    **transformer_kwargs,
+                )
+                for _ in range(num_layers)
+            )
+        )
+
+        self.post_layers_norm = (
+            Normalization(embed_dim, normalization) if use_post_layers_norm else None
+        )
+
+    def forward(
+        self, td: Tensor, mask: Union[Tensor, None] = None
+    ) -> Tuple[Tensor, Tensor]:
+
+        # Transfer to embedding space
+        init_h = self.init_embedding(td)  # [B, N, H]
+
+        # Process embedding
+        h = init_h
+        for layer in self.layers:
+            h = layer(h, mask)
+
+        # https://github.com/meta-llama/llama/blob/8fac8befd776bc03242fe7bc2236cdb41b6c609c/llama/model.py#L493
+        if self.post_layers_norm is not None:
+            h = self.post_layers_norm(h)
+
+        # Return latent representation
+        return h, init_h  # [B, N, H]
+
+========== RouteFinder/routefinder/models/finetuning/baselines.py ==========
+import torch.nn as nn
+
+from routefinder.models.env_embeddings.mtvrp.context import MTVRPContextEmbeddingFull
+from routefinder.models.env_embeddings.mtvrp.init import MTVRPInitEmbeddingFull
+
+from .utils import freeze_backbone
+
+
+def model_from_scratch(
+    model,
+    init_embedding_cls=MTVRPInitEmbeddingFull,
+    context_embedding_cls=MTVRPContextEmbeddingFull,
+):
+    """Reinitializes from scratch with new model and new embeddings"""
+
+    print("Reinitializing full model from scratch")
+    embed_dim = model.policy.encoder.init_embedding.embed_dim
+
+    def reset_weights(m):
+        if isinstance(m, nn.Module) and hasattr(m, "reset_parameters"):
+            m.reset_parameters()
+
+    model.policy.apply(reset_weights)
+    model.policy.encoder.init_embedding = init_embedding_cls(embed_dim=embed_dim)
+    model.policy.decoder.context_embedding = context_embedding_cls(embed_dim=embed_dim)
+
+    # Add `_multistart` to decode type for train, val and test in policy
+    for phase in ["train", "val", "test"]:
+        model.set_decode_type_multistart(phase)
+
+    return model
+
+
+def adapter_layers(
+    model,
+    init_embedding_cls=MTVRPInitEmbeddingFull,
+    context_embedding_cls=MTVRPContextEmbeddingFull,
+    adapter_only=False,
+):
+    """Adapter Layers (AL) from Lin et al., 2024.
+    Only initializes new adapter layers (embeddings), but keeps the model parameters the same.
+    """
+    print("Using Adapter Layers (AL)")
+
+    embed_dim = model.policy.encoder.init_embedding.embed_dim
+    policy = model.policy
+
+    new_init_embedding = init_embedding_cls(embed_dim=embed_dim)
+    new_context_embedding = context_embedding_cls(embed_dim=embed_dim)
+
+    policy.encoder.init_embedding = new_init_embedding
+    policy.decoder.context_embedding = new_context_embedding
+
+    # If not full, then we freeze the backbone
+    if adapter_only:
+        policy = freeze_backbone(policy)
+
+    model.policy = policy
+    return model
+
+========== RouteFinder/routefinder/utils.py ==========
+import torch
+
+from rl4co.utils.ops import gather_by_index, unbatchify
+
+
+# random policy for (pytest) testing
+def random_policy(td):
+    """Select closest available action"""
+    available_actions = td["action_mask"]
+    action = torch.multinomial(available_actions.float(), 1).squeeze()
+    td.set("action", action)
+    return td
+
+
+# Simple heuristics (nearest neighbor + capacity check)
+def greedy_policy(td):
+    """Select closest available action"""
+    available_actions = td["action_mask"]
+    # distances
+    curr_node = td["current_node"]
+    if "cost_matrix" in td.keys():
+        cost_matrix = td["cost_matrix"]
+        idx_batch = torch.arange(cost_matrix.size(0))
+        distances_next = cost_matrix[idx_batch, curr_node]
+    else:
+        loc_cur = gather_by_index(td["locs"], curr_node)
+        distances_next = torch.cdist(loc_cur[:, None, :], td["locs"], p=2.0).squeeze(1)
+
+    distances_next[~available_actions.bool()] = float("inf")
+    # do not select depot if some capacity is left
+    distances_next[:, 0] = float("inf") * (
+        td["used_capacity_linehaul"] < td["vehicle_capacity"]
+    ).float().squeeze(-1)
+
+    # # if sum of available actions is 0, select depot
+    # distances_next[available_actions.sum(-1) == 0, 0] = 0
+    action = torch.argmin(distances_next, dim=-1)
+    td.set("action", action)
+    return td
+
+
+def rollout(env, td, policy=greedy_policy, max_steps: int = None):
+    """Helper function to rollout a policy. Currently, TorchRL does not allow to step
+    over envs when done with `env.rollout()`. We need this because for environments that complete at different steps.
+    """
+
+    max_steps = float("inf") if max_steps is None else max_steps
+    actions = []
+    steps = 0
+
+    while not td["done"].all():
+        td = policy(td)
+        actions.append(td["action"])
+        td = env.step(td)["next"]
+        steps += 1
+        if steps > max_steps:
+            print("Max steps reached")
+            break
+    return torch.stack(actions, dim=1)
+
+
+def rollout_actions(env, td, actions, max_steps: int = None):
+    """actions: [batch_size, num_steps]"""
+    max_steps = float("inf") if max_steps is None else max_steps
+    steps = 0
+
+    # while not td["done"].all():
+    num_steps = actions.size(1)
+
+    for i in range(num_steps):
+        td.set("action", actions[:, i])
+        td = env.step(td)["next"]
+        steps += 1
+        if steps > max_steps:
+            print("Max steps reached")
+            break
+    return td
+
+
+def evaluate(
+    model,
+    td,
+    num_augment=8,
+    num_starts=None,
+):
+    with torch.inference_mode():
+        n_start = model.env.get_num_starts(td) if num_starts is None else num_starts
+
+        if num_augment > 1:
+            td = model.augment(td)
+
+        # Evaluate policy
+        out = model.policy(
+            td, model.env, phase="test", num_starts=n_start, return_actions=True
+        )
+
+        # Unbatchify reward to [batch_size, num_augment, num_starts].
+        reward = unbatchify(out["reward"], (num_augment, n_start))
+
+        if n_start > 1:
+            # max multi-start reward
+            max_reward, max_idxs = reward.max(dim=-1)
+            out.update({"max_reward": max_reward})
+
+            if out.get("actions", None) is not None:
+                # Reshape batch to [batch_size, num_augment, num_starts, ...]
+                actions = unbatchify(out["actions"], (num_augment, n_start))
+                out.update(
+                    {
+                        "best_multistart_actions": gather_by_index(
+                            actions, max_idxs, dim=max_idxs.dim()
+                        )
+                    }
+                )
+                out["actions"] = actions
+
+        # Get augmentation score only during inference
+        if num_augment > 1:
+            # If multistart is enabled, we use the best multistart rewards
+            reward_ = max_reward if n_start > 1 else reward
+            max_aug_reward, max_idxs = reward_.max(dim=1)
+            out.update({"max_aug_reward": max_aug_reward})
+
+            if out.get("actions", None) is not None:
+                actions_ = (
+                    out["best_multistart_actions"] if n_start > 1 else out["actions"]
+                )
+                out.update({"best_aug_actions": gather_by_index(actions_, max_idxs)})
+
+        return out
+
+========== RouteFinder/routefinder/baselines/constants.py ==========
+LKH_SCALING_FACTOR = 100_000
+ORTOOLS_SCALING_FACTOR = 100_000
+PYVRP_SCALING_FACTOR = 1_000
+
+
+ROUTEFINDER2LKH = {
+    "CVRP": "CVRP",
+    "OVRP": "OVRP",
+    "OVRPB": None,  # Issue: don't know
+    "OVRPBL": None,  # Issue: distance limits
+    "OVRPBLTW": None,  # Issue: distance limits
+    "OVRPBTW": None,  # Issue: service times don't work in VRPBTW
+    "OVRPL": "OVRP",
+    "OVRPLTW": "CVRPTW",
+    "OVRPMB": "VRPMPD",
+    "OVRPMBL": "VRPMPD",
+    "OVRPMBTW": "VRPMPDTW",
+    "OVRPMBLTW": "VRPMPDTW",  # Issue: distance limits
+    "OVRPTW": "CVRPTW",
+    "VRPB": None,  # Issue: don't know: linehaul after backhaul
+    "VRPBL": None,
+    "VRPBLTW": None,  # Issue: service times don't work in VRPBTW
+    "VRPBTW": None,  # Issue: service times don't work in VRPBTW
+    "VRPL": "DCVRP",
+    "VRPLTW": "CVRPTW",  # I don't think that limits get respected
+    "VRPMB": "VRPMPD",
+    "VRPMBL": "VRPMPD",  # I don't think that limits get respected
+    "VRPMBTW": "VRPMPDTW",
+    "VRPMBLTW": None,  # Issue: don't know
+    "VRPTW": "CVRPTW",
+}
+
+LKH_VARIANTS = [
+    "CVRP",
+    "OVRP",
+    "CVRPTW",
+    "DCVRP",
+    "VRPB",
+    "VRPBTW",
+    "VRPMPD",
+    "VRPMPDTW",
+]
+
+PROBE_DONE

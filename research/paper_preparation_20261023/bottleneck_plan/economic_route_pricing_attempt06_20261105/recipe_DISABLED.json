@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "enabled": false,
+  "checkpoint": "f0_r0 final1440, train seed 2000, repeat02 original directory",
+  "search_seeds": [8100, 8101],
+  "arms": ["B60", "G", "P", "Z", "ALNS60"],
+  "role": "fold0/train",
+  "cases": 38,
+  "online_seconds_each": 60,
+  "extension_arms": {
+    "B_seconds": 45,
+    "extension_seconds": 15,
+    "candidate_graph_nearest_outgoing": 12,
+    "new_route_max_customers": 5,
+    "beam_width": 32,
+    "pricing_rounds": 2,
+    "max_expansions_per_round": 2000,
+    "max_exact_route_requests_per_round": 96,
+    "max_admitted_columns_per_round": 24,
+    "stage_seconds": [
+      {"stage": "initial_LP", "seconds": 1.5},
+      {"stage": "pricing_round_1", "seconds": 2.5},
+      {"stage": "updated_LP", "seconds": 1.5},
+      {"stage": "pricing_round_2", "seconds": 2.5},
+      {"stage": "integer_master", "seconds": 5},
+      {"stage": "strict_and_independent_audit", "seconds": 2}
+    ],
+    "integer_solver": "SciPy milp HiGHS; single thread execution required by future worker",
+    "P": "same original pool and timeline, no generated columns",
+    "Z": "remove dual only from proposal priority; same exact cost and reduced-cost admission"
+  }
+}

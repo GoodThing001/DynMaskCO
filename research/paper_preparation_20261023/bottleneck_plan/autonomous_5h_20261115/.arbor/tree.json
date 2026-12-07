@@ -1,0 +1,182 @@
+{
+  "_counter": 10,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "Stable net-benefit improvement over paired ALNS in 60 seconds and independent geometries",
+      "insight": "[from n2] All-customer separable strict-economic moves outperform top-two screening on existing endpoints; full online and held-out comparisons remain necessary\n[from n3] Positive operator contribution and positive mean against ALNS do not ensure cross-geometry stability; time allocation and difficult geometries remain unresolved.\n[from n5] Preserve the C55 and local-polish schedule; generic short ALNS displacement is not supported.\n[from n6] Continuation caps explain some n125 loss, but this local neighborhood alone does not close broad ALNS gaps.\n[from n8] Search backbone quality and joint route coverage interact; strong ALNS initialization exposes useful bounded regrouping gains.\n[from n10] Strict economic neighborhoods yield positive development averages, but benefits concentrate in a few geometries and vary across seeds. No candidate met the registered stability gate; retain all stops and do not promote a method without independent confirmation.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1794729921,
+      "updated_at": 1794745840
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Economic intra-route reorder opens profitable receiver capacity before route elimination",
+      "insight": "Receiver order improvements exist but have weaker aggregate gain than full-customer swap in this residual-time screen",
+      "metadata": {
+        "dev_score": 9.92181564004656,
+        "test_score": null,
+        "result": "132-cell screen complete, reorder gained 9.922 U on 7 geometries",
+        "branch_ref": "kernel_worktree"
+      },
+      "created_at": 1794730066,
+      "updated_at": 1794730220
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Full-customer separable economic SWAP and relocate improve residual 60-second endpoints",
+      "insight": "Full-customer separable economic swap gains most on n129 and provides the highest equal-geometry gain among three tested tails\n[from n3] Positive operator contribution and positive mean against ALNS do not ensure cross-geometry stability; time allocation and difficult geometries remain unresolved.\n[from n6] Continuation caps explain some n125 loss, but this local neighborhood alone does not close broad ALNS gaps.",
+      "metadata": {
+        "dev_score": 29.8404933218805,
+        "test_score": null,
+        "result": "Screen gain 29.840 U, 9 of 11 geometries, 132 cells audited",
+        "branch_ref": "swap_worktree"
+      },
+      "created_at": 1794730066,
+      "updated_at": 1794738407
+    },
+    "n3": {
+      "id": "n3",
+      "parent": "n2",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "C55 plus two-second economic swap improves paired ALNS at 60 seconds",
+      "insight": "Residual-time strict economic swap yields direct gains but C55 integration does not establish stable ALNS superiority.",
+      "metadata": {
+        "dev_score": 10.3967899875199,
+        "test_score": null,
+        "result": "111/111 audited. Candidate minus ALNS +10.397 U,6/11 wins,CI crosses zero. Minus original +27.082 U,8/11,worst -26.033. STOP_DEVELOPMENT.",
+        "branch_ref": "dev"
+      },
+      "created_at": 1794736924,
+      "updated_at": 1794736953
+    },
+    "n4": {
+      "id": "n4",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Moving five seconds from backbone to complete tail increases equal-geometry economic benefit",
+      "insight": "Extra tail time does not recover the lost backbone incumbent quality on this panel.",
+      "metadata": {
+        "dev_score": -11.136330851997517,
+        "test_score": null,
+        "result": "66/66 paired replays complete. C50/C10 minus C55/C5 -11.136 U,2/11 improved,worst -43.270. S55 selected.",
+        "branch_ref": "schedule_screen"
+      },
+      "created_at": 1794736924,
+      "updated_at": 1794737239
+    },
+    "n5": {
+      "id": "n5",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "A two-second warm-start ALNS before route reinsertion escapes multi-customer local optima while preserving the 55-second backbone",
+      "insight": "Two-second warm ALNS before RR consumes profitable local search time and reduces average endpoint quality; this schedule is rejected.",
+      "metadata": {
+        "dev_score": -15.35095244,
+        "test_score": null,
+        "result": "66/66 audited paired replays; 2/11 geometry improvements; worst -56.948369 U; screen failed.",
+        "branch_ref": "warm_screen"
+      },
+      "created_at": 1794737239,
+      "updated_at": 1794738007
+    },
+    "n6": {
+      "id": "n6",
+      "parent": "n2",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Repeated positive economic SWAP moves beyond the artificial two-accept limit can use idle tail time and improve paired 60-second outcomes.",
+      "insight": "Relaxing two-accept and two-second SWAP limits helps n125 but improvement is concentrated and insufficient for broad baseline superiority.",
+      "metadata": {
+        "dev_score": 3.76934944,
+        "test_score": null,
+        "result": "66/66 audited; 3/11 geometry improvements; worst 0 U; gate failed.",
+        "branch_ref": "iter_swap_screen"
+      },
+      "created_at": 1794738009,
+      "updated_at": 1794738407
+    },
+    "n7": {
+      "id": "n7",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "ALNS reaches a near-plateau by 55 seconds; replacing its last five seconds with strict economic RR and SWAP improves net benefit.",
+      "insight": "The ALNS plateau leaves tail time but RR and SWAP recover little; broader joint route optimization is needed.\n[from n8] Search backbone quality and joint route coverage interact; strong ALNS initialization exposes useful bounded regrouping gains.",
+      "metadata": {
+        "dev_score": 6.6785229,
+        "test_score": null,
+        "result": "33/33 audited ALNS55 replay; net of ALNS60 opportunity cost +6.68 U, 5/11 wins; screen failed.",
+        "branch_ref": "alns_tail_screen"
+      },
+      "created_at": 1794738184,
+      "updated_at": 1794738944
+    },
+    "n8": {
+      "id": "n8",
+      "parent": "n7",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Exact two- and three-route economic regrouping in the ALNS55 tail finds profitable joint assignments missed by greedy RR and SWAP.",
+      "insight": "Joint regrouping improves mean benefit but a 55-second switch still loses some ALNS continuation gains; all observed native accepts finished within 0.442 seconds.",
+      "metadata": {
+        "dev_score": 42.20522066,
+        "test_score": null,
+        "result": "Fresh online 44/44 audited: +42.205 U versus ALNS, CI [13.379,73.847], 7/11 wins; eight-geometry gate failed. Archived screen was +53.682 U.",
+        "branch_ref": "alns_labelled_online"
+      },
+      "created_at": 1794738599,
+      "updated_at": 1794741862
+    },
+    "n9": {
+      "id": "n9",
+      "parent": "n7",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Moving the fixed economic tail from second 55 to second 58 preserves late ALNS gains while retaining fast joint-regroup improvements.",
+      "insight": "A timing change alone did not transfer to a fresh seed; long-route neighborhood coverage remains a material gap.",
+      "metadata": {
+        "dev_score": 10.87811275,
+        "test_score": null,
+        "result": "Fresh online22 complete audited: +10.878 U versus ALNS, 3/11 wins, CI [-0.678,27.277]; stopped. Archived cutoff screen had +42.930 U.",
+        "branch_ref": "alns58_online"
+      },
+      "created_at": 1794741862,
+      "updated_at": 1794743755
+    },
+    "n10": {
+      "id": "n10",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Strict economic 2-opt-star suffix exchange on route pairs exceeding thirteen customers complements the bounded labelled neighborhood on long-route geometries.",
+      "insight": "Replay gains did not establish stable geometry coverage. Long-route scans completed without truncation but improved only n143 in fresh-seed development; gains depend on available route structure.",
+      "metadata": {
+        "dev_score": 46.732807859,
+        "test_score": null,
+        "result": "Fresh-seed online 22/22 COMPLETE, audit PASS; +46.732808 U versus ALNS60, 6/11 improved, worst -0.065086 U. STOP_DEVELOPMENT; independent confirmation NOT_RUN.",
+        "branch_ref": "long_tail_online"
+      },
+      "created_at": 1794742396,
+      "updated_at": 1794745839
+    }
+  }
+}

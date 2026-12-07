@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "artificial callbacks and three-customer amounts only; no original data, weights, evaluator, server or performance test",
+  "commands": [
+    "python -B test_revision.py",
+    "python -B -m unittest test_interfaces.Interfaces.test_failure_and_noninteger_rejected test_interfaces.Interfaces.test_continuous_stop_and_recovery",
+    "python -B -c ast.parse on master.py, control.py, entry.py, real_worker.py, test_revision.py"
+  ],
+  "results": {"new_targeted_cases": 4, "affected_existing_cases": 2, "syntax_files": 5, "failures": 0},
+  "covered": [
+    "independent audit budget exception propagates with original identity and usage",
+    "audit mismatch is engineering failure and next unit stays unstarted",
+    "recover_once nonzero exit makes whole batch NOT_COMPLETE",
+    "decision NOT_COMPLETE cannot mark batch COMPLETE",
+    "complete business STOP remains COMPLETE",
+    "disabled CLI exits before real worker import"
+  ]
+}

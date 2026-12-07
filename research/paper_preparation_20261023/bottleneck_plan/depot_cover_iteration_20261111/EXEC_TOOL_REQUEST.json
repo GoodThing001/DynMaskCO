@@ -1,0 +1,29 @@
+{
+  "status": "PENDING_APPROVAL",
+  "approval_token": "APPROVE_DEPOT_COVER_20261111",
+  "submit_dev01": {
+    "cmd": "& \"D:\\AA_Py\\A_Anaconda\\python.exe\" -B -X utf8 \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\depot_cover_iteration_20261111\\dispatch.py\" submit-once --phase dev01",
+    "workdir": "D:\\PyCharm_\\MASKCO-Main",
+    "sandbox_permissions": "require_escalated",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "justification": "根据用户对 DEPOT_COVER_20261111 总预算的明确批准，单次提交首轮 355 项并保留审计与回收额度。"
+  },
+  "observe_dev01": {
+    "cmd": "& \"D:\\AA_Py\\A_Anaconda\\python.exe\" -B -X utf8 \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\depot_cover_iteration_20261111\\dispatch.py\" observe-existing --phase dev01",
+    "workdir": "D:\\PyCharm_\\MASKCO-Main",
+    "sandbox_permissions": "require_escalated",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "justification": "仅查询 DEPOT_COVER_20261111 已登记的同一作业和退出状态。"
+  },
+  "recover_dev01": {
+    "cmd": "& \"D:\\AA_Py\\A_Anaconda\\python.exe\" -B -X utf8 \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\depot_cover_iteration_20261111\\dispatch.py\" recover-existing --phase dev01",
+    "workdir": "D:\\PyCharm_\\MASKCO-Main",
+    "sandbox_permissions": "require_escalated",
+    "yield_time_ms": 1000,
+    "max_output_tokens": 3000,
+    "justification": "回收 DEPOT_COVER_20261111 已退出工作器的原件，核对并独立重建费用。"
+  },
+  "conditional_phase_rule": "只有已闭合结果准许时，将 --phase dev01 替换为 --phase dev02 或 --phase confirm。工具返回 session_id 时等待同一会话。"
+}
