@@ -1,0 +1,469 @@
+{
+  "evidence_role": "repeated development panel; leave-one-geometry-out",
+  "cases": [
+    "r101",
+    "r112",
+    "r211",
+    "rc101",
+    "rc108",
+    "rc208"
+  ],
+  "contexts": 68,
+  "labeled_actions": 2137,
+  "geometry_groups": 2,
+  "fixed_optimizer": {
+    "seed": 12204,
+    "width": 16,
+    "epochs": 300,
+    "learning_rate": 0.01,
+    "l2_weight_penalty": 0.001,
+    "tie_tolerance_U": 1e-07
+  },
+  "regret_U_by_geometry": {
+    "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346": {
+      "distance": {
+        "1": 8.109511770259159,
+        "4": 8.109511770258855,
+        "8": 3.994132311778382
+      },
+      "economy": {
+        "1": 7.917564949524933,
+        "4": 6.403631574487967,
+        "8": 3.310737146242395
+      },
+      "learned_proxy": {
+        "1": 8.109511770259159,
+        "4": 5.821030353277568,
+        "8": 2.579767263924017
+      },
+      "learned": {
+        "1": 7.244406829981092,
+        "4": 3.2986031225045482,
+        "8": 2.381268679532089
+      }
+    },
+    "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b": {
+      "distance": {
+        "1": 13.920917861899094,
+        "4": 1.5620818096651619,
+        "8": 0.2987797282183035
+      },
+      "economy": {
+        "1": 18.06529996271562,
+        "4": 4.421964182460822,
+        "8": 3.7316070030677415
+      },
+      "learned_proxy": {
+        "1": 12.980360512676475,
+        "4": 1.5620818096651619,
+        "8": 0.2987797282183035
+      },
+      "learned": {
+        "1": 14.261161332497727,
+        "4": 3.1268389243244505,
+        "8": 1.277409492452029
+      }
+    }
+  },
+  "regret_U_equal_geometry": {
+    "distance": {
+      "1": 11.015214816079126,
+      "4": 4.835796789962009,
+      "8": 2.1464560199983427
+    },
+    "economy": {
+      "1": 12.991432456120277,
+      "4": 5.412797878474395,
+      "8": 3.5211720746550683
+    },
+    "learned_proxy": {
+      "1": 10.544936141467817,
+      "4": 3.6915560814713646,
+      "8": 1.4392734960711602
+    },
+    "learned": {
+      "1": 10.75278408123941,
+      "4": 3.2127210234144994,
+      "8": 1.829339085992059
+    }
+  },
+  "prepared_design_and_prediction_timing": {
+    "learned_proxy": {
+      "contexts": 68,
+      "total_s": 0.004920299834338948,
+      "median_ms_per_context": 0.0450000079581514
+    },
+    "learned": {
+      "contexts": 68,
+      "total_s": 0.005217499885475263,
+      "median_ms_per_context": 0.07059998461045325
+    }
+  },
+  "fits": [
+    {
+      "inputs": 2,
+      "parameters": 64,
+      "training_contexts": 36,
+      "informative_contexts": 36,
+      "training_actions": 1152,
+      "training_pairs": 17535,
+      "loss_trace": [
+        {
+          "epoch": 0,
+          "regularized_log_loss": 0.7532877041282229,
+          "pair_accuracy": 0.32540396624152934,
+          "gradient_norm": 0.7358222190117452
+        },
+        {
+          "epoch": 25,
+          "regularized_log_loss": 0.5525448968811839,
+          "pair_accuracy": 0.7332917327679587,
+          "gradient_norm": 0.06320202339632232
+        },
+        {
+          "epoch": 50,
+          "regularized_log_loss": 0.5449613402115754,
+          "pair_accuracy": 0.7337281327668855,
+          "gradient_norm": 0.023959270129455038
+        },
+        {
+          "epoch": 75,
+          "regularized_log_loss": 0.5424962818195488,
+          "pair_accuracy": 0.7349754507367934,
+          "gradient_norm": 0.007335575659834452
+        },
+        {
+          "epoch": 100,
+          "regularized_log_loss": 0.5411318693113686,
+          "pair_accuracy": 0.7353376118534662,
+          "gradient_norm": 0.0071071345547734505
+        },
+        {
+          "epoch": 125,
+          "regularized_log_loss": 0.5402825616575685,
+          "pair_accuracy": 0.7352904778029032,
+          "gradient_norm": 0.005527336922787322
+        },
+        {
+          "epoch": 150,
+          "regularized_log_loss": 0.539733231343071,
+          "pair_accuracy": 0.7355171301540809,
+          "gradient_norm": 0.00430149081394641
+        },
+        {
+          "epoch": 175,
+          "regularized_log_loss": 0.5393589928933802,
+          "pair_accuracy": 0.7356432631458729,
+          "gradient_norm": 0.00356442922040861
+        },
+        {
+          "epoch": 200,
+          "regularized_log_loss": 0.5390809526371414,
+          "pair_accuracy": 0.7355351511762016,
+          "gradient_norm": 0.003074016298490935
+        },
+        {
+          "epoch": 225,
+          "regularized_log_loss": 0.5388524691267368,
+          "pair_accuracy": 0.7353109137965187,
+          "gradient_norm": 0.0027642050514696983
+        },
+        {
+          "epoch": 250,
+          "regularized_log_loss": 0.538635961074158,
+          "pair_accuracy": 0.7355472518604235,
+          "gradient_norm": 0.002630453718080961
+        },
+        {
+          "epoch": 275,
+          "regularized_log_loss": 0.5383873801396974,
+          "pair_accuracy": 0.7356106264052534,
+          "gradient_norm": 0.0026249540012560023
+        },
+        {
+          "epoch": 300,
+          "regularized_log_loss": 0.5381126906206536,
+          "pair_accuracy": 0.7357082538292322,
+          "gradient_norm": 0.002486525250920707
+        }
+      ],
+      "geometry": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+      "method": "learned_proxy",
+      "artifact": "fold0_learned_proxy.npz"
+    },
+    {
+      "inputs": 12,
+      "parameters": 224,
+      "training_contexts": 36,
+      "informative_contexts": 36,
+      "training_actions": 1152,
+      "training_pairs": 17535,
+      "loss_trace": [
+        {
+          "epoch": 0,
+          "regularized_log_loss": 0.8783441525539925,
+          "pair_accuracy": 0.36931243212622,
+          "gradient_norm": 0.7588858873320943
+        },
+        {
+          "epoch": 25,
+          "regularized_log_loss": 0.5368207616864626,
+          "pair_accuracy": 0.7444013524592604,
+          "gradient_norm": 0.06031530177310847
+        },
+        {
+          "epoch": 50,
+          "regularized_log_loss": 0.5059380118074553,
+          "pair_accuracy": 0.7633887167709343,
+          "gradient_norm": 0.031710389295000065
+        },
+        {
+          "epoch": 75,
+          "regularized_log_loss": 0.49472776601238844,
+          "pair_accuracy": 0.7675301894405777,
+          "gradient_norm": 0.018142988582870643
+        },
+        {
+          "epoch": 100,
+          "regularized_log_loss": 0.4868457211442641,
+          "pair_accuracy": 0.772677459135539,
+          "gradient_norm": 0.017711340301219833
+        },
+        {
+          "epoch": 125,
+          "regularized_log_loss": 0.47988484926358554,
+          "pair_accuracy": 0.7773065515576582,
+          "gradient_norm": 0.01609311431104293
+        },
+        {
+          "epoch": 150,
+          "regularized_log_loss": 0.47386379343744706,
+          "pair_accuracy": 0.7812448766975743,
+          "gradient_norm": 0.014575680157164502
+        },
+        {
+          "epoch": 175,
+          "regularized_log_loss": 0.4687433248524451,
+          "pair_accuracy": 0.7846709782373265,
+          "gradient_norm": 0.013057417203049463
+        },
+        {
+          "epoch": 200,
+          "regularized_log_loss": 0.46446733675375157,
+          "pair_accuracy": 0.7876414696890819,
+          "gradient_norm": 0.011555389793211924
+        },
+        {
+          "epoch": 225,
+          "regularized_log_loss": 0.46054806289387734,
+          "pair_accuracy": 0.7896485030706891,
+          "gradient_norm": 0.010274952368556805
+        },
+        {
+          "epoch": 250,
+          "regularized_log_loss": 0.4577645934626484,
+          "pair_accuracy": 0.7911082830033108,
+          "gradient_norm": 0.008697306998156924
+        },
+        {
+          "epoch": 275,
+          "regularized_log_loss": 0.455603974933303,
+          "pair_accuracy": 0.7924561673348332,
+          "gradient_norm": 0.007797901924734637
+        },
+        {
+          "epoch": 300,
+          "regularized_log_loss": 0.4537932367131034,
+          "pair_accuracy": 0.792430621285643,
+          "gradient_norm": 0.0074022544554861736
+        }
+      ],
+      "geometry": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+      "method": "learned",
+      "artifact": "fold0_learned.npz"
+    },
+    {
+      "inputs": 2,
+      "parameters": 64,
+      "training_contexts": 32,
+      "informative_contexts": 31,
+      "training_actions": 976,
+      "training_pairs": 14673,
+      "loss_trace": [
+        {
+          "epoch": 0,
+          "regularized_log_loss": 0.7525707394441722,
+          "pair_accuracy": 0.3354143346379138,
+          "gradient_norm": 0.719200121504292
+        },
+        {
+          "epoch": 25,
+          "regularized_log_loss": 0.5485109330167375,
+          "pair_accuracy": 0.7351417128298825,
+          "gradient_norm": 0.06940818712754127
+        },
+        {
+          "epoch": 50,
+          "regularized_log_loss": 0.5383635491728336,
+          "pair_accuracy": 0.7393673965057186,
+          "gradient_norm": 0.024929516502850645
+        },
+        {
+          "epoch": 75,
+          "regularized_log_loss": 0.5357711234573199,
+          "pair_accuracy": 0.7395981932866661,
+          "gradient_norm": 0.006260099349760569
+        },
+        {
+          "epoch": 100,
+          "regularized_log_loss": 0.5347679497812076,
+          "pair_accuracy": 0.739501754970701,
+          "gradient_norm": 0.004561301061108169
+        },
+        {
+          "epoch": 125,
+          "regularized_log_loss": 0.5341035888994652,
+          "pair_accuracy": 0.7391728085886253,
+          "gradient_norm": 0.004059450900316562
+        },
+        {
+          "epoch": 150,
+          "regularized_log_loss": 0.5335620219155676,
+          "pair_accuracy": 0.739172685018458,
+          "gradient_norm": 0.0037004758576280115
+        },
+        {
+          "epoch": 175,
+          "regularized_log_loss": 0.5331041767284859,
+          "pair_accuracy": 0.7392500289401074,
+          "gradient_norm": 0.0035388890229330317
+        },
+        {
+          "epoch": 200,
+          "regularized_log_loss": 0.5327329409384809,
+          "pair_accuracy": 0.7396666908510956,
+          "gradient_norm": 0.003231837792855865
+        },
+        {
+          "epoch": 225,
+          "regularized_log_loss": 0.5324650265259017,
+          "pair_accuracy": 0.7396654823509864,
+          "gradient_norm": 0.0027851854226367163
+        },
+        {
+          "epoch": 250,
+          "regularized_log_loss": 0.532264017661988,
+          "pair_accuracy": 0.7399914325780881,
+          "gradient_norm": 0.0024479553447754967
+        },
+        {
+          "epoch": 275,
+          "regularized_log_loss": 0.5321032030182385,
+          "pair_accuracy": 0.7399262680314701,
+          "gradient_norm": 0.0022070025340653
+        },
+        {
+          "epoch": 300,
+          "regularized_log_loss": 0.5319717620423168,
+          "pair_accuracy": 0.7397949850883597,
+          "gradient_norm": 0.0020209507117197965
+        }
+      ],
+      "geometry": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+      "method": "learned_proxy",
+      "artifact": "fold1_learned_proxy.npz"
+    },
+    {
+      "inputs": 12,
+      "parameters": 224,
+      "training_contexts": 32,
+      "informative_contexts": 31,
+      "training_actions": 976,
+      "training_pairs": 14673,
+      "loss_trace": [
+        {
+          "epoch": 0,
+          "regularized_log_loss": 0.8796540239529711,
+          "pair_accuracy": 0.3708131232963542,
+          "gradient_norm": 0.7223294476882369
+        },
+        {
+          "epoch": 25,
+          "regularized_log_loss": 0.5296637333810934,
+          "pair_accuracy": 0.7489758041957114,
+          "gradient_norm": 0.05894953091772713
+        },
+        {
+          "epoch": 50,
+          "regularized_log_loss": 0.5012677316891744,
+          "pair_accuracy": 0.7632864852617425,
+          "gradient_norm": 0.028926307732178913
+        },
+        {
+          "epoch": 75,
+          "regularized_log_loss": 0.48930077530221683,
+          "pair_accuracy": 0.7690764643223589,
+          "gradient_norm": 0.019889016640683942
+        },
+        {
+          "epoch": 100,
+          "regularized_log_loss": 0.48113092426003823,
+          "pair_accuracy": 0.7735051743294288,
+          "gradient_norm": 0.0181566707746003
+        },
+        {
+          "epoch": 125,
+          "regularized_log_loss": 0.4751593357308581,
+          "pair_accuracy": 0.7777549600515724,
+          "gradient_norm": 0.0156848330887418
+        },
+        {
+          "epoch": 150,
+          "regularized_log_loss": 0.47080433030097674,
+          "pair_accuracy": 0.7809916680522435,
+          "gradient_norm": 0.013604851249898575
+        },
+        {
+          "epoch": 175,
+          "regularized_log_loss": 0.4670211289624881,
+          "pair_accuracy": 0.7834989556623498,
+          "gradient_norm": 0.012756090935123495
+        },
+        {
+          "epoch": 200,
+          "regularized_log_loss": 0.462843584405961,
+          "pair_accuracy": 0.7874241680015127,
+          "gradient_norm": 0.013012543708225511
+        },
+        {
+          "epoch": 225,
+          "regularized_log_loss": 0.457964478295853,
+          "pair_accuracy": 0.7932797241876748,
+          "gradient_norm": 0.012168467890946964
+        },
+        {
+          "epoch": 250,
+          "regularized_log_loss": 0.4544159418210228,
+          "pair_accuracy": 0.7945403021318769,
+          "gradient_norm": 0.010229994541583787
+        },
+        {
+          "epoch": 275,
+          "regularized_log_loss": 0.45173600446800066,
+          "pair_accuracy": 0.7959138384721555,
+          "gradient_norm": 0.009306271734055791
+        },
+        {
+          "epoch": 300,
+          "regularized_log_loss": 0.44918885044011153,
+          "pair_accuracy": 0.7970657663875065,
+          "gradient_norm": 0.008913948530325106
+        }
+      ],
+      "geometry": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+      "method": "learned",
+      "artifact": "fold1_learned.npz"
+    }
+  ],
+  "elapsed_s": 3.004991100024199
+}

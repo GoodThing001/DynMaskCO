@@ -1,0 +1,29 @@
+{
+  "cases": [
+    "vrppdl_be_fr_2_f_p100",
+    "vrppdl_be_mo_2_f_p100",
+    "vrppdl_nl_fr_2_f_p100",
+    "vrppdl_nl_mo_2_f_p100"
+  ],
+  "arms": [
+    "distance_random",
+    "hybrid"
+  ],
+  "seed": 72318,
+  "seconds": 60,
+  "first_seconds": 45,
+  "cpu_assignments": {
+    "1": [
+      "vrppdl_be_fr_2_f_p100",
+      "vrppdl_nl_fr_2_f_p100"
+    ],
+    "3": [
+      "vrppdl_be_mo_2_f_p100",
+      "vrppdl_nl_mo_2_f_p100"
+    ]
+  },
+  "role": "four-day development comparison, same common starts and held-day neural models",
+  "clock": "single absolute60second cutoff includes both phases, handoff audits and all search",
+  "control": "same45second ALNS recipe plus distance_random refinement; separate full60second ALNS",
+  "baseline": "../round03/jit_alns_online01"
+}

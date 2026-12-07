@@ -1,0 +1,37 @@
+{
+  "cases": [
+    "vrppdl_be_fr_2_f_p100",
+    "vrppdl_be_mo_2_f_p100",
+    "vrppdl_nl_fr_2_f_p100",
+    "vrppdl_nl_mo_2_f_p100"
+  ],
+  "days": [
+    "BE_FR_2_F",
+    "BE_MO_2_F",
+    "NL_FR_2_F",
+    "NL_MO_2_F"
+  ],
+  "arms": [
+    "distance",
+    "neural_uniform",
+    "neural_gap",
+    "all"
+  ],
+  "seconds": 60.0,
+  "seed": 72318,
+  "cpu_assignments": {
+    "1": [
+      "vrppdl_be_fr_2_f_p100",
+      "vrppdl_nl_fr_2_f_p100"
+    ],
+    "3": [
+      "vrppdl_be_mo_2_f_p100",
+      "vrppdl_nl_mo_2_f_p100"
+    ]
+  },
+  "role": "first two lexicographic days per country, technical development pilot",
+  "neighborhood": "cross-route single-customer relocation; 16 nearest plus16 random",
+  "budgets": "4 ranked evaluations; full-pool control32; both include unedited Split",
+  "model": "fixed224parameter shared utility trained without its held-out day; raw features",
+  "initialization": "registered common nearest-neighbour routes, before search clock"
+}

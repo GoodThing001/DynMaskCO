@@ -1,0 +1,29 @@
+{
+  "remote": "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched02",
+  "tmux": "maskco_v2_v1_matched90_01",
+  "cpus": [
+    2,
+    3
+  ],
+  "command": [
+    "env",
+    "PYTHONPATH=/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01/vendor",
+    "JAX_PLATFORMS=cpu",
+    "CUDA_VISIBLE_DEVICES=",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "taskset",
+    "-c",
+    "2",
+    "/home/hzeng/envs/MASKCO_env/bin/python",
+    "-B",
+    "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched02/bundle/chain_linux.py",
+    "--bundle",
+    "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched02/bundle",
+    "--plan",
+    "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched02/plan.json",
+    "--root",
+    "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched02"
+  ]
+}

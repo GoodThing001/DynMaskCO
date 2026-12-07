@@ -1,0 +1,30 @@
+{
+  "cases": [
+    "vrppdl_be_fr_2_f_p100",
+    "vrppdl_be_mo_2_f_p100",
+    "vrppdl_nl_fr_2_f_p100",
+    "vrppdl_nl_mo_2_f_p100"
+  ],
+  "policies": [
+    "distance",
+    "distance_random",
+    "neural",
+    "hybrid"
+  ],
+  "seconds": 60,
+  "seed": 72318,
+  "cpu_assignments": {
+    "1": [
+      "vrppdl_be_fr_2_f_p100",
+      "vrppdl_nl_fr_2_f_p100"
+    ],
+    "3": [
+      "vrppdl_be_mo_2_f_p100",
+      "vrppdl_nl_mo_2_f_p100"
+    ]
+  },
+  "role": "four-day development pilot, same initial states and per-day excluded models",
+  "budget": "16 exact candidate evaluations per block, once per unchanged state, all overhead inside clock",
+  "model": "customer raw_gap shared224parameter utility, fixed300Adam epochs",
+  "reference": "common non-learning frontier, distance and distance_random policies"
+}

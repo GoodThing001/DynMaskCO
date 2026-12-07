@@ -1,0 +1,69 @@
+{
+  "scope": "pre-exposed P10 nested mother examples; development scale pilot",
+  "seed": 72319,
+  "seconds": 10.0,
+  "logical_cpus": [
+    5
+  ],
+  "model_artifacts": [
+    "round02/neural_pairwise01/local/fold0_learned.npz",
+    "round02/neural_pairwise01/local/fold1_learned.npz"
+  ],
+  "model_reduction": "equal mean of raw action utilities",
+  "schedule": [
+    {
+      "case": "xtw_n716_p100",
+      "N": 200,
+      "block": 24,
+      "policies_in_execution_order": [
+        "distance_random",
+        "hybrid"
+      ]
+    },
+    {
+      "case": "xtw_n716_p100",
+      "N": 500,
+      "block": 27,
+      "policies_in_execution_order": [
+        "hybrid",
+        "distance_random"
+      ]
+    },
+    {
+      "case": "xtw_n819_p100",
+      "N": 200,
+      "block": 36,
+      "policies_in_execution_order": [
+        "distance_random",
+        "hybrid"
+      ]
+    },
+    {
+      "case": "xtw_n819_p100",
+      "N": 500,
+      "block": 39,
+      "policies_in_execution_order": [
+        "hybrid",
+        "distance_random"
+      ]
+    },
+    {
+      "case": "xtw_n979_p100",
+      "N": 200,
+      "block": 48,
+      "policies_in_execution_order": [
+        "distance_random",
+        "hybrid"
+      ]
+    },
+    {
+      "case": "xtw_n979_p100",
+      "N": 500,
+      "block": 51,
+      "policies_in_execution_order": [
+        "distance_random",
+        "hybrid"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "endpoints": 4,
+  "seconds": 4.0,
+  "cases": [
+    {
+      "case": "vrppdl_be_fr_2_f_p100",
+      "cpu": 2,
+      "policies": {
+        "native": {
+          "U": 131399.0962615265,
+          "selected_s": 3.574868466705084,
+          "forwards": 3,
+          "split_orders": 0,
+          "region_calls": 0,
+          "region_timing": {}
+        },
+        "spatial_random": {
+          "U": 131967.07211728708,
+          "selected_s": 3.9126919554546475,
+          "forwards": 3,
+          "split_orders": 0,
+          "region_calls": 3,
+          "region_timing": {
+            "construction_and_features_s": 0.060787737369537354,
+            "prediction_s": 8.107349276542664e-05,
+            "selection_s": 0.0002831043675541878
+          }
+        },
+        "compactness": {
+          "U": 130421.52086788352,
+          "selected_s": 3.95304639916867,
+          "forwards": 3,
+          "split_orders": 0,
+          "region_calls": 3,
+          "region_timing": {
+            "construction_and_features_s": 0.048088571056723595,
+            "prediction_s": 3.566872328519821e-05,
+            "selection_s": 0.00026841461658477783
+          }
+        },
+        "quality_exposure": {
+          "U": 131890.43394296733,
+          "selected_s": 3.7159153008833528,
+          "forwards": 3,
+          "split_orders": 0,
+          "region_calls": 3,
+          "region_timing": {
+            "construction_and_features_s": 0.06026505958288908,
+            "prediction_s": 3.115646541118622e-05,
+            "selection_s": 0.00037689879536628723
+          }
+        }
+      },
+      "replayed_region_calls": 9
+    }
+  ],
+  "mean_U": {
+    "native": 131399.0962615265,
+    "spatial_random": 131967.07211728708,
+    "compactness": 130421.52086788352,
+    "quality_exposure": 131890.43394296733
+  },
+  "rule_minus_native_mean_U": {
+    "spatial_random": 567.9758557605965,
+    "compactness": -977.5753936429683,
+    "quality_exposure": 491.33768144084024
+  }
+}

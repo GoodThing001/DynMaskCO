@@ -1,0 +1,43 @@
+{
+  "cases": [
+    "vrppdl_be_fr_2_f_p100",
+    "vrppdl_be_mo_2_f_p100",
+    "vrppdl_be_th_2_f_p100",
+    "vrppdl_be_tu_2_f_p100",
+    "vrppdl_be_we_2_f_p100",
+    "vrppdl_nl_fr_2_f_p100",
+    "vrppdl_nl_mo_2_f_p100",
+    "vrppdl_nl_th_2_f_p100",
+    "vrppdl_nl_tu_2_f_p100",
+    "vrppdl_nl_we_2_f_p100"
+  ],
+  "arms": [
+    "distance",
+    "learned",
+    "neural",
+    "neural_rank"
+  ],
+  "seconds": 60.0,
+  "seed": 72316,
+  "role": "ten registered development days; per-day held-out models, already used for offline comparison",
+  "models": "neural/tree use half old source and half other nine development days; rank neural uses only old source; fixed 300-epoch recipe",
+  "cpu_assignments": {
+    "1": [
+      "vrppdl_be_fr_2_f_p100",
+      "vrppdl_be_th_2_f_p100",
+      "vrppdl_be_we_2_f_p100",
+      "vrppdl_nl_mo_2_f_p100",
+      "vrppdl_nl_tu_2_f_p100"
+    ],
+    "3": [
+      "vrppdl_be_mo_2_f_p100",
+      "vrppdl_be_tu_2_f_p100",
+      "vrppdl_nl_fr_2_f_p100",
+      "vrppdl_nl_th_2_f_p100",
+      "vrppdl_nl_we_2_f_p100"
+    ]
+  },
+  "comparison": "same efficient pool/Split, shared initial routes, randomized arm order",
+  "initialization": "registered nearest-neighbour initialization outside search budget",
+  "budget": "model-ready search including feature extraction and independent offer audit, seconds as registered"
+}

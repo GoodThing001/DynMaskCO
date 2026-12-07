@@ -1,0 +1,153 @@
+{
+  "cases": [
+    "r101",
+    "r112",
+    "r211",
+    "rc101",
+    "rc108",
+    "rc208"
+  ],
+  "geometry_groups": 2,
+  "contexts": 68,
+  "labeled_moves": 2137,
+  "random_state": 12203,
+  "hidden_layer_sizes": [
+    32,
+    16
+  ],
+  "max_iter": 300,
+  "early_stopping": false,
+  "numpy_version": "1.26.4",
+  "sklearn_version": "1.5.1",
+  "model_fits": [
+    {
+      "inputs": 2,
+      "iterations": 171,
+      "loss_standardized": 0.32204180633034973,
+      "max_iterations_reached": false,
+      "convergence_warnings": [],
+      "geometry": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+      "method": "learned_proxy",
+      "artifact": "fold01_learned_proxy.joblib",
+      "training_actions": 1152
+    },
+    {
+      "inputs": 12,
+      "iterations": 300,
+      "loss_standardized": 0.1709338910419771,
+      "max_iterations_reached": true,
+      "convergence_warnings": [
+        "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+      ],
+      "geometry": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+      "method": "learned",
+      "artifact": "fold01_learned.joblib",
+      "training_actions": 1152
+    },
+    {
+      "inputs": 2,
+      "iterations": 144,
+      "loss_standardized": 0.35144539852156553,
+      "max_iterations_reached": false,
+      "convergence_warnings": [],
+      "geometry": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+      "method": "learned_proxy",
+      "artifact": "fold02_learned_proxy.joblib",
+      "training_actions": 985
+    },
+    {
+      "inputs": 12,
+      "iterations": 300,
+      "loss_standardized": 0.14846927390626907,
+      "max_iterations_reached": true,
+      "convergence_warnings": [
+        "Stochastic Optimizer: Maximum iterations (300) reached and the optimization hasn't converged yet."
+      ],
+      "geometry": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+      "method": "learned",
+      "artifact": "fold02_learned.joblib",
+      "training_actions": 985
+    }
+  ],
+  "regret_U_by_geometry": {
+    "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346": {
+      "distance": {
+        "1": 8.109511770259159,
+        "4": 8.109511770258855,
+        "8": 3.994132311778382
+      },
+      "economy": {
+        "1": 7.917564949524933,
+        "4": 6.403631574487967,
+        "8": 3.310737146242395
+      },
+      "learned_proxy": {
+        "1": 7.917564949524933,
+        "4": 6.40363157448827,
+        "8": 3.310737146242395
+      },
+      "learned": {
+        "1": 8.658771877835079,
+        "4": 2.025396625891113,
+        "8": 1.6483043252907617
+      }
+    },
+    "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b": {
+      "distance": {
+        "1": 13.920917861899094,
+        "4": 1.5620818096651619,
+        "8": 0.2987797282183035
+      },
+      "economy": {
+        "1": 18.06529996271562,
+        "4": 4.421964182460822,
+        "8": 3.7316070030677415
+      },
+      "learned_proxy": {
+        "1": 13.920917861899094,
+        "4": 1.9438384602029448,
+        "8": 0.2987797282183035
+      },
+      "learned": {
+        "1": 17.93184106395999,
+        "4": 6.796226337244257,
+        "8": 2.602849126151341
+      }
+    }
+  },
+  "regret_U_equal_geometry": {
+    "distance": {
+      "1": 11.015214816079126,
+      "4": 4.835796789962009,
+      "8": 2.1464560199983427
+    },
+    "economy": {
+      "1": 12.991432456120277,
+      "4": 5.412797878474395,
+      "8": 3.5211720746550683
+    },
+    "learned_proxy": {
+      "1": 10.919241405712013,
+      "4": 4.173735017345607,
+      "8": 1.8047584372303493
+    },
+    "learned": {
+      "1": 13.295306470897534,
+      "4": 4.410811481567685,
+      "8": 2.1255767257210514
+    }
+  },
+  "feature_and_prediction_timing": {
+    "learned_proxy": {
+      "contexts": 68,
+      "total_s": 0.0897063999727834,
+      "median_ms_per_context": 1.1803000088548288
+    },
+    "learned": {
+      "contexts": 68,
+      "total_s": 0.09472160000586882,
+      "median_ms_per_context": 1.212100003613159
+    }
+  },
+  "elapsed_s": 2.77169139997568
+}

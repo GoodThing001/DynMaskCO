@@ -1,0 +1,32 @@
+{
+  "status": "RUNNING",
+  "remote": "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01",
+  "tmux": "maskco_v2_v1_smoke01",
+  "cpu": 1,
+  "private_vendor": "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01/vendor",
+  "command": [
+    "env",
+    "PYTHONPATH=/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01/vendor",
+    "JAX_PLATFORMS=cpu",
+    "CUDA_VISIBLE_DEVICES=",
+    "OMP_NUM_THREADS=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "taskset",
+    "-c",
+    "1",
+    "/home/hzeng/envs/MASKCO_env/bin/python",
+    "-B",
+    "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01/bundle/v1_v2_matched.py",
+    "--case",
+    "vrppdl_be_fr_2_f_p100",
+    "--seed",
+    "72319",
+    "--cpu",
+    "1",
+    "--smoke",
+    "--output",
+    "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01/runs/smoke01"
+  ],
+  "output": "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261204/v1_matched01/runs/smoke01"
+}

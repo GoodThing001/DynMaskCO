@@ -1,0 +1,274 @@
+{
+  "status": "PASS",
+  "smoke": true,
+  "gate": false,
+  "endpoints": 6,
+  "audits": 888,
+  "sources": {
+    "GH": {
+      "mothers": 1,
+      "contrasts": {
+        "triple": {
+          "mean_U": 1624.7176229488105,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        },
+        "four": {
+          "mean_U": 236.9037915300578,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "all_beat_both": 1,
+      "handoff_differences": {
+        "triple": -331.54147688439116,
+        "four": -331.54147688439116
+      },
+      "same_single": {
+        "triple": 0,
+        "four": 0
+      },
+      "graph": {
+        "four": {
+          "graph_s": 0.04007190000265837,
+          "graph_gain_U": 1180.100245796144,
+          "after_graph_U": 174.07097067101859,
+          "timely": 1
+        },
+        "all_seams": {
+          "graph_s": 0.04120820004027337,
+          "graph_gain_U": 1748.9585969734471,
+          "after_graph_U": 164.43325342750177,
+          "timely": 1
+        }
+      },
+      "U": {
+        "triple": 1408165.6913277681,
+        "four": 1409553.505159187,
+        "all_seams": 1409790.408950717
+      }
+    },
+    "XTW": {
+      "mothers": 1,
+      "contrasts": {
+        "triple": {
+          "mean_U": 276.62119586297194,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        },
+        "four": {
+          "mean_U": 237.75780074222712,
+          "wins": 1,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "all_beat_both": 1,
+      "handoff_differences": {
+        "triple": -180.50940744439868,
+        "four": 172.81969353503519
+      },
+      "same_single": {
+        "triple": 0,
+        "four": 0
+      },
+      "graph": {
+        "four": {
+          "graph_s": 0.03842960007023066,
+          "graph_gain_U": 764.5110658443955,
+          "after_graph_U": 459.76358986825653,
+          "timely": 1
+        },
+        "all_seams": {
+          "graph_s": 0.057307700044475496,
+          "graph_gain_U": 1143.6399538775004,
+          "after_graph_U": 313.5046719479287,
+          "timely": 1
+        }
+      },
+      "U": {
+        "triple": -34010.27999458001,
+        "four": -33971.41659945926,
+        "all_seams": -33733.658798717035
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "gh_c1_6_1_p100",
+      "source": "GH",
+      "cpu": 7,
+      "audits": 499,
+      "U": {
+        "triple": 1408165.6913277681,
+        "four": 1409553.505159187,
+        "all_seams": 1409790.408950717
+      },
+      "differences": {
+        "triple": 1624.7176229488105,
+        "four": 236.9037915300578
+      },
+      "handoff_U": {
+        "triple": 1406518.0224475344,
+        "four": 1406518.0224475344,
+        "all_seams": 1406186.48097065
+      },
+      "handoff_difference": {
+        "triple": -331.54147688439116,
+        "four": -331.54147688439116
+      },
+      "same_single": {
+        "triple": false,
+        "four": false
+      },
+      "graph_telemetry": {
+        "triple": {
+          "tail_begin_s": 2.7506286000134423,
+          "pair_return_s": 3.106221199966967,
+          "triple_return_s": 4.002370500005782,
+          "pair_gain_U": 513.0305837118067,
+          "triple_gain_U": 498.2675592370797,
+          "graph_parent_U": 1408165.6913277681,
+          "graph_gain_U": 0.0,
+          "after_graph_U": 0.0,
+          "graph_s": 0.0,
+          "graph_candidate": null
+        },
+        "four": {
+          "tail_begin_s": 2.7630988999735564,
+          "pair_return_s": 3.100343200028874,
+          "triple_return_s": 3.70061539998278,
+          "pair_gain_U": 614.6384491769131,
+          "triple_gain_U": 430.3023087235633,
+          "graph_parent_U": 1408199.3339427197,
+          "graph_gain_U": 1180.100245796144,
+          "after_graph_U": 174.07097067101859,
+          "graph_s": 0.04007190000265837,
+          "graph_candidate": {
+            "timely": true,
+            "variants": 556,
+            "certificate_U": 1093.8583934497806,
+            "graph_ready_s": 3.7406872999854386,
+            "strict_gain_U": 1180.100245796144,
+            "selected_s": 3.743542700074613,
+            "audit_error_U": 4.656612873077393e-10
+          }
+        },
+        "all_seams": {
+          "tail_begin_s": 2.8138468000106514,
+          "pair_return_s": 3.100245099980384,
+          "triple_return_s": 3.7014065999537706,
+          "pair_gain_U": 589.281551502645,
+          "triple_gain_U": 450.6813206030056,
+          "graph_parent_U": 1407877.017100316,
+          "graph_gain_U": 1748.9585969734471,
+          "after_graph_U": 164.43325342750177,
+          "graph_s": 0.04120820004027337,
+          "graph_candidate": {
+            "timely": true,
+            "variants": 842,
+            "certificate_U": 1662.716744627156,
+            "graph_ready_s": 3.742614799994044,
+            "strict_gain_U": 1748.9585969734471,
+            "selected_s": 3.7451538000022992,
+            "audit_error_U": 6.984919309616089e-10
+          }
+        }
+      },
+      "last_selected_s": 3.995236900052987,
+      "last_return_s": 4.00240529992152,
+      "late": 7
+    },
+    {
+      "case": "xtw_n716_p100",
+      "source": "XTW",
+      "cpu": 7,
+      "audits": 389,
+      "U": {
+        "triple": -34010.27999458001,
+        "four": -33971.41659945926,
+        "all_seams": -33733.658798717035
+      },
+      "differences": {
+        "triple": 276.62119586297194,
+        "four": 237.75780074222712
+      },
+      "handoff_U": {
+        "triple": -37807.188440983955,
+        "four": -38160.51754196339,
+        "all_seams": -37987.69784842835
+      },
+      "handoff_difference": {
+        "triple": -180.50940744439868,
+        "four": 172.81969353503519
+      },
+      "same_single": {
+        "triple": false,
+        "four": false
+      },
+      "graph_telemetry": {
+        "triple": {
+          "tail_begin_s": 2.752763199969195,
+          "pair_return_s": 3.1007704999065027,
+          "triple_return_s": 4.008838000008836,
+          "pair_gain_U": 1652.7874457075086,
+          "triple_gain_U": 1989.0847744171479,
+          "graph_parent_U": -34010.27999458001,
+          "graph_gain_U": 0.0,
+          "after_graph_U": 0.0,
+          "graph_s": 0.0,
+          "graph_candidate": null
+        },
+        "four": {
+          "tail_begin_s": 2.7505227000219747,
+          "pair_return_s": 3.1003661999711767,
+          "triple_return_s": 3.7185642999829724,
+          "pair_gain_U": 1574.9894062795138,
+          "triple_gain_U": 1238.5757859606674,
+          "graph_parent_U": -35195.691255171914,
+          "graph_gain_U": 764.5110658443955,
+          "after_graph_U": 459.76358986825653,
+          "graph_s": 0.03842960007023066,
+          "graph_candidate": {
+            "timely": true,
+            "variants": 248,
+            "certificate_U": 764.5110658443964,
+            "graph_ready_s": 3.756993900053203,
+            "strict_gain_U": 764.5110658443955,
+            "selected_s": 3.759492399985902,
+            "audit_error_U": 2.1827872842550278e-11
+          }
+        },
+        "all_seams": {
+          "tail_begin_s": 2.8535002999706194,
+          "pair_return_s": 3.1099208999658003,
+          "triple_return_s": 3.701278999913484,
+          "pair_gain_U": 1068.7963267855885,
+          "triple_gain_U": 1612.904218349664,
+          "graph_parent_U": -35190.803424542464,
+          "graph_gain_U": 1143.6399538775004,
+          "after_graph_U": 313.5046719479287,
+          "graph_s": 0.057307700044475496,
+          "graph_candidate": {
+            "timely": true,
+            "variants": 984,
+            "certificate_U": 1143.6399538774979,
+            "graph_ready_s": 3.7585866999579594,
+            "strict_gain_U": 1143.6399538775004,
+            "selected_s": 3.761832299991511,
+            "audit_error_U": 0.0
+          }
+        }
+      },
+      "last_selected_s": 3.9743054000427946,
+      "last_return_s": 4.010627400013618,
+      "late": 3
+    }
+  ],
+  "last_selected_s": 3.995236900052987,
+  "last_return_s": 4.010627400013618,
+  "late": 10
+}

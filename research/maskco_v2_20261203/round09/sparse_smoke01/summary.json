@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "endpoints": [
+    {
+      "policy_variant": "sparse_distance_random",
+      "U": -47482.74889500995,
+      "initial_U": -48717.0246017424,
+      "selected_s": 0.7190930000506341,
+      "gain_U": 1234.2757067324492,
+      "candidate_calls": 53,
+      "timing": {
+        "candidate_generation_s": 0.19781589997000992,
+        "features_s": 0.0,
+        "prediction_s": 0.0,
+        "ranking_s": 0.06762459996389225,
+        "batch_selection_s": 0.001410400029271841,
+        "exact_and_audit_s": 1.7282961000455543
+      },
+      "static_prepare_s": 0.09835609997389838
+    },
+    {
+      "policy_variant": "dense_hybrid",
+      "U": -48524.794488092855,
+      "initial_U": -48717.0246017424,
+      "selected_s": 0.0394108000327833,
+      "gain_U": 192.23011364954436,
+      "candidate_calls": 0,
+      "timing": {
+        "candidate_generation_s": 0.5468319000210613,
+        "features_s": 1.0436150000314228,
+        "prediction_s": 0.3653403000207618,
+        "ranking_s": 0.0983480999711901,
+        "batch_selection_s": 0.0,
+        "exact_and_audit_s": 0.03892459999769926
+      },
+      "static_prepare_s": 0.0
+    },
+    {
+      "policy_variant": "sparse_hybrid",
+      "U": -46420.286794658154,
+      "initial_U": -48717.0246017424,
+      "selected_s": 1.826275400002487,
+      "gain_U": 2296.737807084246,
+      "candidate_calls": 44,
+      "timing": {
+        "candidate_generation_s": 0.22661780001362786,
+        "features_s": 0.25772520003374666,
+        "prediction_s": 0.051075299968943,
+        "ranking_s": 0.0687565000844188,
+        "batch_selection_s": 0.0013527999981306493,
+        "exact_and_audit_s": 1.402840299764648
+      },
+      "static_prepare_s": 0.16082709998590872
+    }
+  ],
+  "profiles": {
+    "dense": {
+      "candidate_generation_s": 0.37953730003209785,
+      "features_s": 1.3557696000207216,
+      "prediction_s": 0.68789800000377,
+      "ranking_s": 0.24835890001850203,
+      "descriptors": 241147,
+      "total_s": 2.6778394000139087,
+      "static_prepare_inside_candidate_generation_s": 0.0
+    },
+    "sparse": {
+      "candidate_generation_s": 0.2003711999859661,
+      "features_s": 0.22657300002174452,
+      "prediction_s": 0.017597900005057454,
+      "ranking_s": 0.01584589999401942,
+      "descriptors": 12801,
+      "total_s": 0.4616292000282556,
+      "static_prepare_inside_candidate_generation_s": 0.14900540001690388
+    }
+  },
+  "legacy_profile": "round03/scale_state_search01/500_xtw_n716_p100"
+}

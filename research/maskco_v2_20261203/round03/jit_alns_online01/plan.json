@@ -1,0 +1,45 @@
+{
+  "role": "development pilot classical comparison; sequential CPU7 control",
+  "method": "ALNS_JIT_V2",
+  "cooling": 0.995,
+  "remove_count": 10,
+  "numba_version": "0.60.0",
+  "source_pin": {
+    "name": "ALNS",
+    "repo": "N-Wouda/ALNS",
+    "commit": "5ef1fd1171e6be49c947cd3e56e485509b9c1d64",
+    "url": "https://codeload.github.com/N-Wouda/ALNS/zip/5ef1fd1171e6be49c947cd3e56e485509b9c1d64",
+    "archive_sha256": "7eb373b3052b2a15cad829808a3f6a8477eb61ee48186d8a215d2b19871072c7",
+    "archive_bytes": 201232,
+    "license_files": [
+      "LICENSE.md"
+    ],
+    "files": 105,
+    "all_member_sha256_verified": true,
+    "provenance_sha256": "00b1aa878b6f04f0fb3aa357a5fe09031b169b4734934c7d163db2538124dfd2"
+  },
+  "pilot": "research/maskco_v2_20261203/round03/state_online01/plan.json",
+  "admission": "research/maskco_v2_20261203/data/admission_dev01.json",
+  "seed": 72318,
+  "cases": [
+    "vrppdl_be_fr_2_f_p100",
+    "vrppdl_be_mo_2_f_p100",
+    "vrppdl_nl_fr_2_f_p100",
+    "vrppdl_nl_mo_2_f_p100"
+  ],
+  "seconds_per_case": 60,
+  "process_affinity_before": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "process_affinity": [
+    7
+  ],
+  "timing": "Pinned library loading and JIT warmup are measured in setup. The outer search clock retains only independently audited in-budget incumbents."
+}
