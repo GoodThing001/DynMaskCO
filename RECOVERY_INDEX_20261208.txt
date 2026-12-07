@@ -1,0 +1,128 @@
+MASKCO-Main 项目内容分类与恢复索引（2026-12-08）
+==============================================================================
+
+生成时间：北京时间 2026-12-08（本文件随下列改动提交并推送）
+GitHub 仓库：https://github.com/GoodThing001/DynMaskCO  分支 main / codex/o0cc-cal-phys
+本文件所在提交：9b43553a9c3e51b6ded141415a2384b9807689c0（分支 codex/o0cc-cal-phys）
+本地工作区：D:\PyCharm_\MASKCO-Main
+本地合计：218093 文件 / 32.90 GiB；Git 跟踪文件：185768 件
+GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布，见 tools/publish_full.py）
+5090 服务器权重备份：/home/hzeng/project/MASKCO-Main/_weights_20261208/（334 文件，清单 tools/_weights_upload_manifest.json）
+
+使用方法：本文件按“内容类别 → 本地路径 → GitHub 路径 → 其他取证入口”编排。先在本文按类别找到路径，
+再用 git show <commit>:<path> 从 GitHub 克隆中取回，或从服务器 _weights_20261208/ 取权重。
+
+------------------------------------------------------------------------------
+一、v1 完整版本（封存的百客静态冷链方法，ORDER_SPLIT + f0_r0，seed 2000 / 1440 步）
+------------------------------------------------------------------------------
+  C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit    77 文件 / 0.8 MiB
+  C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022 2287 文件 / 535.4 MiB
+  C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery  56 文件 / 2.8 MiB
+  C-VRP_Cold-chainVehicleRoutingProblem/docs/static_delivery_research_20261021 54 文件 / 6.2 MiB
+  archive/project_baseline_20261203/checkpoints                  9 文件 / 657.6 MiB
+  权重：MASKCO_code/ckpts/*.ckpt 与 archive/project_baseline_20261203/checkpoints/（f0_r0/f0_r1/f0_r2）
+        → 服务器 _weights_20261208/ 同名相对路径；f0_r0 身份见 archive/project_baseline_20261203/checkpoint-receipt.json
+  复现入口：C-VRP_Cold-chainVehicleRoutingProblem/docs/static_delivery_research_20261021/固定适配重复评估_repeat03_执行记录.md
+            C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py（python -B，publication_model_v1.json）
+
+------------------------------------------------------------------------------
+二、v2 改进（进行中，全部保留）
+------------------------------------------------------------------------------
+  research/maskco_v2_20261203                                    26513 文件 / 2.14 GiB
+  说明：v2 设计/结果/诊断/稿件的分类，见 research/maskco_v2_20261203 下各子目录 README 与 RESULTS/DECISIONS 文档。
+
+------------------------------------------------------------------------------
+三、P5 标准任务（V1 冻结 + V2 纠错复验，完整保留）
+------------------------------------------------------------------------------
+  research/paper_preparation_20261023/final_paper_experiments/P5_standard_vrp 0 文件 / 0.0 MiB
+  research/paper_preparation_20261023/final_paper_experiments/P5_standard_vrp_v2 0 文件 / 0.0 MiB
+  research/paper_preparation_20261023/final_paper_experiments/P5_standard_vrp_v2/standard_vrp_v2 0 文件 / 0.0 MiB
+  关键文档：P5_预登记.md、P5V2_预登记_V2.md、SOURCE_AUDIT.md、BUGFIX_REPORT.md、MECHANISM_PARITY.md、
+            EXPERIMENT_PROTOCOL_V2.md、FINAL_REPORT_V2.md、manifests/frozen_identity.json
+
+------------------------------------------------------------------------------
+四、论文稿与图表（当前主线交付）
+------------------------------------------------------------------------------
+  research/paper_preparation_20261023/manuscript_cie_20261130    217 文件 / 13.3 MiB
+  research/paper_preparation_20261023/bottleneck_plan            111524 文件 / 4.57 GiB
+  research/paper_preparation_20261023/reference_audit_20261122   0 文件 / 0.0 MiB
+  说明：冻结范围见 manuscript_cie_20261130/METHOD_FREEZE.md；稿件主文件与 LaTeX/图/表目录同名子目录。
+
+------------------------------------------------------------------------------
+五、历史实验与审计（保留结果/日志/JSON，可重建的 venv、node_modules、__pycache__ 已删）
+------------------------------------------------------------------------------
+  C-VRP_Cold-chainVehicleRoutingProblem/results                  30670 文件 / 8.80 GiB
+  C-VRP_Cold-chainVehicleRoutingProblem/archive                  27224 文件 / 11.11 GiB
+  CC_Compare/results                                             2405 文件 / 2.83 GiB
+  CC_Compare/checkpoints                                         51 文件 / 329.6 MiB
+  CC_Compare/models                                              5486 文件 / 133.8 MiB
+  research/paper_preparation_20261023/final_paper_experiments    0 文件 / 0.0 MiB
+  archive/transition_20261020                                    0 文件 / 0.0 MiB
+  已删除可重建项（2026-12-08，共 4.59 GiB，57 个根目录）：
+    site-packages/：C-VRP_…/envs、MASKCO_env、*.venv、compare env 等（按 requirements 重建）
+    node_modules/：CC_Compare/** 与工具链（npm install 重建）
+    mingw64/：MSYS 工具链（0.98 GiB，系统包重建）
+    __pycache__/、*.pyc、.pytest_cache、tmp 缓存（运行时自动重建）
+    记录：tools/_prune_report.json、tools/_prune_report2.json
+
+------------------------------------------------------------------------------
+六、已删除的两份整仓副本（可恢复，非必需）
+------------------------------------------------------------------------------
+  C-VRP_Cold-chainVehicleRoutingProblem/results/m0_scale/_bverify_pinned/  32.1 GiB 已删
+     性质：对当时工作区（2026-10-20 之前）的影子副本，用于审计 workspace_sync_20261021。
+     引用（历史审计 JSON，已加清理说明）：results/workspace_sync_20261021/local_audit_initial.json、
+     results/workspace_organization_20261021/migration_manifest.json、archive/transition_20261020/LEGACY_CONSOLIDATION.json。
+     恢复：其内容为当时项目树副本，等价内容在 GitHub 仓库历史提交中；如需逐字节比对，可用对应提交重新生成。
+  archive/project_baseline_20261203/tree/ + current-branch.bundle   19.8 GiB 已删
+     性质：优化前整仓副本（提交 4c560e98bdf79c3f2e0baa7bdea6a6fffee87398）与离线 git bundle。
+     恢复：git clone GitHub 仓库并 git checkout 4c560e98bdf79c3f2e0baa7bdea6a6fffee87398；
+           checkpoints/、checkpoint-receipt.json、HEAD.txt 等身份文件仍在 archive/project_baseline_20261203/。
+
+------------------------------------------------------------------------------
+七、权重文件（不在 GitHub，在 5090 服务器）
+------------------------------------------------------------------------------
+  位置：/home/hzeng/project/MASKCO-Main/_weights_20261208/<工作区内相对路径>
+  规模：334 文件 / 5.07 GiB（去重后）；清单与 SHA-256：tools/_weights_upload_manifest.json
+  覆盖：MASKCO_code/ckpts/*.ckpt（cvrp100/500/1000、tsp100/500/1000、mis_er、mis_rb）、
+        MASKCO_code/workspace_assets/downloads/ckpts-20260514T090651Z-3-001.zip、
+        archive/project_baseline_20261203/checkpoints/{f0_r0,f0_r1,f0_r2}（weights.npz + optimizer.npz）、
+        CC_Compare/results/ten_methods_20261021/run01/reference_checkpoints/*、
+        CC_Compare/checkpoints/RouteFinder|RRNCO|CaDA|POMO|CaR|MVMoE、legacy CC_Compare 权重、
+        C-VRP_…/results/static_delivery/remote/run03|run06 训练检查点。
+  上传脚本：tools/upload_weights_sftp.py（--apply 执行，--dry-run 预览；读取 .vscode/sftp.json）
+
+------------------------------------------------------------------------------
+八、对比方法（第三方原代码 + 适配器）
+------------------------------------------------------------------------------
+  CC_Compare/models                                              5486 文件 / 133.8 MiB
+  CC_Compare/scripts                                             5 文件 / 0.0 MiB
+  CC_Compare/configs                                             11 文件 / 1.0 MiB
+  CC_Compare/docs                                                7 文件 / 0.0 MiB
+  C-VRP_Cold-chainVehicleRoutingProblem/archive/cc_compare_reorganization_20261021/legacy/CC_Compare 27017 文件 / 7.28 GiB
+  清单身份：CC_Compare/configs/methods.json、SOURCE_PINS.json；第三方原代码只读。
+
+------------------------------------------------------------------------------
+九、文档索引与规则
+------------------------------------------------------------------------------
+  入口：AGENTS.md、CLAUDE.md、工作区导航.md、C-VRP_Cold-chainVehicleRoutingProblem/项目当前状态.md
+  文档索引：C-VRP_Cold-chainVehicleRoutingProblem/docs/文档索引与版本状态.md
+  论文库：project_guide_zh_20261202/PROJECT_GUIDE_zh.md、docs/PAPER_LIBRARY_*.md（1000 条，可检索）
+  交付/发布规则：C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/git_sync_20261020/、GITHUB_SYNC.md
+
+------------------------------------------------------------------------------
+十、工具脚本
+------------------------------------------------------------------------------
+  tools/publish_full.py      - 全量发布（分块 commit + push，排除清单与大小阈值）
+  tools/upload_weights_sftp.py - 权重上传 5090（sha256 去重、断点跳过）
+  tools/build_repo_index.py  - 生成 GitHub 内容索引 REPO_FILE_INDEX.csv
+  tools/git_deliver.py       - 结构化交付提交（manifest 分组 + --apply/--check）
+  其余脚本在 C-VRP_Cold-chainVehicleRoutingProblem/tools/ 与 research/**/scripts/。
+
+十一、未上传/故意排除
+------------------------------------------------------------------------------
+  .vscode/sftp.json、sftp.3080.json   含明文服务器口令，从未进入任何提交
+  单文件 ≥20 MB 的二进制（.mat/.zip/.gz 等）、全部 .pt/.ckpt/.pth/.npz 权重 → 服务器
+  envs/、node_modules/、mingw64/、__pycache__/、_bverify_pinned/ → 未跟踪或已删
+  CON（Windows 保留名，工作区内 0 字节占位）→ 无法提交
+
+维护：如后续新增/迁移目录，请同步更新本文件并在提交信息中注明。
