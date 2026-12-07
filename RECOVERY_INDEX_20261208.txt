@@ -20,7 +20,8 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
   C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery  56 文件 / 2.8 MiB
   C-VRP_Cold-chainVehicleRoutingProblem/docs/static_delivery_research_20261021 54 文件 / 6.2 MiB
   archive/project_baseline_20261203/checkpoints                  9 文件 / 657.6 MiB
-  权重：MASKCO_code/ckpts/*.ckpt 与 archive/project_baseline_20261203/checkpoints/（f0_r0/f0_r1/f0_r2）
+  权重：archive/project_baseline_20261203/checkpoints/（f0_r0/f0_r1/f0_r2）与 5090 服务器同名路径；
+        原 MASKCO_code/ckpts/*.ckpt 已随本次迁移从本地删除，服务器留有唯一副本（见第七节）
         → 服务器 _weights_20261208/ 同名相对路径；f0_r0 身份见 archive/project_baseline_20261203/checkpoint-receipt.json
   复现入口：C-VRP_Cold-chainVehicleRoutingProblem/docs/static_delivery_research_20261021/固定适配重复评估_repeat03_执行记录.md
             C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py（python -B，publication_model_v1.json）
@@ -34,9 +35,9 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
 ------------------------------------------------------------------------------
 三、P5 标准任务（V1 冻结 + V2 纠错复验，完整保留）
 ------------------------------------------------------------------------------
-  research/paper_preparation_20261023/final_paper_experiments/P5_standard_vrp 0 文件 / 0.0 MiB
-  research/paper_preparation_20261023/final_paper_experiments/P5_standard_vrp_v2 0 文件 / 0.0 MiB
-  research/paper_preparation_20261023/final_paper_experiments/P5_standard_vrp_v2/standard_vrp_v2 0 文件 / 0.0 MiB
+  research/paper_preparation_20261023/bottleneck_plan/final_paper_experiments/P5_standard_vrp 0 文件 / 0.0 MiB
+  research/paper_preparation_20261023/bottleneck_plan/final_paper_experiments/P5_standard_vrp_v2 0 文件 / 0.0 MiB
+  research/paper_preparation_20261023/bottleneck_plan/final_paper_experiments/P5_standard_vrp_v2/standard_vrp_v2 0 文件 / 0.0 MiB
   关键文档：P5_预登记.md、P5V2_预登记_V2.md、SOURCE_AUDIT.md、BUGFIX_REPORT.md、MECHANISM_PARITY.md、
             EXPERIMENT_PROTOCOL_V2.md、FINAL_REPORT_V2.md、manifests/frozen_identity.json
 
@@ -56,7 +57,7 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
   CC_Compare/results                                             2405 文件 / 2.83 GiB
   CC_Compare/checkpoints                                         51 文件 / 329.6 MiB
   CC_Compare/models                                              5486 文件 / 133.8 MiB
-  research/paper_preparation_20261023/final_paper_experiments    0 文件 / 0.0 MiB
+  research/paper_preparation_20261023/bottleneck_plan/final_paper_experiments    0 文件 / 0.0 MiB
   archive/transition_20261020                                    0 文件 / 0.0 MiB
   已删除可重建项（2026-12-08，共 4.59 GiB，57 个根目录）：
     site-packages/：C-VRP_…/envs、MASKCO_env、*.venv、compare env 等（按 requirements 重建）
@@ -72,6 +73,8 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
      性质：对当时工作区（2026-10-20 之前）的影子副本，用于审计 workspace_sync_20261021。
      引用（历史审计 JSON，已加清理说明）：results/workspace_sync_20261021/local_audit_initial.json、
      results/workspace_organization_20261021/migration_manifest.json、archive/transition_20261020/LEGACY_CONSOLIDATION.json。
+     说明：工作区根目录曾出现的 archive/transition_20261020 重复副本已不存在，权威副本在
+     C-VRP_Cold-chainVehicleRoutingProblem/archive/transition_20261020/（含两个证据 zip，见第七节服务器归档）。
      恢复：其内容为当时项目树副本，等价内容在 GitHub 仓库历史提交中；如需逐字节比对，可用对应提交重新生成。
   archive/project_baseline_20261203/tree/ + current-branch.bundle   19.8 GiB 已删
      性质：优化前整仓副本（提交 4c560e98bdf79c3f2e0baa7bdea6a6fffee87398）与离线 git bundle。
@@ -79,7 +82,7 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
            checkpoints/、checkpoint-receipt.json、HEAD.txt 等身份文件仍在 archive/project_baseline_20261203/。
 
 ------------------------------------------------------------------------------
-七、权重文件（不在 GitHub，在 5090 服务器）
+七、权重与大文件（不在 GitHub，在 5090 服务器）
 ------------------------------------------------------------------------------
   位置：/home/hzeng/project/MASKCO-Main/_weights_20261208/<工作区内相对路径>
   规模：334 文件 / 5.07 GiB（去重后）；清单与 SHA-256：tools/_weights_upload_manifest.json
@@ -90,6 +93,12 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
         CC_Compare/checkpoints/RouteFinder|RRNCO|CaDA|POMO|CaR|MVMoE、legacy CC_Compare 权重、
         C-VRP_…/results/static_delivery/remote/run03|run06 训练检查点。
   上传脚本：tools/upload_weights_sftp.py（--apply 执行，--dry-run 预览；读取 .vscode/sftp.json）
+  大文件补充：单文件 >= 5 MiB 且未进 GitHub 的 716 件（20.46 GiB，压缩包/大 JSON/二进制）逐件上传
+        /home/hzeng/project/MASKCO-Main/_bulky_20261208/<原相对路径>，
+        清单 tools/_bulky_upload_manifest.json，脚本 tools/upload_bulky_sftp.py（与权重清单按 SHA-256 去重）。
+        其中包含 C-VRP_…/archive/transition_20261020/legacy_recovery_objects.zip（3.6 GiB，旧 git 对象恢复包）、
+        pickup_negative_key_evidence.zip（285 MiB，取货负结果关键证据）、
+        results/static_delivery/**/evidence.zip、contexts.json（1.0 GiB）等。
 
 ------------------------------------------------------------------------------
 八、对比方法（第三方原代码 + 适配器）
