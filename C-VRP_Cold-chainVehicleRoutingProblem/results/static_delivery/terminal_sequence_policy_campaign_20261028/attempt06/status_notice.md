@@ -1,0 +1,2 @@
+> **终端序列策略attempt06：整体NOT_COMPLETE，数值COMPLETE。** 实际两阶段入口与退出码传播通过，单次启动完成开发72/72、最终72/72、4096更新；累计145次启动、32768训练序列、327680训练动作，全部独立路线审计由工作器报告通过。最终F−B −10.694624U、改善1/4、最差−40.804117U，两训练种子均值均负，工作器原判定STOP_TERMINAL_SEQUENCE_POLICY_RULE；F−S +765.035472U、F−ALNS +6.006423U不改变业务门槛。回收函数固定workspace而实际为w，归档前失败；未修复重试，仅保存现存根账本和摘要。完整原件仍在远端，费用逐记录重建与完整回收未完成，不把整体交付标COMPLETE。历史原件、METHOD_FINAL、12终点及旧STOP保持，正式测试关闭、监控PAUSED，无提交推送。[失败交付](results/static_delivery/terminal_sequence_policy_campaign_20261028/attempt06/RESULTS.md)。
+

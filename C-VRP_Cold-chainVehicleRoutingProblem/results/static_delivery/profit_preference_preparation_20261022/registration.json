@@ -1,0 +1,44 @@
+{
+  "status": "PREPARATION_ONLY",
+  "cases": [
+    "r101",
+    "r201",
+    "rc101",
+    "rc201"
+  ],
+  "condition": {
+    "profile": "main_Product1",
+    "minimum_quality": 0.8,
+    "value_multiplier": 1
+  },
+  "source_files": 216,
+  "selection": "all saved traces/probes from named train-only runs; no objective-selected sources",
+  "equality": "same task/condition/partial routes/pending set AND base unbridged visible adjacency",
+  "pairs": "deduplicated route sets preserving direction; separately reconstructed and current-solution anchors",
+  "exclusions": "incomplete/no saved candidate routes; not a completion of same partial; ties/unequal K ineligible for proposed loss",
+  "gap_bins_U": [
+    1,
+    10,
+    100
+  ],
+  "near_best": "both within1U of observed context pool best; no optimality claim",
+  "runtime": {
+    "host": "5090",
+    "cpu": 1,
+    "threads": 1,
+    "gpu": false,
+    "total_cap_s": 1200
+  },
+  "validation_added": 0,
+  "parent_validation_used": 12,
+  "training": 0,
+  "search": 0,
+  "collection": 0,
+  "monitor": "PAUSED",
+  "STOP": [
+    "teacher4",
+    "refresh",
+    "WM",
+    "m1"
+  ]
+}

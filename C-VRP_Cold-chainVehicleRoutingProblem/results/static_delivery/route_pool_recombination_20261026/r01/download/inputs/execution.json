@@ -1,0 +1,202 @@
+{
+  "proposal_id": "SAME_TRACE_ROUTE_POOL_P1_R01_20261026",
+  "status": "AUTHORIZED_P1_ONCE",
+  "enabled": true,
+  "registered": true,
+  "budget_enabled": true,
+  "P1_authorized": true,
+  "P2_authorized": false,
+  "input": {
+    "source_batch": "economic_destroy_region_20261025/b02",
+    "arm": "U",
+    "regime": "wall60",
+    "fold": 0,
+    "role": "train",
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "seeds": [
+      1006,
+      1007
+    ],
+    "cutoff_s": 30,
+    "independently_audited_required": true,
+    "expected_columns": [
+      203,
+      198,
+      249,
+      246,
+      201,
+      195,
+      186,
+      219
+    ],
+    "context_ids_in_order": [
+      "r101_1006_wall60_U",
+      "r101_1007_wall60_U",
+      "r201_1006_wall60_U",
+      "r201_1007_wall60_U",
+      "rc101_1006_wall60_U",
+      "rc101_1007_wall60_U",
+      "rc201_1006_wall60_U",
+      "rc201_1007_wall60_U"
+    ],
+    "original_customers": 100,
+    "condition": {
+      "profile": "main_Product1",
+      "minimum_quality": 0.8,
+      "value_multiplier": 1
+    },
+    "cross_seed_pooling": false,
+    "reverse_equivalence": false
+  },
+  "model": {
+    "variables": "one binary variable per archived complete directed route",
+    "rows": 101,
+    "objective": "min sum(quality_loss_value_U+distance_cost_U+refrigeration_cost_U)*x",
+    "net_benefit": "nominal_U - objective",
+    "sense": 1,
+    "objective_offset": 0,
+    "coverage": "each original customer exactly once",
+    "maximum_vehicles": 100,
+    "secondary_objective": null,
+    "time_variables": 0,
+    "big_M": 0,
+    "new_route_generation": false,
+    "start": "complete B30 binary vector"
+  },
+  "native_binding_reference": {
+    "build_identity": "222cce7+storage_guard_v1",
+    "artifact": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/isolated_binding/_core.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "e6fb8ccb56d8b0a98b775ad23b0842441c65127cdec93626f7a19f598e932e0a",
+    "bytes": 6684104,
+    "phase_A_status": "PASS_PHASE_A_NO_SOLVE",
+    "tests_inherited": 19,
+    "shared_environment_modified": false
+  },
+  "native_options": {
+    "output_flag": true,
+    "threads": 1,
+    "presolve": "on",
+    "mip_rel_gap": 0,
+    "native_time_limit_s": 9
+  },
+  "timing_contract": {
+    "status": "AUTHORIZED_NATIVE9_RETURN1",
+    "pool_solve_and_raw_return_hard_s": 10,
+    "native_s": 9,
+    "exit_and_raw_return_reserve_s": 1,
+    "total_solve_and_raw_return_hard_s": 80,
+    "native_calls_max": 8,
+    "native_parameter_sum_s": 72,
+    "reason": "Native time_limit and external wall ceiling are separate. Reserve 1s for native exit and raw return inside the hard 10s per-pool limit.",
+    "all_process_s": 600,
+    "deployment_import_admission_cap_s": 120,
+    "model_and_full_B30_submission_each_s": 5,
+    "endpoint_qualification_audit_export_each_s": 20,
+    "final_recovery_report_cap_s": 120,
+    "unallocated_guard_s": 80,
+    "unused_time_cannot_extend_search": true
+  },
+  "resources": {
+    "logical_CPU": 1,
+    "numeric_threads": 1,
+    "GPU": false,
+    "RSS_max_GiB": 4,
+    "available_RAM_min_GiB": 4,
+    "free_disk_min_GiB": 1,
+    "admission_attempts": 1,
+    "waiting": false,
+    "automatic_retries": 0,
+    "install_dependencies": false,
+    "modify_shared_environment": false
+  },
+  "limits": {
+    "new_complete_states_max": 8,
+    "strict_route_requests_max": 800,
+    "independent_route_recomputations_max": 800,
+    "total_route_requests_max": 1600,
+    "pools_max": 8,
+    "solver_calls_max": 8,
+    "weight_loads": 0,
+    "forwards": 0,
+    "training_updates": 0,
+    "online_searches": 0,
+    "extra_B30_control_solver_calls": 0,
+    "B30_reaudit_calls": 0
+  },
+  "qualification": {
+    "raw_vector_saved_before_gate": true,
+    "full_start_actual_adoption_required": true,
+    "submission_readback_is_not_adoption": true,
+    "missing_adoption_message": "NOT_COMPLETE_STOP_WITHOUT_FALLBACK_OR_OPTION_CHANGE",
+    "returned_vector_info_and_final_primal_bound_tolerance_U": 1e-07,
+    "only_one_actual_returned_endpoint": true,
+    "replace_endpoint_with_B30": false,
+    "independent_business_audit_required": true,
+    "B30_audits": "inherit b02; no rerun",
+    "valid_upper_U": null
+  },
+  "gates": {
+    "all_eight_complete": true,
+    "range_resource_return_and_audit_all_pass": true,
+    "all_R30_ge_B30_minus_U": 1e-07,
+    "primary_metric": "mean_cases(mean_two_archive_seeds(R30_U-B60_U))",
+    "primary_strictly_greater_than_U": 0,
+    "positive_case_count_min": 3,
+    "positive_case_seed_mean_strictly_greater_than_U": 1,
+    "case_order": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "search_seeds_are_not_independent_instances": true
+  },
+  "reporting": [
+    "R30-B30",
+    "R30-B60",
+    "B60-B30",
+    "quality_loss",
+    "distance_cost",
+    "refrigeration_cost",
+    "vehicles",
+    "pool and selected-column sources",
+    "all measured phase costs",
+    "only_if_improved_compare_actual_p07_domain_membership"
+  ],
+  "outcomes": {
+    "incomplete": "NOT_COMPLETE; missing=null; stop",
+    "business_gate_failure": "STOP_FIXED_30S_ROUTE_POOL_RULE",
+    "all_gates_pass": "eligible to request P2, not authorized to run it",
+    "no_witness_without_certified_bound": "UNKNOWN; not local optimality"
+  },
+  "future_online": "separate approval for same-batch B60 versus 30s collection+remaining-30s recombination with every online cost within60s",
+  "budget_before": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "budget_after": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "validation_added": 0,
+  "formal_tests": false,
+  "monitor": "PAUSED",
+  "CPU_qualification": false,
+  "unified108": false,
+  "commit": false,
+  "push": false,
+  "parent_lineage": "maskco_base",
+  "future_scope_policy": "four prescribed fold0/train cases for endpoint auditing only; no teachers, neural weights, training or forward permission; create only after explicit P1 approval",
+  "remote": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/route_pool_recombination_20261026/r01",
+  "CPU_index": 1,
+  "automatic_retries": 0
+}

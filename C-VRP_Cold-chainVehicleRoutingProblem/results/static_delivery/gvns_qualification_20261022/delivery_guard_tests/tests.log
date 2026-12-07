@@ -1,0 +1,61 @@
+test_layout_failure_and_repaired_tree_without_instance_files (test_gvns_delivery_guards.DeliveryGuards.test_layout_failure_and_repaired_tree_without_instance_files) ... ERROR
+test_packaging_repair_includes_readonly_upstream_and_prelaunch_check (test_gvns_delivery_guards.DeliveryGuards.test_packaging_repair_includes_readonly_upstream_and_prelaunch_check) ... ok
+test_prospective_guard_rejects_late_last_nonimproving_oracle (test_gvns_delivery_guards.DeliveryGuards.test_prospective_guard_rejects_late_last_nonimproving_oracle) ... ok
+test_registered_v1_boundary_defect_is_explicitly_preserved (test_gvns_delivery_guards.DeliveryGuards.test_registered_v1_boundary_defect_is_explicitly_preserved) ... ok
+
+======================================================================
+ERROR: test_layout_failure_and_repaired_tree_without_instance_files (test_gvns_delivery_guards.DeliveryGuards.test_layout_failure_and_repaired_tree_without_instance_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{f20f4e26-6a5e-439e-a383-e57bfe968ec2}\\AC\\Temp\\tmpks5hlzt4\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\tests\test_gvns_delivery_guards.py", line 38, in test_layout_failure_and_repaired_tree_without_instance_files
+    root=Path(folder);ext=root/'C-VRP_Cold-chainVehicleRoutingProblem';scripts=ext/'scripts';scripts.mkdir(parents=True)
+                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1315, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{f20f4e26-6a5e-439e-a383-e57bfe968ec2}\\AC\\Temp\\tmpks5hlzt4\\C-VRP_Cold-chainVehicleRoutingProblem'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{f20f4e26-6a5e-439e-a383-e57bfe968ec2}\\AC\\Temp\\tmpks5hlzt4'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\tests\test_gvns_delivery_guards.py", line 37, in test_layout_failure_and_repaired_tree_without_instance_files
+    with tempfile.TemporaryDirectory() as folder:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{f20f4e26-6a5e-439e-a383-e57bfe968ec2}\\AC\\Temp\\tmpks5hlzt4'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.013s
+
+FAILED (errors=1)

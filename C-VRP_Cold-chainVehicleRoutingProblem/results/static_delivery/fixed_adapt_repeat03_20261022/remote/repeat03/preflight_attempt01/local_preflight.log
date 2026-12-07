@@ -1,0 +1,101 @@
+test_actual_training_argv (test_fixed_repeat.SeedPlumbing.test_actual_training_argv) ... ok
+test_actual_training_loop_uses_root_and_only_1440_updates (test_fixed_repeat.SeedPlumbing.test_actual_training_loop_uses_root_and_only_1440_updates) ... ok
+test_bad_shuffle_rejected (test_fixed_repeat.SeedPlumbing.test_bad_shuffle_rejected) ... ok
+test_both_classical_dispatches_use_search_seed (test_fixed_repeat.SeedPlumbing.test_both_classical_dispatches_use_search_seed) ... ok
+test_failed_child_is_not_retried (test_fixed_repeat.SeedPlumbing.test_failed_child_is_not_retried) ... ok
+test_matrix_has_no_classical_replication_by_weights (test_fixed_repeat.SeedPlumbing.test_matrix_has_no_classical_replication_by_weights) ... ok
+test_neural_dispatch_uses_search_seed_and_fixed_recipe (test_fixed_repeat.SeedPlumbing.test_neural_dispatch_uses_search_seed_and_fixed_recipe) ... ok
+test_scope_rejects_before_actual_instance_read (test_fixed_repeat.SeedPlumbing.test_scope_rejects_before_actual_instance_read) ... ok
+test_training_and_shuffle_rng_are_explicit (test_fixed_repeat.SeedPlumbing.test_training_and_shuffle_rng_are_explicit) ... ok
+test_twelve_unique_declared_roots (test_fixed_repeat.SeedPlumbing.test_twelve_unique_declared_roots) ... ok
+test_cache_events_only_count_active_compile (test_compile_diagnostic.CompileOnly.test_cache_events_only_count_active_compile) ... ok
+test_compile_failure_stops_without_completion_marker (test_compile_diagnostic.CompileOnly.test_compile_failure_stops_without_completion_marker) ... ok
+test_lower_compile_without_update_or_execution (test_compile_diagnostic.CompileOnly.test_lower_compile_without_update_or_execution) ... ok
+test_nonzero_update_state_rejected_before_lower (test_compile_diagnostic.CompileOnly.test_nonzero_update_state_rejected_before_lower) ... ok
+test_other_case_or_validation_rejected_before_original_read (test_compile_diagnostic.CompileOnly.test_other_case_or_validation_rejected_before_original_read) ... ok
+test_exact_1440_updates_and_first_every120_progress (test_staged_repeat.StagedTraining.test_exact_1440_updates_and_first_every120_progress) ... ok
+test_first_stage_failure_stops_all_later_stages (test_staged_repeat.StagedTraining.test_first_stage_failure_stops_all_later_stages) ... ok
+test_late_1440th_update_does_not_finish_or_export (test_staged_repeat.StagedTraining.test_late_1440th_update_does_not_finish_or_export) ... ok
+test_late_first_update_cannot_be_reported_as_valid_progress (test_staged_repeat.StagedTraining.test_late_first_update_cannot_be_reported_as_valid_progress) ... ok
+test_missing_actual_cache_hit_cannot_bind (test_staged_repeat.StagedTraining.test_missing_actual_cache_hit_cannot_bind) ... ok
+test_nonzero_initial_count_rejected (test_staged_repeat.StagedTraining.test_nonzero_initial_count_rejected) ... ok
+test_original_trainer_step_dispatches_exact_precompiled_function (test_staged_repeat.StagedTraining.test_original_trainer_step_dispatches_exact_precompiled_function) ... ok
+test_phase_clock_and_late_completion (test_staged_repeat.StagedTraining.test_phase_clock_and_late_completion) ... ok
+test_supervisor_phase_boundaries (test_staged_repeat.StagedTraining.test_supervisor_phase_boundaries) ... ok
+test_checkpoint_mapping_and_original_default (test_continued_repeat.Continuation.test_checkpoint_mapping_and_original_default) ... ok
+test_failed_new_model_stops_later_starts (test_continued_repeat.Continuation.test_failed_new_model_stops_later_starts) ... ok
+test_main_rejects_inherited_training_before_output_or_data (test_continued_repeat.Continuation.test_main_rejects_inherited_training_before_output_or_data) ... ok
+test_queue_cumulative_not_active_wall (test_continued_repeat.Continuation.test_queue_cumulative_not_active_wall) ... ERROR
+test_queue_limit_blocks_even_newly_available_resource (test_continued_repeat.Continuation.test_queue_limit_blocks_even_newly_available_resource) ... ERROR
+test_search_scope_uses_inherited_metadata (test_continued_repeat.Continuation.test_search_scope_uses_inherited_metadata) ... ok
+
+======================================================================
+ERROR: test_queue_cumulative_not_active_wall (test_continued_repeat.Continuation.test_queue_cumulative_not_active_wall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{c06e8ac3-98a9-43e5-8b19-c90dada95c49}\\AC\\Temp\\tmpkce45odh'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\tmp\repeat03_payload_preflight\C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests\test_continued_repeat.py", line 27, in test_queue_cumulative_not_active_wall
+    with tempfile.TemporaryDirectory() as d:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{c06e8ac3-98a9-43e5-8b19-c90dada95c49}\\AC\\Temp\\tmpkce45odh'
+
+======================================================================
+ERROR: test_queue_limit_blocks_even_newly_available_resource (test_continued_repeat.Continuation.test_queue_limit_blocks_even_newly_available_resource)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 637, in _rmtree_unsafe
+    os.rmdir(path)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{c06e8ac3-98a9-43e5-8b19-c90dada95c49}\\AC\\Temp\\tmpuklq6vnb'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\tmp\repeat03_payload_preflight\C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests\test_continued_repeat.py", line 36, in test_queue_limit_blocks_even_newly_available_resource
+    with tempfile.TemporaryDirectory() as d:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AA_Py\A_Anaconda\Lib\shutil.py", line 639, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 902, in onexc
+    _resetperms(path)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 286, in _resetperms
+    _dont_follow_symlinks(_os.chmod, path, 0o700)
+  File "D:\AA_Py\A_Anaconda\Lib\tempfile.py", line 277, in _dont_follow_symlinks
+    func(path, *args)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\mmc\\AppData\\Local\\Packages\\sandbox.{c06e8ac3-98a9-43e5-8b19-c90dada95c49}\\AC\\Temp\\tmpuklq6vnb'
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.422s
+
+FAILED (errors=2)

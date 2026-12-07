@@ -1,0 +1,70 @@
+{
+  "status": "REVIEW_AND_GUARDS_ONLY_NO_EXPERIMENT",
+  "m1": "STOP",
+  "new_searches": 0,
+  "new_training": 0,
+  "new_validation": 0,
+  "new_direction": "WM: restore separate feasible working trajectory; DRAFT_NOT_ACTIVE",
+  "base_fold0_budget": "12/12;0remaining",
+  "vns_identity": "future self-implemented full-objective GVNS framework adaptation; current native VNS unchanged in mechanism",
+  "author_commit": "29dc1cc29992f76f0864b376ba79f7d537dd09a5",
+  "author_local_common_files": 93,
+  "preexisting_differences": [
+    "common/array_view.py",
+    "decoding/cvrp.py",
+    "decoding/mis.py",
+    "decoding/tsp.py",
+    "models/TSPModel.py",
+    "modules/MultiHeadAttention.py"
+  ],
+  "access_test_result": "gate_tests_final/result.json",
+  "budget_sha256": "eb7bcdcd471054cf936f5e0f53fa4cac4218ae95a4b494a98ac48905f106c56c",
+  "budget_remaining": {
+    "0": {
+      "maskco_base": 0,
+      "directed_only": 2,
+      "quality_only": 10,
+      "quality_directed": 10,
+      "alns": 8,
+      "vns": 8
+    },
+    "1": {
+      "maskco_base": 10,
+      "directed_only": 12,
+      "quality_only": 12,
+      "quality_directed": 12,
+      "alns": 11,
+      "vns": 11
+    },
+    "2": {
+      "maskco_base": 11,
+      "directed_only": 12,
+      "quality_only": 12,
+      "quality_directed": 12,
+      "alns": 11,
+      "vns": 11
+    },
+    "3": {
+      "maskco_base": 11,
+      "directed_only": 12,
+      "quality_only": 12,
+      "quality_directed": 12,
+      "alns": 11,
+      "vns": 11
+    }
+  },
+  "existing_evidence": [
+    "published source current-state vs best-only difference",
+    "m1 ordering signal but no full-search gain over base"
+  ],
+  "hypotheses": [
+    "greedy current-state may suppress exploration",
+    "mask/corruption and static-repair context mismatch may limit ranking utility"
+  ],
+  "unverified": [
+    "causal performance benefit of restoring working state",
+    "full numerical reproduction of author inference",
+    "strong GVNS performance/qualification",
+    "new lawful validation route beyond inherited exhausted fold0 base budget"
+  ]
+}

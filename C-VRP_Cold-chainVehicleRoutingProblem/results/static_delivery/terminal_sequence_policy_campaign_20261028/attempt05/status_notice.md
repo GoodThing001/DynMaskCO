@@ -1,0 +1,2 @@
+> **终端序列策略attempt05：NOT_COMPLETE，包内准备停止。** 已核验入口先建立`_ts05/regression`，新增适配器随后要求短根不存在，`workspace.mkdir(exist_ok=False)`触发FileExistsError/WinError183，适配退出1且正确阻断后续测试。未修复重试；正式副本绑定回归、部署、实际check-only和数值启动均未执行，准备副本10/10不替代此次验收。仅1次非数值远端资源读取，无停机信号或新增真实调用；原13有效开发、四头512状态、1024环境及全部数值成本保持。累计请求47810800、前向24812、搜索启动14次不变，未作方法效果判定。指导端600秒核对只计一次，新增准备/报告另扣。METHOD_FINAL、12终点、16/5/4/4及旧STOP保持，正式测试关闭、监控PAUSED，无提交推送。[停止汇总](results/static_delivery/terminal_sequence_policy_campaign_20261028/attempt05/RESULTS.md)。
+

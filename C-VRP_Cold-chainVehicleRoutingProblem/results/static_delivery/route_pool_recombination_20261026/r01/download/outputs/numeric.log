@@ -1,0 +1,68 @@
+{"utc": "2026-10-26T06:49:22.102814+00:00", "monotonic": 1730994.965116778, "phase": "model_submission", "phase_started": 1730994.965063983, "phase_cap_s": 5, "id": "r101_1006_wall60_U", "counts": {"strict": 0, "independent": 0, "solver_calls": 0, "states_started": 0, "states_complete": 0}, "completed_phase_seconds": {"startup": 0.0004734969697892666}, "index": 0}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T06:49:22.110453+00:00", "monotonic": 1730994.972743335, "phase": "solve_raw_return", "phase_started": 1730994.972708831, "phase_cap_s": 10, "id": "r101_1006_wall60_U", "counts": {"strict": 0, "independent": 0, "solver_calls": 1, "states_started": 0, "states_complete": 0}, "completed_phase_seconds": {"startup": 0.0004734969697892666, "model_submission": 0.007641651900485158}, "index": 0}
+BEGIN_HIGHS r101_1006_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [9e+01, 2e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+90 rows, 195 cols, 682 nonzeros  0s
+73 rows, 183 cols, 420 nonzeros  0s
+
+MIP start solution is feasible, objective value is 21491.608175
+
+Solving MIP model with:
+   73 rows
+   183 cols (183 binary, 0 integer, 0 implied int., 0 continuous)
+   420 nonzeros
+MIP-Timing:       0.018 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   4510.643445     21491.608175      79.01%        0      0      0         0     0.0s
+         1       0         1 100.00%   21491.608175    21491.608175       0.00%        0      0      0        82     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      21491.608175
+  Dual bound        21491.608175
+  Gap               0%
+  P-D integral      0.00825177374368
+  Solution status   feasible
+                    21491.608175 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.03 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     82 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS r101_1006_wall60_U
+{"utc": "2026-10-26T06:49:22.146590+00:00", "monotonic": 1730995.0088938, "phase": "endpoint_qualification_audit_export", "phase_started": 1730995.008842448, "phase_cap_s": 20, "id": "r101_1006_wall60_U", "counts": {"strict": 0, "independent": 0, "solver_calls": 1, "states_started": 0, "states_complete": 0}, "completed_phase_seconds": {"startup": 0.0004734969697892666, "model_submission": 0.007641651900485158, "solve_raw_return": 0.036130040884017944}, "index": 0}
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/route_pool_recombination_20261026/r01/source/pool_worker.py", line 94, in run_numeric
+    errors={k:score[k]-amounts[k] for k in amounts}
+  File "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/route_pool_recombination_20261026/r01/source/pool_worker.py", line 94, in <dictcomp>
+    errors={k:score[k]-amounts[k] for k in amounts}
+KeyError: 'equivalent_loss_cost_U'
+

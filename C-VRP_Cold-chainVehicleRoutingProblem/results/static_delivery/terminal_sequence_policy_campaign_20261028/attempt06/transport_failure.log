@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\terminal_sequence_attempt06_run.py", line 203, in <module>
+    try:globals()[args.command](args.workspace.resolve())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\terminal_sequence_attempt06_run.py", line 197, in pull
+    recovery.pull()
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\completion_lookahead_amended_run.py", line 180, in pull
+    print(study.shared.execute(c,code));s=study.shared.transport.open_sftp(c)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\contextual_removal_transport.py", line 20, in execute
+    def execute(c,code):return transport.remote_exec(c,PY+' -B -c '+shlex.quote(code))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\action_calibration_t2_resume.py", line 94, in remote_exec
+    value=bounded(operation,150,client.close)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\action_calibration_t2_resume.py", line 55, in bounded
+    if not ok:raise value
+              ^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\action_calibration_t2_resume.py", line 47, in invoke
+    try:result.put((True,call()))
+                         ^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\action_calibration_t2_resume.py", line 91, in operation
+    if code:raise RuntimeError('Remote operation failed ('+str(code)+'): '+stderr[-3000:])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Remote operation failed (1): Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hzeng/project/MASKCO-Main/_ts06r/workspace/payload_manifest.json'
+

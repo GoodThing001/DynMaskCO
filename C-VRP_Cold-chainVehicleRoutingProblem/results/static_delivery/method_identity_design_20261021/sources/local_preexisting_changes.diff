@@ -1,0 +1,203 @@
+--- author/common/array_view.py
+
++++ local/common/array_view.py
+
+@@ -15,7 +15,8 @@
+
+ import math
+ import operator
+ from types import EllipsisType  # pylint: disable=g-importing-member
+-from typing import Any, Self, TypeAlias, TypeVar
++from typing import Any, TypeAlias, TypeVar
++from typing_extensions import Self
+ 
+ import jax
+ import jax.experimental
+@@ -214,7 +215,7 @@
+
+     los = (0, *indices_or_sections)
+     his = (*indices_or_sections, None)
+     slice_prefix = (slice(None),) * _canonicalize_axis(axis, self.ndim)
+-    return tuple(self[*slice_prefix, slice(lo, hi)] for lo, hi in zip(los, his))
++    return tuple(self[slice_prefix + (slice(lo, hi),)] for lo, hi in zip(los, his))
+ 
+   def swapaxes(self, axis1: int, axis2: int) -> Self:
+     """Returns a new view with the specified axis swapped."""
+
+--- author/decoding/cvrp.py
+
++++ local/decoding/cvrp.py
+
+@@ -102,7 +102,7 @@
+
+ 
+         timestep = (neighbors >= 0).sum(axis=[-1, -2]) / (2 * num_nodes)  # more accurate estimation
+         def denoised_fn(adjmat: jax.Array, timestep: jax.Array):
+-            logits = model.decode(features, timestep, adjmat.astype(jnp.float16))
++            logits = model.decode(features, timestep, adjmat.astype(jnp.float32))
+             if gumbel_key is not None:
+                 logits = logits + jax.random.gumbel(gumbel_key, logits.shape, logits.dtype) * gumbel_scale_factor
+             adjmat = jax.nn.softmax(logits, axis=-1) * 2
+@@ -279,6 +279,7 @@
+
+ 
+     params, _, _, model_config, _, _ = load_ckpt(args.ckpt)
+     model_config: CVRPModelConfig
++    model_config.dtype = 'float32'
+     model = model_config.construct_model()
+     graphdef = nnx.graphdef(model)
+     model = nnx.merge(graphdef, params)
+
+--- author/decoding/mis.py
+
++++ local/decoding/mis.py
+
+@@ -42,7 +42,7 @@
+
+     del edges, num_edges, num_nodes
+ 
+     adjmat_list = [
+-        edges2adj(edges, num_nodes_padded, dtype=jnp.float16)
++        edges2adj(edges, num_nodes_padded, dtype=jnp.float32)
+         for edges in edges_list
+     ]
+     neighbors_list = [
+@@ -206,6 +206,7 @@
+
+ 
+     params, _, _, model_config, _, _ = load_ckpt(args.ckpt)
+     model_config: MISModelConfig
++    model_config.dtype = 'float32'
+     model = model_config.construct_model()
+     graphdef = nnx.graphdef(model)
+     model = nnx.merge(graphdef, params)
+
+--- author/decoding/tsp.py
+
++++ local/decoding/tsp.py
+
+@@ -218,6 +218,7 @@
+
+ 
+     params, _, _, model_config, _, _ = load_ckpt(args.ckpt)
+     model_config: TSPModelConfig
++    model_config.dtype = 'float32'
+     model = model_config.construct_model()
+     graphdef = nnx.graphdef(model)
+     model = nnx.merge(graphdef, params)
+
+--- author/models/TSPModel.py
+
++++ local/models/TSPModel.py
+
+@@ -142,7 +142,7 @@
+
+     ):
+         if adjmat is not None:
+             if adjmat.shape[-1] > 128 or not jnp.issubdtype(adjmat.dtype, jnp.floating):
+-                adjmat = adjmat.astype(jnp.float16)
++                adjmat = adjmat.astype(jnp.float32)
+         attn_options.update(softcap=self.softcap, bias=adjmat, sm_scale=self.sm_scale)
+         features = self.mid_proj(features)
+         features = features + self.timestep_embedder(timestep).astype(features.dtype)[:, None]
+
+--- author/modules/MultiHeadAttention.py
+
++++ local/modules/MultiHeadAttention.py
+
+@@ -3,11 +3,8 @@
+
+ from flax import nnx
+ from typing import Callable, Any
+ 
+-from .functional.attention.triton.wrapper import attention_fn as triton_attention_fn
+-
+-
+ def attention_fn(
+-    q: jax.Array | None = None, k: jax.Array | None = None, v: jax.Array | None = None, 
++    q: jax.Array | None = None, k: jax.Array | None = None, v: jax.Array | None = None,
+     qkv: jax.Array | None = None, bias: jax.Array | None = None,
+     causal: bool = False, sm_scale: float | None = None,
+     query_seq_lengths: jax.typing.ArrayLike | None = None,
+@@ -16,19 +13,7 @@
+
+     softcap: float | None = None,
+     **kwargs,
+ ):
+-    if qkv is not None:
+-        D = qkv.shape[-1]
+-    else:
+-        D = q.shape[-1]
+-
+-    if len(kwargs) > 0 or softcap is not None or D <= 32:
+-        return triton_attention_fn(
+-            q=q, k=k, v=v, qkv=qkv,
+-            bias=bias, causal=causal,
+-            sm_scale=sm_scale, softcap=softcap,
+-            **kwargs,
+-        )
+-    del kwargs, softcap
++    del kwargs, query_seq_lengths, key_value_seq_lengths, local_window_size, softcap
+ 
+     if qkv is not None:
+         assert q is None and k is None and v is None
+@@ -39,39 +24,31 @@
+
+     del qkv
+ 
+     assert q.dtype == k.dtype == v.dtype
++    out_dtype = q.dtype
++
++    q = q.astype(jnp.float32)
++    k = k.astype(jnp.float32)
++    v = v.astype(jnp.float32)
++
+     B, S, H, D = q.shape
++    if sm_scale is None:
++        sm_scale = D ** -0.5
+ 
+-    need_pad = S % 2 == 1   # or cudnn backend will fail with `NotImplementedError`
++    logits = jnp.einsum("bqhd,bkhd->bhqk", q, k) * sm_scale
++
+     if bias is not None:
+         if bias.ndim == 3:
+-            assert bias.shape[-2] == bias.shape[-1]
+             bias = jnp.expand_dims(bias, axis=1)
+-        bias = bias.astype(q.dtype)     # or cudnn backend will fail silently
+-    if need_pad:     
+-        q, k, v = jax.tree.map(
+-            lambda x: jnp.pad(x, pad_width=[(0, 0), (0, 1), (0, 0), (0, 0)], mode='constant'),
+-            (q, k, v)
+-        )
+-        if bias is not None:
+-            bias = jnp.pad(bias, pad_width=[(0, 0), (0, 0), (0, 1), (0, 1)], mode='constant')
+-    if query_seq_lengths is None:
+-        query_seq_lengths = jnp.full([B], fill_value=S, dtype=jnp.int32)
+-    if key_value_seq_lengths is None:
+-        key_value_seq_lengths = jnp.full([B], fill_value=S, dtype=jnp.int32)
+-    
+-    out = jax.nn.dot_product_attention(
+-        q, k, v, 
+-        bias=bias, scale=sm_scale, is_causal=causal,
+-        query_seq_lengths=query_seq_lengths, 
+-        key_value_seq_lengths=key_value_seq_lengths,
+-        local_window_size=local_window_size,
+-        implementation='cudnn',
+-    )
++        logits = logits + bias.astype(jnp.float32)
+ 
+-    if need_pad:
+-        out = out[:, :S]
+-    
+-    return out
++    if causal:
++        causal_mask = jnp.tril(jnp.ones((S, S), dtype=bool))
++        logits = jnp.where(causal_mask[None, None, :, :], logits, -jnp.inf)
++
++    probs = jax.nn.softmax(logits, axis=-1)
++    out = jnp.einsum("bhqk,bkhd->bqhd", probs, v)
++
++    return out.astype(out_dtype)
+ 
+ 
+ class MultiHeadAttention(nnx.Module):

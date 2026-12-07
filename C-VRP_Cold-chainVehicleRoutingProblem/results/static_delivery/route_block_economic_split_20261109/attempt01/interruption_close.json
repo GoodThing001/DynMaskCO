@@ -1,0 +1,20 @@
+{
+  "status": "NOT_COMPLETE",
+  "decision": "NOT_COMPLETE",
+  "first_error": "The execution tool host returned a stale host generation and Unknown process id 74111. The local dispatch process is absent and its original journal is still RUNNING. Exact local termination cause and exit code UNKNOWN.",
+  "worker_exit_code": 125,
+  "recovery": "PASS",
+  "recovery_error": null,
+  "close_errors": [],
+  "worker_error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py\", line 166, in run\n    with protection(68,deadline):r=backend.solve(cell,predictors,quota,out,plan)\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py\", line 124, in solve\n    return launch_alns(cell,quota,out,plan) if cell['arm']=='ALNS' else solve_neural(cell,predictors[cell['checkpoint_id']],quota,out)\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py\", line 109, in solve_neural\n    result=run_online_cell(factory,Provider('B',predictor,quota,meter),'maskco_base',seconds=60,iterations=1000000,\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/block_search.py\", line 109, in run_online_cell\n    recorder.fail(error,clock.events if clock else [],split_count=hook.triggered if hook else 0,consumption=snapshot_consumption())\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_records.py\", line 55, in fail\n    self._write('failure.json.gz', state)\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/split_records.py\", line 36, in _write\n    f.write(text)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/gzip.py\", line 289, in write\n    self.fileobj.write(self.compress.compress(data))\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py\", line 145, in <lambda>\n    signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(RuntimeError('outer protection termination')))\n  File \"/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py\", line 145, in <genexpr>\n    signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(RuntimeError('outer protection termination')))\nRuntimeError: outer protection termination\n",
+  "accounting": "UNKNOWN",
+  "prior_activity_s": 3068.4472049999677,
+  "intake_to_dispatch_gap_actual_s": "UNKNOWN",
+  "intake_to_dispatch_gap_upper_bound_s": 14.676252699980978,
+  "execution_activity_through_recovery_s": 11471.347649400006,
+  "cumulative_activity_s": 14554.471107099955,
+  "remaining_s": 21445.528805400078,
+  "stop_recovery_elapsed_s": 15.920831199968234,
+  "closed_monotonic": 356502.375984,
+  "closed_utc": "2026-11-09T07:27:17.617044+00:00"
+}

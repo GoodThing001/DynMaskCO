@@ -1,0 +1,66 @@
+{
+  "exit": "1\n",
+  "completion": {
+    "status": "NOT_COMPLETE",
+    "phase": "load_and_integration",
+    "error": "FileExistsError: [Errno 17] File exists: '/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/terminal_sequence_policy_campaign_20261028/attempt01/outputs/integration_equivalence.json'",
+    "ledger": {
+      "maskco_forwards": 2,
+      "small_policy_calls": 20,
+      "training_policy_calls": 0,
+      "integration_policy_calls": 20,
+      "online_policy_calls": 0,
+      "training_runs_started": 0,
+      "parameter_update_attempts": 0,
+      "parameter_updates_complete": 0,
+      "training_sequences_started": 0,
+      "training_sequences_audited": 0,
+      "environments_complete": 0,
+      "offline_rebuilds_started": 4,
+      "offline_rebuilds_complete": 4,
+      "search_units_started": 0,
+      "search_units_complete": 0,
+      "load_seconds": 14.582712763221934,
+      "environment_seconds": 0.0,
+      "training_seconds": 0.0,
+      "post_seconds": 0.0,
+      "resource_wait_seconds": 0.10410167602822185,
+      "worker_wall_seconds": 14.693220632849261,
+      "GPU_allocated_seconds": 14.587196452077478
+    },
+    "quota": {
+      "core_strict": 0,
+      "post_closing_strict": 0,
+      "independent": 180,
+      "total": 3723,
+      "forward_attempts": 2,
+      "cell_id": null,
+      "cell_requests": 0,
+      "phase": "core",
+      "first_failure": null,
+      "cell_core_strict": 0,
+      "logical_cells": {},
+      "operations": {
+        "cache_miss": 283,
+        "cache_hit": 3260,
+        "independent_computation_attempts": 180
+      },
+      "failure_context": null,
+      "merged_children": [],
+      "prep_strict": 3543,
+      "domain": "prep",
+      "rebuild_active": false,
+      "rebuild_id": "integration_policy_r201",
+      "rebuild_requests": 985,
+      "max_rebuild_strict": 985
+    }
+  },
+  "last": [
+    {
+      "phase": "load_begin",
+      "elapsed_s": 0.10622329986654222,
+      "utc": "2026-10-28T04:03:10.451863+00:00"
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/terminal_sequence_policy_campaign_20261028/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/terminal_sequence_worker.py\", line 310, in run\n    integrate(plan,predictor,quota,out,ledger,deadline,context)\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/terminal_sequence_policy_campaign_20261028/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/terminal_sequence_worker.py\", line 77, in integrate\n    save(out/'integration_equivalence.json',dict(status='IN_PROGRESS',contexts=proof))\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/terminal_sequence_policy_campaign_20261028/attempt01/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/economic_shortlist_phaseB.py\", line 529, in save\n    with path.open('x', encoding='utf-8') as f:\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileExistsError: [Errno 17] File exists: '/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/terminal_sequence_policy_campaign_20261028/attempt01/outputs/integration_equivalence.json'\n"
+}

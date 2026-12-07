@@ -1,0 +1,71 @@
+[
+  {
+    "name": "old_fixture",
+    "exit_code": 2,
+    "arguments": [
+      "C-VRP_Cold-chainVehicleRoutingProblem\\tools\\run_static_profit_train_tests.py",
+      "--modules",
+      "test_static_profit_crossfold",
+      "--out",
+      "C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\method_identity_design_20261021\\must_not_create_tests"
+    ],
+    "stdout": "",
+    "stderr": "usage: run_static_profit_train_tests.py [-h] [--modules MODULES [MODULES ...]]\n                                        [--out OUT]\nrun_static_profit_train_tests.py: error: only the explicit data-free test whitelist is allowed; no generic discovery\n",
+    "requested_output_created": false
+  },
+  {
+    "name": "solver_launch",
+    "exit_code": 2,
+    "arguments": [
+      "C-VRP_Cold-chainVehicleRoutingProblem\\tools\\run_static_profit_scoped.py",
+      "--scope-file",
+      "C-VRP_Cold-chainVehicleRoutingProblem\\configs\\static_delivery\\method_audit_access_v1.json",
+      "--entry",
+      "run",
+      "--",
+      "classical",
+      "--fold",
+      "0",
+      "--case",
+      "r101",
+      "--out",
+      "C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\method_identity_design_20261021\\must_not_create_search"
+    ],
+    "stdout": "",
+    "stderr": "usage: run_static_profit_scoped.py [-h] --scope-file SCOPE_FILE --entry\n                                   {run,crossfold}\n                                   ...\nrun_static_profit_scoped.py: error: metadata/test-only policy cannot launch a solver or trainer\n",
+    "requested_output_created": false
+  },
+  {
+    "name": "unscoped_solver",
+    "exit_code": 1,
+    "arguments": [
+      "C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\run.py",
+      "classical",
+      "--fold",
+      "0",
+      "--case",
+      "c205",
+      "--role",
+      "validation",
+      "--out",
+      "C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\method_identity_design_20261021\\must_not_create_unscoped"
+    ],
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\run.py\", line 273, in <module>\n    main()\n  File \"D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\run.py\", line 46, in main\n    require_operation('train' if args.command in ('train','smoke') else 'search')\n  File \"D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\experiment_scope.py\", line 89, in require_operation\n    if operation not in current_scope().operations:\n                        ^^^^^^^^^^^^^^^\n  File \"D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\experiment_scope.py\", line 63, in current_scope\n    if not name:raise ScopeViolation('No task allowlist: use the scoped launcher or explicit restricted_scope')\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nexperiment_scope.ScopeViolation: No task allowlist: use the scoped launcher or explicit restricted_scope\n",
+    "requested_output_created": false
+  },
+  {
+    "name": "retired_recovery",
+    "exit_code": 1,
+    "arguments": [
+      "C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\recover_validation.py",
+      "--parent",
+      "does-not-exist",
+      "--out",
+      "C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\method_identity_design_20261021\\must_not_create_recovery"
+    ],
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\recover_validation.py\", line 96, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\recover_validation.py\", line 28, in main\n    raise ScopeViolation('Historical dev09 recovery is retired; inspect its sealed dev09+dev10 evidence, do not relaunch saved unguarded sources')\nexperiment_scope.ScopeViolation: Historical dev09 recovery is retired; inspect its sealed dev09+dev10 evidence, do not relaunch saved unguarded sources\n",
+    "requested_output_created": false
+  }
+]

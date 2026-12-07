@@ -1,0 +1,67 @@
+{
+  "status": "COMPLETE_TEACHER4_PAIR_V1",
+  "cells": 16,
+  "diagnostic_forwards": 128,
+  "extra_warmup_forwards": 2,
+  "optimizer_updates": 2880,
+  "steps_each": 1440,
+  "training": [
+    {
+      "arm": "control",
+      "steps": 1440,
+      "elapsed_s": 1010.176689700922,
+      "initial_parameters": "cf6c918f91ba72c67e4a0233abd8b26141b7e9a8210036dbf8ebce1d5262fcd8",
+      "final_parameters": "fe56046dad59ecef4dc1d123f22afaa46f02726ce5ee2b9c65452c0bebac9b0b",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/teacher4_pair_20261022/pair01/outputs/pair/control/checkpoint",
+      "matmul_precision": "default",
+      "extra_optimizer_updates": 0
+    },
+    {
+      "arm": "candidate",
+      "steps": 1440,
+      "elapsed_s": 476.31125621311367,
+      "initial_parameters": "cf6c918f91ba72c67e4a0233abd8b26141b7e9a8210036dbf8ebce1d5262fcd8",
+      "final_parameters": "945ee2a36e5b07a8fb7acd967b5d8a764ef41872c3ffa90a842488c4ddae357c",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/teacher4_pair_20261022/pair01/outputs/pair/candidate/checkpoint",
+      "matmul_precision": "default",
+      "extra_optimizer_updates": 0
+    }
+  ],
+  "checkpoint_identity": {
+    "control": {
+      "metadata_sha256": "9d49968d631b19134a01fc263e6221fabc9b39389dba0edeb9ca3c4f02d7ed32",
+      "files": {
+        "weights.npz": "cc75ef6bdf612e0e206e5d7452936a3c44bb5c3b9081fa6ee9d59e7cf4543e8c",
+        "optimizer.npz": "5228849c8a20d32d5117d938e9394256ee07d0667924da8edc2afbf1123a67ce"
+      },
+      "steps": 1440
+    },
+    "candidate": {
+      "metadata_sha256": "494f55c4499b378109280909549344947f2afb34650b49b4312d6d232a08512b",
+      "files": {
+        "weights.npz": "8b4bb17ba6bb313952e8e57db563a2745dfc4360f67db4d9faa3be4c3a45575e",
+        "optimizer.npz": "1ebf473834feddc845101267f0f389db984f9620a0d0bab624a979db2e7013ee"
+      },
+      "steps": 1440
+    }
+  },
+  "common_diagnostic_inputs_and_targets": true,
+  "search_wall_s": 1001.2109200269915,
+  "total_worker_s": 2541.966897849925,
+  "versions": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "flax": "0.10.4",
+    "optax": "0.2.4",
+    "numpy": "2.2.6",
+    "psutil": "7.2.1"
+  },
+  "cpu_affinity": [
+    86
+  ],
+  "devices": [
+    "cuda:0"
+  ],
+  "new_validation": 0,
+  "formal_test_open": false
+}

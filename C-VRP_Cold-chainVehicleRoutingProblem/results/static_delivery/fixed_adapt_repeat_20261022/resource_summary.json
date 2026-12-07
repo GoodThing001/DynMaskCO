@@ -1,0 +1,67 @@
+{
+  "cpu_model": "Intel(R) Xeon(R) Platinum 8455C",
+  "affinity": [
+    87
+  ],
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "python": "3.10.19",
+  "versions": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "flax": "0.10.4",
+    "optax": "0.2.4",
+    "numpy": "2.2.6",
+    "psutil": "7.2.1"
+  },
+  "gpu": [
+    "0",
+    "NVIDIA GeForce RTX 5090",
+    "GPU-923b857e-1d9c-df7c-6ce1-1f4518cbcf84",
+    "32607",
+    "6076",
+    "80"
+  ],
+  "shared": true,
+  "allocator_fraction": 0.125,
+  "observed_own_peak_gpu_MiB": 778.0,
+  "observed_peak_tree_RSS_MiB": 1330.16015625,
+  "own_resource_samples": 1602,
+  "shared_gpu_samples": 361,
+  "shared_gpu_statistics": {
+    "memory.used [MiB]": {
+      "samples": 361,
+      "mean": 26302.451523545707,
+      "minimum": 25533.0,
+      "maximum": 26821.0
+    },
+    "memory.free [MiB]": {
+      "samples": 361,
+      "mean": 5809.556786703601,
+      "minimum": 5291.0,
+      "maximum": 6580.0
+    },
+    "utilization.gpu [%]": {
+      "samples": 361,
+      "mean": 72.47368421052632,
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "utilization.memory [%]": {
+      "samples": 361,
+      "mean": 52.199445983379505,
+      "minimum": 0.0,
+      "maximum": 90.0
+    },
+    "power.draw [W]": {
+      "samples": 361,
+      "mean": 378.9368698060942,
+      "minimum": 76.04,
+      "maximum": 498.01
+    }
+  },
+  "limitations": "sampled RSS/VRAM peaks; shared board utilization/power include other work; power is not own energy; wall window not CPU or GPU exclusive compute time"
+}

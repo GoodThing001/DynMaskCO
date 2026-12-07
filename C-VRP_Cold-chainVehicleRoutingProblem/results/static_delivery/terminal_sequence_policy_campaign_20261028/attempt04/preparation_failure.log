@@ -1,0 +1,20 @@
+Working directory: D:\PyCharm_\MASKCO-Main\_ts04
+Preparation script:
+    s=Path('_ts04')
+    (s/'observation_error.json').write_text(...)
+
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+  File "D:\AA_Py\A_Anaconda\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+FileNotFoundError: [Errno 2] No such file or directory: '_ts04\\observation_error.json'
+
+The Python adaptation exited before modifying sources. The surrounding PowerShell command continued to run test_development_resume.py and exited with its status 0. Its six passing tests are the unchanged prepared version, not the required attempt04 revision.
+
+Isolated earlier read-only query error:
+    rg .../terminal_sequence_development_{support,worker,report}.py
+    PowerShell ParserError: Missing argument in parameter list.
+
+No remote connection, numerical worker, numerical retry, or stop signal occurred.

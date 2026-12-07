@@ -1,0 +1,167 @@
+{
+  "exited": true,
+  "exitcode": "1",
+  "tmux_present": false,
+  "current_stage.json": {
+    "utc": "2026-10-26T06:49:22.146590+00:00",
+    "monotonic": 1730995.0088938,
+    "phase": "endpoint_qualification_audit_export",
+    "phase_started": 1730995.008842448,
+    "phase_cap_s": 20,
+    "id": "r101_1006_wall60_U",
+    "counts": {
+      "strict": 0,
+      "independent": 0,
+      "solver_calls": 1,
+      "states_started": 0,
+      "states_complete": 0
+    },
+    "completed_phase_seconds": {
+      "startup": 0.0004734969697892666,
+      "model_submission": 0.007641651900485158,
+      "solve_raw_return": 0.036130040884017944
+    },
+    "index": 0
+  },
+  "counts.json": {
+    "strict": 42,
+    "independent": 42,
+    "solver_calls": 1,
+    "states_started": 1,
+    "states_complete": 1
+  },
+  "summary.json": {
+    "status": "NOT_COMPLETE",
+    "decision": "NOT_COMPLETE",
+    "primary_mean_R30_minus_B60_U": null,
+    "cases_above_1U": null,
+    "all_not_worse_B30": null,
+    "case_results": {
+      "r101": {
+        "completed": 0,
+        "mean_R30_minus_B60_U": null
+      },
+      "r201": {
+        "completed": 0,
+        "mean_R30_minus_B60_U": null
+      },
+      "rc101": {
+        "completed": 0,
+        "mean_R30_minus_B60_U": null
+      },
+      "rc201": {
+        "completed": 0,
+        "mean_R30_minus_B60_U": null
+      }
+    },
+    "P2_authorized": false,
+    "pools_completed": 0,
+    "pools_expected": 8,
+    "attempted": [
+      "r101_1006_wall60_U"
+    ],
+    "not_started": [
+      "r101_1007_wall60_U",
+      "r201_1006_wall60_U",
+      "r201_1007_wall60_U",
+      "rc101_1006_wall60_U",
+      "rc101_1007_wall60_U",
+      "rc201_1006_wall60_U",
+      "rc201_1007_wall60_U"
+    ],
+    "counts": {
+      "strict": 42,
+      "independent": 42,
+      "solver_calls": 1,
+      "states_started": 1,
+      "states_complete": 1
+    },
+    "native_counts": {
+      "passModel": 1,
+      "setSolution": 1,
+      "getSolution": 2,
+      "run": 1,
+      "clear": 0,
+      "presolve": 0,
+      "solve": 0
+    },
+    "failure": {
+      "type": "KeyError",
+      "message": "'equivalent_loss_cost_U'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/route_pool_recombination_20261026/r01/source/pool_worker.py\", line 94, in run_numeric\n    errors={k:score[k]-amounts[k] for k in amounts}\n  File \"/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/route_pool_recombination_20261026/r01/source/pool_worker.py\", line 94, in <dictcomp>\n    errors={k:score[k]-amounts[k] for k in amounts}\nKeyError: 'equivalent_loss_cost_U'\n",
+      "phase": "endpoint_qualification_audit_export",
+      "id": "r101_1006_wall60_U"
+    },
+    "numeric_wall_s": 0.24803760298527777,
+    "total_solve_and_raw_return_s": 0.036120701814070344,
+    "independent_timing": {
+      "independent_route_recomputation_s": 0.01007833844050765,
+      "export_s": 0.007854964351281524
+    },
+    "weight_loads": 0,
+    "forwards": 0,
+    "training_updates": 0,
+    "online_searches": 0,
+    "baseline_audit_calls": 0,
+    "valid_upper_U": null,
+    "validation_added": 0,
+    "budget": [
+      16,
+      5,
+      4,
+      4
+    ],
+    "monitor": "PAUSED",
+    "formal_test": false,
+    "P2_started": false,
+    "launcher_failure": null
+  },
+  "process_completion.json": {
+    "status": "NOT_COMPLETE",
+    "exitcode": 1,
+    "complete_wall_s": 1.263843699125573,
+    "telemetry": {
+      "peak_tree_RSS_bytes": 90341376,
+      "maximum_observed_OS_threads": 2
+    },
+    "automatic_retries": 0,
+    "monitor": "PAUSED"
+  },
+  "failure.json": {
+    "type": "KeyError",
+    "message": "'equivalent_loss_cost_U'",
+    "phase": "endpoint_qualification_audit_export",
+    "id": "r101_1006_wall60_U"
+  },
+  "resource.json": {
+    "admission_attempts": 1,
+    "cpu": 1,
+    "launcher_affinity": [
+      1
+    ],
+    "available_RAM_bytes": 162307436544,
+    "free_disk_bytes": 237846237184,
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8455C",
+    "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+    "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "JAX_PLATFORMS": "cpu",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "dependency_versions": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "psutil": "7.2.1"
+    },
+    "native_threads": 1,
+    "GPU": false,
+    "tree_RSS_cap_bytes": 4294967296,
+    "utc": "2026-10-26T06:49:21.311122+00:00",
+    "admitted": true
+  }
+}

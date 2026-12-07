@@ -1,0 +1,500 @@
+{"utc": "2026-10-26T07:14:00.849115+00:00", "monotonic": 1732473.711411935, "phase": "model_submission", "phase_started": 1732473.711365064, "phase_cap_s": 5, "id": "r101_1006_wall60_U", "counts": {"strict": 0, "independent": 0, "solver_calls": 0, "states_started": 0, "states_complete": 0}, "completed_phase_seconds": {"startup": 0.0004270279314368963}, "index": 0}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:00.857106+00:00", "monotonic": 1732473.71939258, "phase": "solve_raw_return", "phase_started": 1732473.71936094, "phase_cap_s": 10, "id": "r101_1006_wall60_U", "counts": {"strict": 0, "independent": 0, "solver_calls": 1, "states_started": 0, "states_complete": 0}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.007993861101567745}, "index": 0}
+BEGIN_HIGHS r101_1006_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [9e+01, 2e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+90 rows, 195 cols, 682 nonzeros  0s
+73 rows, 183 cols, 420 nonzeros  0s
+
+MIP start solution is feasible, objective value is 21491.608175
+
+Solving MIP model with:
+   73 rows
+   183 cols (183 binary, 0 integer, 0 implied int., 0 continuous)
+   420 nonzeros
+MIP-Timing:      0.0079 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   4510.643445     21491.608175      79.01%        0      0      0         0     0.0s
+         1       0         1 100.00%   21491.608175    21491.608175       0.00%        0      0      0        82     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      21491.608175
+  Dual bound        21491.608175
+  Gap               0%
+  P-D integral      0.00404676749981
+  Solution status   feasible
+                    21491.608175 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.01 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     82 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS r101_1006_wall60_U
+{"utc": "2026-10-26T07:14:00.875536+00:00", "monotonic": 1732473.737820382, "phase": "endpoint_qualification_audit_export", "phase_started": 1732473.737791477, "phase_cap_s": 20, "id": "r101_1006_wall60_U", "counts": {"strict": 0, "independent": 0, "solver_calls": 1, "states_started": 0, "states_complete": 0}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.007993861101567745, "solve_raw_return": 0.01842863904312253}, "index": 0}
+{"utc": "2026-10-26T07:14:00.948301+00:00", "monotonic": 1732473.810589793, "phase": "between_pools", "phase_started": 1732473.81055521, "phase_cap_s": 80, "id": "r101_1006_wall60_U", "counts": {"strict": 42, "independent": 42, "solver_calls": 1, "states_started": 1, "states_complete": 1}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.007993861101567745, "solve_raw_return": 0.01842863904312253, "endpoint_qualification_audit_export": 0.0727612180635333}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:00.949228+00:00", "monotonic": 1732473.811505409, "phase": "model_submission", "phase_started": 1732473.811486898, "phase_cap_s": 5, "id": "r101_1007_wall60_U", "counts": {"strict": 42, "independent": 42, "solver_calls": 1, "states_started": 1, "states_complete": 1}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.007993861101567745, "solve_raw_return": 0.01842863904312253, "endpoint_qualification_audit_export": 0.0727612180635333, "between_pools": 0.0009299099911004305}, "index": 1}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:00.952502+00:00", "monotonic": 1732473.814784457, "phase": "solve_raw_return", "phase_started": 1732473.814759192, "phase_cap_s": 10, "id": "r101_1007_wall60_U", "counts": {"strict": 42, "independent": 42, "solver_calls": 2, "states_started": 1, "states_complete": 1}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.011263916036114097, "solve_raw_return": 0.01842863904312253, "endpoint_qualification_audit_export": 0.0727612180635333, "between_pools": 0.0009299099911004305}, "index": 1}
+BEGIN_HIGHS r101_1007_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [9e+01, 2e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+86 rows, 187 cols, 641 nonzeros  0s
+66 rows, 167 cols, 378 nonzeros  0s
+
+MIP start solution is feasible, objective value is 21498.654914
+
+Solving MIP model with:
+   66 rows
+   167 cols (167 binary, 0 integer, 0 implied int., 0 continuous)
+   378 nonzeros
+MIP-Timing:       0.015 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   6631.207212     21498.654914      69.16%        0      0      0         0     0.0s
+         1       0         1 100.00%   21498.654914    21498.654914       0.00%        0      0      0        66     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      21498.654914
+  Dual bound        21498.654914
+  Gap               0%
+  P-D integral      0.00333978811241
+  Solution status   feasible
+                    21498.654914 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.02 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     66 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS r101_1007_wall60_U
+{"utc": "2026-10-26T07:14:00.977995+00:00", "monotonic": 1732473.840275082, "phase": "endpoint_qualification_audit_export", "phase_started": 1732473.840253658, "phase_cap_s": 20, "id": "r101_1007_wall60_U", "counts": {"strict": 42, "independent": 42, "solver_calls": 2, "states_started": 1, "states_complete": 1}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.011263916036114097, "solve_raw_return": 0.04392175888642669, "endpoint_qualification_audit_export": 0.0727612180635333, "between_pools": 0.0009299099911004305}, "index": 1}
+{"utc": "2026-10-26T07:14:01.019495+00:00", "monotonic": 1732473.881774888, "phase": "between_pools", "phase_started": 1732473.88175236, "phase_cap_s": 80, "id": "r101_1007_wall60_U", "counts": {"strict": 85, "independent": 85, "solver_calls": 2, "states_started": 2, "states_complete": 2}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.011263916036114097, "solve_raw_return": 0.04392175888642669, "endpoint_qualification_audit_export": 0.11425833008252084, "between_pools": 0.0009299099911004305}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:01.019888+00:00", "monotonic": 1732473.882160289, "phase": "model_submission", "phase_started": 1732473.88214868, "phase_cap_s": 5, "id": "r201_1006_wall60_U", "counts": {"strict": 85, "independent": 85, "solver_calls": 2, "states_started": 2, "states_complete": 2}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.011263916036114097, "solve_raw_return": 0.04392175888642669, "endpoint_qualification_audit_export": 0.11425833008252084, "between_pools": 0.0013251940254122019}, "index": 2}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:01.022357+00:00", "monotonic": 1732473.884633088, "phase": "solve_raw_return", "phase_started": 1732473.884615888, "phase_cap_s": 10, "id": "r201_1006_wall60_U", "counts": {"strict": 85, "independent": 85, "solver_calls": 3, "states_started": 2, "states_complete": 2}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.013729837955906987, "solve_raw_return": 0.04392175888642669, "endpoint_qualification_audit_export": 0.11425833008252084, "between_pools": 0.0013251940254122019}, "index": 2}
+BEGIN_HIGHS r201_1006_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [9e+01, 2e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+95 rows, 243 cols, 926 nonzeros  0s
+86 rows, 236 cols, 736 nonzeros  0s
+
+MIP start solution is feasible, objective value is 20903.3339217
+
+Solving MIP model with:
+   86 rows
+   236 cols (236 binary, 0 integer, 0 implied int., 0 continuous)
+   736 nonzeros
+MIP-Timing:      0.0054 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   2484.663341     20903.333922      88.11%        0      0      0         0     0.0s
+         1       0         1 100.00%   20903.333922    20903.333922       0.00%        0      0      0       104     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      20903.3339217
+  Dual bound        20903.3339217
+  Gap               0%
+  P-D integral      0.00220288928781
+  Solution status   feasible
+                    20903.3339217 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.01 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     104 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS r201_1006_wall60_U
+{"utc": "2026-10-26T07:14:01.032076+00:00", "monotonic": 1732473.894359016, "phase": "endpoint_qualification_audit_export", "phase_started": 1732473.894333669, "phase_cap_s": 20, "id": "r201_1006_wall60_U", "counts": {"strict": 85, "independent": 85, "solver_calls": 3, "states_started": 2, "states_complete": 2}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.013729837955906987, "solve_raw_return": 0.05363770900294185, "endpoint_qualification_audit_export": 0.11425833008252084, "between_pools": 0.0013251940254122019}, "index": 2}
+{"utc": "2026-10-26T07:14:01.111990+00:00", "monotonic": 1732473.97427746, "phase": "between_pools", "phase_started": 1732473.974246358, "phase_cap_s": 80, "id": "r201_1006_wall60_U", "counts": {"strict": 125, "independent": 125, "solver_calls": 3, "states_started": 3, "states_complete": 3}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.013729837955906987, "solve_raw_return": 0.05363770900294185, "endpoint_qualification_audit_export": 0.1941687031649053, "between_pools": 0.0013251940254122019}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:01.112569+00:00", "monotonic": 1732473.974846329, "phase": "model_submission", "phase_started": 1732473.974828812, "phase_cap_s": 5, "id": "r201_1007_wall60_U", "counts": {"strict": 125, "independent": 125, "solver_calls": 3, "states_started": 3, "states_complete": 3}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.013729837955906987, "solve_raw_return": 0.05363770900294185, "endpoint_qualification_audit_export": 0.1941687031649053, "between_pools": 0.001905917888507247}, "index": 3}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:01.116379+00:00", "monotonic": 1732473.978660742, "phase": "solve_raw_return", "phase_started": 1732473.978636586, "phase_cap_s": 10, "id": "r201_1007_wall60_U", "counts": {"strict": 125, "independent": 125, "solver_calls": 4, "states_started": 3, "states_complete": 3}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.017535557970404625, "solve_raw_return": 0.05363770900294185, "endpoint_qualification_audit_export": 0.1941687031649053, "between_pools": 0.001905917888507247}, "index": 3}
+BEGIN_HIGHS r201_1007_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [9e+01, 2e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+93 rows, 240 cols, 888 nonzeros  0s
+78 rows, 226 cols, 675 nonzeros  0s
+
+MIP start solution is feasible, objective value is 20915.8691158
+
+Solving MIP model with:
+   78 rows
+   226 cols (226 binary, 0 integer, 0 implied int., 0 continuous)
+   675 nonzeros
+MIP-Timing:      0.0062 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   3938.783943     20915.869116      81.17%        0      0      0         0     0.0s
+         1       0         1 100.00%   20915.869116    20915.869116       0.00%        0      0      0       102     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      20915.8691158
+  Dual bound        20915.8691158
+  Gap               0%
+  P-D integral      0.00245926038224
+  Solution status   feasible
+                    20915.8691158 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.01 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     102 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS r201_1007_wall60_U
+{"utc": "2026-10-26T07:14:01.127950+00:00", "monotonic": 1732473.990233645, "phase": "endpoint_qualification_audit_export", "phase_started": 1732473.990207635, "phase_cap_s": 20, "id": "r201_1007_wall60_U", "counts": {"strict": 125, "independent": 125, "solver_calls": 4, "states_started": 3, "states_complete": 3}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.017535557970404625, "solve_raw_return": 0.0652070278301835, "endpoint_qualification_audit_export": 0.1941687031649053, "between_pools": 0.001905917888507247}, "index": 3}
+{"utc": "2026-10-26T07:14:01.258092+00:00", "monotonic": 1732474.120382545, "phase": "between_pools", "phase_started": 1732474.12034653, "phase_cap_s": 80, "id": "r201_1007_wall60_U", "counts": {"strict": 166, "independent": 166, "solver_calls": 4, "states_started": 4, "states_complete": 4}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.017535557970404625, "solve_raw_return": 0.0652070278301835, "endpoint_qualification_audit_export": 0.3243041499517858, "between_pools": 0.001905917888507247}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:01.258809+00:00", "monotonic": 1732474.121088172, "phase": "model_submission", "phase_started": 1732474.121068626, "phase_cap_s": 5, "id": "rc101_1006_wall60_U", "counts": {"strict": 166, "independent": 166, "solver_calls": 4, "states_started": 4, "states_complete": 4}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.017535557970404625, "solve_raw_return": 0.0652070278301835, "endpoint_qualification_audit_export": 0.3243041499517858, "between_pools": 0.00262563768774271}, "index": 4}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:01.265455+00:00", "monotonic": 1732474.127739177, "phase": "solve_raw_return", "phase_started": 1732474.12771224, "phase_cap_s": 10, "id": "rc101_1006_wall60_U", "counts": {"strict": 166, "independent": 166, "solver_calls": 5, "states_started": 4, "states_complete": 4}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.024176743114367127, "solve_raw_return": 0.0652070278301835, "endpoint_qualification_audit_export": 0.3243041499517858, "between_pools": 0.00262563768774271}, "index": 4}
+BEGIN_HIGHS rc101_1006_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [6e+01, 3e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+93 rows, 195 cols, 746 nonzeros  0s
+73 rows, 169 cols, 451 nonzeros  0s
+68 rows, 164 cols, 417 nonzeros  0s
+
+MIP start solution is feasible, objective value is 27028.9611676
+
+Solving MIP model with:
+   68 rows
+   164 cols (164 binary, 0 integer, 0 implied int., 0 continuous)
+   417 nonzeros
+MIP-Timing:        0.01 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   3992.67233      27028.961168      85.23%        0      0      0         0     0.0s
+ T       0       0         0   0.00%   3992.67233      27022.563656      85.22%        0      0      0        71     0.0s
+         1       0         1 100.00%   27022.563656    27022.563656       0.00%        0      0      0        71     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      27022.5636561
+  Dual bound        27022.5636561
+  Gap               0%
+  P-D integral      0.00180867929433
+  Solution status   feasible
+                    27022.5636561 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.01 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     71 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS rc101_1006_wall60_U
+{"utc": "2026-10-26T07:14:01.280429+00:00", "monotonic": 1732474.142710962, "phase": "endpoint_qualification_audit_export", "phase_started": 1732474.142687104, "phase_cap_s": 20, "id": "rc101_1006_wall60_U", "counts": {"strict": 166, "independent": 166, "solver_calls": 5, "states_started": 4, "states_complete": 4}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.024176743114367127, "solve_raw_return": 0.08018000284209847, "endpoint_qualification_audit_export": 0.3243041499517858, "between_pools": 0.00262563768774271}, "index": 4}
+{"utc": "2026-10-26T07:14:01.958417+00:00", "monotonic": 1732474.820696334, "phase": "between_pools", "phase_started": 1732474.820671967, "phase_cap_s": 80, "id": "rc101_1006_wall60_U", "counts": {"strict": 204, "independent": 204, "solver_calls": 5, "states_started": 5, "states_complete": 5}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.024176743114367127, "solve_raw_return": 0.08018000284209847, "endpoint_qualification_audit_export": 1.0022875131107867, "between_pools": 0.00262563768774271}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:01.958820+00:00", "monotonic": 1732474.821090791, "phase": "model_submission", "phase_started": 1732474.821081563, "phase_cap_s": 5, "id": "rc101_1007_wall60_U", "counts": {"strict": 204, "independent": 204, "solver_calls": 5, "states_started": 5, "states_complete": 5}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.024176743114367127, "solve_raw_return": 0.08018000284209847, "endpoint_qualification_audit_export": 1.0022875131107867, "between_pools": 0.003034175606444478}, "index": 5}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:01.960790+00:00", "monotonic": 1732474.82306364, "phase": "solve_raw_return", "phase_started": 1732474.823050119, "phase_cap_s": 10, "id": "rc101_1007_wall60_U", "counts": {"strict": 204, "independent": 204, "solver_calls": 6, "states_started": 5, "states_complete": 5}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.02614416228607297, "solve_raw_return": 0.08018000284209847, "endpoint_qualification_audit_export": 1.0022875131107867, "between_pools": 0.003034175606444478}, "index": 5}
+BEGIN_HIGHS rc101_1007_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [6e+01, 3e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+99 rows, 193 cols, 730 nonzeros  0s
+72 rows, 173 cols, 421 nonzeros  0s
+68 rows, 162 cols, 389 nonzeros  0s
+
+MIP start solution is feasible, objective value is 26965.3754091
+
+Solving MIP model with:
+   68 rows
+   162 cols (162 binary, 0 integer, 0 implied int., 0 continuous)
+   389 nonzeros
+MIP-Timing:      0.0027 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   2725.907701     26965.375409      89.89%        0      0      0         0     0.0s
+         1       0         1 100.00%   26965.375409    26965.375409       0.00%        0      0      0        74     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      26965.3754091
+  Dual bound        26965.3754091
+  Gap               0%
+  P-D integral      0.00111144817115
+  Solution status   feasible
+                    26965.3754091 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.00 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     74 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS rc101_1007_wall60_U
+{"utc": "2026-10-26T07:14:01.965754+00:00", "monotonic": 1732474.828027317, "phase": "endpoint_qualification_audit_export", "phase_started": 1732474.828012866, "phase_cap_s": 20, "id": "rc101_1007_wall60_U", "counts": {"strict": 204, "independent": 204, "solver_calls": 6, "states_started": 5, "states_complete": 5}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.02614416228607297, "solve_raw_return": 0.085141914896667, "endpoint_qualification_audit_export": 1.0022875131107867, "between_pools": 0.003034175606444478}, "index": 5}
+{"utc": "2026-10-26T07:14:02.019800+00:00", "monotonic": 1732474.882081999, "phase": "between_pools", "phase_started": 1732474.882057194, "phase_cap_s": 80, "id": "rc101_1007_wall60_U", "counts": {"strict": 242, "independent": 242, "solver_calls": 6, "states_started": 6, "states_complete": 6}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.02614416228607297, "solve_raw_return": 0.085141914896667, "endpoint_qualification_audit_export": 1.0563297781627625, "between_pools": 0.003034175606444478}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:02.020353+00:00", "monotonic": 1732474.882627642, "phase": "model_submission", "phase_started": 1732474.882614104, "phase_cap_s": 5, "id": "rc201_1006_wall60_U", "counts": {"strict": 242, "independent": 242, "solver_calls": 6, "states_started": 6, "states_complete": 6}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.02614416228607297, "solve_raw_return": 0.085141914896667, "endpoint_qualification_audit_export": 1.0563297781627625, "between_pools": 0.0035897877532988787}, "index": 6}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:02.025954+00:00", "monotonic": 1732474.88823332, "phase": "solve_raw_return", "phase_started": 1732474.888212715, "phase_cap_s": 10, "id": "rc201_1006_wall60_U", "counts": {"strict": 242, "independent": 242, "solver_calls": 7, "states_started": 6, "states_complete": 6}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03174136811867356, "solve_raw_return": 0.085141914896667, "endpoint_qualification_audit_export": 1.0563297781627625, "between_pools": 0.0035897877532988787}, "index": 6}
+BEGIN_HIGHS rc201_1006_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [6e+01, 3e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+84 rows, 177 cols, 648 nonzeros  0s
+67 rows, 152 cols, 390 nonzeros  0s
+63 rows, 151 cols, 355 nonzeros  0s
+
+MIP start solution is feasible, objective value is 27496.5291987
+
+Solving MIP model with:
+   63 rows
+   151 cols (151 binary, 0 integer, 0 implied int., 0 continuous)
+   355 nonzeros
+MIP-Timing:      0.0067 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   4940.383821     27496.529199      82.03%        0      0      0         0     0.0s
+         1       0         1 100.00%   27496.529199    27496.529199       0.00%        0      0      0        57     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      27496.5291987
+  Dual bound        27496.5291987
+  Gap               0%
+  P-D integral      0.000916884657815
+  Solution status   feasible
+                    27496.5291987 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.01 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     57 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS rc201_1006_wall60_U
+{"utc": "2026-10-26T07:14:02.036392+00:00", "monotonic": 1732474.89866932, "phase": "endpoint_qualification_audit_export", "phase_started": 1732474.898652041, "phase_cap_s": 20, "id": "rc201_1006_wall60_U", "counts": {"strict": 242, "independent": 242, "solver_calls": 7, "states_started": 6, "states_complete": 6}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03174136811867356, "solve_raw_return": 0.09558037295937538, "endpoint_qualification_audit_export": 1.0563297781627625, "between_pools": 0.0035897877532988787}, "index": 6}
+{"utc": "2026-10-26T07:14:02.063242+00:00", "monotonic": 1732474.925515453, "phase": "between_pools", "phase_started": 1732474.925501466, "phase_cap_s": 80, "id": "rc201_1006_wall60_U", "counts": {"strict": 281, "independent": 281, "solver_calls": 7, "states_started": 7, "states_complete": 7}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03174136811867356, "solve_raw_return": 0.09558037295937538, "endpoint_qualification_audit_export": 1.083178173052147, "between_pools": 0.0035897877532988787}, "pool_completed": true}
+{"utc": "2026-10-26T07:14:02.063547+00:00", "monotonic": 1732474.9258173, "phase": "model_submission", "phase_started": 1732474.925808717, "phase_cap_s": 5, "id": "rc201_1007_wall60_U", "counts": {"strict": 281, "independent": 281, "solver_calls": 7, "states_started": 7, "states_complete": 7}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03174136811867356, "solve_raw_return": 0.09558037295937538, "endpoint_qualification_audit_export": 1.083178173052147, "between_pools": 0.0038962108083069324}, "index": 7}
+Running HiGHS 1.8.0 (git hash: 222cce7): Copyright (c) 2024 HiGHS under MIT licence terms
+{"utc": "2026-10-26T07:14:02.065329+00:00", "monotonic": 1732474.927602202, "phase": "solve_raw_return", "phase_started": 1732474.927589301, "phase_cap_s": 10, "id": "rc201_1007_wall60_U", "counts": {"strict": 281, "independent": 281, "solver_calls": 8, "states_started": 7, "states_complete": 7}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03352094208821654, "solve_raw_return": 0.09558037295937538, "endpoint_qualification_audit_export": 1.083178173052147, "between_pools": 0.0038962108083069324}, "index": 7}
+BEGIN_HIGHS rc201_1007_wall60_U
+Coefficient ranges:
+  Matrix [1e+00, 1e+00]
+  Cost   [6e+01, 3e+03]
+  Bound  [1e+00, 1e+00]
+  RHS    [1e+00, 1e+02]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+92 rows, 215 cols, 808 nonzeros  0s
+74 rows, 194 cols, 508 nonzeros  0s
+
+MIP start solution is feasible, objective value is 27512.1275112
+
+Solving MIP model with:
+   74 rows
+   194 cols (194 binary, 0 integer, 0 implied int., 0 continuous)
+   508 nonzeros
+MIP-Timing:      0.0025 - starting analytic centre calculation
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic; L => Sub-MIP;
+     P => Empty MIP; R => Randomized rounding; S => Solve LP; T => Evaluate node; U => Unbounded;
+     z => Trivial zero; l => Trivial lower; u => Trivial upper; p => Trivial point
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   4507.465422     27512.127511      83.62%        0      0      0         0     0.0s
+         1       0         1 100.00%   27512.127511    27512.127511       0.00%        0      0      0        96     0.0s
+
+Solving report
+  Status            Optimal
+  Primal bound      27512.1275112
+  Dual bound        27512.1275112
+  Gap               0%
+  P-D integral      0.000990804948253
+  Solution status   feasible
+                    27512.1275112 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            0.00 (total)
+                    0.00 (presolve)
+                    0.00 (solve)
+                    0.00 (postsolve)
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0 (0 feasible; 0 iterations)
+  LP iterations     96 (total)
+                    0 (strong br.)
+                    0 (separation)
+                    0 (heuristics)
+END_HIGHS rc201_1007_wall60_U
+{"utc": "2026-10-26T07:14:02.069965+00:00", "monotonic": 1732474.932238012, "phase": "endpoint_qualification_audit_export", "phase_started": 1732474.932225101, "phase_cap_s": 20, "id": "rc201_1007_wall60_U", "counts": {"strict": 281, "independent": 281, "solver_calls": 8, "states_started": 7, "states_complete": 7}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03352094208821654, "solve_raw_return": 0.10021542385220528, "endpoint_qualification_audit_export": 1.083178173052147, "between_pools": 0.0038962108083069324}, "index": 7}
+{"utc": "2026-10-26T07:14:02.256899+00:00", "monotonic": 1732475.119196876, "phase": "between_pools", "phase_started": 1732475.119149545, "phase_cap_s": 80, "id": "rc201_1007_wall60_U", "counts": {"strict": 320, "independent": 320, "solver_calls": 8, "states_started": 8, "states_complete": 8}, "completed_phase_seconds": {"startup": 0.0004270279314368963, "model_submission": 0.03352094208821654, "solve_raw_return": 0.10021542385220528, "endpoint_qualification_audit_export": 1.2700992731843144, "between_pools": 0.0038962108083069324}, "pool_completed": true}

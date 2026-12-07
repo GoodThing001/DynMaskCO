@@ -1,0 +1,8 @@
+#!/bin/bash
+set -u
+export JAX_PLATFORMS=cpu OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH=/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/math02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit:/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/math02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/tests:/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/math02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools
+taskset -c 0 /home/hzeng/envs/MASKCO_env/bin/python -B -m unittest test_profit_preference > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/outputs/final_tests.log 2>&1
+rc=$?
+if [ "$rc" -eq 0 ]; then timeout 300s taskset -c 0 /home/hzeng/envs/MASKCO_env/bin/python -B /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/math02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/tools/summarize_profit_preference.py /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/outputs > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/outputs/pair_analysis.log 2>&1; rc=$?; fi
+echo "$rc" > /home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/profit_preference_preparation_20261022/prep01/outputs/final_tests_exit_code.txt

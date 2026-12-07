@@ -1,0 +1,104 @@
+[
+  {
+    "item": "骨干与条件上下文",
+    "classification": "原机制已保留",
+    "finding": "保留作者CVRPModel的encode→带timestep和邻接偏置decode、对称内积头。层数16/6；“完整”仅指扩展的非smoke层数，不等于原论文全部配置。",
+    "evidence": "[MASKCO_code/models/CVRPModel.py:48](D:/PyCharm_/MASKCO-Main/MASKCO_code/models/CVRPModel.py:48)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:49](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:49)"
+  },
+  {
+    "item": "宽度/归一化/计算实现",
+    "classification": "工程简化",
+    "finding": "当前256维、qk_norm默认False、FP32 portable_attention；作者CVRP100脚本选512维/qk_norm/Muon。改变并非冷链必需，不能称原作者同配方。",
+    "evidence": "[MASKCO_code/cvrp_scripts/train/cvrp100.sh:5](D:/PyCharm_/MASKCO-Main/MASKCO_code/cvrp_scripts/train/cvrp100.sh:5)；[MASKCO_code/models/CVRPModel.py:25](D:/PyCharm_/MASKCO-Main/MASKCO_code/models/CVRPModel.py:25)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:24](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:24)"
+  },
+  {
+    "item": "训练标签身份",
+    "classification": "冷链任务必要适配",
+    "finding": "由当前净效益教师替代距离CVRP参考路线；现用VNS短预算后ALNS单调提升，未证明最优。沿用给定参考路线重建，不是无监督真实利润标签。具体短预算是开发选择。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/teacher_upgrade.py:46](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/teacher_upgrade.py:46)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/training_data.py:17](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/training_data.py:17)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py:181](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py:181)"
+  },
+  {
+    "item": "客户行损失",
+    "classification": "原机制已保留",
+    "finding": "CVRP作者代码使用对称邻接的log-softmax损失、忽略仓库行；当前对每行目标归一化、客户行平均CE。一般节点度2时等价；单客户往返多重边归一化需注意。不可把论文通式BCE直接当成发布CVRP代码。",
+    "evidence": "[MASKCO_code/training/train_cvrp.py:65](D:/PyCharm_/MASKCO-Main/MASKCO_code/training/train_cvrp.py:65)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:96](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:96)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:165](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:165)"
+  },
+  {
+    "item": "训练掩码分布",
+    "classification": "工程简化",
+    "finding": "作者数据加载器先均匀采t，训练器按t独立Bernoulli保留路线序列位置对应的边。当前每步固定删20个客户及所有相邻原边；不是作者的全范围边掩码。",
+    "evidence": "[MASKCO_code/data/CVRPDataloader.py:74](D:/PyCharm_/MASKCO-Main/MASKCO_code/data/CVRPDataloader.py:74)；[MASKCO_code/training/train_cvrp.py:53](D:/PyCharm_/MASKCO-Main/MASKCO_code/training/train_cvrp.py:53)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py:157](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/run.py:157)"
+  },
+  {
+    "item": "timestep含义",
+    "classification": "原机制已保留",
+    "finding": "当前传入实际保留客户边计数比例，而不是训练步号；作者也从当前邻接完成度估计t。保留了完成度条件，但训练/推理分布不相同。",
+    "evidence": "[MASKCO_code/decoding/cvrp.py:103](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:103)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:169](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:169)"
+  },
+  {
+    "item": "物理/经济输入",
+    "classification": "冷链任务必要适配",
+    "finding": "原3通道坐标/需求扩为16通道，基础版启用前11通道并含窗口、品质/价格/制冷条件和可见标志。F新增上下文未启用，D保持候选；派生输入不含隐藏教师服务时刻。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:118](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:118)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:133](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:133)"
+  },
+  {
+    "item": "训练规模/优化/增强",
+    "classification": "工程简化",
+    "finding": "当前fold0为38原例×6条件=228教师样本，1440单样本更新约6.316遍历；固定AdamW1e-4、clip1，无作者坐标增强/大batch/Muon日程。不能按更新次数称与作者训练量相当。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:86](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:86)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/training_data.py:8](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/training_data.py:8)；[MASKCO_code/cvrp_scripts/train/cvrp100.sh:7](D:/PyCharm_/MASKCO-Main/MASKCO_code/cvrp_scripts/train/cvrp100.sh:7)；[MASKCO_code/data/CVRPDataloader.py:60](D:/PyCharm_/MASKCO-Main/MASKCO_code/data/CVRPDataloader.py:60)"
+  },
+  {
+    "item": "推理解码/去噪日程",
+    "classification": "工程简化",
+    "finding": "基础版每次删10客户，仅一次前向；固定一张热图贯穿10客户遗憾修复。作者发布解码在渐进插边阶段重复前向，K与保留率为独立参数；当前没有多阶段刷新热图或shifted schedule。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:84](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:84)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:108](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:108)；[MASKCO_code/decoding/cvrp.py:132](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:132)；[MASKCO_code/decoding/cvrp.py:147](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:147)"
+  },
+  {
+    "item": "可见图与修复残余路线",
+    "classification": "工程简化",
+    "finding": "输入仅保留原路线两端均未删的边；实际remove_customers压缩路线并桥接删除缺口。两种上下文可不完全一致；这不是教师时刻泄露，但可能影响排序的适用分布。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:158](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:158)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:23](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:23)"
+  },
+  {
+    "item": "路线重建的任务约束",
+    "classification": "冷链任务必要适配",
+    "finding": "用完整净效益、容量/窗口/品质/回仓硬约束评价代替距离/容量惩罚；不能照搬原CVRP允许超载的2-opt。具体top8+遗憾2/单客户兜底属于工程设计，并非唯一必要适配。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:104](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:104)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:77](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:77)；[MASKCO_code/lib/cvrp.hpp:109](D:/PyCharm_/MASKCO-Main/MASKCO_code/lib/cvrp.hpp:109)"
+  },
+  {
+    "item": "插入排序/候选范围",
+    "classification": "工程简化",
+    "finding": "作者按全局边概率排序、结构性插边；当前以logp(a,i)+logp(i,b)−logp(a,b)筛选每客户top8，再按真实目标遗憾2决策，无额外全位置回退。二者不是同一个解码器。",
+    "evidence": "[MASKCO_code/decoding/cvrp.py:108](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:108)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:81](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_search.py:81)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:87](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:87)"
+  },
+  {
+    "item": "搜索当前解接受",
+    "classification": "工程简化",
+    "finding": "作者每轮把重建结果写入当前sols，再另存min_costs；当前仅严格改善最好解时同时更新routes/value。由允许工作轨迹转为贪婪单调轨迹，并非冷链硬约束要求。",
+    "evidence": "[MASKCO_code/decoding/cvrp.py:155](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:155)；[MASKCO_code/decoding/cvrp.py:193](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:193)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:89](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:89)"
+  },
+  {
+    "item": "初解/最好解",
+    "classification": "冷链任务必要适配",
+    "finding": "当前共享在线可行近邻初解、预算内独立审计后保存最好解；作者先神经从空结构构造。共享初解服从冻结比较协议，不应单方更换为多起点。",
+    "evidence": "[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:100](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_core.py:100)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:28](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:28)；[MASKCO_code/decoding/cvrp.py:146](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:146)"
+  },
+  {
+    "item": "停止/时间预算",
+    "classification": "冷链任务必要适配",
+    "finding": "原脚本按cycles/runs和前向预算停止；当前严格60秒与1/10/60秒预算内审计完成incumbent，加载/JIT另报。两者不是相同算力实验。",
+    "evidence": "[MASKCO_code/cvrp_scripts/eval/cvrp100.sh:12](D:/PyCharm_/MASKCO-Main/MASKCO_code/cvrp_scripts/eval/cvrp100.sh:12)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:15](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/timed_search.py:15)"
+  },
+  {
+    "item": "作者数据/参数的完整复现",
+    "classification": "尚未核验",
+    "finding": "本轮核验论文与发布源码，没有运行原作者数据/检查点/编译库的逐步数值等价测试；也没有证明启发式冷链教师等同原HGS标签质量。作者主CVRP允许容量松弛，论文另有严格可行设置，不能直接借原表成绩。",
+    "evidence": "[MASKCO_code/decoding/cvrp.py:156](D:/PyCharm_/MASKCO-Main/MASKCO_code/decoding/cvrp.py:156)；[C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:40](D:/PyCharm_/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/profit_neural.py:40)"
+  },
+  {
+    "item": "本地来源历史",
+    "classification": "尚未核验",
+    "finding": "固定作者commit 29dc1cc29992f76f0864b376ba79f7d537dd09a5；93个共有文件87个原字节相同，6处既有兼容差异。其引入时间与原始历史commit尚未核验；本轮只读保存diff，不恢复或改动上游。",
+    "evidence": "results/static_delivery/method_identity_design_20261021/sources/full_author_local_identity.json；sources/local_preexisting_changes.diff"
+  }
+]
