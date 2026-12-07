@@ -1,0 +1,128 @@
+
+--- PAGE 1 ---
+Published as a conference paper at ICLR 2026
+RRNCO: TOWARDS REAL-WORLD ROUTING WITH
+NEURAL COMBINATORIAL OPTIMIZATION
+Jiwoo Son1∗, Zhikai Zhao2∗, Federico Berto2,3∗, Chuanbo Hua2,
+Zhiguang Cao4, Changhyun Kwon1,2, Jinkyoo Park1,2
+1Omelet
+2KAIST
+3Radical Numerics
+4Singapore Management University
+ABSTRACT
+The practical deployment of Neural Combinatorial Optimization (NCO) for Vehi-
+cle Routing Problems (VRPs) is hindered by a critical sim-to-real gap. This gap
+stems not only from training on oversimplified Euclidean data but also from node-
+based architectures incapable of handling the node-and-edge-based features with
+correlated asymmetric cost matrices, such as those for real-world distance and
+duration. We introduce RRNCO, a novel architecture specifically designed to ad-
+dress these complexities. RRNCO’s novelty lies in two key innovations. First, its
+Adaptive Node Embedding (ANE) efficiently fuses spatial coordinates with real-
+world distance features using a learned contextual gating mechanism. Second, its
+Neural Adaptive Bias (NAB) is the first mechanism to jointly model asymmetric
+distance, duration, and directional angles, enabling it to capture complex, realis-
+tic routing constraints. Moreover, we introduce a new VRP benchmark grounded
+in real-world data crucial for bridging this sim-to-real gap, featuring asymmet-
+ric distance and duration matrices from 100 diverse cities, enabling the training
+and validation of NCO solvers on tasks that are more representative of practical
+settings. Experiments demonstrate that RRNCO achieves state-of-the-art perfor-
+mance on this benchmark, significantly advancing the practical applicability of
+neural solvers for real-world logistics. Our code, dataset, and pretrained models
+are available at https://github.com/ai4co/real-routing-nco.
+1
+INTRODUCTION
+Vehicle routing problems (VRPs) are combinatorial optimization (CO) problems that represent foun-
+dational challenges in logistics and supply chain management, directly impacting operations across
+diverse sectors, including last-mile delivery services, disaster response management, and urban
+mobility. These NP-hard optimization problems require determining optimal routes for a fleet of
+vehicles while satisfying various operational constraints. While several traditional methods have
+been developed over decades (Laporte & Nobert, 1987; Vidal, 2022; Wouda et al., 2024; Perron &
+Furnon, 2023; Applegate et al., 2003; Wouda & Lan, 2023), these often face challenges in real-world
+applications. Their computational complexity makes them impractical for large-scale and real-time
+applications. Moreover, they often require careful parameter tuning, problem-specific adaptations,
+significant domain expertise, and lengthy development. With the global logistics market exceeding
+the 10 trillion USD mark in 2025 (Research and Markets, 2024), improvements in routing efficiency
+can yield substantial cost savings and environmental benefits.
+Neural Combinatorial Optimization (NCO) has emerged as a promising paradigm for solving CO
+problems such as the VRP (Bengio et al., 2021; Wu et al., 2024a). By automatically learning heuris-
+tics directly from data, i.e., by using Reinforcement Learning (RL), NCO approaches for VRPs can
+potentially overcome the limitations of traditional methods by providing efficient solutions without
+requiring extensive domain expertise and by providing more scalable solutions (Kool et al., 2019;
+Zhou et al., 2023). Recent advances in NCO have demonstrated impressive results on synthetic
+VRP instances, suggesting the potential for learning-based approaches to achieve significant impact
+in real-world logistics optimization (Kwon et al., 2020; Luo et al., 2024; Ye et al., 2024b; Hottung
+et al., 2025).
+∗Equal contribution
+1
+
+
+--- PAGE 2 ---
+
+
+--- PAGE 3 ---
+
+
+--- PAGE 4 ---
+
+
+--- PAGE 5 ---
+
+
+--- PAGE 6 ---
+
+
+--- PAGE 7 ---
+
+
+--- PAGE 8 ---
+
+
+--- PAGE 9 ---
+
+
+--- PAGE 10 ---
+
+
+--- PAGE 11 ---
+
+
+--- PAGE 12 ---
+
+
+--- PAGE 13 ---
+
+
+--- PAGE 14 ---
+
+
+--- PAGE 15 ---
+
+
+--- PAGE 16 ---
+
+
+--- PAGE 17 ---
+
+
+--- PAGE 18 ---
+
+
+--- PAGE 19 ---
+
+
+--- PAGE 20 ---
+
+
+--- PAGE 21 ---
+
+
+--- PAGE 22 ---
+
+
+--- PAGE 23 ---
+
+
+--- PAGE 24 ---
+
+
+--- PAGE 25 ---

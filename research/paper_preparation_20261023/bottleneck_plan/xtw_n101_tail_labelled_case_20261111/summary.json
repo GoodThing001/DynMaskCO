@@ -1,0 +1,61 @@
+{
+  "status": "NOT_COMPLETE",
+  "decision": "NOT_COMPLETE",
+  "scope": "single new geometry migration case only",
+  "method": "TAIL_LABELLED",
+  "method_status": "LOCKED_UNCHANGED",
+  "expected_cells": 50,
+  "started_cells": 0,
+  "valid_cells": 0,
+  "unstarted_cells": 50,
+  "paired_results": "UNKNOWN",
+  "data_feasibility": "NOT_EVALUATED",
+  "source_mapping": "BUILT_AS_AUTHORIZED",
+  "resource_admission": "FAILED_BEFORE_DEPLOYMENT",
+  "primary_blocker": {
+    "server": "5090",
+    "reason": "PROJECT_FILESYSTEM_FREE_SPACE_BELOW_4_GIB",
+    "free_bytes": 1604837376,
+    "free_gib": 1.4946212768554688,
+    "minimum_bytes": 4294967296,
+    "gpu": [
+      "0, NVIDIA GeForce RTX 5090, 8600",
+      "1, NVIDIA GeForce RTX 5090, 15117"
+    ]
+  },
+  "secondary_blocker": {
+    "server": "3080",
+    "observed": {
+      "selected": "3080",
+      "runtime_probe": "{\"os\": \"nt\"}"
+    },
+    "reason": "Selected Windows interpreter does not meet locked Linux signal/compiler worker contract",
+    "wsl_or_alternative_runtime": "NOT_EVALUATED"
+  },
+  "first_fatal_failure": {
+    "status": "NOT_COMPLETE",
+    "stage": "selection",
+    "error": "Traceback (most recent call last):\n  File \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\xtw_n101_tail_labelled_case_20261111\\dispatch.py\", line 212, in main\n    conn,selected=select_server(qualification_deadline)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\xtw_n101_tail_labelled_case_20261111\\dispatch.py\", line 82, in select_server\n    raise RuntimeError('3080 requires the already installed Linux signal/CUDA-JAX execution environment; Windows runtime is not admitted for this locked worker')\nRuntimeError: 3080 requires the already installed Linux signal/CUDA-JAX execution environment; Windows runtime is not admitted for this locked worker\n",
+    "remaining_s": 10227.305568800028
+  },
+  "actual_numerical_usage": {
+    "prep_strict": 0,
+    "core_strict": 0,
+    "post_closing_strict": 0,
+    "independent": 0,
+    "forward_attempts": 0,
+    "native_prefixes": 0,
+    "weight_loads": 0,
+    "training_updates": 0
+  },
+  "recovery": {
+    "status": "NOT_APPLICABLE",
+    "reason": "Selection stopped before remote directory creation or any SFTP deployment; no owned worker or remote originals were created",
+    "worker_launched": false,
+    "remote_outputs_created": false,
+    "original_failure_preserved": "dispatch_failure.json",
+    "recovery_failure": null
+  },
+  "authorization": "CONSUMED_AND_CLOSED_NO_RESTART",
+  "formal_test_started": false
+}

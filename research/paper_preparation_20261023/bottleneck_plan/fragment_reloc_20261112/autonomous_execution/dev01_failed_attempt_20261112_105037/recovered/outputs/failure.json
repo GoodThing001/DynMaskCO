@@ -1,0 +1,69 @@
+{
+  "status": "NOT_COMPLETE",
+  "phase": "search",
+  "current": "FR_rc101_9200_TAIL_ABLATION",
+  "ledger": {
+    "load_sessions": 1,
+    "load_seconds": 17.19390595704317,
+    "search_starts": 3,
+    "complete": 2,
+    "cells_s": 171.50333189219236,
+    "post_s": 0.0,
+    "nominal_online_s": 120.0
+  },
+  "quota": {
+    "prep_strict": 3055,
+    "core_strict": 4560713,
+    "post_closing_strict": 76,
+    "independent": 6710,
+    "forward_attempts": 5584,
+    "total": 4570554,
+    "operations": {
+      "cache_miss": 30340,
+      "strict_actual_computation_attempts": 36684,
+      "independent_computation_attempts": 6710,
+      "cache_hit": 4527160,
+      "native_prefixes": 254445,
+      "native_pruned": 165362,
+      "native_dominated": 278,
+      "native_truncated": 0,
+      "native_groups": 541,
+      "group_cache_hits": 611
+    },
+    "logical_cells": {
+      "FR_rc101_9200_OFS_C": 1577227,
+      "FR_rc101_9200_TAIL_LABELLED": 1496773,
+      "FR_rc101_9200_TAIL_ABLATION": 1486713
+    },
+    "merged_children": [],
+    "phase": "between",
+    "domain": "online",
+    "ticket": null,
+    "first_failure": null,
+    "stages": {
+      "load": {
+        "prep_strict": 3055,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 1136,
+        "forward_attempts": 2
+      },
+      "online": {
+        "prep_strict": 0,
+        "core_strict": 4560713,
+        "post_closing_strict": 76,
+        "independent": 5574,
+        "forward_attempts": 5582
+      },
+      "post": {
+        "prep_strict": 0,
+        "core_strict": 0,
+        "post_closing_strict": 0,
+        "independent": 0,
+        "forward_attempts": 0
+      }
+    }
+  },
+  "elapsed_s": 188.84677512105554,
+  "error": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py\", line 237, in run\n    result = solve_tail(cell, predictor, quota, out)\n  File \"/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py\", line 164, in solve_tail\n    result = run_online_cell(factory, Provider('B', predictor, quota, meter), 'maskco_base',\n  File \"/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_search.py\", line 112, in run_online_cell\n    enter_closing()\n  File \"/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py\", line 160, in closing\n    holder['tail'] = append_tail(holder['clock'], holder['cached'], bridge,\n  File \"/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py\", line 109, in append_tail\n    tail = polish(clock.task, tuple(map(tuple, source['routes'])), source['score']['net_benefit_U'],\n  File \"/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/fragment_worker.py\", line 41, in polish\n    raise ValueError(\"Unknown fragment mode: \" + mode)\nValueError: Unknown fragment mode: ABLATION\n"
+}

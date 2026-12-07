@@ -1,0 +1,25 @@
+ERROR:2026-11-28 14:55:20,508:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+vrppdl_nl_we_1_f_p100 distance work U=186100.698528 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 distance wall U=186157.482860 iterations=254037 epochs=38
+vrppdl_nl_we_1_f_p100 economy wall U=186120.113848 iterations=253000 epochs=38
+vrppdl_nl_we_1_f_p100 economy work U=186112.469673 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 f0_r0_raw work U=186136.851212 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 f0_r0_raw wall U=186157.572178 iterations=214097 epochs=38
+vrppdl_nl_we_1_f_p100 f0_r0_calibrated wall U=186153.823024 iterations=224885 epochs=38
+vrppdl_nl_we_1_f_p100 f0_r0_calibrated work U=186157.627616 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 f0_r1_raw work U=186111.631745 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 f0_r1_raw wall U=186097.148508 iterations=214671 epochs=38
+vrppdl_nl_we_1_f_p100 f0_r1_calibrated wall U=186148.722447 iterations=218096 epochs=38
+vrppdl_nl_we_1_f_p100 f0_r1_calibrated work U=186136.739271 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 f0_r2_raw work U=186142.097069 iterations=87040 epochs=20
+vrppdl_nl_we_1_f_p100 f0_r2_raw wall U=186124.646452 iterations=210638 epochs=38
+vrppdl_nl_we_1_f_p100 f0_r2_calibrated wall U=186106.253898 iterations=201979 epochs=38
+vrppdl_nl_we_1_f_p100 f0_r2_calibrated work U=186068.981924 iterations=87040 epochs=20

@@ -1,0 +1,72 @@
+{
+  "status": "NOT_COMPLETE",
+  "started": 0,
+  "expected": 50,
+  "first_fatal_failure": {
+    "status": "NOT_COMPLETE",
+    "stage": "selection",
+    "error": "Traceback (most recent call last):\n  File \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\xtw_n101_tail_labelled_case_20261111\\dispatch.py\", line 212, in main\n    conn,selected=select_server(qualification_deadline)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\xtw_n101_tail_labelled_case_20261111\\dispatch.py\", line 82, in select_server\n    raise RuntimeError('3080 requires the already installed Linux signal/CUDA-JAX execution environment; Windows runtime is not admitted for this locked worker')\nRuntimeError: 3080 requires the already installed Linux signal/CUDA-JAX execution environment; Windows runtime is not admitted for this locked worker\n",
+    "remaining_s": 10227.305568800028
+  },
+  "primary_resource_blocker": {
+    "server": "5090",
+    "reason": "PROJECT_FILESYSTEM_FREE_SPACE_BELOW_4_GIB",
+    "free_bytes": 1604837376,
+    "free_gib": 1.4946212768554688,
+    "minimum_bytes": 4294967296,
+    "gpu": [
+      "0, NVIDIA GeForce RTX 5090, 8600",
+      "1, NVIDIA GeForce RTX 5090, 15117"
+    ]
+  },
+  "secondary_resource_blocker": {
+    "server": "3080",
+    "observed": {
+      "selected": "3080",
+      "runtime_probe": "{\"os\": \"nt\"}"
+    },
+    "reason": "Selected Windows interpreter does not meet locked Linux signal/compiler worker contract",
+    "wsl_or_alternative_runtime": "NOT_EVALUATED"
+  },
+  "recovery": {
+    "status": "NOT_APPLICABLE",
+    "reason": "Selection stopped before remote directory creation or any SFTP deployment; no owned worker or remote originals were created",
+    "worker_launched": false,
+    "remote_outputs_created": false,
+    "original_failure_preserved": "dispatch_failure.json",
+    "recovery_failure": null
+  },
+  "cost": {
+    "status": "NOT_COMPLETE",
+    "decision": "NOT_COMPLETE",
+    "closed_utc": "2026-11-11T01:25:10.437380+00:00",
+    "total_guard_s": 12600,
+    "historical_source_review_debit_s": 1483,
+    "new_metered_activity_s": 917.3155345999985,
+    "new_initial_read_actual_s": "UNKNOWN",
+    "new_initial_read_upper_bound_s": 87.008777,
+    "new_activity_charge_s": 1004.3243115999985,
+    "cumulative_debit_s": 2487.3243115999985,
+    "remaining_guard_s": 10112.675688400002,
+    "cumulative_actual_s": "UNKNOWN",
+    "charging_rule": "historical conservative debit once + continuous new metered activity + timestamp-bounded initial read; no remote interval double counted",
+    "authorization_message_utc": "2026-11-11T01:08:26.113Z",
+    "numerical_usage": {
+      "prep_strict": 0,
+      "core_strict": 0,
+      "post_closing_strict": 0,
+      "independent": 0,
+      "forward_attempts": 0,
+      "native_prefixes": 0,
+      "weight_loads": 0,
+      "training_updates": 0
+    },
+    "remote_connections": 2,
+    "remote_jobs_created": 0,
+    "recovery": "NOT_APPLICABLE",
+    "authorization_status": "CONSUMED_AND_CLOSED",
+    "stage": "selection",
+    "unspent_balance_is_not_retry_authorization": true
+  },
+  "request_pools_closed": true
+}

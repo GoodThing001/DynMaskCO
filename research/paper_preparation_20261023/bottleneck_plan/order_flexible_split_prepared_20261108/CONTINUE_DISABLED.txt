@@ -1,0 +1,87 @@
+状态：PREPARED_NOT_AUTHORIZED。当前不得执行下列数值流程。
+
+本文件仅供用户今后明确批准整个OFS固定执行包一次运行后使用。
+本轮未创建 authorization_once.json，不得把准备授权当作执行授权。
+
+工作区：D:\PyCharm_\MASKCO-Main
+包根：D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\order_flexible_split_prepared_20261108
+本地解释器：D:\AA_Py\A_Anaconda\python.exe
+
+未来授权标识：AUTHORIZED_ORDER_FLEXIBLE_SPLIT_ONCE
+未来批准文件（此前不存在时新建，不覆盖）：
+D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\order_flexible_split_prepared_20261108\authorization_once.json
+批准内容：
+{
+  "authorization": "AUTHORIZED_ORDER_FLEXIBLE_SPLIT_ONCE",
+  "status": "AUTHORIZED",
+  "source": "未来用户明确批准本固定380项包的原始授权位置",
+  "authorized_at_utc": "实际授权时间"
+}
+
+未来执行端读取 activity.json 累计准备费用和 LOCAL_ACCEPTANCE.json。
+实际源码未变时核对验收身份即可，不重复已通过的人工验收。
+源码改变、批准记录不符、目标已存在或费用无法衔接时停止。
+空闲授权间隔不计入活动；任何新增接入工作必须形成独立实测活动并累计扣账，不能漏账启动。
+
+唯一执行命令（整行）：
+& "D:\AA_Py\A_Anaconda\python.exe" -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\order_flexible_split_prepared_20261108\runtime\dispatch.py" run --prepared "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\order_flexible_split_prepared_20261108" --authorized AUTHORIZED_ORDER_FLEXIBLE_SPLIT_ONCE
+
+必须以 EXEC_TOOL_REQUEST_DISABLED.json 保存的完整 exec_command 参数对象申请执行：
+sandbox_permissions = require_escalated
+workdir = D:\PyCharm_\MASKCO-Main
+这是工具层参数，不是PowerShell/Python参数或环境变量。
+若审批拒绝或权限不可用，记APPROVAL_BLOCKED并停止，不改用受限网络调用或其他通道重试。
+若工具返回session_id，只用write_stdin等待同一会话，不再次调用dispatch。
+
+同一调度器自动连续完成：
+本地验收身份及累计账核对
+→一次原服务器资源、传输、真实依赖、冻结配置、fold和检查点许可资格
+→一次加载/JIT与已计费预热
+→原顺序380项独立60秒搜索
+→逐完整状态独立后处理审计
+→确认工作器退出并最终落盘
+→一次远端打包、本地下载与成员核对
+→逐记录费用重建及累计墙钟关账
+→配对统计、唯一门槛判定及最终报告。
+
+远端解释器：/home/hzeng/envs/MASKCO_env/bin/python
+远端隔离根：/home/hzeng/project/MASKCO-Main/_ofs01r
+远端实际入口：/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py
+远端计划与许可：/home/hzeng/project/MASKCO-Main/_ofs01r/w/execution.json、scope.json
+远端输出：/home/hzeng/project/MASKCO-Main/_ofs01r/outputs
+唯一自有会话：order_flexible_split_20261108_once
+远端归档：/home/hzeng/project/MASKCO-Main/_ofs01r/recovery/evidence.zip
+本地结果：D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\order_flexible_split_20261108\attempt01
+本地展开：D:\PyCharm_\MASKCO-Main\_ofs01\recovered
+
+检查点只用原f0_r0、训练种子2000、1440步：
+/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint
+许可对象是目录下checkpoint.json。清单部署为隔离w根下checkpoint_catalog.json。
+不更换检查点，不读优化器，不重新训练。
+
+矩阵：38个fold0/train实例（R23、RC15）×8300/8301×C/P/E/J/ALNS。
+380项全部新跑，不拼接旧C或ALNS成绩。五臂按已锁定区组轮换顺序。
+P固定C实际返回切点；E/J相同长度≤4全排列域，长段仅C原序。
+前8个B接受机会，每次C后增量窗口最多0.5秒且在原60秒内。
+同一单元内复用本次C结果；跨臂、跨单元不免费共享缓存或轨迹。
+
+总活动保护43200秒，先扣activity.json的准备累计值。
+准备5400、资格传输加载1800、在线22800、审计回收汇总7200、共享余量6000。
+共享余量只有一笔。每单元启动前保留全部剩余矩阵及收尾。
+整数请求保护见REQUEST_BUDGET_DISABLED.json；请求、缓存、实际计算、独立复算、前向分别记录。
+
+资格失败、工程异常、审计不一致、请求或资源/外层保护触限：停止后续单元。
+正常局部和全局搜索截止仅回退到已审计incumbent；迟到候选不接受，越界实耗完整保留。
+零数值重试、零修复重启、零扩额、不重跑成功单元。
+同次失败保存、确认/停止自有工作器和回收已有原件不算数值重试。
+不得影响其他作业。原失败与回收失败分列；回收成功不等于业务完成。
+
+最终门槛：RC平均J−C≥25 U，至少10/15例严格改善、最差≥−25 U；R平均J−C不下降；
+二几何等权J−P、J−E均严格为正；完整380项、审计、费用及回收成立。
+每例先平均两种子，几何内实例等权，再R/RC等权；严格改善容差1e−7 U。
+效率完整报告，不作为额外通过门槛。浮点界不硬剪枝，认证gap为UNKNOWN。
+
+完整未过：COMPLETE / STOP_FIXED_RECIPE。
+完整通过：DEVELOPMENT_CANDIDATE，仅有申请后续锁定确认资格。
+不完整：NOT_COMPLETE，不判断方法收益或无效。
+正式测试、四几何确认、六方法统一比较、周期监控、提交及推送均不自动开启。

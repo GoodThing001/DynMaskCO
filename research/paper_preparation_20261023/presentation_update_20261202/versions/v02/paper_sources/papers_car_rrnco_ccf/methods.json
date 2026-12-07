@@ -1,0 +1,257 @@
+{
+  "checked_date": "2026-12-03",
+  "method_freeze": "research/paper_preparation_20261023/manuscript_cie_20261130/METHOD_FREEZE.md",
+  "methods": [
+    {
+      "id": "CaR",
+      "display_name": "CaR：联合学习构造与可行性精修",
+      "title": "Towards Efficient Constraint Handling in Neural Solvers for Routing Problems",
+      "authors": [
+        "Jieyi Bi",
+        "Zhiguang Cao",
+        "Jianan Zhou",
+        "Wen Song",
+        "Yaoxin Wu",
+        "Jie Zhang",
+        "Yining Ma",
+        "Cathy Wu"
+      ],
+      "venue": "International Conference on Learning Representations",
+      "venue_short": "ICLR",
+      "year": 2026,
+      "publication_type": "会议长文",
+      "publication_status": "已收录 ICLR 2026 正式会议论文集",
+      "ccf_current": "A（2026 第七版，人工智能会议）",
+      "abstract_zh": "面向复杂路径约束，CaR将神经构造与轻量精修端到端联合训练。构造模块产生多样化候选，精修模块以少量步骤改善可行性与路径质量；优质精修解反向监督构造，共享编码器促进两类策略的信息交换，在多种硬约束任务中兼顾解质量与推理效率。",
+      "workflow": [
+        "实例进入共享编码器，构造策略并行产生多样候选。",
+        "按目标与违约代价选择 Top-p 候选。",
+        "精修策略执行短时域局部改进，输出更好的可行解。",
+        "强化学习、多样性损失和精修解监督联合更新两类策略。"
+      ],
+      "innovations": [
+        "显式学习可行性精修，补充约束掩码与隐式可行性感知。",
+        "联合训练构造与短时域精修，以多样性损失和优解监督对齐两阶段。",
+        "统一编码器共享节点与解表示，保留构造、精修各自的解码器。"
+      ],
+      "comparison_to_frozen_method": {
+        "their_focus": "通用复杂约束 VRP 的学习型可行性处理，原文主要最小化路径成本。",
+        "our_focus": "百客静态冷链中品质折算价值减距离与制冷成本的总净效益，全部客户强制服务。",
+        "mechanism_difference": "CaR 重在构造/精修策略的端到端联合训练；MaskCO–OrderSplit 复用冻结的掩码模型，通过跨车顺序重构与经济动态规划分车协同搜索。",
+        "advantage_claim": "本项目贡献落在经济目标与访问顺序—车辆划分耦合，不是新通用神经架构；性能优势引用本项目统一协议结果。"
+      },
+      "source_scope": "第 4–6 页方法、图 1–2；第 7–10 页主实验与消融；附录含约束、实现和扩展实验。",
+      "figure": {
+        "path": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\CaR_Figure1_page5_framework.png",
+        "source_pdf": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\CaR_ICLR2026_official.pdf",
+        "figure_number": "Figure 1",
+        "pdf_page": 5,
+        "printed_page": 5,
+        "original_caption": "Overall framework of CaR, where the construction module provides diverse and high-quality solutions for the refinement module to generate better solutions.",
+        "crop_rectangle_points": [
+          108,
+          74,
+          504,
+          190
+        ],
+        "render_scale": 6,
+        "render_dpi": 432,
+        "width_px": 2376,
+        "height_px": 696,
+        "treatment": "仅裁切、等比高分辨率渲染；原图内容未重绘、未改写。"
+      },
+      "optional_figure": {
+        "path": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\CaR_Figure2_page6_unified_network.png",
+        "source_pdf": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\CaR_ICLR2026_official.pdf",
+        "figure_number": "Figure 2",
+        "pdf_page": 6,
+        "printed_page": 6,
+        "original_caption": "Overview of the unified network architecture in CaR. Blue dashed arrows indicate information flow specific to refinement, while purple dashed arrows indicate flow exclusive to construction.",
+        "crop_rectangle_points": [
+          108,
+          80,
+          504,
+          218
+        ],
+        "render_scale": 6,
+        "render_dpi": 432,
+        "width_px": 2376,
+        "height_px": 828,
+        "treatment": "仅裁切、等比高分辨率渲染；原图内容未重绘、未改写。"
+      },
+      "sources": {
+        "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1413fbda783a5bad7947c2f7396ba64b-Abstract-Conference.html",
+        "official_pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/1413fbda783a5bad7947c2f7396ba64b-Paper-Conference.pdf",
+        "openreview": "https://openreview.net/forum?id=raDFGuQxvD",
+        "author_arxiv": "https://arxiv.org/abs/2602.16012",
+        "author_code": "https://github.com/jieyibi/CaR-constraint"
+      },
+      "desktop_identity": "桌面文件首页的题名、作者、ICLR 2026 出处与正式论文集一致；文件名 1413fbda 对应正式论文集标识前缀。",
+      "notes": "原文 GPU 批量推理时间不与本项目单实例单物理核 60 秒直接比较。CaR 并非在所有任务上理论保证零违约；TSPTW 表中仍存在非零不可行率。",
+      "abstract_character_count": 111,
+      "local_pdf": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\CaR_ICLR2026_official.pdf",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1413fbda783a5bad7947c2f7396ba64b-Abstract-Conference.html",
+      "summary_zh": "面向复杂路径约束，CaR将神经构造与轻量精修端到端联合训练。构造模块产生多样化候选，精修模块以少量步骤改善可行性与路径质量；优质精修解反向监督构造，共享编码器促进两类策略的信息交换，在多种硬约束任务中兼顾解质量与推理效率。",
+      "innovations_zh": [
+        "显式学习可行性精修，补充约束掩码与隐式可行性感知。",
+        "联合训练构造与短时域精修，以多样性损失和优解监督对齐两阶段。",
+        "统一编码器共享节点与解表示，保留构造、精修各自的解码器。"
+      ],
+      "flow_zh": [
+        "实例进入共享编码器，构造策略并行产生多样候选。",
+        "按目标与违约代价选择 Top-p 候选。",
+        "精修策略执行短时域局部改进，输出更好的可行解。",
+        "强化学习、多样性损失和精修解监督联合更新两类策略。"
+      ],
+      "slide_title_zh": "CaR：联合学习构造与可行性精修",
+      "citation_short": "Bi et al. ICLR 2026.",
+      "figures": [
+        {
+          "number": "1",
+          "pdf_page_1based": 5,
+          "file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\CaR_Figure1_page5_framework.png",
+          "caption_zh": "原图 1，ICLR 2026，第 5 页。",
+          "original_caption": "Overall framework of CaR, where the construction module provides diverse and high-quality solutions for the refinement module to generate better solutions."
+        },
+        {
+          "number": "2",
+          "pdf_page_1based": 6,
+          "file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\CaR_Figure2_page6_unified_network.png",
+          "caption_zh": "原图 2，ICLR 2026，第 6 页。",
+          "original_caption": "Overview of the unified network architecture in CaR. Blue dashed arrows indicate information flow specific to refinement, while purple dashed arrows indicate flow exclusive to construction."
+        }
+      ],
+      "differences_from_order_split_zh": [
+        "通用复杂约束 VRP 的学习型可行性处理，原文主要最小化路径成本。",
+        "百客静态冷链中品质折算价值减距离与制冷成本的总净效益，全部客户强制服务。",
+        "CaR 重在构造/精修策略的端到端联合训练；MaskCO–OrderSplit 复用冻结的掩码模型，通过跨车顺序重构与经济动态规划分车协同搜索。",
+        "本项目贡献落在经济目标与访问顺序—车辆划分耦合，不是新通用神经架构；性能优势引用本项目统一协议结果。"
+      ]
+    },
+    {
+      "id": "RRNCO",
+      "display_name": "RRNCO：面向真实非对称路网的神经求解",
+      "title": "RRNCO: Towards Real-World Routing with Neural Combinatorial Optimization",
+      "authors": [
+        "Jiwoo Son",
+        "Zhikai Zhao",
+        "Federico Berto",
+        "Chuanbo Hua",
+        "Zhiguang Cao",
+        "Changhyun Kwon",
+        "Jinkyoo Park"
+      ],
+      "venue": "International Conference on Learning Representations",
+      "venue_short": "ICLR",
+      "year": 2026,
+      "publication_type": "会议长文",
+      "publication_status": "已收录 ICLR 2026 正式会议论文集",
+      "ccf_current": "A（2026 第七版，人工智能会议）",
+      "abstract_zh": "RRNCO面向真实路网中的非对称距离与行驶时间，用自适应节点嵌入融合坐标和采样距离，以神经自适应偏置联合编码距离、时长和方向角，再自回归生成路线。作者还构建了覆盖100座城市的路网基准，评估跨城市与聚簇分布泛化。",
+      "workflow": [
+        "输入坐标、客户属性、非对称距离矩阵及可用的时长矩阵。",
+        "ANE 用距离采样与上下文门控生成行、列双节点表示。",
+        "NAB 融合距离、方向角与时长，经 AAFM 编码非对称关系。",
+        "解码器结合当前路线与容量等状态，逐点选择可行客户。"
+      ],
+      "innovations": [
+        "ANE：对坐标与距离特征自适应门控，形成适合非对称关系的行列双表示。",
+        "NAB：学习融合距离、时长和方向角，代替手工指定的注意力偏置。",
+        "真实路网基准：基于 OSRM 构建 100 城市的距离/时长矩阵及实例采样流程。"
+      ],
+      "comparison_to_frozen_method": {
+        "their_focus": "真实非对称路网的多模态表征与跨城市泛化。",
+        "our_focus": "品质衰减与制冷费用下的静态冷链净效益和多车协同分配。",
+        "mechanism_difference": "RRNCO 以节点和边的表征增强自回归路线构造；MaskCO–OrderSplit 以学习引导的顺序重构和经济分车动态规划改进已有解。",
+        "advantage_claim": "本项目强调可解释的经济权衡与固定预算下的顺序—分车组合贡献，未声称新增路网编码能力或普遍优于 RRNCO。"
+      },
+      "source_scope": "第 4–6 页方法、图 2；第 6–7 页 100 城市基准与图 3；第 8–10 页实验与消融；附录说明生成、训练及随机时变扩展。",
+      "figure": {
+        "path": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\RRNCO_Figure2_page4_architecture.png",
+        "source_pdf": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\RRNCO_ICLR2026_official.pdf",
+        "figure_number": "Figure 2",
+        "pdf_page": 4,
+        "printed_page": 4,
+        "original_caption": "Our proposed RRNCO model for real-world routing.",
+        "crop_rectangle_points": [
+          111,
+          412,
+          500,
+          581
+        ],
+        "render_scale": 6,
+        "render_dpi": 432,
+        "width_px": 2334,
+        "height_px": 1014,
+        "treatment": "仅裁切、等比高分辨率渲染；原图内容未重绘、未改写。"
+      },
+      "optional_figure": {
+        "path": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\RRNCO_Figure3_page7_data_generation.png",
+        "source_pdf": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\RRNCO_ICLR2026_official.pdf",
+        "figure_number": "Figure 3",
+        "pdf_page": 7,
+        "printed_page": 7,
+        "original_caption": "Overview of our RRNCO real-world data generation and sampling framework. We generate a dataset of real-world cities with coordinates and respective distance and duration matrices obtained via OSRM. Then, we efficiently subsample instances as a set of coordinates and their matrices from the city map dataset with additional generated VRP features.",
+        "crop_rectangle_points": [
+          108,
+          171,
+          504,
+          355
+        ],
+        "render_scale": 6,
+        "render_dpi": 432,
+        "width_px": 2376,
+        "height_px": 1104,
+        "treatment": "仅裁切、等比高分辨率渲染；原图内容未重绘、未改写。"
+      },
+      "sources": {
+        "proceedings": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9446c291a8744a125a0bda5b18f4d5a1-Abstract-Conference.html",
+        "official_pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/9446c291a8744a125a0bda5b18f4d5a1-Paper-Conference.pdf",
+        "openreview": "https://openreview.net/forum?id=sKvo9ZZfpe",
+        "author_arxiv": "https://arxiv.org/abs/2503.16159v2",
+        "author_code": "https://github.com/ai4co/real-routing-nco"
+      },
+      "desktop_identity": "桌面文件首页的题名、作者、ICLR 2026 出处与正式论文集一致；文件名 9446c291 对应正式论文集标识前缀。",
+      "notes": "RRNCO 原论文 100 城市基准与本项目 RWVRP 8 城市零售面板不是同一数据集；本项目任务适配结果不称原论文复现。",
+      "abstract_character_count": 106,
+      "local_pdf": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\RRNCO_ICLR2026_official.pdf",
+      "official_url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9446c291a8744a125a0bda5b18f4d5a1-Abstract-Conference.html",
+      "summary_zh": "RRNCO面向真实路网中的非对称距离与行驶时间，用自适应节点嵌入融合坐标和采样距离，以神经自适应偏置联合编码距离、时长和方向角，再自回归生成路线。作者还构建了覆盖100座城市的路网基准，评估跨城市与聚簇分布泛化。",
+      "innovations_zh": [
+        "ANE：对坐标与距离特征自适应门控，形成适合非对称关系的行列双表示。",
+        "NAB：学习融合距离、时长和方向角，代替手工指定的注意力偏置。",
+        "真实路网基准：基于 OSRM 构建 100 城市的距离/时长矩阵及实例采样流程。"
+      ],
+      "flow_zh": [
+        "输入坐标、客户属性、非对称距离矩阵及可用的时长矩阵。",
+        "ANE 用距离采样与上下文门控生成行、列双节点表示。",
+        "NAB 融合距离、方向角与时长，经 AAFM 编码非对称关系。",
+        "解码器结合当前路线与容量等状态，逐点选择可行客户。"
+      ],
+      "slide_title_zh": "RRNCO：面向真实非对称路网的神经求解",
+      "citation_short": "Son et al. ICLR 2026.",
+      "figures": [
+        {
+          "number": "2",
+          "pdf_page_1based": 4,
+          "file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\RRNCO_Figure2_page4_architecture.png",
+          "caption_zh": "原图 2，ICLR 2026，第 4 页。",
+          "original_caption": "Our proposed RRNCO model for real-world routing."
+        },
+        {
+          "number": "3",
+          "pdf_page_1based": 7,
+          "file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202\\evidence\\papers_car_rrnco_ccf\\figures\\RRNCO_Figure3_page7_data_generation.png",
+          "caption_zh": "原图 3，ICLR 2026，第 7 页。",
+          "original_caption": "Overview of our RRNCO real-world data generation and sampling framework. We generate a dataset of real-world cities with coordinates and respective distance and duration matrices obtained via OSRM. Then, we efficiently subsample instances as a set of coordinates and their matrices from the city map dataset with additional generated VRP features."
+        }
+      ],
+      "differences_from_order_split_zh": [
+        "真实非对称路网的多模态表征与跨城市泛化。",
+        "品质衰减与制冷费用下的静态冷链净效益和多车协同分配。",
+        "RRNCO 以节点和边的表征增强自回归路线构造；MaskCO–OrderSplit 以学习引导的顺序重构和经济分车动态规划改进已有解。",
+        "本项目强调可解释的经济权衡与固定预算下的顺序—分车组合贡献，未声称新增路网编码能力或普遍优于 RRNCO。"
+      ]
+    }
+  ]
+}

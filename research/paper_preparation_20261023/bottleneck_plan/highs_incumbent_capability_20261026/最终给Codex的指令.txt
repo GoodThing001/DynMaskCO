@@ -1,0 +1,37 @@
+项目：D:\PyCharm_\MaskCO-main
+
+本条只授权“完整B启动解适配准备”，不授权p06或任何新增求解。
+
+先读当前AGENTS、项目状态、p05报告，以及：
+research/paper_preparation_20261023/bottleneck_plan/highs_incumbent_capability_20261026/README.md
+同目录的decision.json、evidence8.csv、existing_backend_submission.json和model_normalization.json。
+
+已确认现有SciPy1.15.3所带HiGHS1.8.0/222cce7可通过scipy.optimize._highspy._core._Highs.setSolution接收完整B。八条已提交并原样读回；不要重新调研公开milp能否传x0，也不安装独立highspy或更换环境。
+
+1. 在独立准备目录实现最小适配接口，复用核验代码：
+   配置原选项 → passModel同一归档模型 → setSolution(完整HighsSolution.col_value=B) → getSolution核验。
+   固定原列顺序、成本/边界/整数类型、presolve=on、threads=1、time_limit=119、mip_rel_gap=0。
+   不patch安装包、公共运行器或p05源码；不改变数学模型、目标、局部域、骨架、八上下文或阈值。
+
+2. 输入复用p05已归档matrix.npz、model_arrays.npz、baseline_embedding.npz及映射元数据；不重建模型、不读取客户TXT、不加载权重、不评价路线。
+   只用完整有限B向量，不使用稀疏/部分启动。顺序必须先passModel后setSolution，提交后不能再次passModel或clear而清除启动解。
+   保留原生返回状态；setSolution必须kOk、读回完整一致。passModel的已知kWarning须以本轮确认的相同小系数归一化和不变的成本/边界/整数映射解释，不能一律拒绝或一律忽略警告。
+
+3. 复用本轮八条提交证据，不重跑八条或旧10项检查。
+   为验证新适配代码，只允许指定第一条r101_1006_wall60_U_iteration1071做至多一次“装模/提交/读回”回归，单CPU、GPU禁用、≤60秒；记录passModel/setSolution次数。
+   本轮禁止调用run、solve、presolve、scipy.milp或其他优化入口，包含零秒/零节点/空模型/微型模型测试；不触发解补全、启动修复或性能测试。回归失败停止，不自动修复重试。
+
+4. 分开输出：
+   B已提交/读回、native可行性与目标核对、MIP实际采纳、业务收益。
+   当前只能确认前两层；initial_incumbent_verified、runtime_adoption_verified均不得提前填true，run前无效的info/bound保持未知。
+   为未来运行准备原生日志采纳记录，包括HiGHS1.8的“MIP start solution is feasible, objective value is ...”及对应B模型目标；不得通过替换最终端点为B来伪造热启动成功。
+
+5. 交付接口、最小回归记录、执行/结果字段规范，以及待审批的同八条、同119秒数值申请草案。申请须包含真正采纳证据、端点严格/独立审计、实际阶段成本及失败停止规则。
+   草案不启用、不登记求解预算、不启动或部署数值作业；不自动延长时间、追加实例、扩域、增加对照矩阵或换求解器。
+
+独占输出：
+research/paper_preparation_20261023/bottleneck_plan/highs_incumbent_adapter_prepared_20261026/
+目录已存在则停止，不覆盖。
+
+本轮求解、预处理、解修复、路线评价、前向、训练、在线MASKCO搜索均0。
+p05保持COMPLETE/UNKNOWN；METHOD_FINAL、12终点、16/5/4/4、冻结对比与全部旧STOP保持。正式测试关闭、监控PAUSED，不提交推送。准备完成后停止。

@@ -1,0 +1,102 @@
+{
+  "campaign": "MASKCO_MASK_REPAIR_20261119",
+  "start_utc": "2026-11-19T01:03:56+00:00",
+  "deadline_utc": "2026-11-19T06:03:56+00:00",
+  "wall_s": 18000,
+  "baseline": "DIST",
+  "incremental_control": "BASE",
+  "frozen_weights": "original f0_r0, seed 2000, 1440 updates",
+  "search_s": 60,
+  "training": 0,
+  "dev": [
+    101,
+    106,
+    110,
+    115,
+    120,
+    125,
+    129,
+    134,
+    139,
+    143,
+    148
+  ],
+  "dev_seeds": [
+    24800,
+    24801
+  ],
+  "confirmation_panels": [
+    [
+      153,
+      157,
+      162,
+      167,
+      172,
+      176,
+      181,
+      186,
+      190
+    ],
+    [
+      204,
+      209,
+      214,
+      219,
+      223,
+      228,
+      233,
+      237,
+      242,
+      247
+    ]
+  ],
+  "confirm_seeds": [
+    [
+      24810,
+      24811
+    ],
+    [
+      24820,
+      24821
+    ]
+  ],
+  "ordered_candidates": [
+    "SLOT",
+    "COMPONENT",
+    "LOCAL"
+  ],
+  "development_arms": [
+    [
+      "SLOT",
+      "BASE",
+      "DIST"
+    ],
+    [
+      "COMPONENT",
+      "DIST"
+    ],
+    [
+      "LOCAL",
+      "DIST"
+    ]
+  ],
+  "confirmation_arms": [
+    "LOCKED",
+    "DIST",
+    "DIST_WITH_LOCKED_OPERATOR"
+  ],
+  "gate": "Complete strictly audited 60-second pairs. Equal-geometry mean candidate U > 0 and equal-geometry mean candidate minus contemporary frozen DIST > 0. The first eligible candidate is locked before a separate panel. Same rule in confirmation. Seed results, geometry wins, and matched-operator ablation are descriptive.",
+  "holdout_rule": "Each confirmation panel is consumed at most once, in registered order. A failed candidate is closed. After a failed confirmation, try the next predeclared candidate on development and, if eligible, use a different confirmation panel.",
+  "max_cells": 268,
+  "nominal_at_max_s": 16080,
+  "resources": "one 5090, one pinned CPU per search, serial; remaining 1920s for preparation, fixed repairs, audit, transitions and recovery at maximum branching",
+  "mechanism": "Before the first timed solve, 11 registered development reference solutions x two preselected masks. Compare neural top8 vs guaranteeing the shortest strictly feasible insertion. Record feasible-slot inspection, actual list change, route/distance/quality/refrigeration effects. No performance-based early gate on this diagnostic.",
+  "candidate_definitions": {
+    "SLOT": "Single MASKCO heatmap. Top8 retains original list if it already contains a minimum-detour feasible position, otherwise replaces its last position with the minimum-detour feasible position; singleton unchanged.",
+    "COMPONENT": "Original neural Top8. For each repair, find disjoint groups of original/reconstructed routes covering the same customers and retain the better feasible routes independently.",
+    "LOCAL": "COMPONENT plus a bounded single-customer relocation pass restricted to the current mask at the first and every sixteenth repair. Evaluate against the better of the recombined solution and incumbent, preserving original if local move is not profitable."
+  },
+  "all_neural_candidates": "use the verified bitwise-equivalent base inference inputs; charge construction to the 60 seconds",
+  "strong_baselines": "ARCHIVED_ONLY",
+  "geometry_scope": "holdouts are distinct from this campaign's development geometries and were used historically by other work; no project-wide novel-geometry claim"
+}

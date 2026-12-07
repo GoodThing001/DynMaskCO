@@ -1,0 +1,39 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Masked route reconstruction with economic splitting for static cold-chain delivery},pdfauthor={}}
+\journal{Computers \& Industrial Engineering}
+\setlength{\emergencystretch}{1em}
+\setlength{\floatsep}{14pt}
+\setlength{\textfloatsep}{16pt}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\begin{document}
+\begin{frontmatter}
+\title{Masked route reconstruction with economic splitting for static cold-chain delivery}
+\begin{abstract}
+Customer visit order and vehicle assignment jointly determine product value in cold-chain delivery. We develop MaskCO--OrderSplit for static routing with mandatory service, hard time windows, capacity limits and minimum delivery quality. The solver combines masked reconstruction of feasible fleets with cross-route order proposals and a dynamic program that partitions each proposed order by quality-adjusted delivery value less travel and refrigeration cost. A frozen neural model supplies candidate scores, while strict economic evaluation selects and accepts routes. Experiments use a common feasible start and a 60-second, model-ready budget on one physical CPU core. On 26 hundred-customer cases from three sources, a contemporaneous four-arm experiment attributes source-equal net-benefit gains of 60.76 and 56.78 benchmark units to the order-and-splitting combination under learned and distance guidance, respectively; both multiplicity-adjusted intervals exclude zero. A separate comparison with an enhanced native-code adaptive large neighbourhood search yields a mean gain of 40.25 units, with a descriptive 95\% interval of [2.67,88.59]. Learned guidance adds 33.92 units within the complete solver in the four-arm experiment, predominantly on time-window benchmarks. Further experiments examine economic scenarios, exact ten-customer optima and computational scaling. The results support the reconstruction-and-splitting combination for the stated static task and identify source, checkpoint and scale dependence in the return on neural guidance.
+\end{abstract}
+\begin{keyword}
+cold-chain logistics \sep vehicle routing with time windows \sep masked reconstruction \sep dynamic programming \sep perishable distribution
+\end{keyword}
+\end{frontmatter}
+\input{sections/introduction}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/mechanism.pdf}
+\caption{Example of masked reconstruction. Circles and squares identify customers from two incumbent routes. The network guides the proposed order. A cut starts a new depot trip and a new quality clock. The dynamic program chooses feasible cuts by net benefit. The letters illustrate the mechanism.}
+\label{fig:mechanism}
+\end{figure}
+\input{sections/method}
+\input{sections/protocol}
+\input{sections/results}
+\input{sections/discussion}
+\clearpage
+\input{sections/appendix}
+\clearpage
+\bibliographystyle{elsarticle-harv}
+\bibliography{references,method_refs}
+\end{document}

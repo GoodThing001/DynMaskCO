@@ -1,0 +1,96 @@
+\appendix
+\section{Learning stability and source-specific factorial effects}
+\label{app:learning}
+Table~\ref{tab:factorialsources} gives every source-specific contrast from the 312-endpoint factorial experiment. The additional learning gain is concentrated in XTW. The source-specific interaction intervals all cross zero.
+\input{tables/factorial_sources}
+
+A complete-controller replication on nine cases uses the three existing checkpoints f0\_r0, f0\_r1 and f0\_r2, a distance control and an economic-ranking control, with three paired search seeds. The five arms produce 135 endpoints. Table~\ref{tab:checkpoints} shows that the three checkpoint contrasts with distance are $-4.20$, $-16.40$ and $+6.88$ U. Only the third descriptive interval is wholly positive. This panel differs from the full 26-case confirmation and evaluates checkpoint stability; it does not replace the primary checkpoint.
+\input{tables/checkpoints}
+
+Fixed-state insertion diagnostics provide a complementary measure of proposal information. Across 1,560 paired insertion comparisons, trained-score regret is approximately 4.00--4.65 U, compared with 11.85--12.37 U for the same-seed randomly initialized networks. Distance ranking has regret 5.85 U. The trained-minus-distance regret intervals cross zero. Better ranking than a random network is therefore not equivalent to a reliable online gain over distance.
+
+A separate same-implementation diagnostic fixes distance, economic, raw or calibrated ranking. It uses nine cases, three seeds, eight arms and two budgets, yielding 432 endpoints. The wall-time budget is 60 s; the fixed-work budget is 20 epochs and 87,040 reconstructions, with 512 order proposals for each eligible Split bundle. Actual route-evaluation requests and visited states may still differ. All trained raw and calibrated score contrasts with distance have descriptive intervals crossing zero. Under fixed work, calibration minus raw gives $-82.90$ U for f0\_r1, with interval $[-128.99,-8.89]$, and $-36.40$ U for f0\_r2, with interval $[-58.84,-8.85]$. These observations do not establish a generally beneficial calibration effect. Nor can a difference between work-limited and wall-time experiments be attributed solely to inference overhead.
+
+\clearpage
+\section{Economic scenario contrasts}
+\label{app:scenarios}
+\input{tables/scenarios}
+The cases are fixed before the scenario sweep. Bootstrap intervals use cases within sources, with only three cases in each source. Complete paired costs, feasibility outcomes and replanning denominators are included in the supporting data. The parameters define model scenarios and are not empirical estimates of firm-specific refrigeration or spoilage.
+
+\clearpage
+\section{Comparison with the original adaptation and sensitivity to time}
+\label{app:additional}
+
+The choice to share each heatmap across repairs was motivated by a timing experiment on the preceding slot-based solver. Under an equal 60-second budget, neural scoring lost to distance scoring by 99.70~U on C2, 35.96~U on XTW and 33.59~U on GH. Reading the distance trajectory at the number of reconstructions completed by the neural arm reversed all three comparisons, to $+81.88$, $+273.35$ and $+103.47$~U, respectively. Neural inference occupied 86.1--88.4\% of replay time. This historical diagnostic motivated amortized inference in the complete solver; trajectory replay does not isolate the causal value of neural information. The two budgets answer different questions about computational opportunity and proposal quality.
+
+\begin{table}[htbp]
+\centering
+\caption{Direct, same-run comparison with the original cold-chain MaskCO adaptation on eight previously studied cases. Differences in U favour the complete solver. The first two C2 cases share one geometry. These estimates complement the prospective comparisons.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Source & Layouts & Original MaskCO & Slot repair & Matched distance\\
+\midrule
+VRPTWQ-C2 & 1 & $+129.24$ & $+221.57$ & $+2.95$\\
+XTW & 3 & $+437.23$ & $+467.42$ & $+67.90$\\
+GH & 3 & $+334.84$ & $+229.96$ & $+2.74$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original adaptation masks ten customers per repair, ranks up to eight insertion slots using the heatmap and chooses an insertion using the strict economic objective. The slot variant protects a feasible low-detour position in the same shortlist. The four-way experiment used identical starts and two fixed seeds, yielding 64 endpoints. Both seed means favoured the complete solver over the original in each source. The two C2 cases describe one layout. They provide evidence about the size of the change to the original solver on that layout.
+
+A separate repeatability experiment paired ten seeds on three historical geometries per source. On Danish, XTW and GH cases the mean benefits relative to ALNS at five seconds were $-102.03$, $-1{,}524.39$ and $-1{,}925.32$~U. The 60-second contrasts were $+201.43$, $+40.00$ and $+32.72$~U, respectively. The corresponding final contrasts against matched distance were $+20.29$, $-4.86$ and $+51.09$~U. These are best feasible fleets accepted by each checkpoint of the same run. The ordering at sixty seconds cannot be extrapolated to a five-second planning window.
+
+With a fresh process, mean preparation time for the proposed solver was approximately 60~s in each source. Only 13/30 Danish, 13/30 XTW and 14/30 GH case--seed pairs had both a proposed and an ALNS endpoint by 60~s from process start. The full first-request means are therefore unavailable. In a separate three-geometry development comparison, reusing compiled code increased delivery within 60~s from 3/6 to 6/6 requests. This implementation result concerns first-request availability; the primary rankings use the frozen, model-ready procedure.
+
+\section{Feasible incumbents, objective bounds and supporting data}
+The three 16-method batches cover 30 historical cases, 24 prospective or stress cases, and eight retail cases. All 2,976 selected endpoints were feasible on independent recomputation. Across 81,251 reconstructed routes, the largest reported absolute discrepancy in endpoint objective value was below $7.0\times10^{-10}$~U. An additional six-case GH stress test, drawn from the second customer block of known parent instances, had a mean gain of 21.65~U over ALNS on five parent geometries ($[-3.49,56.11]$). It contributes to the coverage count and is reported separately from the 26 principal units.
+
+A feasible benchmark is the best fleet found for a case by any of the 16 methods over the three available seeds. MaskCO--OrderSplit fell short of this ex post benchmark by an average of 25.86~U on freight days, 125.57~U on XTW and 6.34~U on retail layouts. To obtain an upper bound in the same units, an optimistic assignment relaxation lower-bounds quality loss, distance and refrigeration on admissible links and allows subtours. Subtracting the minimum relaxed loss from nominal cargo value bounds feasible net benefit from above. The mean distances to this bound were 1,711.21, 4,989.10 and 676.31~U, respectively. For XTW-n716 the upper bound is $-5{,}872.24$~U. Every feasible way to serve all customers on this projected case loses money under the specified prices. An algorithmic improvement can therefore be a reduction in loss.
+
+The data sources and transformations appear in Section~\ref{sec:protocol}. The accompanying figure-data archive provides the numerical inputs for the comparisons, paired endpoint records and drawing code. Monetary figures are expressed in the benchmark unit U throughout.
+
+\clearpage
+\section{Matched-distance results in the original broad comparison}
+Replacing neural scores with distance scores inside the full search changes both proposal quality and the number of attempts that fit into a minute. This matched comparison yielded $-0.07$~U on freight days, $+35.29$~U on XTW and $+1.09$~U in retail cities. It explains why the freight panel places second of 16 once internal controls are included: the matched distance solver led by 0.07~U. Source-equal pooling gives $+12.11$~U ($[-3.04,32.74]$). The corresponding paired seed means were $+4.74$, $-4.13$ and $+35.71$~U. Differences against the two earlier distance controls were substantially larger (Table~\ref{tab:ablation}).
+
+\begin{table}[htbp]
+\centering
+\caption{Ablations under the same online budget. The top panel gives source-equal contrasts against three internal controls. The bottom panel applies the prespecified matched-distance stability rule within each prospective source.}
+\label{tab:ablation}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Internal control & Gain (U) & 95\% descriptive interval (U)\\
+\midrule
+Distance in the full solver & $+12.11$ & $[-3.04,\ 32.74]$\\
+Original distance repair (DIST) & $+388.37$ & $[174.80,\ 691.09]$\\
+Protected-slot repair (DIST\_SLOT) & $+238.76$ & $[146.33,\ 348.29]$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Source & Gain (U) & Unit wins & Seed wins & Stability rule\\
+\midrule
+Freight days & $-0.07$ & 6/10 & 2/3 & Unmet\\
+XTW geometries & $+35.29$ & 6/8 & 3/3 & Met\\
+Retail cities & $+1.09$ & 4/8 & 1/3 & Unmet\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The larger improvements over DIST and DIST\_SLOT include changes to the repair neighbourhood and the split decoder. A development comparison isolated the addition of cross-route order proposals and splitting to a predecessor that already reused each heatmap for several repairs. Across 27 reserved cases, that addition improved mean net benefit by 6.29~U on the Danish panel, 96.04~U on XTW and 8.94~U on Homberger--Gehring (GH). A direct four-arm experiment on eight previously studied cases compared the complete solver with the original cold-chain MaskCO adaptation using the same weights. All seven distinct geometries improved (Appendix~\ref{app:additional}). Together these experiments attribute a repeatable part of the improvement to the reconstruction design. The additional return on learned edge scores has clear source dependence. Even on XTW, where the directional stability rule was met, its descriptive interval over eight geometries was $[-9.11,96.27]$~U.
+
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/paired_effects.pdf}
+\caption{Paired net-benefit differences for the complete solver. Open circles represent individual days, geometries or cities after averaging three seeds. Diamonds are source means and lines are 95\% descriptive intervals from whole-unit resampling with seeds fixed. External comparators are ALNS, NDS-Econ and ALNS in source order. The matched comparator uses distance within the same repair and splitting rules.}
+\label{fig:effects}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{figures/retail_heterogeneity.pdf}
+\caption{Retail-city differences under the two comparisons. Each marker averages the same three paired seeds. City order follows the contrast with ALNS in both panels. The two axes use different scales so that the smaller matched-distance effects remain visible.}
+\label{fig:cities}
+\end{figure}

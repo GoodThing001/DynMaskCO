@@ -1,0 +1,35 @@
+{
+  "comparison_design": "comparison_design.json",
+  "registered_on": "2026-11-20",
+  "opening_condition": "FLEET_PRICE must pass both the registered 11-case screening gate and the registered 27-case full-development gate against its paired controls. Freeze FLEET_PRICE and FLEET_PRICE_D before scoring any of the 32 cases.",
+  "candidate_binding": {"LOCKED_CANDIDATE": "FLEET_PRICE", "LOCKED_CANDIDATE_D": "FLEET_PRICE_D"},
+  "added_methods": ["RouteFinder", "CaDA", "MVMoE", "RRNCO", "PyVRP"],
+  "added_method_reference": "../../recent5_20261120/实验登记.md",
+  "added_method_implementations": {
+    "RouteFinder": "recent5_20261120/neural_methods.py, RF-Transformer 100-customer author weights",
+    "CaDA": "recent5_20261120/neural_methods.py, 100-customer author weights",
+    "MVMoE": "recent5_20261120/other_methods.py, 100-customer four-expert author weights",
+    "RRNCO": "recent5_20261120/other_methods.py, RCVRPTW author weights, CPU flush-denormal setting used in benchmark01",
+    "PyVRP": "recent5_20261120/recent_or.py, PyVRP-HGS 0.11.3"
+  },
+  "case_seed_blocks": 96,
+  "seconds_per_cell": 60,
+  "original": {"methods": 13, "cells": 1248, "single_core_search_seconds": 74880},
+  "addition": {"methods": 5, "cells": 480, "single_core_search_seconds": 28800},
+  "combined": {"methods": 18, "cells": 1728, "single_core_search_seconds": 103680},
+  "matrix_order": {
+    "rng": "Python random.Random(20261120)",
+    "construction": "In a single RNG stream shuffle sorted(case name) crossed with seeds in registered order, then shuffle the list of original methods followed by added_methods. For block i rotate that permuted method list to start at i modulo 18.",
+    "execution": "one physical core per block; all 18 methods in the assigned order on that core; record actual affinity, charge final accepted incumbent before the 60 s cutoff, report setup separately"
+  },
+  "analysis": {
+    "common_incumbent": "Require the same feasible initial routes and U within each block; constructive models build from empty routes and may retain the common solution as fallback.",
+    "completion": "Full expanded ranking requires all 1728 in-budget endpoints, original case/seed identifiers and independent route replay. Keep missing statuses and receipts. Score original 13 on exactly their 1248 complete audited endpoints.",
+    "original_gate": "Apply comparison_design.json gate_per_source within the original 13 exactly as registered.",
+    "expanded_top_three": "Report candidate rank among all 18 in each source. Three-source expanded top-three requires ranks <= 3 on every source. Use the original conservative tie rule throughout.",
+    "new_comparators": "For each source compute candidate minus each of the five added methods, then report the minimum of those five mean differences with comparator name. Claim higher mean than all five on the three sources only if every one of the 15 contrasts is greater than 0.000001 U.",
+    "mechanism": "Separate FLEET_PRICE minus FLEET_PRICE_D from whole-solver contrasts with each added method. Report FLEET_PRICE minus ORDER_SPLIT as the incremental effect over the previous complete method, and ORDER_SPLIT minus ORDER_SPLIT_D for the preceding matched heatmap control.",
+    "robustness": "Apply original weighting. For each contrast report source mean U, U relative to comparator mean in percent, wins/ties/losses of evaluation groups, three paired seed means and worst group. Resample entire groups within each source with fixed seeds, 20000 percentile bootstrap draws using NumPy default_rng(20261120); also report equally weighted three-source mean and descriptive 95% interval. Report BE and NL means separately.",
+    "accounting": "Separate data-independent setup, including model loading, search wall/CPU time, in-time candidate selection, route requests, final score at the initial score, and end-to-end elapsed time. Report the original and expanded rank for the same candidate receipts."
+  }
+}

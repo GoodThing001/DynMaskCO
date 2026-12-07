@@ -1,0 +1,41 @@
+--- a/src/mip/HighsMipSolverData.cpp
++++ b/src/mip/HighsMipSolverData.cpp
+@@ -1143,20 +1143,32 @@
+   if (possibly_store_as_new_incumbent) {
+     // Store the solution as incumbent in the original space if there
+     // is no solution or if it is feasible
+     if (feasible) {
+       // if (!allow_try_again)
+       //   printf("repaired solution with value %g\n",
+       //   mipsolver_objective_value);
+-      // store
+-      mipsolver.row_violation_ = row_violation_;
+-      mipsolver.bound_violation_ = bound_violation_;
+-      mipsolver.integrality_violation_ = integrality_violation_;
+-      mipsolver.solution_ = std::move(solution.col_value);
+-      mipsolver.solution_objective_ = mipsolver_objective_value;
++      const bool current_feasible =
++          mipsolver.solution_objective_ != kHighsInf &&
++          mipsolver.bound_violation_ <=
++              mipsolver.options_mip_->mip_feasibility_tolerance &&
++          mipsolver.integrality_violation_ <=
++              mipsolver.options_mip_->mip_feasibility_tolerance &&
++          mipsolver.row_violation_ <=
++              mipsolver.options_mip_->mip_feasibility_tolerance;
++      const int sense = (int)mipsolver.orig_model_->sense_;
++      if (!current_feasible ||
++          sense * mipsolver_objective_value <
++              sense * mipsolver.solution_objective_) {
++        mipsolver.row_violation_ = row_violation_;
++        mipsolver.bound_violation_ = bound_violation_;
++        mipsolver.integrality_violation_ = integrality_violation_;
++        mipsolver.solution_ = std::move(solution.col_value);
++        mipsolver.solution_objective_ = mipsolver_objective_value;
++      }
+     } else {
+       bool currentFeasible =
+           mipsolver.solution_objective_ != kHighsInf &&
+           mipsolver.bound_violation_ <=
+               mipsolver.options_mip_->mip_feasibility_tolerance &&
+           mipsolver.integrality_violation_ <=
+               mipsolver.options_mip_->mip_feasibility_tolerance &&

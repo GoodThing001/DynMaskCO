@@ -1,0 +1,42 @@
+\section{Economic objective and masked route reconstruction}
+\label{sec:method}
+
+\subsection{Scheduling and valuing a refrigerated route}
+An order \(i\) has mass \(m_i\) (kg), service duration \(s_i\) (min), and a hard service-start window \([a_i,b_i]\). All orders are known before dispatch. Each vehicle makes one trip from and back to depot \(0\), whose operating window is \([a_0,b_0]\). A feasible fleet serves every order exactly once, with no split deliveries, and carries at most \(20{,}000\) kg per vehicle. With \(n\) customers, the upper bound of \(n\) nonempty routes permits a singleton trip for any customer. Distances \(d_{ij}\) are in kilometres and the benchmark speed \(v\) is \(1\) km/min.
+
+Consider an ordered route \(r=(i_1,\ldots,i_k)\) departing at \(t_r\). With \(C_0=t_r\) and \(i_0=0\), its service start, completion, return and distance are
+\begin{align}
+ B_j &= \max\{a_{i_j},\,C_{j-1}+d_{i_{j-1},i_j}/v\}, &
+ C_j &= B_j+s_{i_j}, \nonumber\\
+ T_r &= C_k+d_{i_k,0}/v, &
+ D_r &= \sum_{j=1}^{k}d_{i_{j-1},i_j}+d_{i_k,0}.
+ \label{eq:schedule}
+\end{align}
+The retention of order \(i_j\) at delivery is \(q_{i_j}=1-\rho(C_j-t_r)\). We require \(q_{i_j}\geq0.80\), \(B_j\leq b_{i_j}\) and \(T_r\leq b_0\). At the isothermal reference temperature of \(275\) K we use the zero-order rate \(\rho=60(3.08\times10^{-6})=1.848\times10^{-4}\) per minute, a specialization of the published product kinetics of \citet{stellingwerf2021}. Quality is measured from the departure of each vehicle. Delaying a feasible departure can absorb waiting and weakly reduce time on board. We therefore compute the latest feasible dispatch for each order sequence and propagate service times forward. This schedule also weakly reduces refrigeration cost at constant temperature.
+
+For a feasible fleet \(\mathcal R\) the objective is
+\begin{equation}
+ U(\mathcal R)=\sum_{r\in\mathcal R} u(r),\qquad
+ u(r)=p\sum_{j=1}^{|r|}m_{i_j}q_{i_j}-c_d D_r-c_t(T_r-t_r).
+ \label{eq:objective}
+\end{equation}
+One benchmark monetary unit (U) equals the cost of one kilometre: \(c_d=1\) U/km. The nominal value \(p=5/3\) U/kg preserves the ratio of cargo value to distance cost in \citet{liu2020cold}. The refrigeration coefficient \(c_t=0.0972\) U per vehicle-minute covers travel, waiting, service and empty return. It is a constant wall-heat-load proxy for a cabin at \(275\) K and an ambient temperature of \(293\) K. The quantity \(\sum_i pm_i-U(\mathcal R)\) is the controllable loss from quality depreciation, distance and refrigeration. Fixed overhead and procurement are outside this operating metric.
+
+\subsection{Using one prediction for several repairs}
+The method starts from a common feasible fleet and maintains a working fleet and its best feasible incumbent. It uses the masked edge reconstruction of \citet{maskco2026}. Customer locations, demands and time windows remain visible. The network receives cold-chain features, surviving edges of the working fleet, and the fraction of its edge information retained. Removing a customer hides its incident edges. No synthetic link between its former neighbours is supplied as an observation. A symmetric edge score \(h_{ij}\) estimates the strength of a missing adjacency. The economic value of serving \(i\) before \(j\) can nevertheless differ from serving \(j\) before \(i\). Equation~\eqref{eq:schedule} evaluates both as directed sequences.
+
+We freeze a single \(256\)-dimensional model with 16 encoder layers, six decoder layers and eight attention heads. It was trained on the training partition of the Solomon-derived VRPTWQ instances \citep{hulaguVRPTWQ}. The training examples came from feasible heuristic fleets under three quality-decay profiles and two retention thresholds. The learner minimized customer-row cross-entropy for masked adjacency over 1,440 AdamW updates (batch size one, 20 customers masked, learning rate and weight decay \(10^{-4}\)). The resulting weights are common to all evaluation sources.
+
+During search, an epoch hides 40 customers and computes one heatmap. Several perturbations then remove subsets of those customers and rebuild the working fleet before another network call. The greedy repair considers the six smallest distance detours and up to six further slots ranked by \(h_{ai}+h_{ib}-h_{ab}\) for insertion of \(i\) between \(a\) and \(b\). A singleton is always considered. If the shortlist has no feasible insertion, the greedy repair scans other slots by distance until it finds one. Regret-2 instead prioritizes the customer whose best feasible option loses most value if it must take the second choice. Its eight-slot shortlist protects a shortest feasible detour. Both repairs compare candidate positions by their change in \(u(r)\).
+
+Within an epoch the search briefly trials greedy and regret-2 under distance, raw heat and distance-calibrated heat. The calibrated score adds a clipped log-ratio of distance and heat ranks, weighted by \(0.25\), to normalized negative distance. The weight was selected on training geometries. The trial yielding the best feasible economic value supplies the repair policy for the remainder of the epoch. A bounded annealing rule diversifies the working fleet, and every fourth epoch restarts from the best incumbent. The epoch budget is \(1.6\) s including inference, capped by the remaining online time.
+
+\subsection{Proposing a customer order and choosing its route boundaries}
+Every third epoch, the solver selects one route uniformly and visits other routes in order of their minimum inter-customer distance to that route. It selects two to four complete routes with at most 24 customers in total, when available. These customers belong to the 40-customer mask. A proposal begins with a random concatenation of the selected routes, each reversed with probability \(0.25\). It applies one to four relocations or segment reversals, favouring pairs with a high sum of forward and reverse heat scores. Each proposal is a complete customer order \(\pi=(\pi_1,\ldots,\pi_m)\). It specifies neither trip boundaries nor vehicle count.
+
+For each consecutive segment, set \(w_{ij}=u((\pi_{i+1},\ldots,\pi_j))\) if that route meets every constraint and \(w_{ij}=-\infty\) otherwise. A longest-path recursion finds the economically best feasible segmentation of the proposed order,
+\begin{equation}
+ V_0=0,\qquad V_j=\max_{0\leq i<j}\{V_i+w_{ij}\},\qquad j=1,\ldots,m .
+ \label{eq:split}
+\end{equation}
+Backtracking yields dispatchable routes. This uses the classical route-first Split principle \citep{vidal2016split} with route-specific cold-chain values. For \(m=24\), there are at most 300 candidate segments per proposed order. The search evaluates as many orders as the local time allowance permits (at most \(0.30\) s after inference and within the epoch). An improving partition replaces the selected routes while the rest of the fleet retains its order. Only a fully evaluated fleet improving the recorded incumbent before the deadline contributes to the returned solution. Equation~\eqref{eq:split} is exact conditional on the proposed order. The choice of route bundle and its candidate orders remains heuristic.

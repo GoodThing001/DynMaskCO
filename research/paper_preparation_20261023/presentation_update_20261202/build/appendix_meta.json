@@ -1,0 +1,374 @@
+{
+  "slides": [
+    {
+      "slide": 21,
+      "title": "补充证据：从整体优势到机制与适用范围",
+      "subtitle": "固定方法与既有数据角色；各批次分别呈现",
+      "cue": "主结果回答百客冷链任务是否有效，消融回答增益来自哪里，经典与规模测试回答结论可延伸到哪里。",
+      "sources": [
+        "来源：补充实验总报告，2026-11-30；P5 标准任务 V2 总报告"
+      ]
+    },
+    {
+      "slide": 22,
+      "title": "同期四臂：把学习引导与分车组合分开比较",
+      "subtitle": "26 案例、3 个新配对种子、同初解、同物理核、每臂 60 秒",
+      "cue": "横向比较学习引导，纵向比较跨车顺序与经济分车组合。组合包含路线分组、顺序提案和动态规划分车，不能分别归因于其中一个算子。",
+      "sources": [
+        "来源：factorial_confirm01/RESULTS.md；固定 f0_r0，种子 68701–68703"
+      ]
+    },
+    {
+      "slide": 23,
+      "title": "跨车顺序与经济分车组合在两种引导下均有效",
+      "subtitle": "三来源等权；两条预先指定主比较采用 97.5% 区间",
+      "cue": "正向增量同时出现在学习和纯距离条件下，因此组合贡献不依赖将全部收益归于神经网络。交互区间跨零，不能宣称两部分有稳定超加和作用。",
+      "sources": [
+        "来源：factorial_confirm01/summary.csv；案例分层 bootstrap 10,000 次"
+      ]
+    },
+    {
+      "slide": 24,
+      "title": "机制收益存在来源差异，主要贡献集中于 XTW",
+      "subtitle": "每案例先平均三种子；同一来源内部配对",
+      "cue": "两个分车增量在VRPPDL与XTW更明确；RWVRP增量较小。学习增量主要来自XTW，不能把来源平均解释为每个城市都改善。",
+      "sources": [
+        "来源：factorial_confirm01/source_contrasts.csv"
+      ]
+    },
+    {
+      "slide": 25,
+      "title": "组合通过品质、距离与制冷成本共同改变净效益",
+      "subtitle": "成本变化为“启用组合 − 不启用组合”；负值表示成本减少",
+      "cue": "学习条件下三类成本都减少；纯距离条件下，更多运输与制冷成本换来更大的品质损失下降。两条路径都提高净效益。",
+      "sources": [
+        "来源：factorial_confirm01/summary.csv"
+      ]
+    },
+    {
+      "slide": 26,
+      "title": "增强 ALNS 后，完整方法仍保持平均净效益优势",
+      "subtitle": "26 案例 × 3 种子；训练几何锁定移除量 10、冷却率 0.995",
+      "cue": "增强ALNS确实提升了传统基线，而完整方法仍取得正向来源等权增量。本批的学习差值区间跨零，与同期四臂的不同种子结果分别报告。",
+      "sources": [
+        "来源：p7_external04/summary.csv；p7_native_dev03/decision.json"
+      ]
+    },
+    {
+      "slide": 27,
+      "title": "九种冷链情景揭示经济参数的实际取舍",
+      "subtitle": "9 案例 × 9 情景 × 3 种子 × 3 方法 = 729 端点",
+      "cue": "品质阈值提高时相对优势更清楚；货值翻倍和运费翻倍下平均差值转负，但描述性区间跨零。情景分析用于说明适用条件，不能当作实测企业参数验证。",
+      "sources": [
+        "来源：p6_extended02/summary.csv；九情景均为独立重新求解"
+      ]
+    },
+    {
+      "slide": 28,
+      "title": "品质约束收紧时，重新规划恢复车队可行性",
+      "subtitle": "648 条固定路线情景复评，与独立重新求解分别统计",
+      "cue": "旧路线失效时讨论恢复可行，不给不可行路线填有限收益。旧路线仍可行时才比较重规划的净效益变化。",
+      "sources": [
+        "来源：p6_extended02/replanning_summary.csv"
+      ]
+    },
+    {
+      "slide": 29,
+      "title": "固定状态诊断：训练热图降低平均插位遗憾",
+      "subtitle": "26 案例、78 状态、156 掩码、1,560 个客户；原始热图",
+      "cue": "这里评价固定动作集合中的排序信息，尚未包含在线搜索的前向代价与状态演化。训练模型平均好于随机模型，但对距离排序的区间跨零。",
+      "sources": [
+        "来源：p8_case_metrics.csv；project_guide_zh_20261202/fixed_state_summary.csv"
+      ]
+    },
+    {
+      "slide": 30,
+      "title": "完整框架重复：学习收益随冻结检查点变化",
+      "subtitle": "9 案例 × 3 搜索种子 × 5 臂 = 135 端点；每臂 60 秒",
+      "cue": "本页检验同一搜索控制器下不同冻结模型的实际收益。r2在该小面板上为正，冻结主方法仍保留r0，不能用外部表现事后换权重。",
+      "sources": [
+        "来源：fullwall02r1/summary.csv"
+      ]
+    },
+    {
+      "slide": 31,
+      "title": "排序与预算诊断未形成跨检查点的稳定学习优势",
+      "subtitle": "9 案例 × 3 种子 × 8 排序臂 × 2 预算 = 432 端点",
+      "cue": "60秒控制部署资源，固定工作量控制候选尝试数量。两种预算下实际路线请求数仍有差异，因此不能把跨预算差值完全归因于网络开销。",
+      "sources": [
+        "来源：rankbudget01/summary.csv；固定重构 87,040 次、20 轮、512 顺序/合格块"
+      ]
+    },
+    {
+      "slide": 32,
+      "title": "六个十客户认证子问题：两种分车方法均达最优",
+      "subtitle": "有序路线枚举 + 集合划分；保留原始客户属性",
+      "cue": "最优值来自独立枚举与集合划分，不由测试算法自己定义。学习版与距离版同达最优，支持完整搜索框架，但不能区分学习模块的独立贡献。",
+      "sources": [
+        "来源：sized_native01r1/small_summary.csv；p9_exact_10_compiled.jsonl"
+      ]
+    },
+    {
+      "slide": 33,
+      "title": "真实规模测试明确了百客方法的适用范围",
+      "subtitle": "3 个母实例 × 4 个嵌套规模 × 3 种子 × 3 方法 = 108 端点",
+      "cue": "本页只覆盖三个嵌套母实例。500客下神经版受前向耗时与固定轮窗口限制，不能据百客优势延伸为大规模优势。",
+      "sources": [
+        "来源：sized_native01r1/scale_contrasts.csv；先母实例内平均种子"
+      ]
+    },
+    {
+      "slide": 34,
+      "title": "规模瓶颈集中于神经前向与固定轮窗口",
+      "subtitle": "完整方法真实特征、掩码、重构、分车与独立评价均执行",
+      "cue": "终值只使用60秒内完成评价的可行解。前向接近整个预算时，增加模型信息没有转化为足够搜索工作量，这解释了500客结果。",
+      "sources": [
+        "来源：sized_native01r1/execution_summary.csv"
+      ]
+    },
+    {
+      "slide": 35,
+      "title": "经典与冷链任务采用不同目标和评价单位",
+      "subtitle": "P5-V2：标准目标 Python 适配；与冷链原生求解器分别报告",
+      "cue": "标准任务适配保持冷链检查点不变，但目标函数与实现不同。这里检验迁移表现，不能把距离Gap和冷链净效益相加或排序。",
+      "sources": [
+        "来源：P5_standard_vrp_v2/EXPERIMENT_PROTOCOL_V2.md；FINAL_REPORT_V2.md"
+      ]
+    },
+    {
+      "slide": 36,
+      "title": "CVRP：分车方法优于部分基线，但与 PyVRP 仍有差距",
+      "subtitle": "CVRPLIB X：100 实例 × 3 种子；Gap 越低越好",
+      "cue": "同为距离最小化的比较中，PyVRP在三个规模段均有更低的参考差距。学习版均值低于部分传统基线，但不优于同规则距离版。",
+      "sources": [
+        "来源：cvrp_gap_by_size.csv；P5-V2 自有方法，P5-V1 冻结外部结果按协议复用"
+      ]
+    },
+    {
+      "slide": 37,
+      "title": "CVRP 消融：结构贡献与神经引导方向不同",
+      "subtitle": "ΔD = 100 × (D_A − D_B) / D_B；负值表示改善",
+      "cue": "分车搜索在两种引导下改善标准距离目标，而训练热图在同结构比较中平均增加距离。该结果帮助把搜索结构贡献与冷链训练知识的迁移能力分开。",
+      "sources": [
+        "来源：mechanism_source_table.csv（CVRP 部分）；cvrp_neural_effect.csv"
+      ]
+    },
+    {
+      "slide": 38,
+      "title": "VRPTW：六类实例分别报告车辆数与距离",
+      "subtitle": "单元格为平均 K / 平均 D；PyVRP 为距离目标参照",
+      "cue": "自有求解按车辆数优先，然后距离；PyVRP适配器未设置车辆固定成本，实际优化距离，不能称它是相同字典序目标的排名赢家。各自终解通过独立双精度复算。",
+      "sources": [
+        "来源：vrptw_six_categories.csv；既有逐端点表重汇；PyVRP 0.11.3 冻结适配器"
+      ]
+    },
+    {
+      "slide": 39,
+      "title": "VRPTW 消融：分开比较车辆数与同车数距离",
+      "subtitle": "各比较 168 配对；胜负采用 (K,D) 字典序，距离平局容差 10⁻⁶",
+      "cue": "分车组合更常减少车辆，但相同车辆数子集中平均距离可增加。车辆数和距离采用不同单位，分别展示才能清楚解释字典序目标的取舍。",
+      "sources": [
+        "来源：vrptw_neural_mechanism_separate_metrics.csv；已有端点重新汇总"
+      ]
+    },
+    {
+      "slide": 40,
+      "title": "输入归一化对齐未带来稳定的标准任务收益",
+      "subtitle": "STD_NORM 相对 ORDER_SPLIT；既有 468 个正式端点",
+      "cue": "VRPTW的146是排除22个平局后的符号检验样本量，配对总数是168。该受控结果不支持把标准任务落后主要归因于输入尺度。",
+      "sources": [
+        "来源：std_norm.csv；P5-V2 V2-10 输入编码对齐分析"
+      ]
+    },
+    {
+      "slide": 41,
+      "title": "Solomon 冷链投影：完整方法对外部基线保持优势",
+      "subtitle": "P4：9 个百客 C 类投影 × 3 种子 × 18 方法 = 486 端点",
+      "cue": "本页使用Solomon几何和冷链投影目标，不是上一节的标准VRPTW。C1与C2分别报告，距离版略优于学习版的数值也保留。",
+      "sources": [
+        "来源：表11_Solomon冷链18法.csv；P4_solomon_coldchain 完整 18 方法表"
+      ]
+    },
+    {
+      "slide": 42,
+      "title": "Solomon 冷链消融：组合有收益，学习增量为负均值",
+      "subtitle": "每个单元格为完整方法相对对应方法的平均 ΔU",
+      "cue": "冷链场景下也并非所有面板都有正向学习增量。本页强化结构贡献而非神经增益的普遍性，两个类群的距离版平均略优。",
+      "sources": [
+        "来源：表11b_Solomon配对增量.csv；P4 既有端点"
+      ]
+    },
+    {
+      "slide": 43,
+      "title": "数据来源端方法按原任务与统一复评分开介绍",
+      "subtitle": "数据来自同一来源，不代表目标、约束与计费口径相同",
+      "cue": "新增来源端资料用于说明任务原貌和参照方法。若缺乏同一任务、同一目标、同一预算的端点，就不能把作者原表数字放入统一冷链排名。",
+      "sources": [
+        "来源：classic_source/source_method_evidence.csv；P5-V2 来源与评价器说明"
+      ]
+    },
+    {
+      "slide": 44,
+      "title": "基线的训练与迁移身份需要同时说明",
+      "subtitle": "统一在线比较不意味着相同训练成本或原论文完整复现",
+      "cue": "公平比较在本项目的目标、在线预算和评价器层面成立，但训练数据及预训练投入不同。原论文简介解释方法思想，项目表格报告本地适配结果。",
+      "sources": [
+        "来源：冻结基线清单、P1_original_baselines、统一前瞻实验协议"
+      ]
+    },
+    {
+      "slide": 45,
+      "title": "基础掩码与插位保护参照补足框架贡献",
+      "subtitle": "P1：62 案例 × 3 种子 × 2 内部参照 = 372 端点",
+      "cue": "MASK是10客移除、topk=8的基础掩码重构；SLOT添加最短可行绕行保护位。完整方法相对这两项参照体现整体搜索框架增量，各面板按原批次和几何身份报告。",
+      "sources": [
+        "来源：表6b_相对MASK与SLOT配对增量表.csv；P1_original_baselines"
+      ]
+    },
+    {
+      "slide": 46,
+      "title": "来源端方法：新增原作者算法的任务定位",
+      "subtitle": "原论文算法思想与本地统一冷链实验分列",
+      "cue": "VRPPDL原仓库公开ALNS及ALNS辅助列生成代码，但尚无作者方法在当前冻结净效益目标下的完整端点。正式稿与预印本数值不混用；这里只介绍已核实方法。",
+      "sources": [
+        "来源：source_method_evidence.csv；作者论文与数据仓库，详细链接见备注"
+      ]
+    },
+    {
+      "slide": 47,
+      "title": "相关冷链研究：经济模型与算法机制各有侧重",
+      "subtitle": "补充 AHACO、RRP/LAHC 的文献位置与原始目标",
+      "cue": "AHACO和LAHC是相关方法，不是P1内部MASK和SLOT的别名。没有当前同目标完整复评端点时，不能声称已在本批实验中击败它们。",
+      "sources": [
+        "来源：AHACO DOI 10.1109/TITS.2023.3249403；RRP DOI 10.3390/en13236214"
+      ]
+    },
+    {
+      "slide": 48,
+      "title": "AM：注意力编码与逐点构造路线",
+      "subtitle": "ICLR 2019 · 会议论文 · 现行 CCF A（2026 第七版）",
+      "cue": "AM的统一性是统一建模框架，不等于一份权重零样本覆盖全部任务。图2展示TSP，其上下文包含图、首节点、末节点；VRP相应改用容量等问题特定状态。该方法的局部可行性掩码与本项目的掩码重构不是同一个概念。",
+      "sources": [
+        "来源：Attention, Learn to Solve Routing Problems!，ICLR 2019；原图 1，第 3 页；原图 2，第 4 页（解码器以 TSP 展示）",
+        "https://openreview.net/forum?id=ByxBFsRqYm"
+      ]
+    },
+    {
+      "slide": 49,
+      "title": "CaDA：约束提示与全局—稀疏双注意力",
+      "subtitle": "ICML 2025 · 会议论文 · 现行 CCF A（2026 第七版）",
+      "cue": "C、O、TW、L、B分别表示容量、开放路线、时窗、路长限制、回程取货。论文使用POMO式多起点共享基线；POMO不宜写成CaDA的新发明。Top-k稀疏分支的作用是聚焦关键关联，不据此直接声称端到端复杂度降为O(nk)。约束提示也不自动涵盖本项目的品质价值与制冷费用，需要相应任务适配。",
+      "sources": [
+        "来源：CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention，ICML 2025；原图 2，第 4 页",
+        "https://proceedings.mlr.press/v267/li25bi.html"
+      ]
+    },
+    {
+      "slide": 50,
+      "title": "CaR：联合学习构造与可行性精修",
+      "subtitle": "ICLR 2026 · 会议论文 · 现行 CCF A（2026 第七版）",
+      "cue": "原文 GPU 批量推理时间不与本项目单实例单物理核 60 秒直接比较。CaR 并非在所有任务上理论保证零违约；TSPTW 表中仍存在非零不可行率。",
+      "sources": [
+        "来源：Towards Efficient Constraint Handling in Neural Solvers for Routing Problems，ICLR 2026；原图 Figure 1，第 5 页；原图 2，第 6 页",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1413fbda783a5bad7947c2f7396ba64b-Abstract-Conference.html",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/1413fbda783a5bad7947c2f7396ba64b-Paper-Conference.pdf",
+        "https://openreview.net/forum?id=raDFGuQxvD",
+        "https://arxiv.org/abs/2602.16012",
+        "https://github.com/jieyibi/CaR-constraint"
+      ]
+    },
+    {
+      "slide": 51,
+      "title": "MVMoE：多任务专家混合与分层门控",
+      "subtitle": "ICML 2024 · 会议论文 · 现行 CCF A（2026 第七版）",
+      "cue": "论文目标为路径长度最小化，涉及容量、开放路线、回程取货、路长限制、时窗等组合。编码器使用基础门控，分层门控主要用于解码器以减少每步MoE计算。论文报告10个未见VRP变体上的零样本结果，其定义是未见约束组合；不应将其等同于本项目的冷链物理模型泛化。",
+      "sources": [
+        "来源：MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts，ICML 2024；原图 2，第 4 页",
+        "https://proceedings.mlr.press/v235/zhou24c.html"
+      ]
+    },
+    {
+      "slide": 52,
+      "title": "RRNCO：面向真实非对称路网的神经求解",
+      "subtitle": "ICLR 2026 · 会议论文 · 现行 CCF A（2026 第七版）",
+      "cue": "RRNCO 原论文 100 城市基准与本项目 RWVRP 8 城市零售面板不是同一数据集；本项目任务适配结果不称原论文复现。",
+      "sources": [
+        "来源：RRNCO: Towards Real-World Routing with Neural Combinatorial Optimization，ICLR 2026；原图 Figure 2，第 4 页",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9446c291a8744a125a0bda5b18f4d5a1-Abstract-Conference.html",
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/9446c291a8744a125a0bda5b18f4d5a1-Paper-Conference.pdf",
+        "https://openreview.net/forum?id=sKvo9ZZfpe",
+        "https://arxiv.org/abs/2503.16159v2",
+        "https://github.com/ai4co/real-routing-nco"
+      ]
+    },
+    {
+      "slide": 53,
+      "title": "方法差异：通用构造策略与冷链经济搜索",
+      "subtitle": "比较目标、核心决策及求解方式；五篇均为会议论文",
+      "cue": "这些工作着力解决不同问题。我们的贡献定位于静态冷链经济决策与已有解改进，避免将沿用的注意力架构或掩码训练包装为新发明。",
+      "sources": [
+        "来源：五篇原论文；本项目 METHOD_FREEZE.md"
+      ]
+    },
+    {
+      "slide": 54,
+      "title": "本项目的创新集中在顺序与经济分车的耦合",
+      "subtitle": "冻结掩码模型提供候选信息，经济评价统一选择车队方案",
+      "cue": "最强的机制证据是两种引导条件下组合都提高净效益。将严格经济评价、跨车顺序和路线划分放进同一搜索过程，是相对通用构造模型的任务层创新。",
+      "sources": [
+        "来源：同期四臂、增强 ALNS、六个精确子问题报告"
+      ]
+    },
+    {
+      "slide": 55,
+      "title": "证据支持百客静态冷链方法论文定位",
+      "subtitle": "主要优势、经济取舍与适用边界共同构成完整结论",
+      "cue": "汇报结束时强调方法贡献与证据范围：当前结果支持静态百客冷链方法整合；经典任务、检查点差异和大规模瓶颈都是研究结论的一部分。",
+      "sources": [
+        "来源：当前冻结方法与全部已完成实验"
+      ]
+    }
+  ],
+  "tableSlides": [
+    1,
+    2,
+    4,
+    7,
+    8,
+    8,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    33,
+    34,
+    35
+  ],
+  "chartSlides": [
+    5,
+    9,
+    14
+  ],
+  "fontPolicy": {
+    "basis": "reference",
+    "families": [
+      "华文楷体",
+      "Times New Roman",
+      "方正小标宋简体",
+      "Cambria Math"
+    ],
+    "referencePath": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\presentation_update_20261202/source/MASKCO_静态冷链模型汇报_统一前瞻实验_20261121.pptx"
+  }
+}

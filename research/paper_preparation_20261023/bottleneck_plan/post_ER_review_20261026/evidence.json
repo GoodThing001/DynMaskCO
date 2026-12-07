@@ -1,0 +1,98 @@
+[
+  {
+    "id": "F01",
+    "claim": "ER按原门槛STOP",
+    "kind": "已有证据",
+    "value": "fixed32 ER−U −310.356437 U；wall60 −241.095747 U",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\economic_destroy_region_20261025\\b02\\RESULTS.md",
+    "limitation": "四个已见train实例，不能泛化"
+  },
+  {
+    "id": "F02",
+    "claim": "逐轮源工作解可复原",
+    "kind": "已有证据",
+    "value": "47386完整候选、47385计入原预算；分解误差≤1.82e-12",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\reconstruction_details.csv",
+    "limitation": "只重算归档金额差，不重新评价路线"
+  },
+  {
+    "id": "F03",
+    "claim": "未完成可行性未知",
+    "kind": "未知",
+    "value": "21轮无完整候选，另1条完整候选迟到",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\unknowns48.csv",
+    "limitation": "未完成不能记为不可行"
+  },
+  {
+    "id": "F04",
+    "claim": "预算内正ΔU提案全部接受",
+    "kind": "已有证据",
+    "value": "正差与实际接受逐条一致，差异0",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\reconstruction_details.csv",
+    "limitation": "不恢复WM，不证明所有劣解接受策略无效"
+  },
+  {
+    "id": "F05",
+    "claim": "fixed32与wall60首32是相同轨迹",
+    "kind": "已有证据",
+    "value": "768对路线、金额和移除集合完全相同",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\fixed32_wall_prefix_identity.json",
+    "limitation": "不能当成两份独立支持"
+  },
+  {
+    "id": "F06",
+    "claim": "SR/ER更集中",
+    "kind": "已有证据",
+    "value": "wall60平均涉及原路线U9.214/SR5.672/ER5.663",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\macro_metrics6.csv",
+    "limitation": "来源状态、时间和集合支持共同混杂"
+  },
+  {
+    "id": "F07",
+    "claim": "相关集合支持至多100种",
+    "kind": "源码事实",
+    "value": "100个锚点确定最近9；实测每单元60—97种",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\economic_destroy_selection.py",
+    "limitation": "支持集大小不量化其因果效应"
+  },
+  {
+    "id": "F08",
+    "claim": "后期反复处理已知源状态与移除集",
+    "kind": "已有证据",
+    "value": "30—60秒SR/ER无改善接受，重复比例约99.94%/99.45%",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\stage_macro_metrics.csv",
+    "limitation": "不据此给STOP_ER追加缓存或门控"
+  },
+  {
+    "id": "F09",
+    "claim": "U输入集合新但输出仍重复",
+    "kind": "已有证据",
+    "value": "U同源/同移除集重复0%，完整候选重复约79.98%",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\macro_metrics6.csv",
+    "limitation": "不证明存在更优联合修复"
+  },
+  {
+    "id": "F10",
+    "claim": "纯加速不足以解释fixed32差距",
+    "kind": "已有证据",
+    "value": "固定32次ER已低于U310.36 U",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\economic_destroy_region_20261025\\b02\\RESULTS.md",
+    "limitation": "等完整次数不是等候选或等工作状态"
+  },
+  {
+    "id": "F11",
+    "claim": "高当前损失不等于可修复收益",
+    "kind": "解释假设",
+    "value": "g_i只分配当前损失，没有删除ΔU或联合改进界",
+    "source": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\economic_destroy_selection.py",
+    "limitation": "不能推广为所有经济信号无效"
+  },
+  {
+    "id": "F12",
+    "claim": "固定骨架存在联合改进空间",
+    "kind": "待验证假设",
+    "value": null,
+    "source": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\post_ER_review_20261026\\后续方案_DRAFT.md",
+    "limitation": "没有对应局部上界，不能直接选新算法"
+  }
+]

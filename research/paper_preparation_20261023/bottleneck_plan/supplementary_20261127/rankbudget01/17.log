@@ -1,0 +1,25 @@
+ERROR:2026-11-28 15:06:30,929:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+xtw_n979_p100 economy wall U=123689.182261 iterations=169992 epochs=38
+xtw_n979_p100 economy work U=123670.152300 iterations=87040 epochs=20
+xtw_n979_p100 f0_r0_raw work U=123993.286713 iterations=87040 epochs=20
+xtw_n979_p100 f0_r0_raw wall U=124064.170906 iterations=149523 epochs=38
+xtw_n979_p100 f0_r0_calibrated wall U=123814.981916 iterations=140595 epochs=38
+xtw_n979_p100 f0_r0_calibrated work U=123621.583191 iterations=87040 epochs=20
+xtw_n979_p100 f0_r1_raw work U=123797.639974 iterations=87040 epochs=20
+xtw_n979_p100 f0_r1_raw wall U=124051.279029 iterations=173707 epochs=38
+xtw_n979_p100 f0_r1_calibrated wall U=123675.064377 iterations=171875 epochs=38
+xtw_n979_p100 f0_r1_calibrated work U=123324.293870 iterations=87040 epochs=20
+xtw_n979_p100 f0_r2_raw work U=123967.036400 iterations=87040 epochs=20
+xtw_n979_p100 f0_r2_raw wall U=123954.784217 iterations=179579 epochs=38
+xtw_n979_p100 f0_r2_calibrated wall U=123988.739035 iterations=163250 epochs=38
+xtw_n979_p100 f0_r2_calibrated work U=123418.924294 iterations=87040 epochs=20
+xtw_n979_p100 distance work U=123329.192079 iterations=87040 epochs=20
+xtw_n979_p100 distance wall U=123921.139361 iterations=324491 epochs=38

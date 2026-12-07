@@ -1,0 +1,107 @@
+\section{Results}
+
+\subsection{External comparisons on newly selected cases}
+MaskCO--OrderSplit achieved the highest mean net benefit among the 13 externally compared solvers on each prospective source. It placed in the top three on all 26 units and ranked first on 19: all ten freight days, five of eight XTW geometries and four of eight retail cities. Table~\ref{tab:primary} gives absolute benefits and the scale of the improvement. Source means cannot be compared as measures of instance difficulty because the nominal cargo value differs across sources.
+
+\begin{table}[tbp]
+\centering
+\caption{Prospective performance on 100-customer cases. The comparator is selected by its mean over the entire source. Loss saved divides the paired net-benefit gain by the comparator's mean quality loss plus travel and refrigeration expenditure.}
+\label{tab:primary}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Freight days & XTW geometries & Retail cities\\
+\midrule
+Evaluation units & 10 & 8 & 8\\
+Mean net benefit (U) & 158,237.76 & 91,133.09 & 833,636.86\\
+Best external method & ALNS & NDS-Econ & ALNS\\
+Best external mean (U) & 158,191.59 & 90,997.65 & 833,627.62\\
+Paired gain (U) & $+46.17$ & $+135.44$ & $+9.24$\\
+Controllable loss saved & $0.90\%$ & $0.84\%$ & $0.11\%$\\
+Wins vs.\ best external & 10/10 & 8/8 & 4/8\\
+First among 13 on unit & 10/10 & 5/8 & 4/8\\
+Source rank among all 16 & 2 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matched runs distinguish consistent source-level performance from isolated wins (Fig.~\ref{fig:effects}). The freight advantage over ALNS was 46.17~U, with a descriptive 95\% interval of $[29.14,64.16]$. The five Belgian days averaged $+24.15$~U and the five Dutch days $+68.18$~U. On XTW the mean advantage over NDS-Econ was 135.44~U, with interval $[51.45,235.55]$. The proposed solver beat NDS-Econ on all eight geometries, although a different competitor led on three individual geometries. Against ALNS on retail layouts, the interval was $[-4.06,30.20]$~U. The three source-specific comparisons thus differ in both the magnitude and the consistency of their gains.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/paired_effects.pdf}
+\caption{Paired net-benefit differences for the complete solver. Open circles represent individual days, geometries or cities after averaging three seeds. Diamonds are source means and lines are 95\% descriptive intervals from whole-unit resampling with seeds fixed. External comparators are ALNS, NDS-Econ and ALNS in source order. The matched comparator uses distance within the same repair and splitting rules.}
+\label{fig:effects}
+\end{figure}
+
+Figure~\ref{fig:ranks} shows the full external comparison. ALNS and NDS-Econ were the closest competitors. Giving equal weight to the three sources, the complete solver gained 75.37~U over ALNS ($[43.76,109.44]$) and 84.76~U over NDS-Econ ($[54.03,120.66]$). Its advantage over ALNS was positive for each of the three paired seeds ($106.45$, $37.77$ and $81.88$~U). The larger differences against several constructive policies partly reflect how often they improved the common initial fleet. On XTW, CaR, POMO and Attention Model returned the initial benefit on all 24 case--seed runs. By contrast, all 24 ALNS and NDS-Econ runs improved it. A feasible fallback provides a dispatchable result while exposing when a transferred policy contributed little within the deadline.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/benchmark_ranks.pdf}
+\caption{The complete solver and twelve external methods. Left: rank by source mean, with ties assigned their least favourable occupied rank. Right: source-equal mean paired advantage of MaskCO--OrderSplit over each external method, with 95\% descriptive intervals. The horizontal effect axis uses a logarithmic scale. The two panels use the same ordering of methods.}
+\label{fig:ranks}
+\end{figure}
+
+\subsection{Isolating the heatmap contribution}
+Replacing neural scores with distance scores inside the full search changes both proposal quality and the number of attempts that fit into a minute. This matched comparison yielded $-0.07$~U on freight days, $+35.29$~U on XTW and $+1.09$~U in retail cities. It explains why the freight panel places second of 16 once internal controls are included: the matched distance solver led by 0.07~U. Source-equal pooling gives $+12.11$~U ($[-3.04,32.74]$). The corresponding paired seed means were $+4.74$, $-4.13$ and $+35.71$~U. Differences against the two earlier distance controls were substantially larger (Table~\ref{tab:ablation}).
+
+\begin{table}[tbp]
+\centering
+\caption{Ablations under the same online budget. The top panel gives source-equal contrasts against three internal controls. The bottom panel applies the prespecified matched-distance stability rule within each prospective source.}
+\label{tab:ablation}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Internal control & Gain (U) & 95\% descriptive interval (U)\\
+\midrule
+Distance in the full solver & $+12.11$ & $[-3.04,\ 32.74]$\\
+Original distance repair (DIST) & $+388.37$ & $[174.80,\ 691.09]$\\
+Protected-slot repair (DIST\_SLOT) & $+238.76$ & $[146.33,\ 348.29]$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Source & Gain (U) & Unit wins & Seed wins & Stability rule\\
+\midrule
+Freight days & $-0.07$ & 6/10 & 2/3 & Unmet\\
+XTW geometries & $+35.29$ & 6/8 & 3/3 & Met\\
+Retail cities & $+1.09$ & 4/8 & 1/3 & Unmet\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The larger improvements over DIST and DIST\_SLOT include changes to the repair neighbourhood and the split decoder. A development comparison isolated the addition of cross-route order proposals and splitting to a predecessor that already reused each heatmap for several repairs. Across 27 reserved cases, that addition improved mean net benefit by 6.29~U on the Danish panel, 96.04~U on XTW and 8.94~U on Homberger--Gehring (GH). A direct four-arm experiment on eight previously studied cases compared the complete solver with the original cold-chain MaskCO adaptation using the same weights. All seven distinct geometries improved (Appendix~\ref{app:additional}). Together these experiments attribute a repeatable part of the improvement to the reconstruction design. The additional return on learned edge scores has clear source dependence. Even on XTW, where the directional stability rule was met, its descriptive interval over eight geometries was $[-9.11,96.27]$~U.
+
+\subsection{What changes in the delivery plan?}
+The objective in Eq.~\eqref{eq:objective} separates the value retained at delivery from the cost of driving and cooling. On all three prospective sources the complete solver preserved more product value than the strongest external method, at the expense of higher mean travel and refrigeration costs (Table~\ref{tab:decomposition}). On freight days, for example, the plans saved 136.68~U in quality loss and spent an extra 90.51~U moving and cooling the goods. Because the nominal delivered quantity is fixed, each unit of recovered quality value counts in full. A distance-only performance measure would reverse the direction of this comparison.
+
+\begin{table}[tbp]
+\centering
+\caption{Mean saving by component against the source-best external method, in U. Positive entries are lower losses or costs for the proposed fleet. Totals are calculated before rounding.}
+\label{tab:decomposition}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Source & Comparator & Quality & Distance & Cooling & Net\\
+\midrule
+Freight & ALNS & $+136.68$ & $-82.49$ & $-8.02$ & $+46.17$\\
+XTW & NDS-Econ & $+206.39$ & $-64.12$ & $-6.83$ & $+135.44$\\
+Retail & ALNS & $+51.68$ & $-38.68$ & $-3.76$ & $+9.24$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One Belgian freight day illustrates the trade-off at the level of an actual plan (Fig.~\ref{fig:routes}). We take the first registered Belgian day and first seed and highlight its largest consignment. Both fleets delivered that 4,534~kg order on the same route and in the same position, 91.09 minutes after departure at a modelled quality retention of 98.32\%. The changes occurred elsewhere. The proposed plan used 16 vehicles and ALNS used 14. The proposed plan recovered 85.65~U of quality value and incurred an extra 54.76~U of travel and 5.32~U of cooling, leaving 25.57~U in additional net benefit. The absence of a fixed vehicle activation charge in Eq.~\eqref{eq:objective} matters for this comparison. A charge above about 12.78~U for each extra vehicle would reverse the ranking of these two fixed plans.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/route_example.pdf}
+\caption{Two audited plans for the same 100 deliveries on the first Belgian Monday (seed 65001). Top panels show the full service area and bottom panels enlarge the same dashed rectangle. Straight segments join anonymized stops. Dark and grey traces identify shared routes, including the route to the largest order (star). Coloured traces show routes unique to each fleet.}
+\label{fig:routes}
+\end{figure}
+
+Retail results give a more local picture (Fig.~\ref{fig:cities}). The San Francisco Bay Area gained 78.25~U over ALNS. Melbourne lost 13.61~U, the largest loss. Four of eight cities improved, and leaving the Bay Area out reduces the seven-city mean to $-0.62$~U. This descriptive omission measures sensitivity to one layout. All eight cities remain in the primary estimate. Against matched distance, even the largest retail gain was only 8.97~U.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/retail_heterogeneity.pdf}
+\caption{Retail-city differences under the two comparisons. Each marker averages the same three paired seeds. City order follows the contrast with ALNS in both panels. The two axes use different scales so that the smaller matched-distance effects remain visible.}
+\label{fig:cities}
+\end{figure}

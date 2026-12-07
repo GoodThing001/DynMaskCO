@@ -1,0 +1,1505 @@
+=== PDF PAGE 1 ===
+   MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+
+        Jianan Zhou 1 Zhiguang Cao 2 Yaoxin Wu 3 Wen Song 4 Yining Ma 1  Jie Zhang 1 Chi Xu 1 5
+
+
+                 Abstract                             applications in logistics (Cattaruzza et al., 2017), transporta-
+                                                                tion (Wu et al., 2023), and manufacturing (Zhang et al.,
+    Learning  to solve  vehicle  routing problems                                                          2023). The intrinsic NP-hard nature makes VRPs expo-
+    (VRPs) has garnered much attention. However,                                                                nentially expensive to be solved by exact solvers. As an
+    most neural solvers are only structured and trained                                                                   alternative, heuristic solvers deliver suboptimal solutions
+     independently on a specific problem, making                                                           within reasonable time, but need substantial domain exper-
+    them less generic and practical.  In this paper,                                                                        tise to be designed for each problem. Recently, learning
+   we aim to develop a unified neural solver that                                                                to solve VRPs has received much attention (Bengio et al.,
+    can cope with a range of VRP variants simulta-                                                         2021; Bogyrbayeva et al., 2024), with fruitful neural solvers
+     neously.  Specifically, we propose a multi-task                                                          being developed. Most of them apply deep neural networks
+     vehicle routing solver with mixture-of-experts                                                                to learn solution construction policies via various training
+   (MVMoE), which greatly enhances the model                                                        paradigms (e.g., reinforcement learning (RL)). Besides gain-
+     capacity without a proportional increase in com-                                                            ing decent performance, they are characterized by less com-
+     putation. We further develop a hierarchical gat-                                                                 putational overhead and domain expertise than conventional
+     ing mechanism for the MVMoE, delivering a                                                                 solvers. However, prevailing neural solvers still need net-
+    good trade-off between empirical performance                                                  work structures tailored and trained independently for each
+    and computational complexity. Experimentally,                                                                  specific VRP, instigating prohibitive training overhead and
+     our method significantly promotes zero-shot gen-                                                                    less practicality when facing multiple VRPs.
+     eralization performance on 10 unseen VRP vari-
+     ants, and showcases decent results on the few-         In this paper, we aim to develop a unified neural solver,
+     shot setting and real-world benchmark instances.       which can be trained for solving a range of VRP variants si-
+   We further conduct extensive studies on the ef-         multaneously, and has decent zero-shot generalization capa-
+     fect of MoE configurations in solving VRPs,           bility on unseen VRPs. A few recent works explore similar
+    and observe the superiority of hierarchical gating        problem settings. Wang & Yu (2023) applies multi-armed
+    when facing out-of-distribution data. The source         bandits to solve multiple VRPs, while Lin et al. (2024)
+    code is available at: https://github.com/        adapts the model pretrained on one base VRP to target
+   RoyalSkye/Routing-MVMoE.                VRPs by efficient fine-tuning. They fail to achieve zero-shot
+                                                                generalization to unseen VRPs due to the dependence on net-
+                                                   works structured for predetermined problem variants. Liu
+                                                                      et al. (2024) empowers the neural solver with such general-
+1. Introduction                                                                       izability by the compositional zero-shot learning (Ruis et al.,
+Vehicle routing problems (VRPs) are a class of canonical    2021), which treats VRP variants as different combinations
+combinatorial optimization problems (COPs) in operation    of a set of underlying attributes and uses a shared network
+research and computer science, with a wide spectrum of     to learn their representations. However, it still leverages ex-
+                                                                    isting network structure proposed for simple VRPs, which
+   1College of Computing and Data Science, Nanyang Techno-     is limited by its model capacity and empirical performance.
+logical University, Singapore 2School of Computing and Infor-
+mation Systems, Singapore Management University, Singapore    Motivated by the recent advance of large language mod-
+3Department of Information Systems, Eindhoven University of     els (LLMs) (Kaplan et al., 2020; Floridi & Chiriatti, 2020;
+Technology, The Netherlands 4Institute of Marine Science and                                                    Touvron et al., 2023), we propose a multi-task VRP solverTechnology, Shandong University, China 5Singapore Institute of
+                                                          with mixture-of-experts (MVMoE). Typically, a mixture-of-Manufacturing Technology (SIMTech), Agency for Science, Tech-
+nology and Research (A*STAR), Singapore. Correspondence to:    expert (MoE) layer replaces a feed-forward network (FFN)
+Yaoxin Wu <y.wu2@tue.nl>.                                  with several "experts" in a Transformer-based model, which
+                          st                                       are a group of FFNs with respective trainable parameters.
+Proceedings of the 41   International Conference on Machine                                          An input to the MoE layer is routed to specific expert(s) by
+Learning, Vienna, Austria. PMLR 235, 2024. Copyright 2024 by
+                                                         a gating network, and only parameters in selected expert(s)the author(s).
+
+
+                                                1
+
+=== PDF PAGE 2 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+are activated (i.e., conditional computation (Jacobs et al.,    2021; Kool et al., 2022; Qiu et al., 2022; Sun & Yang, 2023;
+1991; Jordan & Jacobs, 1994)). In this manner, partially acti-   Min et al., 2023; Ye et al., 2023; Kim et al., 2024).  2)
+vated parameters can effectively enhance the model capacity    Improvement-based solvers, which learn policies to itera-
+without a proportional increase in computation, making the     tively refine an initial solution until a termination condition
+training and deployment of LLMs viable. Therefore, to-     is satisfied. The policies are often trained in contexts of clas-
+wards a more generic and powerful neural solver, we first     sic local search (Croes, 1958; Shaw, 1998) or specialized
+propose an MoE-based neural VRP solver, and present a     heuristic solvers (Helsgaun, 2017) for obtaining more effi-
+hierarchical gating mechanism for a good trade-off between     cient or effective search components (Chen & Tian, 2019;
+empirical performance and computational complexity. We   Lu et al., 2020; Hottung & Tierney, 2020; d O Costa et al.,
+choose the setting from Liu et al. (2024) as a test bed due    2020; Wu et al., 2021; Xin et al., 2021; Hudson et al., 2022;
+to its potential to solve an exponential number of new VRP   Zhou et al., 2023a; Ma et al., 2023). In general, construction-
+variants as any combination of the underlying attributes.      based solvers can efficiently achieve desired performance,
+                                                     whereas improvement-based solvers have the potential to
+Our contributions are summarized as follows. 1) We propose
+                                                                 deliver better solutions given prolonged inference time.
+a unified neural solver MVMoE to solve multiple VRPs,
+which first brings MoEs into the study of COPs. The sole    Recent research uncovers the deficient generalization ca-
+MVMoE can be trained on diverse VRP variants, and facili-    pability of neural solvers, which suffer from drastic per-
+tate a strong zero-shot generalization capability on unseen    formance decrement on unseen data (Joshi et al., 2021).
+VRPs. 2) We develop a hierarchical gating mechanism for    Previous works mainly focus on the cross-size generaliza-
+MVMoE to attain a favorable balance between empirical     tion (Fu et al., 2021; Hou et al., 2023; Son et al., 2023; Luo
+performance and computational overhead. Surprisingly, it     et al., 2023; Drakulic et al., 2023) or cross-distribution gen-
+exhibits much stronger out-of-distribution generalization     eralization (Zhang et al., 2022; Geisler et al., 2022; Bi et al.,
+capability than the base gating. 3) Extensive experiments    2022; Jiang et al., 2023) or both (Manchanda et al., 2022;
+demonstrate that MVMoE significantly improves the zero-   Zhou et al., 2023b; Wang et al., 2024) on a single problem.
+shot generalization against baselines on 10 unseen VRP    In this paper, we step further to explore the generalization
+variants, and achieves decent results on the few-shot setting    across different VRP variants (Wang & Yu, 2023; Liu et al.,
+and real-world instances. We further provide extensive stud-    2024; Lin et al., 2024).
+ies on the effect of MoE configurations (such as the position
+                                                       Mixture-of-Experts. The original idea of MoEs was pro-
+of MoEs, the number of experts, and the gating mechanism)
+                                                     posed three decades ago (Jacobs et al., 1991; Jordan &
+on the zero-shot generalization performance.
+                                                             Jacobs, 1994). In early concepts, the expert was defined as
+                                                       an entire neural network, and hence MoEs was similar to an
+2. Related Work                                   ensemble of neural networks. Eigen et al. (2013) launchs
+                                                             the era when researchers start applying MoEs as compo-
+Neural VRP Solvers. Two mainstreams exist in litera-
+                                                           nents of neural networks. As an early success of MoEs
+ture on learning to solve VRPs: 1) Construction-based
+                                                           applied in large neural networks, Shazeer et al. (2017) in-
+solvers, which learn policies to construct solutions in an
+                                                           troduces the sparsely-gated MoEs in language modeling
+end-to-end manner. Vinyals et al. (2015) proposes Pointer
+                                                    and machine translation, achieving state-of-the-art results
+Network to estimate the optimal solution to the traveling
+                                                                     at the time with only minor losses in computational effi-
+salesman problem (TSP) in an autoregressive way. The
+                                                               ciency. Follow-up works mainly focus on improving the
+follow-up works apply RL to explore better approximate
+                                                            gating mechanism (Lewis et al., 2021; Roller et al., 2021;
+solutions to TSP (Bello et al., 2017) and capacitated vehi-
+                                               Zuo et al., 2022; Zhou et al., 2022; Puigcerver et al., 2024;
+cle routing problem (CVRP) (Nazari et al., 2018). Kool
+                                               Xue et al., 2024) or applications to other domains (Lepikhin
+et al. (2018) proposes an attention-based model (AM) that
+                                                                        et al., 2020; Riquelme et al., 2021; Fedus et al., 2022b). We
+uses Transformer to solve a series of VRPs independently.
+                                                                  refer interested readers to Yuksel et al. (2012); Fedus et al.
+By leveraging the symmetry property in solutions, Kwon
+                                                         (2022a) for a comprehensive survey.
+et al. (2020) proposes the policy optimization with multi-
+ple optima (POMO) to further promote the performance in
+solving TSP and CVRP. Other construction-based solvers    3. Preliminaries
+are often developed on top of AM and POMO (Kwon et al.,
+                                                             In this section, we first present the definition of CVRP, and
+2021; Li et al., 2021a; Kim et al., 2022; Berto et al., 2023;
+                                                            then introduce its variants featured by additional constraints.
+Chen et al., 2023; Grinsztajn et al., 2023; Chalumeau et al.,
+                                                          Afterwards, we delineate recent construction-based neural
+2023; Hottung et al., 2024). Besides the autoregressive man-
+                                                               solvers for VRPs (Kool et al., 2018; Kwon et al., 2020).
+ner, several works construct a heatmap to solve VRPs in
+a non-autoregressive manner (Joshi et al., 2019; Fu et al.,  VRP Variants. We define a CVRP instance of size n over
+
+
+
+                                                2
+
+=== PDF PAGE 3 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+                      Depot      Linehaul     Backhaul               Learning to Solve VRPs. Typical neural solvers (Kool
+                                                                     et al., 2018; Kwon et al., 2020) parameterize the solution
+                                             +0.2              -0.3                          0.2                             [1.4, 1.8]       [2.0, 2.4]
+                                                               construction policy by an attention-based neural network πθ,
+                                                                                                             0.1
+                                                                                     0.2                         which is trained to generate a solution in an autoregressive                                             -0.5
+                                                                +0.1
+                                                                                                         0.3              [1.0, 1.5]                   [2.4, 2.8]    way. The feasibility of the generated solution is guaranteed                                                                                         0.2
+                                                             < L                                  [0, 3.0]        by the masking mechanism during decoding. Without loss
+        (O)                 (B)                  (L)            (TW)         of generality, we consider RL training paradigm, wherein
+                                                               the solution construction process is formulated as a Markov
+Figure 1. Illustrations of sub-tours with various constraints: open    Decision Process (MDP). Given an input instance, the en-
+route (O), backhaul (B), duration limit (L), and time window (TW).    coder processes it and attains all node embeddings, which,
+                                                        with the context representation of the constructed partial
+                                                                    tour, represent the current state. The decoder takes them
+a graph G = {V, E}, where V includes a depot node v0    as inputs and outputs the probabilities of valid nodes (i.e.,
+and customer nodes {vi}ni=1, and E includes edges e(vi, vj)    actions) to be selected. After a complete solution τ is con-
+between node vi and vj(i ̸= j). Each customer node is     structed, its probability can be factorized via the chain rule
+associated with a demand δi, and a capacity limit Q is set    such that pθ(τ|G) = QTt=1 pθ(π(t)θ  |π(<t)θ     , G), where π(t)θ
+for each vehicle. The solution (i.e., tour) τ is represented
+                                                    and π(<t)θ   denote the selected node and constructed partialas a sequence of nodes, consisting of multiple sub-tours.
+                                                                tour at step t, and T is the number of total steps. The reward
+Each sub-tour represents that a vehicle starts from the depot,
+                                                                           is defined as the negative tour length, i.e., R = −c(τ|G).
+visits a subset of customer nodes and returns to the depot.
+                                                     Given a baseline function b(·) for training stability, the pol-
+The solution is feasible if each customer node is visited
+                                                                icy network πθ is often trained by REINFORCE (Williams,
+exactly once, and the total demand in each sub-tour does
+                                                     1992) algorithm, which applies estimated gradients of the
+not exceed the capacity limit Q. We consider the Euclidean
+                                                         expected reward to optimize the policy as below,
+space with the cost function c(·) defined as the total length
+of the tour. The objective is to find the optimal tour τ ∗with
+                                                       ∇θLa(θ|G) = Epθ(τ|G)[(c(τ) −b(G))∇θ log pθ(τ|G)].   (1)the minimal cost: τ ∗= arg minτ∈Φ c(τ|G), where Φ is the
+discrete search space that contains all feasible tours.
+                                                        4. MethodologyOn top of CVRP (featured by the capacity constraint (C)),
+several VRP variants involve additional practical constraints.                                                            In this section, we present the multi-task VRP solver with
+1) Open Route (O): The vehicle does not need to return to the                                          MoEs (MVMoE), and introduce the gating mechanism.
+depot v0 after visiting customers; 2) Backhaul (B): The de-                                                      Without loss of generality, we aim to learn a construction-
+mand δi is positive in CVRP, representing a vehicle unloads                                                         based neural solver (Kool et al., 2018; Kwon et al., 2020) for
+goods at the customer node. In practice, a customer can                                                                tackling VRP variants with the five constraints introduced in
+have a negative demand, requiring a vehicle to load goods.                                                           Section 3. The structure of MVMoE is illustrated in Fig. 2.
+We name the customer nodes with δi > 0 as linehauls and
+the ones with δi < 0 as backhauls. Hence, VRP with back-                                                                    4.1. Multi-Task VRP Solver with MoEs
+haul allows the vehicle traverses linehauls and backhauls in
+a mixed manner, without strict precedence between them; 3)    Multi-Task VRP Solver. Given an instance of a specific
+Duration Limit (L): To maintain a reasonable workload, the   VRP variant, the static features of each node vi are ex-
+cost (i.e., length) of each route is upper bounded by a prede-    pressed by Si = {yi, δi, ei, li}, where yi, δi, ei, li denote
+fined threshold; 4) Time Window (TW): Each node vi ∈V     the coordinate, demand, start and end time of the time win-
+is associated with a time window [ei, li] and a service time    dow, respectively. The encoder takes these static node fea-
+si. A vehicle must start serving customer vi in the time slot     tures as inputs, and outputs d-dimensional node embeddings
+from ei to li. If the vehicle arrives earlier than ei, it has to     hi. At the tth decoding step, the decoder takes as input the
+wait until ei. All vehicles must return to the depot v0 no    node embeddings and a context representation, including the
+later than l0. The aforementioned constraints are illustrated    embedding of the last selected node and dynamic features
+in Fig. 1. By combining them, we can obtain 16 typical VRP   Dt = {ct, tt, lt, ot}, where ct, tt, lt, ot denote the remain-
+variants, which are summarized in Table 3. Note that the    ing capacity of the vehicle, the current time, the length of
+combination is not a trivial addition of different constraints.    the current partial route, and the presence indicator of the
+For example, when the open route is coupled with the time    open route, respectively. Thereafter, the decoder outputs the
+window, the vehicle does not need to return to the depot, and    probability distribution of nodes, from which a valid node
+hence the constraint imposed by l0 at the depot is relaxed.     is selected and appended to the partial solution. A com-
+We present more details of VRP variants and the associated     plete solution is constructed in an autoregressive manner by
+data generation process in Appendix A.                          iterating the decoding process.
+
+                                                3
+
+=== PDF PAGE 4 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+
+                                 Encoder                                             Decoder                             MoE Layer
+
+                                 Add & Normalize                                      Node Embedding            Dynamic Feature    Last Node
+                                                                                                                                                                               MOEs(*)
+                                                                                           ℎ"    ℎ%    ℎ)    ℎ*          /+     0+     1+   2+   ℎ"                -(!)#                                                    -(!)'
+                                                                                                                                                                                                        0#(!)                                0'(!)
+                                 MoE                             K   V                Q                         %"        %#        %$        %)
+   N x                                                                                            Multi-Head Attention with MoE                                                  Top 2
+
+                                 Add & Normalize
+                                                                                                              Dot-Product & Softmax
+                                                                                                                &
+                                      Multi-Head Self-Attention                                          Probability     ℎ"    ℎ%    ℎ)    ℎ*
+                                                                                                                                                    Update & Loop                                3
+
+                                                 Linear
+                                   Static                                     Feature
+                                      $&                    = ['&,                                                    )&, *&, +&]   -"    -%    -)    -*                                                            Solution
+
+Figure 2. The model structure of MVMoE. [Green part]: Given an input instance, the encoder and decoder output node embeddings and
+probabilities of nodes to be selected, respectively. The gray nodes are masked to satisfy problem-specific constraints for feasibility. The
+node with a deeper color denote a later node embedding. [Yellow part]: In an MoE layer, where we take the (node-level) input-choice Top2
+gating as an example, the input x (i.e., node) is routed to two experts that derive the two largest probabilities from the gating network G.
+
+In each training step, we randomly select a VRP variant,   Softmax(TopK(x · WG)). Given the fact that larger sparse
+and train the neural network to solve associated instances    models do not always lead to better performance (Zuo et al.,
+in a batch. In this way, MVMoE is able to learn a unified    2022), it is crucial yet tricky to design effective and effi-
+policy that can tackle different VRP tasks. If only a subset     cient gating mechanisms to endow each expert being suf-
+of static or dynamic features are involved in the current     ficiently trained, given enough training data. To this ef-
+selected VRP variant, the other features are padded to the     fect, some works have been put forward in language and
+default values (e.g., zeros). For example, given a CVRP    vision domains, such as designing an auxiliary loss (Shazeer
+instance, the static features of the ith customer node are     et al., 2017) or formulating it as a linear assignment prob-
+S(C)i  = {yi, δi, 0, 0}, and the dynamic features at the tth    lem (Lewis et al., 2021) in pursuit of the load balancing.
+decoding step are D(C)t  = {ct, 0, lt, 0}. In summary, moti-  MVMoE. By integrating the above parts, we obtain the
+vated by the fact that different VRP variants may include                                                                multi-task VRP solver with MoEs. The overall model struc-
+some common attributes (e.g., coordinate, demand), we                                                                  ture is shown in Fig. 2, where we employ MoEs in both the
+define the static and dynamic features as the union set of                                                       encoder and decoder. In specific, we substitute MoEs for
+attributes that exist in all VRP variants. By training on a                                                             the FFN layer in the encoder, and substitute MoEs for the
+few VRP variants with these attributes, the policy network                                                                        final linear layer of multi-head attention in the decoder. We
+has the potential to solve unseen variants, which are char-                                                                   refer more details of the structure of MVMoE to Appendix
+acterized by different combinations of these attributes, i.e.,                                                      B. We empirically find our design is effective in generat-
+the zero-shot generalization capability (Liu et al., 2024).                                                            ing high-quality solutions, and especially employing MoEs
+Mixture-of-Experts. Typically, an MoE layer consists of     in the decoder tends to exert a greater influence on perfor-
+1) m experts {E1, E2, . . . , Em}, each of which is a linear   mance (see Section 5.2). We jointly optimize all trainable
+layer or FFN with independent trainable parameters, and 2)    parameters Θ, with the objective formulated as follows,
+a gating network G parameterized by WG, which decides                                                           min L = La + αLb,                 (3)
+how the inputs are distributed to experts. Given a single                Θ
+input x, G(x) and Ej(x) denote the output of the gating    where La denotes the original loss function of the VRP
+network (i.e., an m-dimensional vector), and the output of    solver (e.g., the REINFORCE loss used to train the policy
+the jth expert, respectively. In light of this, the output of an     for solving VRP variants in Eq. (1)), Lb denotes the loss
+MoE layer is calculated as,                                   function associated with MoEs (e.g., the auxiliary loss used
+               m                                    to ensure load balancing in Eq. (19) in Appendix B), and α
+          MoE(x) = X G(x)jEj(x).              (2)     is a hyperparameter to control its strength.
+                      j=1
+                                                                    4.2. Gating Mechanism
+Intuitively, a sparse vector G(x) only activates a small sub-
+                                      We mainly consider the node-level (or token-level) gating,set of experts with partial model parameters, and hence
+                                                   by which each node is routed independently to experts.1 Insaves the computation.  Typically, a TopK operator can
+achieve such sparsity by only keeping the K-largest val-                                                                         1In addition, we also investigate another two gating levels, i.e.,
+ues while setting others as the negative infinity.  In this     instance-level and problem-level gating, which are presented in
+case, the gating network calculates the output as G(x) =     Section 5.2 and Appendix B.
+
+                                                4
+
+=== PDF PAGE 5 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+       !!   !"   !#   !$           !!   !"   !#   !$                                           Base Gating                                       Hierarchical Gating
+
+  "!   2.31   0.45   0.74   -0.53     "!   2.31   0.45   0.74   -0.53                                                                                                                                        Sparse Layer                   Dense
+                                                                                                                                                                                                                                                                                                            Layer
+  ""   0.65   1.43   -0.68   0.76      ""   0.65   1.43   -0.68   0.76                                                                                           %"    %#   %$   %)
+                                                                                                                                          %"        %#        %$        %)
+                                                                                                                                                               '
+  "#   1.20   -1.02   0.98   1.97      "#   1.20   -1.02   0.98   1.97                                                             Top 2                                            &#
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                  If       Else
+  "$  -0.35   1.26   0.87   0.36      "$   -0.35   1.26   0.87   0.36                                        &                                                   &"
+
+                                                                                                                                                                           3                                                           3
+
+
+                                                                 Figure 4. A base gating (i.e., the input-choice gating with K = 2)
+Figure 3. An illustration of the score matrix and gating algorithm.    and its hierarchical gating counterpart. In the latter, the gating net-
+Left panel: Input-choice gating. Right panel: Expert-choice gating.    work G1 routes inputs to the sparse layer ({G2, E1, E2, E3, E4})
+The selected experts or nodes are in color. The arrow marks the     or the dense layer D.  If the sparse layer is chosen, the gating
+dimension, along which the TopK experts or nodes are selected.     network G2 routes nodes to experts accoring to the base gating.
+
+each MoE layer, the extra computation originates from the   TopK nodes based on H. Typically, K is set to I×βm  , where
+forward pass of the gating network and the distribution of   β is the capacity factor reflecting the average number of
+nodes to the selected experts. While employing MoEs in    experts utilized by a node. The expert-choice gating is illus-
+the decoder can significantly improve the performance, the     trated in the right panel of Fig. 3, where each expert selects
+number of decoding steps T increases as the problem size n    two nodes with the largest scores given β = 2. While this
+scales up. It suggests that compared to the encoder with a    gating algorithm explicitly ensures load balancing, some
+fixed number of gating steps N (≪T), applying MoEs in    nodes may not be chosen by any expert. We refer more
+the decoder may substantially increase the computational     details of the above gating algorithms to Appendix B.
+complexity. In light of this, we propose a hierarchical gating
+                                                          Hierarchical Gating. In the VRP domain, it is computation-
+mechanism to make the better use of MoEs in the decoder
+                                                                     ally expensive to employ MoEs in each decoding step, since
+for gaining a good trade-off between empirical performance
+                                                              1) the number of decoding steps T increases as the problem
+and computational complexity. Next, we detail the node-
+                                                                size n rises; 2) the problem-specific feasibility constraints
+level and hierarchical gating mechanism.
+                                                     must be satisfied during decoding. To tackle the challenges,
+Node-Level Gating. The node-level gating routes inputs at   we propose to employ MoEs only in partial decoding steps.
+the granularity of nodes. Let d denote the hidden dimension    Accordingly, we present a hierarchical gating, which learns
+and WG ∈Rd×m denote trainable parameters of the gating     to effectively and efficiently utilize MoEs during decoding.
+network in MVMoE. Given a batch of inputs X ∈RI×d,
+                                       We illustrate the proposed hierarchical gating in Fig. 4. An
+where I is the total number of nodes (i.e., batch size B
+                                     MoE layer with the hierarchical gating includes two gat-
+× problem scale n), each node is routed to the selected
+                                                            ing networks {G1, G2}, m experts {E1, E2, . . . , Em}, andexperts based on the score matrix H = (X · WG) ∈RI×m
+                                                        a dense layer D (e.g., a linear layer). Given a batch of
+predicted by the gating network. We illustrate an example                                                             inputs X ∈RI×d, the hierarchical gating routes them in
+of the score matrix in Fig. 3, where xi denotes the ith node,
+                                                  two stages. In the first stage, G1 decides to distribute in-
+and Ej denotes the jth expert in the node-level gating.
+                                                            puts X to either the sparse or dense layer according to
+In this paper, we mainly consider two popular gating algo-    the problem-level representation X1. In specific, we ob-
+rithms (Shazeer et al., 2017; Zhou et al., 2022): 1) Input-    tain X1 by applying the mean pooling along the first di-
+choice gating: Each node selects TopK experts based on H.   mension of X, and process it to obtain the score matrix
+Typically, K is set to 1 or 2 to retain a reasonable compu-   H1 = (X1 · WG1) ∈R1×2. Then, we route the batch of
+tational complexity. The input-choice gating is illustrated    inputs X to the sparse or dense layer by sampling from the
+in the left panel of Fig. 3, where each node is routed to    probability distribution G1(X) = Softmax(H1). Here we
+two experts with the largest scores (i.e., Top2). However,   employ the problem-level gating in G1 for the generality
+this method cannot guarantee load balancing. An expert    and efficiency of the hierarchical gating (see Appendix D for
+may receive much more nodes than the others, resulting     further discussions). In the second stage, if X is routed to
+in a dominant expert while leaving others underfitting. To    the sparse layer, the gating network G2 is activated to route
+address this issue, most works employ an auxiliary loss to    nodes to experts on the node-level by using aforementioned
+equalize quantities of nodes sent to different experts during    gating algorithms (e.g., the input-choice gating).  Other-
+training. Here we use the importance & load loss (Shazeer    wise, X is routed to the dense layer D and transformed into
+et al., 2017) as Lb in Eq. (3) to mitigate load imbalance (see   D(X) ∈RI×d. In summary, the hierarchical gating learns
+Appendix B). 2) Expert-choice gating: Each expert selects     to output G1(X)0 Pmj=1 G2(X)jEj(X) or G1(X)1D(X)
+
+                                                5
+
+=== PDF PAGE 6 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+         Table 1. Performance on 1K test instances of trained VRPs. * represents 0.000%, with which the gaps are computed.
+
+
+                         n = 50               n = 100                               n = 50               n = 100
+        Method                                                             Method
+                           Obj.     Gap     Time     Obj.     Gap     Time                           Obj.     Gap     Time     Obj.     Gap     Time
+
+      HGS            10.334     *      4.6m   15.504     *      9.1m     HGS            14.509      *      8.4m   24.339     *     19.6m
+      LKH3           10.346   0.115%   9.9m   15.590   0.556%   18.0m     LKH3           14.607   0.664%   5.5m   24.721   1.584%   7.8m
+        OR-Tools        10.540   1.962%   10.4m   16.381   5.652%   20.8m       OR-Tools        14.915   2.694%   10.4m   25.894   6.297%   20.8m
+      CVRP  OR-ToolsPOMO   (x10)   10.41810.418   0.788%0.806%    1.7h3s     15.93515.734   2.751%1.488%    3.5h9s         OR-ToolsPOMO   (x10)   14.66514.940   1.011%2.990%    1.7h3s     25.21225.367   3.482%4.307%    3.5h11s                                                                                                                                                                                      VRPTW
+      POMO-MTL     10.437   0.987%     3s     15.790   1.846%     9s      POMO-MTL     15.032   3.637%     3s     25.610   5.313%    11s
+      MVMoE/4E      10.428  0.896%     4s     15.760  1.653%    11s      MVMoE/4E      14.999   3.410%     4s     25.512  4.903%    12s
+      MVMoE/4E-L    10.434   0.955%     4s     15.771   1.728%    10s       MVMoE/4E-L    15.013   3.500%     3s     25.519   4.927%    11s
+
+      LKH3            6.511   0.198%   4.5m    9.828      *      5.3m      LKH3           10.571   0.790%   7.8m   15.771     *     16.0m
+        OR-Tools         6.531   0.495%   10.4m   10.010   1.806%   20.8m       OR-Tools        10.677   1.746%   10.4m   16.496   4.587%   20.8m
+        OR-Tools (x10)    6.498      *       1.7h    9.842   0.122%    3.5h        OR-Tools (x10)   10.495      *       1.7h    16.004   1.444%    3.5h
+     POMO           6.609   1.685%     2s     10.044   2.192%     8s      POMO           10.491   -0.008%     2s     15.785   0.093%     9s      OVRP                                                                                                                                       VRPL      POMO-MTL      6.671   2.634%     2s     10.169   3.458%     8s      POMO-MTL     10.513   0.201%     2s     15.846   0.479%     9s
+      MVMoE/4E       6.655   2.402%     3s     10.138  3.136%    10s      MVMoE/4E      10.501   0.092%     3s     15.812  0.261%    10s
+      MVMoE/4E-L    6.665   2.548%     3s     10.145   3.214%     9s       MVMoE/4E-L    10.506   0.131%     3s     15.821   0.323%    10s
+
+        OR-Tools         8.127   0.989%   10.4m   12.185   2.594%   20.8m       OR-Tools         8.737   0.592%   10.4m   14.635   1.756%   20.8m
+        OR-Tools (x10)    8.046      *       1.7h    11.878     *       3.5h        OR-Tools (x10)    8.683      *       1.7h    14.380     *       3.5h
+      VRPB  POMOPOMO-MTL      8.1498.182   1.276%1.684%     2s2s     11.99312.072   0.995%1.674%     7s7s      POMOPOMO-MTL      8.8918.987   2.377%3.470%     3s3s     14.72815.008   2.467%4.411%    10s10s      MVMoE/4E       8.170   1.540%     3s     12.027  1.285%     9s             OVRPTW  MVMoE/4E       8.964   3.210%     4s     14.927  3.852%    11s
+      MVMoE/4E-L    8.176   1.605%     3s     12.036   1.368%     8s       MVMoE/4E-L    8.974   3.322%     4s     14.940   3.941%    10s
+
+
+based on both problem-level and node-level representations.   and use the guided local search as the local search strategy
+                                                                 in OR-Tools. For n = 50/100, we set the search time limit
+Overall, the hierarchical gating improves the computational
+                                                             as 20s/40s to solve an instance, and also provide its results
+efficiency with a minor loss on the empirical performance.
+                                                         given 200s/400s (i.e., OR-Tools (x10)). For all traditional
+To balance the efficiency and performance of MVMoE, we
+                                                                   solvers, we use them to solve 32 instances in parallel on 32
+use the base gating in the encoder and its hierarchical gating
+                                       CPU cores following Kool et al. (2018).
+counterpart in the decoder. Note that the hierarchical gat-
+ing is applicable to different gating algorithms, such as the    Neural solvers: We compare our method to POMO (Kwon
+input-choice gating (Shazeer et al., 2017) and expert-choice     et al., 2020) and POMO-MTL (Liu et al., 2024). While
+gating (Zhou et al., 2022). We also explore a more advanced  POMO is trained on each single VRP, POMO-MTL is
+gating algorithm (Puigcerver et al., 2024) for reducing the     trained on multiple VRPs by multi-task learning. Note that
+number of routed nodes and thus the computational com-  POMO-MTL is the dense model counterpart of MVMoE,
+plexity. But its empirical performance is unsatisfactory in    which is structured by dense layers (e.g., FFNs) rather than
+the VRP domain (see Section 5.3).                           sparse MoEs. In specific, POMO-MTL and MVMoE/4E
+                                                          possess 1.25M and 3.68M parameters, but they activate a
+                                                                similar number of parameters for each single input.5. Experiments
+                                                         Training. We follow most setups in (Kwon et al., 2020).
+In this section, we empirically verify the superiority of the
+                                                            1) For all neural solvers: Adam optimizer is used with the
+proposed MVMoE, and provide insights into the application
+                                                               learning rate of 1e −4, the weight decay of 1e −6, and the
+of MoEs to solve VRPs. We consider 16 VRP variants
+                                                         batch size of 128. The model is trained for 5000 epochs,
+with five constraints. Due to page limit, we present more
+                                                        with each containing 20000 training instances (i.e., 100M
+experimental results in Appendix C. All experiments are
+                                                                training instances in total). The learning rate is decayed
+conducted on a machine with NVIDIA Ampere A100-80GB
+                                                  by 10 for the last 10% training instances. We consider two
+GPU cards and AMD EPYC 7513 CPU at 2.6GHz.
+                                                      problem scales n ∈{50, 100} during training, according to
+Baselines. Traditional solvers: We employ HGS (Vidal,    (Liu et al., 2024). 2) For multi-task solvers: The training
+2022) to solve CVRP and VRPTW instances with default    problem set includes CVRP, OVRP, VRPB, VRPL, VRPTW,
+hyperparameters (i.e., the maximum number of iterations    and OVRPTW (see Appendix C.1 for further discussions).
+without improvement is 20000). We run LKH3 (Helsgaun,    In each batch of training, we randomly sample a problem
+2017) to solve CVRP, OVRP, VRPL and VRPTW instances    from the set and generate its instances.  Please refer to
+with 10000 trails and 1 run. OR-Tools (Furnon & Perron,   Appendix A for details of the generation procedure. 3) For
+2023) is an open source solver for complex optimization    our method: We employ m = 4 experts with K = β = 2 in
+problems. It is more versatile than LKH and HGS, and can    each MoE layer, and set the the weight α of the auxiliary loss
+solve all 16 VRP variants considered in this paper. We use   Lb as 0.01. The default gating mechanism of MVMOE/4E
+the parallel cheapest insertion as the first solution strategy,     is the node-level input-choice gating in both the encoder
+
+
+                                                6
+
+=== PDF PAGE 7 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+Table 2. Zero-shot generalization on 1K test instances of unseen VRPs. * represents 0.000%, with which the gaps are computed.
+
+
+                         n = 50               n = 100                               n = 50               n = 100
+        Method                                                              Method
+                           Obj.     Gap     Time     Obj.     Gap     Time                           Obj.     Gap     Time     Obj.     Gap     Time
+
+        OR-Tools         5.764   0.332%   10.4m    8.522    1.852%   20.8m       OR-Tools         6.522   0.480%   10.4m    9.966    1.783%   20.8m
+        OR-Tools (x10)    5.745      *       1.7h    8.365      *       3.5h        OR-Tools (x10)    6.490      *       1.7h    9.790      *        3.5h
+      POMO-MTL      6.116   6.430%     2s     8.979    7.335%     8s      POMO-MTL      6.668   2.734%     2s     10.126   3.441%      9s        OVRPB  MVMoE/4E       6.092   5.999%     3s     8.959   7.088%     9s           OVRPL  MVMoE/4E       6.650   2.454%     3s     10.097   3.148%     10s
+      MVMoE/4E-L    6.122   6.522%     3s     8.972    7.243%     9s       MVMoE/4E-L    6.659   2.597%     3s     10.106   3.244%      9s
+
+        OR-Tools         8.131   1.254%   10.4m   12.095   2.586%   20.8m       OR-Tools        15.053   1.857%   10.4m   26.217   2.858%   20.8m
+        OR-Tools (x10)    8.029      *       1.7h    11.790      *       3.5h        OR-Tools (x10)   14.771     *       1.7h    25.496      *        3.5h
+      POMO-MTL      8.188   1.971%     2s     11.998   1.793%     8s      POMO-MTL     16.055   8.841%     3s     27.319   7.413%     10s        VRPBL  MVMoE/4E       8.172   1.776%     3s     11.945   1.346%     9s             VRPBTW  MVMoE/4E      16.022  8.600%     4s     27.236   7.078%     11s
+      MVMoE/4E-L    8.180   1.872%     3s     11.960   1.473%     9s       MVMoE/4E-L    16.041   8.745%     4s     27.265   7.190%     10s
+
+        OR-Tools        14.815   1.432%   10.4m   25.823   2.534%   20.8m       OR-Tools         5.771   0.549%   10.4m    8.555    2.459%   20.8m
+        OR-Tools (x10)   14.598     *       1.7h    25.195      *       3.5h        OR-Tools (x10)    5.739      *       1.7h    8.348      *        3.5h
+      POMO-MTL     14.961   2.586%     3s     25.619   1.920%     12s      POMO-MTL      6.104   6.306%     2s     8.961    7.343%      8s          VRPLTW  MVMoE/4E      14.937  2.421%     4s     25.514   1.471%    13s           OVRPBL  MVMoE/4E       6.076   5.843%     3s     8.942   7.115%     9s
+      MVMoE/4E-L    14.953   2.535%     4s     25.529   1.545%     12s       MVMoE/4E-L    6.104   6.310%     3s     8.957    7.300%      9s
+
+        OR-Tools         8.758   0.927%   10.4m   14.713   2.268%   20.8m       OR-Tools         8.728   0.656%   10.4m   14.535   1.779%   20.8m
+        OR-Tools (x10)    8.675      *       1.7h    14.384      *       3.5h        OR-Tools (x10)    8.669      *       1.7h    14.279      *        3.5h
+      POMO-MTL      9.514   9.628%     3s     15.879   10.453%    10s      POMO-MTL      8.987   3.633%     3s     14.896   4.374%     11s
+      MVMoE/4E       9.486   9.308%     4s     15.808   9.948%    11s      MVMoE/4E       8.966   3.396%     4s     14.828   3.903%     12s           OVRPBTW                                                                                                                                                                                                                                               OVRPLTW
+      MVMoE/4E-L    9.515   9.630%     3s     15.841   10.188%    10s       MVMoE/4E-L    8.974   3.488%     4s     14.839   3.971%     10s
+
+        OR-Tools        14.890   1.402%   10.4m   25.979   2.518%   20.8m       OR-Tools         8.729   0.624%   10.4m   14.496   1.724%   20.8m
+        OR-Tools (x10)   14.677     *       1.7h    25.342      *       3.5h        OR-Tools (x10)    8.673      *       1.7h    14.250      *        3.5h
+      POMO-MTL     15.980   9.035%     3s     27.247   7.746%     11s      POMO-MTL      9.532   9.851%     3s     15.738   10.498%    10s
+      MVMoE/4E      15.945  8.775%     4s     27.142   7.332%    12s      MVMoE/4E       9.503   9.516%     4s     15.671  10.009%    11s           VRPBLTW      MVMoE/4E-L    15.963   8.915%     4s     27.177   7.473%     11s               OVRPBLTW  MVMoE/4E-L    9.518   9.682%     4s     15.706   10.263%    10s
+
+
+
+              VRPBLTW                                           OVRPBLTW
+                                           VRPs                                                                                  is quite                                                                                  inferior                                                                                 as shown                                                                                                 in Table                                                                                  4                                                                                                            in Appendix                                                                                                       C,                            POMO-MTL                                                                  POMO-MTL       9.0                              MVMoE/4E           9.8                                                                      MVMoE/4E                                                               since each                                                                            trained                                              POMO                                                                                                             is overfitted                                                                                                          to a                                                                                                                specific                                                                                         VRP. For
+       8.9                       MVMoE/4E-L                                 MVMoE/4E-L
+       8.8                                                9.6                          example, the average performance of POMO solely trained
+   (%) 8.7                                         (%)                         on CVRP is 16.815%, while POMO-MTL and MVMoE/4E
+   Gap 8.6                                         Gap 9.4                           achieve 2.102% and 1.925%, respectively. Notably, our
+       8.5                                                       neural solvers consistently outperform POMO-MTL. MV-
+                                                          9.2
+       8.4                                         MoE/4E performs slightly better than MVMoE/4E-L at the
+       8.3
+                                                          9.0                          expense of more computation. Despite that, MVMoE/4E-L
+          0     2     4     6     8     10           0     2     4     6     8     10
+                   Epoch                               Epoch                exhibits stronger out-of-distribution generalization capabil-
+                                                                        ity than MVMoE/4E (see Tables 7 and 8 in Appendix C).
+      Figure 5. Few-shot generalization on unseen VRPs.
+                                                        Generalization on Unseen VRPs. We evaluate multi-task
+                                                                solvers on 10 unseen VRP variants. 1) Zero-shot generaliza-
+and decoder layers. MVMoE/4E-L is a computationally                                                                  tion: We directly test the trained solvers on unseen VRPs.
+light version that replaces the input-choice gating with its                                                  The results in Table 2 reveal that the proposed MVMoE sig-
+hierarchical gating counterpart in the decoder.                                                                    nificantly outperforms POMO-MTL across all VRP variants.
+Inference. For all neural solvers, we use greedy rollout with    2) Few-shot generalization: We also consider the few-shot
+x8 instance augmentation following Kwon et al. (2020). We     setting on n = 50, where a trained solver is fine-tuned on
+report the average results (i.e., objective values and gaps)    the target VRP using 10K instances (0.01% of total training
+over the test dataset that contains 1K instances, and the total    instances) in each epoch. Without loss of generality, we
+time to solve the entire test dataset. The gaps are computed    conduct experiments on VRPBLTW and OVRPBLTW fol-
+with respect to the results of the best-performing traditional    lowing the training setups. The results in Fig. 5 showcase
+VRP solvers (i.e., * in Tables 1 and 2).              MVMoE generalizes more favorably than POMO-MTL.
+
+5.1. Empirical Results                                          5.2. Ablation on MoEs
+
+Performance on Trained VRPs. We evaluate all methods    Here we explore the effect of different MoE settings on the
+on 6 trained VRPs and gather all results in Table 1. The    zero-shot generalization of neural solvers, and provide in-
+single-task neural solver (i.e., POMO) achieves better perfor-    sights on how to effectively apply MoEs to solve VRPs. Due
+mance than multi-task neural solvers on each single problem,    to the fast convergence, we reduce the number of epochs to
+since it is restructured and retrained on each VRP indepen-   2500 on VRPs of the size n = 50, while leaving other se-
+dently. However, its average performance over all trained    tups unchanged. We set MVMoE/4E as the default baseline,
+
+                                                7
+
+=== PDF PAGE 8 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+    6.8            (a)                       6.4            (b)                      10.0             (c)                        6.3            (d)                                 (e)
+                                                                                                                                                                          =                                                                                                                                                                                                                                  50
+                                                                                                                                                                                                                               n                                                                                                                                                                          =                                                                                                                                                                                                                                  100    6.7                                            6.3                                             9.5                                             6.2                                     160140                            n
+    6.6                                            6.2                                             9.0                                             6.1                                     120
+ (%)6.5                                   (%)6.1                                   (%) 8.5                                    (%)                                                   (hr)100
+ Gap6.4                                   Gap6.05.9                                   Gap 8.07.5                                    Gap6.05.9                                                Time 8060
+    6.3                                            5.8                                             7.0                                                                              40
+    6.2                                            5.7                                             6.5                                             5.8                                      20
+                                                                                                                                                                                                                                                                   Hierarchical                                                                                                                                                                                                                                                                                                                                                         Hierarchical                                                                                                                                                                                                                                                                                                                                             Hierarchical                                                                                                                                                    5.7POMO-MTLInput_ChoiceSoftMoEs                                                                                                                                                                                                                                                                               Hierarchical      0POMO-MTLInput_ChoiceSoftMoEs                                                                                                                                                                                                                  Neural                                                                                                                                                                                                                                                                                Neural                                                                                                  POMO-MTLNode-InputNode-ExpertNode-RandomInstance-InputInstance-ExpertInstance-RandomProblem-Random    6.1 None RawEnc_Every_TwoEnc_Last_TwoEnc_All DecEnc_All_Dec     5.6POMO-MTL_50MMVMoE/4E_50MMVMoE/8E_50MMVMoE/16E_50MMVMoE/8E_100MMVMoE/16E_200M      6.0                                                                                                                                                                                                                                                                  Heuristic                                                                                                                                                                                                                                                                                                                                           Heuristic
+             Position of MoEs               Number of Experts                   Gating Mechanism                 Advanced Gating                      Training Efficiency
+
+
+Figure 6. Left three panels: The effect of MoE settings on the average zero-shot generalization performance - (a) the position of MoEs; (b)
+the number of experts; (c) the gating mechanism. Right two panels: Further analyses - (d) average zero-shot generalization performance
+of each method employing various gating algorithms in the decoder; (e) training efficiency of each gating algorithm.
+
+
+and ablate on different components of MoEs below.             best, while the node-level expert-choice gating performs the
+                                                             worst. Interestingly, we observe that the expert-choice gat-
+Position of MoEs. We consider three positions to apply
+                                                            ing in the decoder makes MVMoE hard to be optimized. It
+MoEs in neural solvers: 1) Raw feature processing (Raw):
+                                             may suggest that each gating algorithm could have its most
+The linear layer, which projects raw features into initial
+                                                                 suitable position to serve MoEs. However, after an attempt
+embeddings, are replaced by MoEs. 2) Encoder (Enc): The
+                                                                to tune this configuration (i.e., by using MoEs only in the
+FFN in an encoder layer is replaced by MoEs. Typically,
+                                                            encoder), its performance is still inferior to the baseline,
+MoEs are widely used in every-two or last-two layers (i.e.,
+                                                         with an average gap of 7.190% on unseen VRPs.
+every or last two layers with even indices ℓ∈[0, N −
+1]) (Riquelme et al., 2021). Besides, we further attempt to
+                                                                    5.3. Additional Resultsuse MoEs in all encoder layers. 3) Decoder (Dec): The
+final linear layer of the multi-head attention is replaced by   We further provide experiments and discussions on more
+MoEs in the decoder. We show the average performance    advanced gating algorithms, training efficiency, benchmark
+over 10 unseen VRPs in Fig. 6(a). The results reveal that    performance, and scalability. We refer readers to more
+applying MoEs at the shallow layer (e.g., Raw) may worsen    empirical results (e.g., sensitivity analyses) in Appendix C.
+the model performance, while using MoEs in all encoder
+                                               Advanced Gating. Besides the input-choice and expert-layers (Enc_All) or decoder (Dec) can benefit the zero-shot
+                                                         choice gating algorithms evaluated above, we further con-generalization. Therefore, in this paper, we employ MoEs in
+                                                                 sider soft MoEs (Puigcerver et al., 2024), which is a recentboth encoder and decoder to pursue a strong unified model
+                                                      advanced gating algorithm. Specifically, it performs an im-architecture to solve various VRPs.
+                                                                         plicit soft assignment by distributing K slots (i.e., convex
+Number of Experts. We increase the number of experts    combinations of all inputs) to each expert, rather than a hard
+in each MoE layer to 8 and 16, and compare the derived    assignment between inputs and experts as done by the con-
+MVMoE/8E/16E models to MVMoE/4E. We first train all    ventional sparse and discrete gating networks. Since only
+models using the same number (50M) of instances. After  K (e.g., 1 or 2) slots are distributed to each expert, it can
+that, we also train MVMoE/8E/16E with more data and    save much computation. We train MVMoE on n = 50 by
+computation to explore potential better results, based on the    using node-level soft MoEs in the decoder, following train-
+scaling laws (Kaplan et al., 2020). In specific, we provide    ing setups. We also show the result of employing heuristic
+MVMoE/8E/16E with more data by using larger batch sizes,    (random) hierarchical gating in the decoder. However, their
+which linearly scale up against the number of experts (i.e.,     results are unsatisfactory as shown in Fig. 6(d).
+MVMoE/4E/8E/16E are trained on 50M/100M/200M in-
+                                                      Training Efficiency. Fig. 6(e) shows the training time ofstances with batch sizes 128/256/512, respectively). The
+                                                      employing each gating algorithm in the decoder, combiningresults in Fig. 6(b) show that increasing the number of ex-
+                                                        with their results reported in Fig. 6(d), demonstrating theperts with more training data further unleashes the power of
+                                                                 efficacy of the proposed hierarchical gating in reducing theMVMoE, indicating the efficacy of MoEs in solving VRPs.
+                                                                 training overhead with only minor losses in performance.
+Gating Mechanism. We investigate the effect of different
+                                              Benchmark Performance. We further evaluate the out-of-gating levels and algorithms, including three levels (i.e.,
+                                                                    distribution (OOD) generalization performance of all neuralnode-level, instance-level and problem-level) and three al-
+                                                                solvers on CVRPLIB benchmark instances. Detailed resultsgorithms (i.e., input-choice, expert-choice and random gat-
+                                                        can be found in Tables 7 and 8 in Appendix C. Surprisingly,ings), with their details presented in Appendix B. As shown
+                                            we observe that MVMoE/4E performs poorly on large-scalein Fig. 6(c), the node-level input-choice gating performs the
+
+
+                                                8
+
+=== PDF PAGE 9 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+instances (e.g., n > 500).  It may be caused by the gen-   Acknowledgements
+eralization issue of sparse MoEs when transferring to new
+                                                          This research is supported by the National Research Founda-distributions or domains, which is still an open question
+                                                                     tion, Singapore under its AI Singapore Programme (AISGin the MoE literature (Fedus et al., 2022a).  In contrast,
+                                                Award No: AISG3-RP-2022-031), the Singapore MinistryMVMoE/4E-L mostly outperforms MVMoE/4E, demon-
+                                                              of Education (MOE) Academic Research Fund (AcRF) Tierstrating more favourable potential of the hierarchical gating
+                                                  1 grant, the National Natural Science Foundation of Chinain promoting the OOD generalization capability. It is worth
+                                                         (Grant 62102228), and the Natural Science Foundation ofnoting that all neural solvers are only trained on the simple
+                                                   Shandong Province (Grant ZR2021QF063). We would likeuniformly distributed instances with the size n = 100. Em-
+                                                                to thank the anonymous reviewers and (S)ACs of ICMLbracing more varied problem sizes (cross-size) and attribute
+                                                   2024 for their constructive comments and dedicated servicedistributions (cross-distribution) into the multi-task training
+                                                                to the community. Jianan Zhou would like to personally(cross-problem) may further consolidate their performance.
+                                                          express deep gratitude to his grandfather, Jinlong Hu, for
+Scalability.  Given that supervised learning based ap-    his meticulous care and love during last 26 years. Eternal
+proaches appear to be more scalable than RL-based ap-    easy rest in sweet slumber.
+proaches in the current literature, we try to build upon a
+more scalable method, i.e., LEHD (Luo et al., 2023). Con-
+                                         Impact Statement
+cretely, we train a dense model LEHD and a light sparse
+model with 4 experts LEHD/4E-L on CVRP. The training    This paper presents work whose goal is to advance the field
+setups are kept the same as Luo et al. (2023), except that    of Machine Learning. There are many potential societal
+we train all models for only 20 epochs for the training effi-    consequences of our work, none which we feel must be
+ciency. We use the hierarchical MoE in each decoder layer     specifically highlighted here.
+of LEHD/4E-L. The results are shown in Table 8, which
+demonstrates the potential of MoE as a general idea that can
+                                             References
+further benefit recent scalable methods. Moreover, during
+the solution construction process, recent works (Drakulic    Bello, I., Pham, H., Le, Q. V., Norouzi, M., and Bengio,
+et al., 2023; Gao et al., 2023) typically constrain the search       S. Neural combinatorial optimization with reinforcement
+space within a neighborhood of the currently selected node,       learning. In ICLR Workshop Track, 2017.
+which is shown to be effective in handling large-scale in-
+                                                       Bengio, Y., Lodi, A., and Prouvost, A. Machine learningstances. Integrating MVMoE with these simple yet effective
+                                                                  for combinatorial optimization: a methodological tourtechniques may further improve large-scale performance.
+                                                              d’horizon. European Journal of Operational Research,
+                                                           290(2):405–421, 2021.
+6. Conclusion
+                                                            Berto, F., Hua, C., Park, J., Kim, M., Kim, H., Son, J.,
+Targeting a more generic and powerful neural solver for solv-                                                   Kim, H., Kim, J., and Park, J. RL4CO: a unified rein-
+ing VRPs, we propose a multi-task vehicle routing solver                                                            forcement learning for combinatorial optimization library.
+with MoEs (MVMoE), which can solve a range of VRPs                                                              In NeurIPS 2023 Workshop: New Frontiers in Graph
+concurrently, even in a zero-shot manner. We provide valu-                                                            Learning, 2023.
+able insights on how to apply MoEs in neural VRP solvers,
+and propose an effective and efficient hierarchical gating     Bi, J., Ma, Y., Wang, J., Cao, Z., Chen, J., Sun, Y., and Chee,
+mechanism. Empirically, MVMoE demonstrates strong gen-      Y. M. Learning generalizable models for vehicle routing
+eralization capability on zero-shot, few-shot settings, and      problems via knowledge distillation. In NeurIPS, 2022.
+real-world benchmark. Despite this paper presents the first
+                                                        Bogyrbayeva, A., Meraliyev, M., Mustakhov, T., and Daulet-
+attempt towards a large VRP model, the scale of parameters
+                                                             bayev, B.  Machine learning to solve vehicle routing
+is still far less than LLMs. We leave 1) the development of
+                                                          problems: A survey. IEEE Transactions on Intelligentscalable MoE-based models in solving large-scale VRPs,
+                                                             Transportation Systems, 2024.
+2) the venture of generic representations for different prob-
+lems, 3) the exploration of interpretability of gating mecha-    Boisvert,  L.,  Verhaeghe,  H., and Cappart, Q.   To-
+nisms (Nguyen et al., 2023; 2024), and 4) the investigation      wards a generic representation of cominatorial prob-
+of scaling laws in MoEs (Krajewski et al., 2024) to the fu-     lems for learning-based approaches.  arXiv preprint
+ture work. We hope our work benefit the COP community      arXiv:2403.06026, 2024.
+in developing large optimization (or foundation) models2.
+                                                              Cattaruzza, D., Absi, N., Feillet, D., and González-Feliu, J.
+  2https://github.com/ai4co/awesome-fm4co                                                               Vehicle routing problems for city logistics. EURO Journal
+                                                     on Transportation and Logistics, 6(1):51–79, 2017.
+
+                                                9
+
+=== PDF PAGE 10 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+Chalumeau, F., Surana, S., Bonnet, C., Grinsztajn, N., Pre-    Geisler, S., Sommer, J., Schuchardt, J., Bojchevski, A., and
+   torius, A., Laterre, A., and Barrett, T. D. Combinatorial     Günnemann, S. Generalization of neural combinatorial
+  optimization with policy adaptation using latent space       solvers through the lens of adversarial robustness.  In
+  search. In NeurIPS, 2023.                               ICLR, 2022.
+
+Chen, J., Zhang, Z., Cao, Z., Wu, Y., Ma, Y., Ye, T., and    Grinsztajn, N., Furelos-Blanco, D., Surana, S., Bonnet, C.,
+  Wang, J. Neural multi-objective combinatorial optimiza-     and Barrett, T. D. Winner takes it all: Training perfor-
+   tion with diversity enhancement. In NeurIPS, 2023.         mant RL populations for combinatorial optimization. In
+                                                         NeurIPS, 2023.
+Chen, X. and Tian, Y. Learning to perform local rewriting
+   for combinatorial optimization. In NeurIPS, volume 32,    Helsgaun, K. An extension of the lin-kernighan-helsgaun
+  2019.                                                            tsp solver for constrained traveling salesman and vehicle
+                                                              routing problems.  Roskilde: Roskilde University, pp.
+Chen, Z., Deng, Y., Wu, Y., Gu, Q., and Li, Y. Towards un-                                                         24–50, 2017.
+  derstanding the mixture-of-experts layer in deep learning.
+  In NeurIPS, volume 35, pp. 23049–23062, 2022.           Hottung, A. and Tierney, K. Neural large neighborhood
+                                                             search for the capacitated vehicle routing problem. In
+Croes, G. A. A method for solving traveling-salesman
+                                                      European Conference on Artificial Intelligence, pp. 443–
+  problems. Operations research, 6(6):791–812, 1958.
+                                                            450, 2020.
+
+d O Costa, P. R., Rhuggenaath, J., Zhang, Y., and Akcay, A.
+                                                          Hottung, A., Mahajan, M., and Tierney, K. PolyNet: Learn-
+  Learning 2-opt heuristics for the traveling salesman prob-
+                                                             ing diverse solution strategies for neural combinatorial
+  lem via deep reinforcement learning. In Asian Conference
+                                                                optimization. arXiv preprint arXiv:2402.14048, 2024.
+  on Machine Learning, pp. 465–480. PMLR, 2020.
+
+                                                    Hou, Q., Yang, J., Su, Y., Wang, X., and Deng, Y. Generalize
+Drakulic, D., Michel, S., Mai, F., Sors, A., and Andreoli, J.-
+                                                             learned heuristics to solve large-scale vehicle routing
+  M. BQ-NCO: Bisimulation quotienting for generalizable
+                                                         problems in real-time. In ICLR, 2023.  neural combinatorial optimization. In NeurIPS, 2023.
+
+                                                   Hu, E. J., yelong shen, Wallis, P., Allen-Zhu, Z., Li, Y.,Eigen, D., Ranzato, M., and Sutskever, I. Learning fac-
+                                                  Wang, S., Wang, L., and Chen, W. LoRA: Low-rank  tored representations in a deep mixture of experts. arXiv
+                                                               adaptation of large language models. In ICLR, 2022.  preprint arXiv:1312.4314, 2013.
+
+                                                    Hudson, B., Li, Q., Malencia, M., and Prorok, A. GraphFedus,  W., Dean,  J., and Zoph,  B.  A review of
+                                                                neural network guided local search for the traveling sales-  sparse expert models in deep learning. arXiv preprint
+                                                           person problem. In ICLR, 2022.  arXiv:2209.01667, 2022a.
+
+Fedus, W., Zoph, B., and Shazeer, N. Switch transform-    Ismail, A. A., Arik, S. O., Yoon, J., Taly, A., Feizi, S., and
+   ers: Scaling to trillion parameter models with simple        Pfister, T. Interpretable mixture of experts. Transactions
+  and efficient sparsity. The Journal of Machine Learning      on Machine Learning Research, 2023. ISSN 2835-8856.
+  Research, 23(1):5232–5270, 2022b.
+                                                              Jacobs, R. A., Jordan, M. I., Nowlan, S. J., and Hinton, G. E.
+Floridi, L. and Chiriatti, M. Gpt-3: Its nature, scope, limits,      Adaptive mixtures of local experts. Neural computation,
+  and consequences. Minds and Machines, 30:681–694,      3(1):79–87, 1991.
+  2020.
+                                                               Jiang,  Y., Cao, Z., Wu,  Y., Song, W., and Zhang,  J.
+Fu, Z.-H., Qiu, K.-B., and Zha, H. Generalize a small pre-      Ensemble-based deep reinforcement learning for vehi-
+   trained model to arbitrarily large tsp instances. In AAAI,       cle routing problems under distribution shift. In NeurIPS,
+  volume 35, pp. 7474–7482, 2021.                          2023.
+
+Furnon,  V. and Perron, L.   Or-tools routing  library,    Jordan, M. I. and Jacobs, R. A. Hierarchical mixtures of
+  2023. URL https://developers.google.com/       experts and the em algorithm. Neural computation, 6(2):
+  optimization/routing.                            181–214, 1994.
+
+Gao, C., Shang, H., Xue, K., Li, D., and Qian, C.  To-    Joshi, C. K., Laurent, T., and Bresson, X. An efficient
+  wards generalizable neural solvers for vehicle routing      graph convolutional network technique for the travelling
+  problems via ensemble with transferrable local policy.      salesman problem.  arXiv preprint arXiv:1906.01227,
+  arXiv preprint arXiv:2308.14104, 2023.                     2019.
+
+                                                10
+
+=== PDF PAGE 11 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+Joshi, C. K., Cappart, Q., Rousseau, L.-M., and Laurent,    Li, S., Yan, Z., and Wu, C. Learning to delegate for large-
+  T. Learning tsp requires rethinking generalization. In       scale vehicle routing. In NeurIPS, volume 34, pp. 26198–
+  International Conference on Principles and Practice of      26211, 2021b.
+  Constraint Programming, 2021.
+                                                                    Li, X. L. and Liang, P. Prefix-tuning: Optimizing continuous
+Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B.,      prompts for generation. In ACL, pp. 4582–4597, 2021.
+  Chess, B., Child, R., Gray, S., Radford, A., Wu, J., and
+                                                             Lin, Z., Wu, Y., Zhou, B., Cao, Z., Song, W., Zhang, Y.,
+  Amodei, D. Scaling laws for neural language models.
+                                                      and Senthilnath, J. Cross-problem learning for solving  arXiv preprint arXiv:2001.08361, 2020.
+                                                                vehicle routing problems. In IJCAI, 2024.
+Kim, M., Park, J., and Park, J. Sym-NCO: Leveraging
+                                                             Liu,  F.,  Lin,  X.,  Zhang,  Q.,  Tong,  X., and Yuan,
+  symmetricity for neural combinatorial optimization. In
+                                             M.   Multi-task learning for routing problem with
+  NeurIPS, 2022.
+                                                           cross-problem zero-shot generalization. arXiv preprint
+                                                           arXiv:2402.16891, 2024.Kim, M., Choi, S., Son, J., Kim, H., Park, J., and Bengio,
+  Y. Ant colony sampling with gflownets for combinatorial                                                       Lu, H., Zhang, X., and Yang, S. A learning-based iterative
+  optimization. arXiv preprint arXiv:2403.07041, 2024.                                                    method for solving vehicle routing problems. In ICLR,
+                                                          2020.Kool, W., van Hoof, H., and Welling, M. Attention, learn to
+  solve routing problems! In ICLR, 2018.                                                     Luo, F., Lin, X., Liu, F., Zhang, Q., and Wang, Z. Neural
+                                                              combinatorial optimization with heavy decoder: Toward
+Kool, W., van Hoof, H., Gromicho, J., and Welling, M.
+                                                                  large scale generalization. In NeurIPS, 2023.
+  Deep policy dynamic programming for vehicle routing
+  problems.  In International conference on integration   Ma, Y., Cao, Z., and Chee, Y. M. Learning to search feasible
+   of constraint programming, artificial intelligence, and      and infeasible regions of routing problems with flexible
+  operations research, pp. 190–213, 2022.                      neural k-opt. In NeurIPS, 2023.
+
+Krajewski, J., Ludziejewski, J., Adamczewski, K., Pióro,   Manchanda, S., Michel, S., Drakulic, D., and Andreoli, J.-M.
+  M., Krutul, M., Antoniak, S., Ciebiera, K., Król, K.,    On the generalization of neural combinatorial optimiza-
+  Odrzygó´zd´z, T., Sankowski,  P., et al.  Scaling laws       tion heuristics. In ECML PKDD, 2022.
+   for fine-grained mixture of experts.  arXiv preprint
+  arXiv:2402.07871, 2024.                             Min, Y., Bai, Y., and Gomes, C. P. Unsupervised learning
+                                                                    for solving the travelling salesman problem. In NeurIPS,
+Kwon, Y.-D., Choo, J., Kim, B., Yoon, I., Gwon, Y., and      2023.
+  Min, S. POMO: Policy optimization with multiple optima
+                                                             Nazari, M., Oroojlooy, A., Snyder, L., and Takác, M. Rein-   for reinforcement learning. In NeurIPS, volume 33, pp.
+                                                          forcement learning for solving the vehicle routing prob-  21188–21198, 2020.
+                                                            lem. In NeurIPS, volume 31, 2018.
+Kwon, Y.-D., Choo, J., Yoon, I., Park, M., Park, D., and
+                                                   Nguyen, H., Nguyen, T., and Ho, N. Demystifying soft-  Gwon, Y. Matrix encoding networks for neural combi-
+                                             max gating function in gaussian mixture of experts. In   natorial optimization. In NeurIPS, volume 34, pp. 5138–
+                                                         NeurIPS, 2023.  5149, 2021.
+
+                                                   Nguyen, H., Akbarian, P., Yan, F., and Ho, N. Statistical
+Lepikhin, D., Lee, H., Xu, Y., Chen, D., Firat, O., Huang, Y.,
+                                                               perspective of top-k sparse softmax gating mixture of
+  Krikun, M., Shazeer, N., and Chen, Z. Gshard: Scaling
+                                                                   experts. In ICLR, 2024.
+   giant models with conditional computation and automatic
+  sharding. arXiv preprint arXiv:2006.16668, 2020.          Puigcerver, J., Riquelme, C., Mustafa, B., and Houlsby, N.
+                                                 From sparse to soft mixtures of experts. In ICLR, 2024.
+Lewis, M., Bhosale, S., Dettmers, T., Goyal, N., and Zettle-
+  moyer, L. Base layers: Simplifying training of large,    Qiu, R., Sun, Z., and Yang, Y. DIMES: A differentiable
+  sparse models. In ICML, pp. 6265–6274. PMLR, 2021.      meta solver for combinatorial optimization problems. In
+                                                         NeurIPS, 2022.
+Li,  J., Ma, Y., Gao, R., Cao, Z., Lim, A., Song, W.,
+  and Zhang, J. Deep reinforcement learning for solving    Riquelme, C., Puigcerver, J., Mustafa, B., Neumann, M.,
+  the heterogeneous capacitated vehicle routing problem.       Jenatton, R., Susano Pinto, A., Keysers, D., and Houlsby,
+  IEEE Transactions on Cybernetics, 52(12):13572–13585,     N.  Scaling vision with sparse mixture of experts.  In
+  2021a.                                                 NeurIPS, volume 34, pp. 8583–8595, 2021.
+
+                                                11
+
+=== PDF PAGE 12 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+Roller, S., Sukhbaatar, S., Weston, J., et al. Hash layers    Williams, R. J. Simple statistical gradient-following algo-
+   for large sparse models.  In NeurIPS, volume 34, pp.      rithms for connectionist reinforcement learning. Machine
+  17555–17566, 2021.                                          learning, 8(3):229–256, 1992.
+
+Ruis, F., Burghouts, G., and Bucur, D. Independent proto-   Wu, Y., Song, W., Cao, Z., Zhang, J., and Lim, A. Learn-
+  type propagation for zero-shot compositionality. NeurIPS,      ing improvement heuristics for solving routing problems.
+  34:10641–10653, 2021.                             IEEE transactions on neural networks and learning sys-
+                                                               tems, 33(9):5057–5069, 2021.
+Shaw, P. Using constraint programming and local search
+  methods to solve vehicle routing problems. In Interna-   Wu, Y., Zhou, J., Xia, Y., Zhang, X., Cao, Z., and Zhang, J.
+   tional conference on principles and practice of constraint      Neural airport ground handling. IEEE Transactions on
+  programming, pp. 417–431. Springer, 1998.                     Intelligent Transportation Systems, 2023.
+
+Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le,    Xin, L., Song, W., Cao, Z., and Zhang, J. NeuroLKH: Com-
+  Q., Hinton, G., and Dean, J. Outrageously large neural       bining deep learning model with lin-kernighan-helsgaun
+  networks: The sparsely-gated mixture-of-experts layer.       heuristic for solving the traveling salesman problem. In
+  In ICLR, 2017.                                          NeurIPS, volume 34, pp. 7472–7483, 2021.
+
+Solomon, M. M. Algorithms for the vehicle routing and    Xue,  F., Zheng, Z., Fu,  Y., Ni,  J., Zheng, Z., Zhou,
+  scheduling problems with time window constraints. Op-      W., and You, Y. OpenMoE: An early effort on open
+  erations research, 35(2):254–265, 1987.                      mixture-of-experts language models.  arXiv preprint
+                                                           arXiv:2402.01739, 2024.
+Son, J., Kim, M., Kim, H., and Park, J. Meta-SAGE: Scale
+  meta-learning scheduled adaptation with guided explo-    Ye, H., Wang, J., Cao, Z., Liang, H., and Li, Y. DeepACO:
+   ration for mitigating scale shift on combinatorial opti-      Neural-enhanced ant systems for combinatorial optimiza-
+  mization. In ICML, 2023.                                         tion. In NeurIPS, 2023.
+
+Sun, Z. and Yang, Y. DIFUSCO: Graph-based diffusion    Yuksel, S. E., Wilson, J. N., and Gader, P. D.  Twenty
+   solvers for combinatorial optimization. In NeurIPS, 2023.      years of mixture of experts. IEEE transactions on neural
+                                                          networks and learning systems, 23(8):1177–1193, 2012.
+Touvron, H., Martin, L., Stone, K., Albert, P., Almahairi,
+  A., Babaei, Y., Bashlykov, N., Batra, S., Bhargava, P.,    Zhang, C., Wu, Y., Ma, Y., Song, W., Le, Z., Cao, Z., and
+  Bhosale, S., et al. Llama 2: Open foundation and fine-      Zhang, J. A review on learning to solve combinatorial op-
+  tuned chat models.  arXiv preprint arXiv:2307.09288,       timisation problems in manufacturing. IET Collaborative
+  2023.                                                              Intelligent Manufacturing, 5(1):e12072, 2023.
+
+Uchoa, E., Pecin, D., Pessoa, A., Poggi, M., Vidal, T., and    Zhang, Z., Zhang, Z., Wang, X., and Zhu, W. Learning to
+  Subramanian, A. New benchmark instances for the ca-      solve travelling salesman problem with hardness-adaptive
+  pacitated vehicle routing problem. European Journal of       curriculum. In AAAI, 2022.
+  Operational Research, 257(3):845–858, 2017.
+                                                     Zhou, J., Wu, Y., Cao, Z., Song, W., Zhang, J., and Chen,
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones,      Z. Learning large neighborhood search for vehicle rout-
+   L., Gomez, A. N., Kaiser, Ł., and Polosukhin, I. Attention      ing in airport ground handling. IEEE Transactions on
+   is all you need. In NeurIPS, volume 30, 2017.              Knowledge and Data Engineering, 2023a.
+
+Vidal, T. Hybrid genetic search for the cvrp: Open-source    Zhou, J., Wu, Y., Song, W., Cao, Z., and Zhang, J. Towards
+  implementation and swap* neighborhood. Computers &      omni-generalizable neural methods for vehicle routing
+  Operations Research, 140:105643, 2022.                    problems. In ICML, pp. 42769–42789. PMLR, 2023b.
+
+Vinyals, O., Fortunato, M., and Jaitly, N. Pointer networks.                                                      Zhou, Y., Lei, T., Liu, H., Du, N., Huang, Y., Zhao, V., Dai,
+  In NeurIPS, volume 28, 2015.                                                     A. M., Le, Q. V., Laudon, J., et al. Mixture-of-experts
+                                                          with expert choice routing. In NeurIPS, volume 35, pp.Wang, C. and Yu, T. Efficient training of multi-task neu-
+                                                       7103–7114, 2022.   ral solver with multi-armed bandits.  arXiv preprint
+  arXiv:2305.06361, 2023.                                                     Zuo, S., Liu, X., Jiao, J., Kim, Y. J., Hassan, H., Zhang,
+                                                                  R., Gao, J., and Zhao, T.  Taming sparsely activatedWang, C., Yu, Z., McAleer, S., Yu, T., and Yang, Y. ASP:
+                                                              transformer with stochastic experts. In ICLR, 2022.  Learn a universal neural solver! IEEE Transactions on
+  Pattern Analysis and Machine Intelligence, 2024.
+
+                                                12
+
+=== PDF PAGE 13 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+A. Setups of VRP Variants
+
+We mainly consider five constraints as presented in Section 3. Our base VRP variant is CVRP, from which we derive 16
+VRP variants by adding additional constraints (as listed in Table 3). The node coordinates are randomly sampled from the
+unit square U(0, 1). Below, we provide a comprehensive description of the data generation process for each constraint.
+
+Capacity (C). We follow the common settings in literature (Kool et al., 2018; Kwon et al., 2020). The node demand δi is
+randomly sampled from a discrete uniform distribution {1, 2, . . . , 9}. The vehicle capacity Q is set to 40 and 50 for n = 50
+and n = 100, respectively. Before feeding into the network, the node demand is further normalized by δ′i = δi/Q. During
+the decoding process, we mask all nodes whose demands are larger than the remaining capacity of the current vehicle.
+
+Open Route (O). The open route constraint does not involve extra data generation. During the decoding process, we set the
+open route indicator ot = 1 in the dynamic feature set Dt. As mentioned in Section 3, the integration of the open route
+constraint into others is not a simple addition. Concretely, 1) O w. L: Since the vehicle does not return to the depot node,
+during the decoding process, we only need to mask the node vj satisfying lt + dij > L, where lt is the length of the current
+route; dij is the distance between the current node vi and unmasked node vj; L is the predefined threshold of the route
+length. Without the open route constraint, we should mask the node vj satisfying lt + dij + dj0 > L; 2) O w. TW: During
+the decoding process, we mask the node vj satisfying tt + dij > lj, where tt is the current time (i.e., the completed time of
+serving the current node vi); dij is the distance (i.e., travel time since the vehicle speed is 1) between the current node vi and
+unmasked node vj; lj is the end time window of vj. Without the open route constraint, we need to further mask the node vj
+satisfying max(tt + dij, ej) + sj + dj0 > l0, where ej is the start time window of vj; sj is the service time; l0 is the end
+time window of the depot node v0. 3) O w. C or B: Since the demand of the depot node is 0, it does not affect the constraint
+satisfaction during decoding, except that the vehicle does not need to return to the depot node at the end of each route.
+
+Backhaul (B). Similar to CVRP, we first generate node demands by randomly sampling from a discrete uniform distribution
+{1, 2, . . . , 9}. Then, following Liu et al. (2024), we randomly select 20% of customers as backhauls. In this paper, we
+consider routes that involve a mixture of linehauls and backhauls, without the presence of strict precedence constraints
+between them. For neural VRP solvers, to ensure the feasibility of constructed solutions, the initial customer node chosen
+for each vehicle should be a linehaul, with an exception being that all remaining (unvisited) nodes are backhauls.
+
+Duration Limit (L). Following Liu et al. (2024), we set the duration limit (i.e., the maximum length of each vehicle route)
+as L = 3, which ensures the neural solver can find feasible solutions within the unit square space U(0, 1).
+
+Time Window (TW). Following Li et al. (2021b) whose data generation is similar to the procedure as in Solomon (Solomon,
+1987), we set the time window for the depot node v0 as [e0, l0] = [0, 3], and the service time at each customer node vi as
+si = 0.2. The depot node does not have service time. The time window for the customer node vi is then obtained by 1)
+sampling the time window center γi ∼U(e0 + d0i, l0 −di0 −si), where d0i = di0 denotes the distance or travel time
+between v0 and vi; 2) sampling the time window half-width hi uniformly at random from [si/2, l0/3] = [0.1, 1]; 3) setting
+the time window [ei, li] as [max(e0, γi −hi), min(l0, γi + hi)].
+
+
+                                         Table 3. 16 VRP variants with five constraints.
+
+                                   Capacity (C)  Open Route (O)   Backhaul (B)   Duration Limit (L)   Time Window (TW)
+             CVRP        ✓
+             OVRP        ✓        ✓
+             VRPB        ✓                ✓
+              VRPL        ✓                          ✓
+            VRPTW      ✓                                     ✓
+             OVRPTW      ✓        ✓                            ✓
+             OVRPB       ✓        ✓        ✓
+              OVRPL       ✓        ✓                 ✓
+              VRPBL       ✓                ✓        ✓
+             VRPBTW      ✓                ✓                   ✓
+             VRPLTW      ✓                          ✓          ✓
+             OVRPBL      ✓        ✓        ✓        ✓
+             OVRPBTW     ✓        ✓        ✓                   ✓
+             OVRPLTW     ✓        ✓                 ✓          ✓
+             VRPBLTW     ✓                ✓        ✓          ✓
+             OVRPBLTW    ✓        ✓        ✓        ✓          ✓
+
+
+
+
+                                                13
+
+=== PDF PAGE 14 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+B. Multi-Task VRP Solver with MoEs
+
+We now present more details of the multi-task VRP solver with MoEs (MVMoE). We consider POMO (Kwon et al., 2020)
+as the backbone model, which is one of the most prevalent autoregressive construction-based neural solvers in VRPs.
+
+
+B.1. Encoder
+
+Given a VRP instance with n nodes, the static features of the ith(i ∈[0, n]) node are Si = {yi, δi, ei, li}, where we use
+yi, δi, ei, li to denote the coordinate, node demand, start and end time of the time window, respectively. A linear layer is
+first used to project the raw features to d-dimensional (i.e., d = 128) node embeddings h0i = Linear([yi, δi, ei, li]). Then, a
+stack of N = 6 encoder layers is applied to extract the refined node embeddings hNi  . Specifically, as shown in Fig. 2, each
+encoder layer consists of a multi-head attention (MHA) layer and a feed forward network (FFN). Following the Transformer
+architecture (Vaswani et al., 2017), their outputs are further processed by a skip-connection and instance normalization (IN),
+
+                                                                   ˜hi = IN(hℓi + MHA(hℓi)),                                              (4)
+                                       hℓ+1i  = IN(˜hi + FFN(˜hi)).                                              (5)
+
+Below, we detail the MHA and FFN layers. 1) MHA: the MHA layer in the encoder employs a multi-head self-attention
+mechanism (i.e., with A = 8 heads) to compute attention weights between each two nodes. Formally, we define dimensions
+dk and dv (i.e., dk = dv = d/A = 16), and compute query qℓ,ai  ∈Rdk, key kℓ,ai  ∈Rdk, and value vℓ,ai  ∈Rdv as follows,
+
+                                     qℓ,ai = W Qℓ,a hℓi,   kℓ,ai = W Kℓ,a hℓi,   vℓ,ai = W Vℓ,a hℓi,                                 (6)
+
+where W Qℓ,a , WKℓ,a , WVℓ,a are the parameter matrices of the ath(a ∈[1, A]) attention head in the ℓth(ℓ∈[0, N −1]) encoder
+layer. Then, the attention weight uℓ,aij  is computed using the Softmax function to represent the correlation between the ith
+node and the jth node as follows,
+                                                                   (qℓ,ai  )T kℓ,aj !
+                                             uℓ,aij = Softmax    √dk         .                                           (7)
+
+By weighted message passing among nodes and aggregating outputs from multiple heads, the final MHA output for the ith
+node at the ℓth encoder layer is obtained as follows,
+
+                                                n
+                                                    hℓ,ai = X uℓ,aij vℓ,aj   ,                                                  (8)
+                                                   j=0
+
+                            MHA(hℓi) = [hℓ,1i   , hℓ,2i   , . . . , hℓ,Ai  ]W O,ℓ                                         (9)
+where W Oℓ  is the learnable parameter and [, ] is the concatenate operator. 2) FFN: the FFN layer computes node-wise
+projections using a hidden sublayer with the dimension df = 512 and a ReLU activation as follows,
+
+                                 FFN(˜hi) = W Fℓ,1 · ReLU(W Fℓ,0 ˜hi + bℓ,0F ) + bℓ,1F  ,                               (10)
+
+where W Fℓ,0 , WFℓ,1 , bℓ,0F  , bℓ,1F  are learnable parameters of the FFN in the ℓth layer. In this paper, we replace the FFN in each
+encoder layer with an MoE layer, which consists of m FFNs {FFN1, . . . , FFNm} and a gating network G, such that Eq. (5)
+is rewritten as,
+                                 m
+                                  hℓ+1i  = IN(˜hi + X G(˜hi)jFFNj(˜hi)).                                    (11)
+                                                   j=1
+
+B.2. Decoder
+
+The decoder takes all node embeddings {hNi }ni=0 and a context embedding hc as inputs. At the tth decoding step, the
+context embedding hc = [hNτt−1, Dt] ∈Rd+4 includes the embedding of the last selected node hNτt−1 (initialized as the depot
+node hN0 ) and dynamic features Dt = {ct, tt, lt, ot}, where ct, tt, lt, ot represent the remaining capacity of the vehicle, the
+current time, the length of the current partial route, and the presence indicator of the open route, respectively. Next, we
+compute an updated context embedding h′c through a MHA layer. Note that the MHA layer in the decoder does not employ
+
+                                                14
+
+=== PDF PAGE 15 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+the self-attention. Concretely, the context embedding hc is used for computing query, while the node embeddings hNi  are
+used for computing the key and value,
+
+                           qD,ac  = W QD,a hc,  kD,ai  = W KD,a hNi  ,   vD,ai  = W VD,a hNi  ,                          (12)
+
+where W QD,a , WKD,a , WVD,a are the parameter matrices of the ath attention head in the decoder. Then, we follow Eqs. (7)-(9)
+to obtain the updated context embedding h′c. Note that invalid nodes (i.e., appending them to the current partial solution
+may violate the problem-specific feasibility constraints) are masked such that their attention weights are set to 0 in Eq. (7).
+Finally, the probabilities pi of valid nodes to be selected is calculated by a single-head attention as follows,
+
+                                                                  c)T hNi                                          pi = Softmax C · tanh((h′       )   ,                                    (13)                                               √dk
+
+where C is typically set to 10 to clip the logits so as to benefit the policy exploration (Bello et al., 2017; Kool et al., 2018). In
+this paper, we replace the final linear layer of MHA (i.e., W Oℓ in Eq. (9)) in the decoder with an MoE layer, which consists
+of m linear layers with parameters {W Oℓ,1 , . . . , WOℓ,m } and a gating network G. In this case, Eq. (9) is rewritten as:
+
+                       m
+                 MHA(hℓi) = X G([hℓ,1i   , hℓ,2i   , . . . , hℓ,Ai   ])j[hℓ,1i   , hℓ,2i   , . . . , hℓ,Ai  ]W Oℓ,j .                     (14)
+                                   j=1
+
+
+B.3. Gating Algorithms
+
+We present more details of the popular gating algorithms (Shazeer et al., 2017; Zhou et al., 2022) in MoEs. Without loss of
+generality, we take the node-level gating as an example. Suppose that we have m experts in an MoE layer, and its input has
+a shape of X ∈RI×d, where I is the total number of nodes in a batch of inputs. The gating network G takes X as inputs
+and outputs the score matrix H = (X · WG) ∈RI×m, where WG are trainable parameters of G.
+
+Input-Choice Gating. Each node selects TopK experts based on the score matrix H in the input-choice gating. The
+Softmax function is applied along the last dimension of H to obtain the probability matrix P, where P[i, j] denotes the
+probability of the jth expert being selected by the ith node. However, this method does not inherently ensure load balancing.
+For example, an expert may receive significantly more nodes than others, resulting in a dominant expert while leaving others
+underfitting. Following Shazeer et al. (2017), we use the noisy TopK gating with the importance & load loss to enforce a
+similar number of nodes received by each expert. Concretely, a learnable Gaussian noise is added to H before taking the
+Softmax,
+                        H′ = H + StandardNormal() · Softplus(X · Wnoise),                             (15)
+                             P = Softmax (TopK(H′)) ,                                         (16)
+where Wnoise ∈Rd×m is a learnable matrix. An example of Python code of Eq. (15) is shown below.
+
+# An example of Python Code of Eq. (15)
+H = x @ w_gate  # w_gate is the parameter of the gating network G
+noise_stddev = torch.nn.functional.softplus(x @ w_noise) + 1e-2
+noisy_scores = H + (torch.randn_like(H) * noise_stddev)  # noisy_scores: H’
+
+
+For load-balancing purposes, the goal is to ensure that each expert receives a roughly equal number of nodes. However,
+the number of received nodes is discrete, and hence cannot be used as the loss information to update the network through
+backpropagation. Shazeer et al. (2017) proposes to use a smooth estimator to approximate the number of nodes assigned to
+each expert. The above noise term helps with load balancing by enabling the gradient backpropagation through the smooth
+estimator. Then, an importance & load loss is used as the auxiliary loss Lb to enforce load balancing as follows,
+
+                                  Importance(X) = X G(x),                                        (17)
+
+                                                x∈X
+
+                                                 (x · WG)j −φ(H′x, k, j)
+                                                                                                                            ,                              (18)                           Load(X)j = X Φ
+                                                        Softplus((x · Wnoise)j)
+                                    x∈X
+                           Lb = CV (Importance(X))2 + CV (Load(X))2,                              (19)
+
+                                                15
+
+=== PDF PAGE 16 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+
+
+
+                Figure 7. The validation curves of POMO-MTL trained w/o OVRPTW and w. OVRPTW on n = 50.
+
+
+where Importance(X) and Load(X) are vectors with the shape of Rm; Φ denotes the cumulative distribution function
+of the standard normal distribution; φ(a, b, c) denotes the bth largest component of a excluding component c; H′x denotes
+the vector corresponding to the node x in H′; CV denotes the coefficient of variation. Specifically, Eq. (17) encourages
+all experts to have equal importance (i.e., the batchwise sum of gate values), and Eq. (18) ensures balanced loads among
+experts. We set the weight of the auxiliary loss (i.e., α in Eq. (3)) as 0.01. We refer more details to Shazeer et al. (2017).
+
+Expert-Choice Gating. In contrast to the input-choice gating, each expert independently selects TopK nodes based on the
+score matrix H in the expert-choice gating. The Softmax function is applied along the first dimension of H to obtain P,
+where P[i, j] denotes the probability of the ith node being selected by the jth expert. It explicitly guarantees load balancing
+and enables a flexible allocation of computation (e.g., a node can be distributed to various number of experts). In general, K
+is set to I×βm  , where β is the capacity factor, representing on average how many experts are utilized by a node. We set β = 2
+in our experiments. Note that we do not limit the maximum number of experts for each node, since it needs to solve an extra
+linear programming problem (Zhou et al., 2022) and hence increases the computational complexity.
+
+Random Gating. It is a simple heuristic that randomly route inputs to experts. For example, in the problem-level gating, we
+randomly route a batch of inputs to K experts, similar to Zuo et al. (2022).
+
+
+B.4. Gating Levels
+
+In addition to the node-level gating presented in Section 4, we further investigate another two gating levels in VRPs. The
+detailed empirical results and analyses can be found in Section 5.
+
+Instance-Level Gating. The instance-level gating routes inputs at the granularity of instances. Given a batch of inputs
+X ∈RB×n×d, all n nodes belong to the same instance are routed to the same expert(s). Before forward passing X to the
+gating network, we apply the mean pooling operator along the second dimension of X, such that the score matrix has the
+shape of H ∈RB×m. Similar to the node-level gating, the input-choice and expert-choice gating algorithms are applicable
+to the instance-level gating as well. In contrast to the node-level gating, xi denotes the ith instance rather than a single node
+in Fig. 3. Typically, the instance-level gating can save the gating computation since B ≪I as the problem scale n increases.
+However, its empirical performance may be slightly inferior to that of the node-level gating based on our empirical results.
+
+Problem-Level Gating. The problem-level gating views a batch of instances from the same VRP variant independently,
+and hence we route a batch of inputs X to the same expert(s). Different from the node-level or instance-level gating, the
+
+                                                16
+
+=== PDF PAGE 17 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+input-choice and expert-choice gating algorithms are not applicable to the problem-level gating. Potential gating algorithms
+include randomly routing X to K (e.g., 1 or 2) experts (Zuo et al., 2022) or adapting the input-choice gating without extra
+auxiliary losses. Although the problem-level gating is simple and efficient, it cannot guarantee all experts being sufficiently
+trained, since only K experts are optimized in each training step.
+
+C. Experiments
+
+C.1. Training Problem Set
+
+As mentioned in Section 5, our training problem set includes CVRP, OVRP, VRPB, VRPL, VRPTW and OVRPTW. In
+contrast to our setting, the training problem set in Liu et al. (2024) does not include OVRPTW. We would like to explain this
+difference from two perspectives: 1) different generation of time window: we follow Li et al. (2021b) whose data generation
+is similar to the procedure as in Solomon (Solomon, 1987), while Liu et al. (2024) follows an artificial generation process.
+Since Solomon dataset is based on practical constraints and real-life data, we believe its generation of time window is more
+realistic and challenging; 2) O meets with TW: we empirically observe that the zero-shot generalization performance of
+POMO-MTL trained without OVRPTW becomes worse on some VRP variants, which have open route and time window
+constraints concurrently. Therefore, we further include OVRPTW into our training problem set to solve the challenge. The
+comprehensive validation curves are shown in Fig. 7. We assume this empirical observation is attributed to the different data
+generation of time window, since it is the only difference between our settings and Liu et al. (2024). Note that we retrain all
+neural methods following our training setups for a fair experimental comparison.
+
+
+C.2. Effect of Constraints
+
+We empirically find the time window constraint may have a bigger effect on the generalization performance. We show
+the result of POMO trained on each problem with n = 100 in Table 4, where we observe the average performance of
+POMO-VRPTW is the worst, demonstrating that the model is easier to overfit to the time window. Note that the data
+generation process may also affect the generalization. As shown in Appendix C.1, modifying the data generation of time
+window may significantly affect the zero-shot generalization performance of the trained model on specific VRP variants.
+
+
+
+                              Table 4. The results of POMO trained on each problem with n = 100.
+
+
+                       CVRP    OVRP    VRPB    VRPL   VRPTW  OVRPTW   Average
+
+         POMO-CVRP      1.488%   20.124%   5.130%    0.105%   31.593%   42.452%   16.815%
+         POMO-OVRP      11.698%   2.192%   17.877%   10.152%   38.001%   27.734%   17.942%
+         POMO-VRPB      2.422%   20.902%   0.995%   1.050%   33.739%   42.849%   16.993%
+         POMO-VRPL      1.490%   19.606%   5.849%   0.093%   30.382%   41.164%   16.431%
+         POMO-VRPTW    43.850%   80.905%   79.753%   37.869%   4.307%    20.832%   44.586%
+         POMO-OVRPTW   33.839%   58.329%   56.245%   30.257%   23.518%   2.467%    34.109%
+
+
+
+
+C.3. Learned Gating Policy
+
+Hierarchical Gating. Here, we give a simple illustration of the learned policy of the first gating network G1 in MVMoE/4E-
+L. In specific, in Fig. 8, we show the gating decision of G1, and the percentage of decoding steps which route inputs to the
+dense or sparse layer, on all 16 VRP variants during inference. Since we use the problem-level gating in the first stage, it is
+expected that G1 explores various gating policies for different VRPs, which can be justified by the statistics in Fig. 8, in
+order to obtain diverse solution construction policies. Note that the interpretability of the learned gating policy is still a
+challenging task in the literature of MoEs (Chen et al., 2022; Ismail et al., 2023). Since this is an early work of applying
+MoEs in VRPs, we concentrate on the empirical performance and leave their interpretability to the future work.
+
+Expert Load. We expect the learned gating policy can ensure load balancing, such that each expert is sufficiently trained.
+Below, we take MVMoE/4E as an example, and show the load of each expert on 16 VRP variants during inference.
+Concretely, the load is calculated as the average percentage of nodes being routed to each expert. Based on the results in
+Fig. 9, we find that 1) the loads are well-balanced among 4 experts on 6 trained VRPs; 2) the learned gating policy can
+generalize to unseen 10 VRPs, with only slight unbalance (e.g., maximum 27% nodes are routed to one expert).
+
+                                                17
+
+=== PDF PAGE 18 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+
+            1                                                  ...                        20
+      CVRP                                                70
+      OVRP                                                                                                                                                                   Dense
+      VRPB                                                65                                                                                                  Sparse
+
+
+    VRPTW      VRPL                                               (%)60
+   OVRPTW                                                55
+     OVRPB
+     OVRPL                                                50
+     VRPBL                                                45
+   VRPBTW    VRPLTW                                                                                                                                                             Percentage40
+    OVRPBL                                                35
+  OVRPBTW
+  OVRPLTW                                                30
+
+   VRPBLTW                                                                CVRP OVRP VRPB VRPL VRPTWOVRPTWOVRPBOVRPLVRPBLVRPBTWVRPLTWOVRPBLOVRPBTWOVRPLTWVRPBLTWOVRPBLTW
+  OVRPBLTW                                                     VRP Variants
+
+
+Figure 8. Left panel: An illustration of the first gating network’s decision in MVMoE/4E-L. For simplicity, we only show the first 20
+decoding steps. The colored square represents the selection of the sparse layer, while the blank square represents the selection of the
+dense layer. Right panel: The percentage of decoding steps which route inputs to the dense or sparse layer by the first gating network.
+
+         28
+                       Expert 1 (E1)
+                       Expert 2 (E2)
+         27        Expert 3 (E3)
+                       Expert 4 (E4)
+       (%) 26
+
+         25
+                        Percentage 24
+
+
+         23
+
+
+         22
+                CVRP  OVRP  VRPB  VRPL VRPTW OVRPTW OVRPB OVRPL VRPBL VRPBTW VRPLTW OVRPBLOVRPBTWOVRPLTWVRPBLTWOVRPBLTW
+                                          VRP Variants
+
+                    Figure 9. The average percentage of nodes being routed to each expert on 16 VRP Variants.
+
+
+C.4. Sensitivity Analyses
+
+In addition to the extensive studies on MoE settings (see Section 5.2), we further conduct sensitivity analyses on hyperpa-
+rameters, including the auxiliary loss weight α, normalization layer, and K (representing how many experts are leveraged
+to process each input). For the training efficiency, we follow the training setups used in Section 5.2, where the number of
+training epochs is halved on n = 50. The detailed results can be found in Table 5, where we show the average performance
+of MVMoE/4E with different hyperparameters on the 6 trained VRPs and 10 unseen VRPs, respectively. Based on the
+empirical results, we find that further tuning hyperparameters (e.g., normalization layer) may boost the final performance.
+However, for a fair comparison with baselines, we follow their original setups (Kwon et al., 2020; Liu et al., 2024) by taking
+the first line as the default hyperparameter setting.
+
+                                       Table 5. Sensitivity Analyses on hyperparameters.
+
+                     α     Normalization Layer  K   Trained VRPs   Unseen VRPs
+
+                              0.01       Instance Norm      2      2.171%        6.153%
+                             0.001      Instance Norm      2      2.156%        6.091%
+                                 0.1       Instance Norm      2      2.338%        6.438%
+                                 1.0       Instance Norm      2      2.308%        6.406%
+                              0.01       Batch Norm       2     11.560%       18.821%
+                              0.01       Layer Norm       2      2.048%        5.973%
+                              0.01         None         2     2.033%       5.842%
+                              0.01       Instance Norm      1      2.610%        6.751%
+                              0.01       Instance Norm      3      2.126%        6.109%
+
+
+
+                                                18
+
+=== PDF PAGE 19 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+C.5. Benchmark Performance
+
+We evaluate all neural solvers on CVRPLIB benchmark dataset, including CVRP and VRPTW instances with various problem
+sizes and attribute distributions. We mainly consider the classic Set-X (Uchoa et al., 2017) and Set-Solomon (Solomon,
+1987). Note that all neural solvers are only trained on the simple uniformly distributed instances with the size n = 100
+(i.e., the customer nodes’ locations follow the uniform distribution). The comprehensive results are shown in Tables 7
+and 8, where we observe 1) the single task training method (i.e., POMO) may overfit to the uniformly distributed data,
+and hence its out-of-distribution (OOD) generalization performance is worst; 2) the OOD generalization capability of our
+sparse models is generally stronger than the dense model counterpart POMO-MTL, but the superiority tends to vanish on
+large-scale instances; 3) surprisingly, MVMoE/4E-L performs better than MVMoE/4E, demonstrating more favourable
+potential of the proposed hierarchical gating in promoting the OOD generalization capability of sparse MoE-based models.
+
+D. Discussions
+
+The motivation of multi-task VRP solver. 1) From the perspective of operation research (OR): We believe generality is a
+favorable objective in the community. Both exact solvers (e.g., CPLEX, Gurobi) and heuristic solvers (e.g., LKH3) can solve
+a wide range of problems, making them a popular choice for solving VRPs (or COPs). Despite the recent trend of developing
+neural solvers, they still need to be tailored for each specific problem, which may consume much computation resources.
+For example, if training a simple model for each problem, the total training cost would be 16 models x 3 days per model,
+while the training cost of a unified model is only 3 days. This resource consumption cannot be neglected from a global
+and practical view, since we often have not much computational resources and time in practice to train many individual
+(and large already) models. 2) From the perspective of ML: The recent success of LLMs has demonstrated the power of
+foundation models. By only using text (and vision) prompts, they can solve a wide range of tasks, including code generation,
+text summary, or even solving optimization problems. It is also a research trend to develop a foundation model that can
+unify multiple tasks in CV and NLP communities. With that said, developing a general neural solver (or foundation model)
+in combinatorial optimization is important, and we believe it should receive attention in the NCO community, and will be a
+trend in future research. Moreover, given a pretrained multi-task solver, we can also adapt it to the specific downstream task
+through in-context learning or efficient fine-tuning, making it an attractive choice versus training from scratch.
+
+Why using the problem-level gating in the first stage of the hierarchical gating? We explain this question from two
+perspectives: 1) generality: we expect the proposed hierarchical gating can be applicable to any existing gating algorithms.
+If we use the node-level gating in the first stage, the instance-level gating algorithms will not be applicable afterwards since
+we cannot guarantee all nodes belong to the same instance are routed to the same (sparse or dense) layer. Similarly, if we
+use the instance-level gating in the first stage, the problem-level gating algorithms (e.g., THOR (Zuo et al., 2022)) will not
+be applicable in the second stage; 2) efficiency: it is possible to route a subset of inputs to the sparse layer, while distributing
+others to the dense layer. However, based on the Cannikin Law (i.e., Wooden Bucket Theory), the dense layer may need to
+wait the (relatively expensive) sparse layer before finishing the forward pass of the entire layer. The distribution of inputs
+at the first stage may also require extra computation if leveraging other gating levels. Therefore, for the generality and
+efficiency of the proposed hierarchical gating, we use the problem-level gating in the first stage.
+
+The effect of the hierarchical gating mechanism. The proposed hierarchical gating mechanism is anticipated to reduce the
+training complexity, and significantly improve the out-of-distribution (OOD) generalization as we empirically observed.
+On the one hand, it is intuitive that the hierarchical gating can improve training efficiency. The solution construction (i.e.,
+decoding) process is autoregressive in VRPs. If using the base gating, in each decoding step, the model needs to (a) handle
+the problem-specific feasibility constraints, (b) forward pass the inputs to the gating network, (c) distribute and forward pass
+each input to the selected k experts. It will induce more computation overheads as the problem size scales up. Therefore,
+the hierarchical gating is proposed to adaptively replace the time-consuming computation of (c) with a light forward pass
+to a dense layer in some decoding steps. As shown in Fig. 6(e), the training time can be reduced by around 23%. On
+the other hand, as shown in Tables 1 and 7, though MVMoE/4E-L (i.e., the model with the hierarchical gating) is slightly
+worse than MVMoE/4E (i.e., the model with the base gating) on the synthetic datasets, MVMoE/4E-L has a much stronger
+OOD generalization capability than MVMoE/4E on the real-world CVRPLIB dataset. We conduct further experiments and
+observe that the decision of the gating network in MVMoE/4E is much worse when facing OOD data. Specifically, we
+evaluate MVMoE/4E on uniformly distributed data with the size n = 500, while the training instance only has a size of
+n = 100. In some decoding steps, the gating network of MVMoE/4E distributes all nodes to 3 experts, while assigning few
+nodes to the remaining expert (e.g., the load of each expert is around [24.1%, 49.9%, 0.1%, 25.9%]). This extreme load
+
+
+                                                19
+
+=== PDF PAGE 20 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+unbalancing may be one of the main reasons for its poor OOD generalization performance. In contrast, the hierarchical
+gating can mitigate this issue, which may be attributed to the learned robust representation due to its regularization effect.
+Note that the generalization issue of sparse MoEs when transferring to new distributions or domains also exists in the MoE
+literature (Fedus et al., 2022a), and may be worthy of future exploration.
+
+Given the computation burden of large models, how much time does it take to solve large-scale VRPs? We set the
+inference batch size as 1, and record the average time for solving a large-scale VRP instance with the size n = 1000. The
+results are shown in Table 6, where we observe 1) large models take more time to solve a VRP instance, but they are still
+quite efficient compared to classical solvers; 2) the inference time of MVMoE/4E-L is generally smaller than MVMoE/4E,
+since MVMoE/4E-L is a light version of MVMoE/4E. Moreover, though sparse MoE models are designed to be more
+parameter-efficient, they still require significant computational resources, especially in terms of GPU memory (since all
+experts are needed to be loaded during inference). More efficient development (e.g., leveraging parallelism techniques) may
+be needed for future research.
+
+Extending zero-shot generalization to novel problems. It is non-trivial to enable zero-shot generalization to a novel
+problem, whose attribute is outside the union of predefined attributes. There may be two potential ways: 1) one can design a
+general representation or problem formulation for VRP tasks, such as the one leverages MILP formulation (Boisvert et al.,
+2024), and then train a unified model for MILP; 2) prompt tuning (Li & Liang, 2021) or efficient fine-tuning (Hu et al., 2022)
+may be potential techniques to efficiently extend the pretrained multi-task solver to a novel problem. They have already
+achieved superior results in other domains, and we believe this is a good research direction worthy of future exploration.
+
+                        Table 6. Average time to solve a large-scale VRP instance with the size n = 1000.
+
+
+
+             CVRP  OVRP  VRPB  VRPTW  VRPL  OVRPTW  OVRPB  OVRPL  VRPBL  VRPBTW  VRPLTW  OVRPBL  OVRPBTW  OVRPLTW  VRPBLTW  OVRPBLTW
+
+  POMO-MTL     1.28s    1.35s    1.35s     1.90s     1.45s      1.75s       1.46s      1.47s      1.50s       1.93s        2.20s       1.45s        1.74s         1.78s         2.01s          1.86s
+  MVMoE/4E      2.14s    2.13s    2.21s     2.92s     2.37s      3.24s       2.28s      2.18s      2.34s       2.96s        2.89s       2.30s        3.08s         2.98s         3.10s          3.17s
+  MVMoE/4E-L    2.08s    2.06s    2.12s     2.83s     2.19s      2.87s       2.17s      2.17s      2.23s       2.92s        2.97s       2.26s        2.93s         2.96s         3.04s          3.02s
+
+
+
+Table 7. Results on CVRPLIB instances, including Set-X (Uchoa et al., 2017) on CVRP and Set-Solomon (Solomon, 1987) on VRPTW.
+All models are only trained on the uniformly distributed data with the size n = 100. Greedy rollout is used by default.
+
+
+
+
+          Set-X          POMO        POMO-MTL       MVMoE/4E      MVMoE/4E-L       Set-Solomon       POMO        POMO-MTL      MVMoE/4E      MVMoE/4E-L
+
+  Instance       Opt.       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.     Gap      Instance   Opt.       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.     Gap
+
+  X-n101-k25   27591    30138    9.231%    32482   17.727%   29361    6.415%    29015   5.161%   R101     1637.7   1805.6   10.252%   1821.2   11.205%   1798.1   9.794%    1730.1   5.641%
+
+  X-n106-k14   26362    39322   49.162%   27369    3.820%    27278    3.475%    27242   3.338%   R102     1466.6   1556.7   6.143%   1596.0   8.823%    1572.0   7.187%    1574.3   7.345%
+
+  X-n110-k13   14971    15223    1.683%    15151    1.202%    15089   0.788%   15196    1.503%   R103     1208.7   1341.4   10.979%   1327.3   9.812%   1328.2   9.887%    1359.4   12.470%
+
+  X-n115-k10   12747    16113   26.406%   14785   15.988%   13847    8.629%    13325   4.534%   R104      971.5    1118.6   15.142%   1120.7   15.358%   1124.8   15.780%   1098.8  13.100%
+
+  X-n120-k6    13332    14085    5.648%    13931    4.493%    14089    5.678%    13833   3.758%   R105     1355.3   1506.4   11.149%   1514.6   11.754%   1479.4   9.157%    1456.0   7.433%
+
+  X-n125-k30   55539    58513   5.355%   60687    9.269%    58944    6.131%    58603    5.517%   R106     1234.6   1365.2   10.578%   1380.5   11.818%   1362.4   10.352%   1353.5   9.627%
+
+  X-n129-k18   28940    29246   1.057%   30332    4.810%    29802    2.979%    29457    1.786%   R107     1064.6   1214.2   14.052%   1209.3   13.592%   1182.1  11.037%   1196.5   12.391%
+
+  X-n134-k13   10916    11302   3.536%   11581    6.092%    11353    4.003%    11398    4.416%   R108      932.1    1058.9   13.604%   1061.8   13.915%   1023.2   9.774%   1039.1   11.481%
+
+  X-n139-k10   13590    14035    3.274%    13911    2.362%    13825    1.729%    13800   1.545%   R109     1146.9   1249.0   8.902%    1265.7   10.358%   1255.6   9.478%    1224.3   6.750%
+
+  X-n143-k7    15700    16131    2.745%    16660    6.115%    16125   2.707%   16147    2.847%   R110     1068.0   1180.4   10.524%   1171.4   9.682%    1185.7   11.021%   1160.2   8.635%
+
+  X-n148-k46   43448    49328   13.533%   50782   16.880%   46758    7.618%    45599   4.951%   R111     1048.7   1177.2   12.253%   1211.5   15.524%   1176.1  12.148%   1197.8   14.220%
+
+  X-n153-k22   21220    32476   53.040%   26237   23.643%   23793   12.125%   23316   9.877%   R112      948.6    1063.1   12.070%   1057.0   11.427%   1045.2   10.183%   1044.2  10.082%
+
+  X-n157-k13   16876    17660    4.646%    17510    3.757%    17650    4.586%    17410   3.164%   RC101    1619.8   2643.0   63.168%   1833.3   13.181%   1774.4   9.544%    1749.2   7.988%
+
+  X-n162-k11   14138    14889    5.312%    14720    4.117%    14654   3.650%   14662    3.706%   RC102    1457.4   1534.8   5.311%   1546.1   6.086%    1544.5   5.976%    1556.1   6.771%
+
+  X-n167-k10   20557    21822    6.154%    21399    4.096%    21340    3.809%    21275   3.493%   RC103    1258.0   1407.5   11.884%   1396.2  10.986%   1402.5   11.486%   1415.3   12.502%
+
+  X-n172-k51   45607    49556    8.659%    56385   23.632%   51292   12.465%   49073   7.600%   RC104    1132.3   1261.8  11.437%   1271.7   12.311%   1265.4   11.755%   1264.2   11.649%
+
+  X-n176-k26   47812    54197   13.354%   57637   20.549%   55520   16.121%   52727   10.280%  RC105    1513.7   1612.9   6.553%   1644.9   8.668%    1635.5   8.047%    1619.4   6.980%
+
+  X-n181-k23   25569    37311   45.923%   26219   2.542%   26258    2.695%    26241    2.628%   RC106    1372.7   1539.3   12.137%   1552.8   13.120%   1505.0   9.638%   1509.5   9.968%
+
+  X-n186-k15   24145    25222    4.461%    25000    3.541%    25182    4.295%    24836   2.862%   RC107    1207.8   1347.7   11.583%   1384.8   14.655%   1351.6   11.906%   1324.1   9.625%
+
+  X-n190-k8    16980    18315    7.862%    18113   6.673%   18327    7.933%    18113   6.673%   RC108    1114.2   1305.5   17.169%   1274.4   14.378%   1254.2   12.565%   1247.2  11.939%
+
+  X-n195-k51   44225    49158   11.154%   54090   22.306%   49984   13.022%   48185   8.954%   RC201    1261.8   2045.6   62.118%   1761.1   39.570%   1577.3   25.004%   1517.8  20.285%
+
+  X-n200-k36   58578    64618   10.311%   61654    5.251%    61530    5.039%    61483   4.959%   RC202    1092.3   1805.1   65.257%   1486.2   36.062%   1616.5   47.990%   1480.3  35.520%
+
+  X-n209-k16   30656    32212    5.076%    32011   4.420%   32033    4.492%    32055    4.564%   RC203    923.7    1470.4   59.186%   1360.4  47.277%   1473.5   59.521%   1479.6   60.182%
+
+  X-n219-k73   117595   133545   13.564%   119887   1.949%   121046   2.935%   120421   2.403%   RC204    783.5    1323.9   68.973%   1331.7   69.968%   1286.6   64.212%   1232.8  57.342%
+
+  X-n228-k23   25742    48689   89.142%   33091   28.549%   31054   20.636%   28561   10.951%  RC205    1154.0   1568.4   35.910%   1539.2   33.380%   1537.7   33.250%   1440.8  24.850%
+
+  X-n237-k14   27042    29893   10.543%   28472   5.288%   28550    5.577%    28486    5.340%   RC206    1051.1   1707.5   62.449%   1472.6   40.101%   1468.9   39.749%   1394.5  32.671%
+
+  X-n247-k50   37274    56167   50.687%   45065   20.902%   43673   17.167%   41800   12.143%  RC207    962.9    1567.2   62.758%   1375.7   42.870%   1442.0   49.756%   1346.4  39.831%
+
+  X-n251-k28   38684    40263   4.082%   40614    4.989%    41022    6.044%    40822    5.527%   RC208    776.1    1505.4   93.970%   1185.6   52.764%   1107.4  42.688%   1167.5   50.437%
+
+        Avg. Gap            16.629%            9.820%            6.884%           5.160%            Avg. Gap          28.054%           21.380%           20.317%          18.490%
+
+
+
+                                                20
+
+=== PDF PAGE 21 ===
+                  MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts
+
+
+
+
+
+Table 8. Results on large-scale CVRPLIB instances. All models are only trained on the uniformly distributed data with the size n = 100.
+Greedy rollout is used by default, except for the last two columns (w. 100 Random Re-Construct (RRC) iterations).
+
+
+
+
+          Set-X           POMO        POMO-MTL       MVMoE/4E      MVMoE/4E-L       LEHD          LEHD/4E-L     LEHD RRC100    LEHD/4E-L RRC100
+
+  Instance        Opt.       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.     Gap       Obj.      Gap
+
+  X-n502-k39    69226    75617    9.232%    77284   11.640%   73533    6.222%    74429    7.516%    71438    3.195%    71984    3.984%    70678    2.097%    70304    1.557%
+
+  X-n513-k21    24201    30518   26.102%   28510   17.805%   32102   32.647%   31231   29.048%   25624    5.880%    25810    6.648%    24808    2.508%    25026    3.409%
+
+  X-n524-k153   154593   201877   30.586%   192249   24.358%   186540   20.665%   182392   17.982%   280556   81.480%   198498   28.400%   194569   25.859%   188040   21.636%
+
+  X-n536-k96    94846    106073   11.837%   106514   12.302%   109581   15.536%   108543   14.441%   103785   9.425%   104750   10.442%   102098   7.646%   102414    7.979%
+
+  X-n548-k50    86700    103093   18.908%   94562    9.068%    95894   10.604%   95917   10.631%   90644    4.549%    88779    2.398%    88161    1.685%    88383    1.941%
+
+  X-n561-k42    42717    49370   15.575%   47846   12.007%   56008   31.114%   51810   21.287%   44728    4.708%    44509    4.195%    43890    2.746%    43847    2.645%
+
+  X-n573-k30    50673    83545   64.871%   60913   20.208%   59473   17.366%   57042   12.569%   53482    5.543%    54981    8.502%    53222    5.030%    53309    5.202%
+
+  X-n586-k159   190316   229887   20.792%   208893   9.761%   215668   13.321%   214577   12.748%   232867   22.358%   217229   14.141%   211415   11.086%   209941   10.312%
+
+  X-n599-k92    108451   150572   38.839%   120333   10.956%   128949   18.901%   125279   15.517%   115377   6.386%   117192   8.060%   112742   3.957%   113914    5.037%
+
+  X-n613-k62    59535    68451   14.976%   67984   14.192%   82586   38.718%   74945   25.884%   62484    4.953%    62548    5.061%    61843    3.877%    62191    4.461%
+
+  X-n627-k43    62164    84434   35.825%   73060   17.528%   70987   14.193%   70905   14.061%   67568    8.693%    66779    7.424%    65509    5.381%    65117    4.750%
+
+  X-n641-k35    63682    75573   18.672%   72643   14.071%   75329   18.289%   72655   14.090%   68249    7.172%    67355    5.768%    66053    3.723%    66196    3.948%
+
+  X-n655-k131   106780   127211   19.134%   116988   9.560%   117678   10.206%   118475   10.952%   117532   10.069%   113165   5.980%   112228   5.102%   110707    3.678%
+
+  X-n670-k130   146332   208079   42.197%   190118   29.922%   197695   35.100%   183447   25.364%   220927   50.977%   183681   25.523%   184934   26.380%   179615   22.745%
+
+  X-n685-k75    68205    79482   16.534%   80892   18.601%   97388   42.787%   89441   31.136%   72946    6.951%    73783    8.178%    71635    5.029%    71723    5.158%
+
+  X-n701-k44    81923    97843   19.433%   92075   12.392%   98469   20.197%   94924   15.870%   86327    5.376%    85860    4.806%    84330    2.938%    83965    2.493%
+
+  X-n716-k35    43373    51381   18.463%   52709   21.525%   56773   30.895%   52305   20.593%   46502    7.214%    47517    9.554%    45655    5.261%    46028    6.121%
+
+  X-n733-k159   136187   159098   16.823%   161961   18.925%   178322   30.939%   167477   22.976%   149115   9.493%   150814   10.740%   144934   6.423%   146338    7.454%
+
+  X-n749-k98    77269    87786   13.611%   90582   17.229%   100438   29.985%   94497   22.296%   83439    7.985%    83951    8.648%    81801    5.865%    82346    6.571%
+
+  X-n766-k71    114417   135464   18.395%   144041   25.891%   152352   33.155%   136255   19.086%   131487   14.919%   130899   14.405%   126293   10.380%   130511   14.066%
+
+  X-n783-k48    72386    90289   24.733%   83169   14.897%   100383   38.677%   92960   28.423%   76766    6.051%    77698    7.338%    75611    4.455%    76014    5.012%
+
+  X-n801-k40    73305    124278   69.536%   85077   16.059%   91560   24.903%   87662   19.585%   77546    5.785%    78187    6.660%    75453    2.930%    75318    2.746%
+
+  X-n819-k171   158121   193451   22.344%   177157   12.039%   183599   16.113%   185832   17.525%   178558   12.925%   181075   14.517%   171025   8.161%   172779    9.270%
+
+  X-n837-k142   193737   237884   22.787%   214207   10.566%   229526   18.473%   221286   14.220%   207709   7.212%   208760   7.754%   203657   5.120%   203254    4.912%
+
+  X-n856-k95    88965    152528   71.447%   101774   14.398%   99129   11.425%   106816   20.065%   92936    4.464%    93542    5.145%    91221    2.536%    90878    2.150%
+
+  X-n876-k59    99299    119764   20.609%   116617   17.440%   119619   20.463%   114333   15.140%   104183   4.918%   106866   7.620%   103465   4.195%   104399    5.136%
+
+  X-n895-k37    53860    70245   30.421%   65587   21.773%   79018   46.710%   64310   19.402%   58028    7.739%    58157    7.978%    56481    4.866%    56749    5.364%
+
+  X-n916-k207   329179   399372   21.324%   361719   9.885%   383681   16.557%   374016   13.621%   385208   17.021%   363744   10.500%   355168   7.895%   355635    8.037%
+
+  X-n936-k151   132715   237625   79.049%   186262   40.347%   220926   66.466%   190407   43.471%   196547   48.097%   172568   30.029%   169696   27.865%   163087   22.885%
+
+  X-n957-k87    85465    130850   53.104%   98198   14.898%   113882   33.250%   105629   23.593%   90295    5.651%    89334    4.527%    88187    3.185%    88384    3.415%
+
+  X-n979-k58    118976   147687   24.132%   138092   16.067%   146347   23.005%   139682   17.404%   127972   7.561%   130662   9.822%   125137   5.178%   126113    5.999%
+
+  X-n1001-k43   72355    100399   38.759%   87660   21.153%   114448   58.176%   94734   30.929%   76689    5.990%    75933    4.945%    75742    4.681%    75403    4.213%
+
+        Avg. Gap             29.658%          16.796%           26.408%           19.607%           12.836%           9.678%            7.001%            6.884%
+
+
+
+
+
+                                                21

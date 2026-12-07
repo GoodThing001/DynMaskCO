@@ -1,0 +1,269 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "execution_authorized": false,
+  "budget_registered": false,
+  "research_id": "FROZEN_BACKBONE_ECONOMIC_ACTION_READOUT_DRAFT_20261025",
+  "scope": "fold0_train_only_conditional_mechanism_study",
+  "baseline": "f0_r0_seed2000_final1440",
+  "old_method_final_replaced": false,
+  "backbone_frozen": true,
+  "final_norm_frozen": true,
+  "head": {
+    "dimension": 256,
+    "query_key_tied": false,
+    "initialization": "both_identity",
+    "new_trainable_parameters": 131072
+  },
+  "labels": {
+    "source": "economic_shortlist_diagnostic_20261024",
+    "contexts": 16,
+    "existing_positions": 20640,
+    "feasible_existing_positions": 3956,
+    "singletons": 160,
+    "mask_count": 10,
+    "repair_stage": "first_insertion_only",
+    "new_route_labels": 0,
+    "group_splits": [
+      {
+        "train": [
+          "r101",
+          "r201"
+        ],
+        "evaluate": [
+          "rc101",
+          "rc201"
+        ],
+        "order_seed": 61000,
+        "label_shuffle_seed": 62000
+      },
+      {
+        "train": [
+          "rc101",
+          "rc201"
+        ],
+        "evaluate": [
+          "r101",
+          "r201"
+        ],
+        "order_seed": 61001,
+        "label_shuffle_seed": 62001
+      }
+    ],
+    "claim": "head_label_group_holdout_only_backbone_and_development_have_seen_geometries"
+  },
+  "arms": {
+    "B": "fixed_original",
+    "Q": "QK_WM_source_undirected_CE_identity_regularization",
+    "T": "Q_plus_true_utility_pairwise",
+    "S": "Q_plus_within_group_shuffled_utility_pairwise"
+  },
+  "fitting": {
+    "count": 6,
+    "steps_each": 600,
+    "total_updates": 3600,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "clip_global_norm": 1,
+    "weight_decay": 0,
+    "action_loss_weight": 0.1,
+    "identity_regularization_weight": 0.01,
+    "identity_regularization_denominator": 512,
+    "pair_scheme": "best_feasible_existing_vs_lower_feasible_existing",
+    "pair_score_temperature": 1,
+    "utility_weight_scale_U": 10,
+    "utility_weight_cap": 10,
+    "utility_tie_epsilon_U": 1e-07,
+    "training_context_batch": 1,
+    "epochs_over_8_contexts": 75,
+    "checkpoint_selection": "fixed_endpoint_only"
+  },
+  "online": {
+    "units": 64,
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "arms": [
+      "B",
+      "Q",
+      "T",
+      "S"
+    ],
+    "search_seeds": [
+      1004,
+      1005
+    ],
+    "regimes": [
+      "fixed32",
+      "wall60"
+    ],
+    "remove_count": 10,
+    "topk": 8,
+    "fallback": false,
+    "partial_heatmap_refresh": false,
+    "rule": "original_regret2_strict_improvement_and_audit",
+    "fixed32_reconstructions": 32,
+    "wall60_seconds": 60
+  },
+  "resource_request": {
+    "preparation_tests_max": 16,
+    "offline_full_backbone_forwards": 16,
+    "online_full_backbone_forwards_including_warmup": 100000,
+    "online_warmup_max": 7,
+    "online_search_forward_max": 99993,
+    "total_full_backbone_forward_max": 100016,
+    "route_requests_unit_max": 3000000,
+    "route_requests_unit_closing_reserve": 200,
+    "route_requests_online_max": 150000000,
+    "route_requests_online_closing_reserve": 12800,
+    "route_requests_all_max": 152000000,
+    "postprocess_requests_max": 1600000,
+    "independently_recomputed_routes_max": 800000,
+    "audited_complete_states_max": 8000,
+    "numerical_wall_protection_s": 18000,
+    "new_validation_runs": 0,
+    "new_formal_runs": 0
+  },
+  "after_success": "new_explicit_application_for_f0_r1_confirmation_then_deployable_endpoint_and_matched_baselines",
+  "after_failure": "stop_this_recipe_no_automatic_retry_or_budget_extension",
+  "current_budget_unchanged": "16/5/4/4",
+  "monitoring": "PAUSED",
+  "formal_test": "CLOSED",
+  "P0_preparation_authorized": true,
+  "P1_authorized": false,
+  "P2_authorized": false,
+  "sources": {
+    "design": "research/paper_preparation_20261023/bottleneck_plan/next_stage_research_20261025/下一阶段方案.md",
+    "contexts": "research/paper_preparation_20261023/economic_shortlist_diagnostic_20261024/plan.json",
+    "checkpoint_catalog": "research/paper_preparation_20261023/main_model_locked_handoff_20261024/CHECKPOINTS.json",
+    "matrix": "matrix64_DRAFT.csv"
+  },
+  "checkpoint_reference": {
+    "id": "f0_r0",
+    "train_seed": 2000,
+    "steps": 1440,
+    "remote_directory": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint",
+    "metadata_sha256": "ee7b83ba1deeb89bbb77b075d187a984c21b10d8a1e6e9c3bfde6effab0f726c",
+    "files": {
+      "weights.npz": "d844bbe34d8bba0f13c69dba0d0ccbcfc3cb50dbb3f33b641fe260d8ba6f17c7",
+      "optimizer.npz": "653649ed44b983dea030809902b2f1f139b3911930df96ffb3c7503c81c9629c"
+    },
+    "teacher_sha256": "23119db7f536072606db21e540d3e86b418034a010a51acf88fbd3de1d50df00"
+  },
+  "deterministic_rules": {
+    "context_order": "lexicographic context IDs within fitting label group, fresh rng.permutation(8) each of 75 cycles",
+    "label_shuffle": "NumPy PCG64 / SeedSequence([62000 or 62001, original context cache_slot 0..15, customer ID]); feasible positions sorted (route_id,position); fixed once",
+    "heldout_scoring": "always original true delta_U, including S; never use shuffled targets for heldout metrics",
+    "offline_head_evaluations": 96,
+    "offline_B_reference_evaluations": 16,
+    "full_backbone_extractions": 16,
+    "extra_extraction_warmups": 0
+  },
+  "prepared_heads": [
+    {
+      "id": "Q_fit_R_step600",
+      "arm": "Q",
+      "label_training_group": "R",
+      "evaluation_group": "RC",
+      "updates": 600,
+      "initialization": "independent_identity_matrices",
+      "optimizer_state": "new_empty_head_only_Adam"
+    },
+    {
+      "id": "T_fit_R_step600",
+      "arm": "T",
+      "label_training_group": "R",
+      "evaluation_group": "RC",
+      "updates": 600,
+      "initialization": "independent_identity_matrices",
+      "optimizer_state": "new_empty_head_only_Adam"
+    },
+    {
+      "id": "S_fit_R_step600",
+      "arm": "S",
+      "label_training_group": "R",
+      "evaluation_group": "RC",
+      "updates": 600,
+      "initialization": "independent_identity_matrices",
+      "optimizer_state": "new_empty_head_only_Adam"
+    },
+    {
+      "id": "Q_fit_RC_step600",
+      "arm": "Q",
+      "label_training_group": "RC",
+      "evaluation_group": "R",
+      "updates": 600,
+      "initialization": "independent_identity_matrices",
+      "optimizer_state": "new_empty_head_only_Adam"
+    },
+    {
+      "id": "T_fit_RC_step600",
+      "arm": "T",
+      "label_training_group": "RC",
+      "evaluation_group": "R",
+      "updates": 600,
+      "initialization": "independent_identity_matrices",
+      "optimizer_state": "new_empty_head_only_Adam"
+    },
+    {
+      "id": "S_fit_RC_step600",
+      "arm": "S",
+      "label_training_group": "RC",
+      "evaluation_group": "R",
+      "updates": 600,
+      "initialization": "independent_identity_matrices",
+      "optimizer_state": "new_empty_head_only_Adam"
+    }
+  ],
+  "status_note": "This document is not an execution configuration, access policy or budget reservation.",
+  "stage_limits_seconds": {
+    "P0_datafree": 300,
+    "P1_extraction_load_JIT": 900,
+    "P1_each_head": 300,
+    "P1_all_heads": 1800,
+    "P1_total": 3600,
+    "P2_load_JIT_warmup": 1200,
+    "P2_fixed_core": 180,
+    "P2_fixed_unit": 210,
+    "P2_wall_core": 60,
+    "P2_wall_unit": 90,
+    "P2_post": 1200,
+    "numerical_total": 18000
+  },
+  "numerical_resource_admission_DRAFT": {
+    "cpu": null,
+    "gpu": null,
+    "gpu_uuid": null,
+    "logical_cpus": 1,
+    "numeric_threads": 1,
+    "shared_gpu_allowed": true,
+    "free_gpu_MiB_min": 5120,
+    "free_ram_GiB_min": 4,
+    "free_disk_GiB_min": 5,
+    "one_admission_only": true,
+    "queue_enabled": false,
+    "automatic_retry": false
+  },
+  "request_pool_DRAFT": {
+    "unit_core": 2999800,
+    "unit_closing": 200,
+    "online_core": 149987200,
+    "online_closing": 12800,
+    "online_total": 150000000,
+    "post_total": 1600000,
+    "all_total": 152000000,
+    "structure_bound_per_forward": 1435,
+    "structure_bound_per_initializer": 20600,
+    "derived_online_envelope": 144821955,
+    "unused_total_margin_is_not_extra_permission": true
+  },
+  "original_conditions": {
+    "profile": "main_Product1",
+    "minimum_quality": 0.8,
+    "value_multiplier": 1,
+    "fold": 0,
+    "role": "train"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "status": "PASS_PHASE_A_NO_SOLVE",
+  "phase": "complete",
+  "stages": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_C_COMPILER=/usr/bin/gcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_SHARED_LIBS=OFF",
+        "-DBUILD_TESTING=OFF",
+        "-DZLIB=OFF",
+        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+        "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF"
+      ],
+      "started_s": 0.0991366938687861,
+      "exit_code": 0,
+      "elapsed_s": 8.251821590121835
+    },
+    {
+      "name": "native_compile",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build",
+        "--target",
+        "highs",
+        "--parallel",
+        "1"
+      ],
+      "started_s": 8.352421134943143,
+      "exit_code": 0,
+      "elapsed_s": 599.397130467929
+    },
+    {
+      "name": "binding_compile",
+      "command": [
+        "/usr/bin/g++",
+        "-O3",
+        "-DNDEBUG",
+        "-shared",
+        "-std=c++17",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-pthread",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/src",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/extern",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/extern/pdqsort",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/extern/filereaderlp",
+        "-I/home/hzeng/envs/MASKCO_env/include/python3.10",
+        "-I/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/pybind11/include",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/src/highs_bindings.cpp",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build/lib/libhighs.a",
+        "-o",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/isolated_binding/_core.cpython-310-x86_64-linux-gnu.so"
+      ],
+      "started_s": 607.7515546260402,
+      "exit_code": 0,
+      "elapsed_s": 74.00642423192039
+    },
+    {
+      "name": "submission_readback",
+      "command": [
+        "/home/hzeng/envs/MASKCO_env/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/readback_once.py"
+      ],
+      "started_s": 681.7594143338501,
+      "exit_code": 0,
+      "elapsed_s": 0.5273850241210312
+    }
+  ],
+  "peak_tree_RSS_bytes": 1354797056,
+  "build_identity": "222cce7+storage_guard_v1",
+  "source_commit": "222cce7",
+  "cpu_affinity": [
+    1
+  ],
+  "GPU": false,
+  "numeric_threads": 1,
+  "started_utc": "2026-10-26T05:10:48.026300+00:00",
+  "phase_B_started": false,
+  "p07_started": false,
+  "shared_environment_modified": false,
+  "dependency_installations": 0,
+  "retries": 0,
+  "route_evaluations": 0,
+  "run": 0,
+  "solve": 0,
+  "presolve": 0,
+  "passModel": 1,
+  "setSolution": 1,
+  "getSolution": 1,
+  "binding_source": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/src/highs_bindings.cpp",
+  "pybind11_version": "3.0.4",
+  "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+  "original_Version_txt": "HIGHS_MAJOR=1\nHIGHS_MINOR=8\nHIGHS_PATCH=0\n#PRE_RELEASE=YES\n",
+  "source_math_changes": [
+    "src/mip/HighsMipSolverData.cpp: reviewed storage guard only"
+  ],
+  "elapsed_s": 682.290546946926,
+  "generated_build_metadata": {
+    "base_githash": "222cce7",
+    "artifact_identity": "222cce7+storage_guard_v1",
+    "version": "1.8.0",
+    "note": "Base commit string is not evidence of an unpatched binary"
+  },
+  "full_native_build_complete": true,
+  "static_library": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build/lib/libhighs.a",
+  "extension": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/isolated_binding/_core.cpython-310-x86_64-linux-gnu.so",
+  "extension_bytes": 6684104,
+  "runtime_adoption_verified": false
+}

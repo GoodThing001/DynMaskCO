@@ -1,0 +1,32 @@
+--- p03/fixed_skeleton_gap_remote.py
++++ prepared_p04/fixed_skeleton_gap_remote.py
+@@ -22,8 +22,8 @@
+ sys.path[:0] = [str(Path(__file__).resolve().parent), '/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts', '/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/economic_destroy_region_20261025/b02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit']
+ from project_paths import EXTENSION_ROOT, WORKSPACE_ROOT
+ 
+-P0 = Path('/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p03_5090')/'inputs/P0'
+-OUT = Path('/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p03_5090')/'outputs'
++P0 = Path('/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p04_5090')/'inputs/P0'
++OUT = Path('/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p04_5090')/'outputs'
+ 
+ 
+ def save(path, data):
+@@ -150,15 +150,15 @@
+     from profit_core import ProfitTask
+     from fixed_skeleton_gap_model import build_model
+     request=read(P0/'numerical_request_DRAFT.json')
+-    manifest=read(Path('/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p03_5090')/'inputs/archived_contexts8_DRAFT.json')
++    manifest=read(Path('/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p04_5090')/'inputs/archived_contexts8_DRAFT.json')
+     contexts=manifest['contexts']
+     if [r['id'] for r in contexts]!=request['context_ids_in_order'] or len(contexts)!=8:
+         raise ValueError('locked context order mismatch')
+     ledger=Ledger(OUT); cache={}; complete=[]; attempted=[]; start=time.perf_counter()
+-    scope=Scope('fixed_skeleton_gap_p03_5090',frozenset((0,'train',c) for c in request['scope']['cases']),frozenset())
++    scope=Scope('fixed_skeleton_gap_p04_5090',frozenset((0,'train',c) for c in request['scope']['cases']),frozenset())
+     failure=None
+     try:
+-        if scipy.__version__!='1.15.3':raise ValueError('registered scipy version differs')
++        if (scipy.__version__,np.__version__)!=('1.15.3','2.2.6'):raise ValueError('registered scipy/numpy versions differ')
+         with restricted_scope(scope):
+             for index,context in enumerate(contexts):
+                 ident=context['id']; directory=OUT/'contexts'/ident; directory.mkdir(parents=True,exist_ok=False)

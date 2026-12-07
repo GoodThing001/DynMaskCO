@@ -1,0 +1,181 @@
+{
+  "proposal_id": "full_B_start_same8_native119_DRAFT_20261026",
+  "status": "AUTHORIZED_SINGLE_P06",
+  "enabled": true,
+  "registered": true,
+  "authorized_solver_calls": 8,
+  "execution_batch_created": false,
+  "parent_lineage": "base_MASKCO_coldchain_adaptation",
+  "one_change": "submit complete archived B to the same loaded native HiGHS object before one future optimization",
+  "native_interface": "scipy.optimize._highspy._core._Highs",
+  "environment": {
+    "python": "3.10.19",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "highs": "1.8.0",
+    "highs_githash": "222cce7",
+    "standalone_highspy_install": false,
+    "shared_packages_modified": false
+  },
+  "context_ids_in_order": [
+    "r101_1006_wall60_U_iteration1071",
+    "r101_1007_wall60_U_iteration1165",
+    "r201_1006_wall60_U_iteration946",
+    "r201_1007_wall60_U_iteration1033",
+    "rc101_1006_wall60_U_iteration1112",
+    "rc101_1007_wall60_U_iteration902",
+    "rc201_1006_wall60_U_iteration956",
+    "rc201_1007_wall60_U_iteration1035"
+  ],
+  "archive_root_read_only": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p05_5090",
+  "archive_files": [
+    "matrix.npz",
+    "model_arrays.npz",
+    "baseline_embedding.npz",
+    "model_metadata.json",
+    "baseline_embedding.json"
+  ],
+  "original_context_manifest": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p05_5090/inputs/archived_contexts8_DRAFT.json",
+  "scope": {
+    "fold": 0,
+    "role": "train",
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "original_customers_per_instance": 100,
+    "removed_per_context": 10,
+    "profile": "main_Product1",
+    "minimum_quality": 0.8,
+    "value_multiplier": 1,
+    "archive_seeds_only": [
+      1006,
+      1007
+    ],
+    "new_search_seeds": []
+  },
+  "options": {
+    "output_flag": true,
+    "presolve": "on",
+    "threads": 1,
+    "time_limit": 119.0,
+    "mip_rel_gap": 0.0
+  },
+  "lifecycle": [
+    "original options",
+    "passModel once",
+    "verify identical native normalization",
+    "setSolution complete B once",
+    "getSolution complete readback",
+    "future separately authorized single native optimization on same object",
+    "sole actual returned endpoint",
+    "strict and independent audit"
+  ],
+  "no_model_reload_or_clear_after_submission": true,
+  "model_domain_and_parameters_unchanged": true,
+  "requested_limits": {
+    "contexts": 8,
+    "solver_calls": 8,
+    "native_solver_seconds_per_context": 119,
+    "native_solver_seconds_total": 952,
+    "solver_phase_seconds_per_context": 120,
+    "solver_phase_seconds_total": 960,
+    "archive_load_B_audit_model_submission_seconds_per_context": 30,
+    "endpoint_export_audit_seconds_per_context": 30,
+    "noncore_seconds_reserved": 360,
+    "numeric_total_seconds": 1800,
+    "preparation_recovery_seconds": 600,
+    "end_to_end_seconds": 2400,
+    "model_pass_calls": 8,
+    "complete_start_submission_calls": 8,
+    "returned_endpoints_per_context": 1,
+    "complete_states": 16,
+    "strict_route_requests": 1600,
+    "independent_route_recomputations": 1600,
+    "total_route_requests": 3200,
+    "automatic_retries": 0
+  },
+  "resource_request": {
+    "location": "existing5090_server_CPU_only",
+    "logical_CPU_for_own_tree": 1,
+    "numerical_threads": 1,
+    "GPU_enabled": false,
+    "minimum_available_RAM_GiB": 4,
+    "minimum_disk_GiB": 1,
+    "maximum_tree_RSS_GiB": 4,
+    "admission_attempts": 1,
+    "wait": false,
+    "environment_changes": false
+  },
+  "adoption_gate": {
+    "native_message": "MIP start solution is feasible, objective value is ...",
+    "expected_objective": "native unchanged col_cost dot complete B",
+    "objective_tolerance": 1e-07,
+    "require_same_object_actual_run_and_valid_info": true,
+    "missing_or_precision_insufficient": "NOT_COMPLETE_ADOPTION_UNVERIFIED_stop_remaining",
+    "do_not_replace_returned_endpoint_with_B": true
+  },
+  "criteria": {
+    "practical_gap_U_strictly_greater_than": 1,
+    "support": "at least 3 of 4 original cases each have at least one independently audited witness above 1U versus same-source B",
+    "no_witness": "UNKNOWN",
+    "valid_upper_U": null,
+    "uncertified_bound_used_for_exclusion": false,
+    "wide_domain_does_not_separate_top8_from_regret2": true
+  },
+  "failure_rules": {
+    "normal_solver_time_limit": "retain sole returned endpoint if any and continue locked order; no repair or restart",
+    "engineering_resource_model_adoption_audit_quota_or_save_failure": "NOT_COMPLETE; stop subsequent contexts; zero retries",
+    "missing": "null; never zero-fill",
+    "end_of_budget": "export and reserved audits only; no resumed search"
+  },
+  "cost_fields": [
+    "options_and_archive_load_s",
+    "native_model_pass_normalization_s",
+    "complete_B_submission_readback_s",
+    "native_run_s_including_internal_presolve",
+    "returned_endpoint_export_s",
+    "strict_and_independent_audit_s",
+    "whole_process_s",
+    "preparation_recovery_s",
+    "end_to_end_s",
+    "peak_tree_RSS_bytes",
+    "actual_CPU_affinity",
+    "actual_OS_threads"
+  ],
+  "validation_added": 0,
+  "budget_before": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "budget_after": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "budget_registered_now": false,
+  "p05_status_retained": "COMPLETE/UNKNOWN",
+  "formal_tests": false,
+  "monitor": "PAUSED",
+  "commit_or_push": false,
+  "direct_user_authorization": "single p06, same eight/context order/native119, full B only; zero retries",
+  "source_preparation": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\highs_incumbent_p06_execution_20261026",
+  "local_output": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\fixed_skeleton_gap_20261026\\p06_5090",
+  "remote_output": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p06_5090",
+  "prepared_payload_files": [
+    "inputs/P0/numerical_request_DRAFT.json",
+    "inputs/adapter_regression.json",
+    "inputs/archived_contexts8_DRAFT.json",
+    "inputs/start_evidence.json",
+    "job.sh",
+    "source/fixed_skeleton_gap_model.py",
+    "source/fixed_skeleton_gap_remote.py",
+    "source/incumbent_adapter.py",
+    "source/server_launcher.py"
+  ]
+}

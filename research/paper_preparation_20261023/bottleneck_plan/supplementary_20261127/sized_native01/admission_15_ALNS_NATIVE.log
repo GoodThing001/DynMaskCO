@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_supplementary_20261127/sized_native01/sized_solver.py", line 257, in <module>
+    run(int(sys.argv[1]),sys.argv[2],"--admission" in sys.argv)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_supplementary_20261127/sized_native01/sized_solver.py", line 181, in run
+    task = factory(case, fold=0, role="external_test")
+  File "/home/hzeng/project/MASKCO-Main/_maskco_supplementary_20261127/sized_native01/sized_solver.py", line 114, in factory
+    return SizedTask(case, **kwargs) if case == record["case"] else original(case, **kwargs)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_supplementary_20261127/sized_native01/sized_solver.py", line 95, in __init__
+    core.require_case(case, fold, role)
+AttributeError: module 'profit_core' has no attribute 'require_case'

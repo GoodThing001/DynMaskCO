@@ -1,0 +1,632 @@
+{
+  "geometries": [
+    204,
+    209,
+    214,
+    219,
+    223,
+    228,
+    233,
+    237,
+    242,
+    247
+  ],
+  "seeds": [
+    23100,
+    23101,
+    23102
+  ],
+  "methods": {
+    "ALNS": {
+      "python": "/home/hzeng/envs/MASKCO_env/bin/python",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "training_profile": "not_applicable_classical",
+      "cursor": null,
+      "role": "profit_adapter"
+    },
+    "VNS": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/AttentionModel/bin/python",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "training_profile": "not_applicable_classical",
+      "cursor": null,
+      "role": "profit_adapter"
+    },
+    "OR-Tools": {
+      "python": "/home/hzeng/envs/MASKCO_env/bin/python",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "source": null,
+      "training_profile": null,
+      "cursor": null,
+      "role": "distance_adapter"
+    },
+    "PyVRP": {
+      "python": "/home/hzeng/envs/MASKCO_env/bin/python",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "source": null,
+      "training_profile": null,
+      "cursor": null,
+      "role": "distance_adapter"
+    },
+    "RouteFinder": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/env/bin/python",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run09_rf_gpu1_paired/outputs/B/epoch23.pt",
+      "checkpoint_sha256": "2e4d2e3bab5122139536e76a6011ade2f3291146ebc0f0277a27171647884b5c",
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/routefinder_cuda_run09.py",
+      "training_profile": null,
+      "cursor": 5244,
+      "role": "diagnostic_checkpoint"
+    },
+    "DeepACO": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/DeepACO/bin/python",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/DeepACO/epoch50.pt",
+      "checkpoint_sha256": "6579d94c0833b5919eb0b0e8061a4bff35df830b52a88e1b3f5ad8c511617750",
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "training_profile": {
+        "optimizer": "AdamW",
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "source": "cvrp/train.ipynb; one sample group/update; native T=5 is inference only"
+      },
+      "cursor": 11400,
+      "role": "profit_adapter"
+    },
+    "CaR": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/CaR/bin/python",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/CaR/epoch50.pt",
+      "checkpoint_sha256": "45535d797f8ab0999af35f668c46b749fc66646552f70b8830032ddd88039423",
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "training_profile": {
+        "optimizer": "Adam",
+        "lr": 0.0001,
+        "weight_decay": 1e-06,
+        "source": "train.py; native rm_n_insert plus disclosed train-only profit relocation teacher"
+      },
+      "cursor": 11400,
+      "role": "profit_adapter"
+    },
+    "AttentionModel": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/AttentionModel/bin/python",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/AttentionModel/epoch50.pt",
+      "checkpoint_sha256": "6985fdb3e07092cd32c056a3e2425700663d6527f9b3a266b81384db848791e7",
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "training_profile": {
+        "optimizer": "Adam",
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "source": "options.py lr_model; baseline deviation explicitly retained"
+      },
+      "cursor": 11400,
+      "role": "profit_adapter"
+    },
+    "POMO": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/POMO/bin/python",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run04_cpu_resume/outputs/POMO/epoch50.pt",
+      "checkpoint_sha256": "38964a63522dbaa8880ab9ff331a038718c31a4ab618d6053d5844ba74c8f389",
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/run_dev72_unit.py",
+      "training_profile": {
+        "optimizer": "Adam",
+        "lr": 0.0001,
+        "weight_decay": 1e-06,
+        "source": "NEW_py_ver/CVRP/POMO/train_n100.py"
+      },
+      "cursor": 11400,
+      "role": "profit_adapter"
+    },
+    "CaDA": {
+      "python": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_v2_20261021/run02/envs/CaDA/bin/python",
+      "checkpoint": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/comparison_stage3_20261022/run07_cada_acceptance_rf_analysis/outputs/CaDA/acceptance/epoch2.pt",
+      "checkpoint_sha256": "82f1ec69b1811974667a433f4e194e1574e7b585110db3059a2c84457b8c5e1e",
+      "source": "C-VRP_Cold-chainVehicleRoutingProblem/tools/resume_cada_run07.py",
+      "training_profile": "legal_center",
+      "cursor": 456,
+      "role": "diagnostic_checkpoint"
+    },
+    "REFERENCE": {
+      "python": "/home/hzeng/envs/MASKCO_env/bin/python",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "source": "locked C online_worker.py",
+      "role": "economic_search"
+    },
+    "PREFILTER": {
+      "python": "/home/hzeng/envs/MASKCO_env/bin/python",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "source": "locked C online_worker.py",
+      "role": "economic_search"
+    }
+  },
+  "blocks": [
+    {
+      "geometry": 204,
+      "block_seed": 23101,
+      "order": [
+        "AttentionModel",
+        "CaDA",
+        "OR-Tools",
+        "VNS",
+        "DeepACO",
+        "RouteFinder",
+        "POMO",
+        "CaR",
+        "PyVRP"
+      ]
+    },
+    {
+      "geometry": 237,
+      "block_seed": 23102,
+      "order": [
+        "DeepACO",
+        "CaDA",
+        "AttentionModel",
+        "OR-Tools",
+        "CaR",
+        "VNS",
+        "RouteFinder",
+        "PyVRP",
+        "POMO"
+      ]
+    },
+    {
+      "geometry": 204,
+      "block_seed": 23102,
+      "order": [
+        "AttentionModel",
+        "OR-Tools",
+        "CaDA",
+        "CaR",
+        "POMO",
+        "DeepACO",
+        "VNS",
+        "RouteFinder",
+        "PyVRP"
+      ]
+    },
+    {
+      "geometry": 223,
+      "block_seed": 23101,
+      "order": [
+        "PyVRP",
+        "RouteFinder",
+        "OR-Tools",
+        "DeepACO",
+        "VNS",
+        "AttentionModel",
+        "POMO",
+        "CaR",
+        "CaDA"
+      ]
+    },
+    {
+      "geometry": 228,
+      "block_seed": 23102,
+      "order": [
+        "POMO",
+        "AttentionModel",
+        "RouteFinder",
+        "VNS",
+        "CaDA",
+        "CaR",
+        "DeepACO",
+        "OR-Tools",
+        "PyVRP"
+      ]
+    },
+    {
+      "geometry": 242,
+      "block_seed": 23100,
+      "order": [
+        "CaDA",
+        "POMO",
+        "DeepACO",
+        "REFERENCE",
+        "PREFILTER",
+        "RouteFinder",
+        "ALNS",
+        "OR-Tools",
+        "AttentionModel",
+        "VNS",
+        "PyVRP",
+        "CaR"
+      ]
+    },
+    {
+      "geometry": 247,
+      "block_seed": 23101,
+      "order": [
+        "RouteFinder",
+        "VNS",
+        "POMO",
+        "CaDA",
+        "DeepACO",
+        "CaR",
+        "AttentionModel",
+        "OR-Tools",
+        "PyVRP"
+      ]
+    },
+    {
+      "geometry": 214,
+      "block_seed": 23101,
+      "order": [
+        "PyVRP",
+        "OR-Tools",
+        "CaR",
+        "VNS",
+        "RouteFinder",
+        "DeepACO",
+        "POMO",
+        "AttentionModel",
+        "CaDA"
+      ]
+    },
+    {
+      "geometry": 209,
+      "block_seed": 23100,
+      "order": [
+        "REFERENCE",
+        "POMO",
+        "DeepACO",
+        "CaDA",
+        "AttentionModel",
+        "RouteFinder",
+        "VNS",
+        "ALNS",
+        "PyVRP",
+        "OR-Tools",
+        "CaR",
+        "PREFILTER"
+      ]
+    },
+    {
+      "geometry": 242,
+      "block_seed": 23101,
+      "order": [
+        "CaDA",
+        "DeepACO",
+        "VNS",
+        "RouteFinder",
+        "POMO",
+        "AttentionModel",
+        "PyVRP",
+        "OR-Tools",
+        "CaR"
+      ]
+    },
+    {
+      "geometry": 223,
+      "block_seed": 23100,
+      "order": [
+        "POMO",
+        "CaDA",
+        "CaR",
+        "PyVRP",
+        "REFERENCE",
+        "AttentionModel",
+        "OR-Tools",
+        "RouteFinder",
+        "VNS",
+        "ALNS",
+        "DeepACO",
+        "PREFILTER"
+      ]
+    },
+    {
+      "geometry": 233,
+      "block_seed": 23100,
+      "order": [
+        "DeepACO",
+        "REFERENCE",
+        "CaDA",
+        "ALNS",
+        "RouteFinder",
+        "AttentionModel",
+        "PREFILTER",
+        "CaR",
+        "PyVRP",
+        "VNS",
+        "OR-Tools",
+        "POMO"
+      ]
+    },
+    {
+      "geometry": 219,
+      "block_seed": 23100,
+      "order": [
+        "CaDA",
+        "DeepACO",
+        "REFERENCE",
+        "VNS",
+        "POMO",
+        "RouteFinder",
+        "PREFILTER",
+        "OR-Tools",
+        "AttentionModel",
+        "ALNS",
+        "PyVRP",
+        "CaR"
+      ]
+    },
+    {
+      "geometry": 223,
+      "block_seed": 23102,
+      "order": [
+        "POMO",
+        "VNS",
+        "AttentionModel",
+        "CaR",
+        "DeepACO",
+        "CaDA",
+        "OR-Tools",
+        "RouteFinder",
+        "PyVRP"
+      ]
+    },
+    {
+      "geometry": 209,
+      "block_seed": 23101,
+      "order": [
+        "VNS",
+        "PyVRP",
+        "CaDA",
+        "DeepACO",
+        "POMO",
+        "AttentionModel",
+        "OR-Tools",
+        "CaR",
+        "RouteFinder"
+      ]
+    },
+    {
+      "geometry": 228,
+      "block_seed": 23100,
+      "order": [
+        "CaDA",
+        "ALNS",
+        "POMO",
+        "AttentionModel",
+        "OR-Tools",
+        "REFERENCE",
+        "PREFILTER",
+        "PyVRP",
+        "VNS",
+        "DeepACO",
+        "RouteFinder",
+        "CaR"
+      ]
+    },
+    {
+      "geometry": 233,
+      "block_seed": 23101,
+      "order": [
+        "VNS",
+        "PyVRP",
+        "CaR",
+        "POMO",
+        "OR-Tools",
+        "DeepACO",
+        "RouteFinder",
+        "AttentionModel",
+        "CaDA"
+      ]
+    },
+    {
+      "geometry": 247,
+      "block_seed": 23102,
+      "order": [
+        "CaR",
+        "POMO",
+        "RouteFinder",
+        "CaDA",
+        "OR-Tools",
+        "VNS",
+        "AttentionModel",
+        "PyVRP",
+        "DeepACO"
+      ]
+    },
+    {
+      "geometry": 204,
+      "block_seed": 23100,
+      "order": [
+        "CaDA",
+        "OR-Tools",
+        "RouteFinder",
+        "PREFILTER",
+        "POMO",
+        "AttentionModel",
+        "CaR",
+        "ALNS",
+        "VNS",
+        "DeepACO",
+        "PyVRP",
+        "REFERENCE"
+      ]
+    },
+    {
+      "geometry": 237,
+      "block_seed": 23100,
+      "order": [
+        "AttentionModel",
+        "PREFILTER",
+        "RouteFinder",
+        "OR-Tools",
+        "CaDA",
+        "CaR",
+        "REFERENCE",
+        "DeepACO",
+        "ALNS",
+        "PyVRP",
+        "POMO",
+        "VNS"
+      ]
+    },
+    {
+      "geometry": 237,
+      "block_seed": 23101,
+      "order": [
+        "VNS",
+        "DeepACO",
+        "CaR",
+        "POMO",
+        "AttentionModel",
+        "PyVRP",
+        "OR-Tools",
+        "RouteFinder",
+        "CaDA"
+      ]
+    },
+    {
+      "geometry": 247,
+      "block_seed": 23100,
+      "order": [
+        "ALNS",
+        "VNS",
+        "RouteFinder",
+        "CaR",
+        "PyVRP",
+        "DeepACO",
+        "CaDA",
+        "REFERENCE",
+        "POMO",
+        "AttentionModel",
+        "PREFILTER",
+        "OR-Tools"
+      ]
+    },
+    {
+      "geometry": 219,
+      "block_seed": 23101,
+      "order": [
+        "VNS",
+        "DeepACO",
+        "AttentionModel",
+        "OR-Tools",
+        "CaR",
+        "POMO",
+        "RouteFinder",
+        "PyVRP",
+        "CaDA"
+      ]
+    },
+    {
+      "geometry": 214,
+      "block_seed": 23100,
+      "order": [
+        "OR-Tools",
+        "CaR",
+        "ALNS",
+        "PREFILTER",
+        "REFERENCE",
+        "CaDA",
+        "AttentionModel",
+        "PyVRP",
+        "POMO",
+        "VNS",
+        "DeepACO",
+        "RouteFinder"
+      ]
+    },
+    {
+      "geometry": 233,
+      "block_seed": 23102,
+      "order": [
+        "CaDA",
+        "RouteFinder",
+        "CaR",
+        "AttentionModel",
+        "OR-Tools",
+        "VNS",
+        "PyVRP",
+        "DeepACO",
+        "POMO"
+      ]
+    },
+    {
+      "geometry": 228,
+      "block_seed": 23101,
+      "order": [
+        "CaDA",
+        "RouteFinder",
+        "VNS",
+        "CaR",
+        "AttentionModel",
+        "DeepACO",
+        "OR-Tools",
+        "POMO",
+        "PyVRP"
+      ]
+    },
+    {
+      "geometry": 214,
+      "block_seed": 23102,
+      "order": [
+        "DeepACO",
+        "POMO",
+        "PyVRP",
+        "RouteFinder",
+        "OR-Tools",
+        "AttentionModel",
+        "VNS",
+        "CaR",
+        "CaDA"
+      ]
+    },
+    {
+      "geometry": 219,
+      "block_seed": 23102,
+      "order": [
+        "DeepACO",
+        "OR-Tools",
+        "CaDA",
+        "POMO",
+        "RouteFinder",
+        "CaR",
+        "AttentionModel",
+        "PyVRP",
+        "VNS"
+      ]
+    },
+    {
+      "geometry": 242,
+      "block_seed": 23102,
+      "order": [
+        "OR-Tools",
+        "POMO",
+        "DeepACO",
+        "CaR",
+        "CaDA",
+        "VNS",
+        "RouteFinder",
+        "PyVRP",
+        "AttentionModel"
+      ]
+    },
+    {
+      "geometry": 209,
+      "block_seed": 23102,
+      "order": [
+        "CaDA",
+        "PyVRP",
+        "CaR",
+        "POMO",
+        "DeepACO",
+        "AttentionModel",
+        "VNS",
+        "OR-Tools",
+        "RouteFinder"
+      ]
+    }
+  ],
+  "seconds": 60,
+  "search_seed_multiplier": 10,
+  "new_units": 300,
+  "anchor_seed": 23100,
+  "max_lanes": 15
+}

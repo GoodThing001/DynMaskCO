@@ -1,0 +1,23 @@
+exec taskset -c 1 timeout --kill-after=2s 100s /home/hzeng/envs/MASKCO_env/bin/python -B -c '
+import io,json,os,tarfile,time,urllib.request
+from pathlib import Path
+out=Path('"'"'/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01'"'"')
+os.sched_setaffinity(0,{1})
+started=time.perf_counter()
+url='"'"'https://codeload.github.com/ERGO-Code/HiGHS/tar.gz/222cce7'"'"'
+with urllib.request.urlopen(url,timeout=45) as response:raw=response.read()
+(out/'"'"'HiGHS-222cce7.tar.gz'"'"').write_bytes(raw)
+with tarfile.open(fileobj=io.BytesIO(raw),mode='"'"'r:gz'"'"') as archive:
+ names=archive.getnames()
+ prefix=names[0].split('"'"'/'"'"')[0]
+ archive.extractall(out/'"'"'source_archive'"'"',filter='"'"'data'"'"')
+source=out/'"'"'source_archive'"'"'/prefix
+paths=['"'"'CMakeLists.txt'"'"','"'"'src/CMakeLists.txt'"'"','"'"'src/highspy/highs_bindings.cpp'"'"','"'"'meson.build'"'"','"'"'src/HConfig.h.in'"'"']
+record=dict(url=url,archive_bytes=len(raw),source=str(source),elapsed_s=time.perf_counter()-started,files={})
+for rel in paths:
+ p=source/rel
+ if p.is_file():record['"'"'files'"'"'][rel]=p.read_text()
+record['"'"'highspy_files'"'"']=[str(p.relative_to(source)) for p in (source/'"'"'src/highspy'"'"').iterdir()]
+(out/'"'"'source_inspection.json'"'"').write_text(json.dumps(record,indent=2))
+print(json.dumps(record))
+'

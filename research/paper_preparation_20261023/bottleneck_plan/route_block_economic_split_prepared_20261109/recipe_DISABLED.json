@@ -1,0 +1,43 @@
+{
+  "version": "RBS_FIXED_20261109",
+  "canonical": "S_C",
+  "move": "one whole directed route block relocation",
+  "pool": {
+    "distance_top": 8,
+    "remaining_uniform": 8,
+    "replace": false,
+    "tie": "full customer sequence lexicographic"
+  },
+  "D_block": "complete economic Split in descending distance-score order",
+  "G_block": "positive complete economic scores first; all other candidates in distance order",
+  "economic_score": "sum(pair Split gain over added directed adjacencies) minus sum over removed adjacencies",
+  "pair_subset_only": true,
+  "internal_order_unchanged": true,
+  "virtual_end_blocks": false,
+  "rng": {
+    "fields": [
+      "case_index",
+      "search_seed",
+      "trigger_ordinal",
+      "purpose"
+    ],
+    "pool_purpose": 1,
+    "scoring_purpose": 2,
+    "arm_in_seed": false
+  },
+  "opportunities": 8,
+  "incremental_window_s": 0.5,
+  "scoring_window_s": 0.15,
+  "online_s": 60,
+  "improvement_tolerance_U": 1e-07,
+  "cross_unit_cache": false,
+  "extra_backbone_forwards": 0,
+  "gates": {
+    "RC_G_C_U": 25,
+    "RC_improved": 10,
+    "RC_worst_U": -25,
+    "R_G_C_min_U": 0,
+    "equal_G_D_strict_positive": true,
+    "actual_economic_priority_exposure": true
+  }
+}

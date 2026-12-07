@@ -1,0 +1,24 @@
+{
+  "purpose": "train-only equal-time choice of insertion operators",
+  "files": [
+    "runner.py",
+    "pool_search.py",
+    "masked_repair.cpp",
+    "calibration.py",
+    "calibrated.json"
+  ],
+  "seconds": 7,
+  "worker": "pool_search.py",
+  "block_timeout_s": 170,
+  "blocks": [
+    {
+      "case": "r101",
+      "role": "train",
+      "seed": 1000,
+      "arms": [
+        "HYBRID",
+        "HYBRID_D"
+      ]
+    }
+  ]
+}

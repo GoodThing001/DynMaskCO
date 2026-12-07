@@ -1,0 +1,171 @@
+{
+  "proposal_id": "isolated_native_storage_guard_finite_validation_DRAFT_20261026",
+  "status": "AUTHORIZED_PHASE_B_P07_ONCE",
+  "enabled": true,
+  "registered": true,
+  "p07_started": false,
+  "source_commit": "222cce7",
+  "patch": "native_storage_guard.patch",
+  "build_identity": "222cce7+storage_guard_v1 (separate isolated artifact)",
+  "shared_environment_modified": false,
+  "phase_A": {
+    "authorized": false,
+    "isolated_full_native_build_required": true,
+    "existing_dependencies_only": true,
+    "install_allowed": false,
+    "time_limit_s": 1800,
+    "submission_readback_limit_s": 60,
+    "context": "r101_1006_wall60_U_iteration1071",
+    "passModel_limit": 1,
+    "setSolution_limit": 1,
+    "getSolution_limit": 1,
+    "run_limit": 0,
+    "route_evaluation_limit": 0,
+    "missing_dependency": "STOP_NO_INSTALL_NO_FALLBACK"
+  },
+  "phase_B": {
+    "authorized": true,
+    "only_after_phase_A_pass_and_explicit_user_approval": true,
+    "context_ids_in_order": [
+      "r101_1006_wall60_U_iteration1071",
+      "r101_1007_wall60_U_iteration1165",
+      "r201_1006_wall60_U_iteration946",
+      "r201_1007_wall60_U_iteration1033",
+      "rc101_1006_wall60_U_iteration1112",
+      "rc101_1007_wall60_U_iteration902",
+      "rc201_1006_wall60_U_iteration956",
+      "rc201_1007_wall60_U_iteration1035"
+    ],
+    "native_solver_calls": 8,
+    "native_seconds_each": 119,
+    "solver_phase_seconds_each": 120,
+    "setup_B_audit_seconds_each": 30,
+    "endpoint_audit_seconds_each": 30,
+    "wall_limit_s": 1800,
+    "complete_states": 16,
+    "strict_route_requests": 1600,
+    "independent_route_recomputations": 1600,
+    "total_route_requests": 3200,
+    "stages": [
+      "original B audit",
+      "single model load and full B submission",
+      "same-object native run",
+      "start adoption check",
+      "returned consistency gate",
+      "sole actual returned endpoint audit"
+    ],
+    "no_B_substitution": true
+  },
+  "resources": {
+    "logical_CPU": 1,
+    "numeric_threads": 1,
+    "GPU": false,
+    "RAM_admission_GiB": 4,
+    "RSS_limit_GiB": 4,
+    "disk_admission_GiB": 4,
+    "disk_increase_requires_approval": true,
+    "admission_attempts": 1,
+    "wait": false
+  },
+  "total_build_and_numeric_limit_s": 3600,
+  "preparation_recovery_limit_s": 600,
+  "end_to_end_limit_s": 4200,
+  "all_limits_require_new_explicit_approval": true,
+  "criteria": {
+    "practical_gap_U_strictly_greater_than": 1,
+    "support": "at least 3 of 4 original cases each have at least one independently audited witness above 1U versus same-source B",
+    "no_witness": "UNKNOWN",
+    "valid_upper_U": null,
+    "uncertified_bound_used_for_exclusion": false,
+    "wide_domain_does_not_separate_top8_from_regret2": true
+  },
+  "returned_consistency_tolerance": 1e-07,
+  "failures": "stop subsequent starts, preserve actual endpoint and logs; zero automatic retries",
+  "validation_added": 0,
+  "base_budget_before": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "base_budget_after": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "experiment_budget_reserved_now": false,
+  "formal_tests": false,
+  "monitor": "PAUSED",
+  "commit_or_push": false,
+  "scope": {
+    "fold": 0,
+    "role": "train",
+    "cases": [
+      "r101",
+      "r201",
+      "rc101",
+      "rc201"
+    ],
+    "original_customers_per_instance": 100,
+    "removed_per_context": 10,
+    "profile": "main_Product1",
+    "minimum_quality": 0.8,
+    "value_multiplier": 1,
+    "archive_seeds_only": [
+      1006,
+      1007
+    ],
+    "new_search_seeds": []
+  },
+  "native_options": {
+    "output_flag": true,
+    "presolve": "on",
+    "threads": 1,
+    "time_limit": 119.0,
+    "mip_rel_gap": 0.0
+  },
+  "base_environment": {
+    "python": "3.10.19",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "highs": "1.8.0",
+    "highs_githash": "222cce7",
+    "standalone_highspy_install": false,
+    "shared_packages_modified": false
+  },
+  "phase_A_inherited": {
+    "build_identity": "222cce7+storage_guard_v1",
+    "artifact": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/isolated_binding/_core.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "e6fb8ccb56d8b0a98b775ad23b0842441c65127cdec93626f7a19f598e932e0a",
+    "bytes": 6684104,
+    "phase_A_status": "PASS_PHASE_A_NO_SOLVE",
+    "tests_inherited": 19,
+    "shared_environment_modified": false
+  },
+  "local_output": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\fixed_skeleton_gap_20261026\\p07_5090",
+  "remote_output": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p07_5090",
+  "prepared_payload_files": [
+    "inputs/P0/numerical_request_DRAFT.json",
+    "inputs/adapter_regression.json",
+    "inputs/archived_contexts8_DRAFT.json",
+    "inputs/stage_A_identity.json",
+    "inputs/start_evidence.json",
+    "job.sh",
+    "source/fixed_skeleton_gap_model.py",
+    "source/fixed_skeleton_gap_remote.py",
+    "source/incumbent_adapter.py",
+    "source/isolated_core.py",
+    "source/return_consistency.py",
+    "source/returned_endpoint_gate.py",
+    "source/server_launcher.py"
+  ],
+  "new_validation": 0,
+  "historical_budget": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "automatic_retries": 0
+}

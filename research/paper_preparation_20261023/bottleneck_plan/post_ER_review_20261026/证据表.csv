@@ -1,0 +1,13 @@
+﻿id,claim,kind,value,source,limitation
+F01,ER按原门槛STOP,已有证据,fixed32 ER−U −310.356437 U；wall60 −241.095747 U,D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\economic_destroy_region_20261025\b02\RESULTS.md,四个已见train实例，不能泛化
+F02,逐轮源工作解可复原,已有证据,47386完整候选、47385计入原预算；分解误差≤1.82e-12,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\reconstruction_details.csv,只重算归档金额差，不重新评价路线
+F03,未完成可行性未知,未知,21轮无完整候选，另1条完整候选迟到,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\unknowns48.csv,未完成不能记为不可行
+F04,预算内正ΔU提案全部接受,已有证据,正差与实际接受逐条一致，差异0,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\reconstruction_details.csv,不恢复WM，不证明所有劣解接受策略无效
+F05,fixed32与wall60首32是相同轨迹,已有证据,768对路线、金额和移除集合完全相同,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\fixed32_wall_prefix_identity.json,不能当成两份独立支持
+F06,SR/ER更集中,已有证据,wall60平均涉及原路线U9.214/SR5.672/ER5.663,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\macro_metrics6.csv,来源状态、时间和集合支持共同混杂
+F07,相关集合支持至多100种,源码事实,100个锚点确定最近9；实测每单元60—97种,D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\static_profit\economic_destroy_selection.py,支持集大小不量化其因果效应
+F08,后期反复处理已知源状态与移除集,已有证据,30—60秒SR/ER无改善接受，重复比例约99.94%/99.45%,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\stage_macro_metrics.csv,不据此给STOP_ER追加缓存或门控
+F09,U输入集合新但输出仍重复,已有证据,U同源/同移除集重复0%，完整候选重复约79.98%,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\macro_metrics6.csv,不证明存在更优联合修复
+F10,纯加速不足以解释fixed32差距,已有证据,固定32次ER已低于U310.36 U,D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\economic_destroy_region_20261025\b02\RESULTS.md,等完整次数不是等候选或等工作状态
+F11,高当前损失不等于可修复收益,解释假设,g_i只分配当前损失，没有删除ΔU或联合改进界,D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\scripts\static_profit\economic_destroy_selection.py,不能推广为所有经济信号无效
+F12,固定骨架存在联合改进空间,待验证假设,,D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\post_ER_review_20261026\后续方案_DRAFT.md,没有对应局部上界，不能直接选新算法

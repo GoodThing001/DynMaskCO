@@ -1,0 +1,948 @@
+{
+  "status": "COMPLETE",
+  "phase": "fleetscreen01",
+  "passed": false,
+  "decision": "STOP_FIXED_CANDIDATE",
+  "audit": {
+    "status": "PASS",
+    "cases": 11,
+    "blocks": 22,
+    "endpoints": 132,
+    "routes": 3837,
+    "maximum_absolute_U_error": 3.4924596548080444e-10,
+    "maximum_initial_U_error": 2.3283064365386963e-10,
+    "prefix_fleets": 66
+  },
+  "costs": {
+    "by_method": {
+      "FLEET_PRICE": {
+        "endpoints": 22,
+        "cpu_s": 1320.1087613070001,
+        "online_wall_s": 1320.085275187157,
+        "setup_s": 1382.8919276082888,
+        "iterations": 4273778,
+        "forwards": 812,
+        "late_candidates": 0,
+        "native_route_requests": 1145737847,
+        "python_search_requests": 0,
+        "prefix": {
+          "accepted": 22,
+          "elapsed_s": 35.89128695894033,
+          "forwards": 22,
+          "forward_s": 4.626030796673149,
+          "route_requests": 132455,
+          "unique_route_requests": 120714,
+          "attempts": 15749,
+          "columns": 34240,
+          "common_columns": 29784
+        },
+        "all_forwards": 834
+      },
+      "FLEET_PRICE_D": {
+        "endpoints": 22,
+        "cpu_s": 1320.068259836,
+        "online_wall_s": 1320.0048158168793,
+        "setup_s": 2.0633842549286783,
+        "iterations": 5529346,
+        "forwards": 0,
+        "late_candidates": 0,
+        "native_route_requests": 1419354219,
+        "python_search_requests": 0,
+        "prefix": {
+          "accepted": 22,
+          "elapsed_s": 21.955085585359484,
+          "forwards": 0,
+          "forward_s": 0.0,
+          "route_requests": 130803,
+          "unique_route_requests": 119853,
+          "attempts": 14681,
+          "columns": 33522,
+          "common_columns": 29784
+        },
+        "all_forwards": 0
+      },
+      "PREFIX_DISTANCE": {
+        "endpoints": 22,
+        "cpu_s": 1320.702039844,
+        "online_wall_s": 1320.6840142477304,
+        "setup_s": 1373.760732570663,
+        "iterations": 4402519,
+        "forwards": 818,
+        "late_candidates": 0,
+        "native_route_requests": 1166386017,
+        "python_search_requests": 0,
+        "prefix": {
+          "accepted": 22,
+          "elapsed_s": 25.24341202666983,
+          "forwards": 0,
+          "forward_s": 0.0,
+          "route_requests": 130803,
+          "unique_route_requests": 119853,
+          "attempts": 14681,
+          "columns": 33522,
+          "common_columns": 29784
+        },
+        "all_forwards": 818
+      },
+      "ORDER_SPLIT": {
+        "endpoints": 22,
+        "cpu_s": 1320.063678458,
+        "online_wall_s": 1320.0087810028344,
+        "setup_s": 1368.8043245170265,
+        "iterations": 4409925,
+        "forwards": 836,
+        "late_candidates": 0,
+        "native_route_requests": 1158768073,
+        "python_search_requests": 0,
+        "all_forwards": 836
+      },
+      "DIST": {
+        "endpoints": 22,
+        "cpu_s": 1320.0746773619999,
+        "online_wall_s": 1320.0505512109958,
+        "setup_s": 0.0008750068955123425,
+        "iterations": 70086,
+        "forwards": 0,
+        "late_candidates": 0,
+        "native_route_requests": 0,
+        "python_search_requests": 55390770,
+        "all_forwards": 0
+      },
+      "DIST_SLOT": {
+        "endpoints": 22,
+        "cpu_s": 1319.992534692,
+        "online_wall_s": 1320.0436471728608,
+        "setup_s": 0.0008798902854323387,
+        "iterations": 57099,
+        "forwards": 0,
+        "late_candidates": 0,
+        "native_route_requests": 0,
+        "python_search_requests": 45228267,
+        "all_forwards": 0
+      }
+    },
+    "cpu_s": 7921.009951499,
+    "allocated_search_core_s": 7920,
+    "online_wall_s": 7920.877084638458,
+    "setup_s": 4127.522123848088,
+    "wall_s": 1148.096454
+  },
+  "sources": {
+    "PDPCDPG-D100": {
+      "contrasts": {
+        "FLEET_PRICE_D": {
+          "mean": 15.822359155316372,
+          "by_seed": {
+            "56831": 44.596469909697774,
+            "56832": -12.951751599065028
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": -16.322431489184964,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 88.19090093509294,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 22.20949230407132,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 52.69130268070148,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": -67.65746865409892
+          },
+          "wins": 3,
+          "geometries": 5,
+          "positive_seeds": 1,
+          "ci95": [
+            -33.32070695415605,
+            60.79477990713203
+          ],
+          "worst_case": [
+            "dk_data100_e",
+            -67.65746865409892
+          ]
+        },
+        "PREFIX_DISTANCE": {
+          "mean": -6.837064867303707,
+          "by_seed": {
+            "56831": -3.920970228384249,
+            "56832": -9.753159506223165
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": -50.936313610116486,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": -27.01384526840411,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": -48.18287128972588,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 47.30490419868147,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 44.642801633046474
+          },
+          "wins": 2,
+          "geometries": 5,
+          "positive_seeds": 0,
+          "ci95": [
+            -45.050443013617766,
+            31.376313279010354
+          ],
+          "worst_case": [
+            "dk_data100_a",
+            -50.936313610116486
+          ]
+        },
+        "ORDER_SPLIT": {
+          "mean": -15.51184675473487,
+          "by_seed": {
+            "56831": 7.001742016198113,
+            "56832": -38.02543552566785
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": -16.6611192082637,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 95.71019343484659,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 9.95640255784383,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": -83.53989157959586,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": -83.02481897850521
+          },
+          "wins": 2,
+          "geometries": 5,
+          "positive_seeds": 1,
+          "ci95": [
+            -69.95810806489317,
+            42.81243277677568
+          ],
+          "worst_case": [
+            "dk_data100_d",
+            -83.53989157959586
+          ]
+        },
+        "DIST": {
+          "mean": 171.04210669714956,
+          "by_seed": {
+            "56831": 130.10262282136827,
+            "56832": 211.98159057293088
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": 147.19638270762516,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 300.939364942722,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 190.3040185282589,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 153.56109420169378,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 63.20967310544802
+          },
+          "wins": 5,
+          "geometries": 5,
+          "positive_seeds": 2,
+          "ci95": [
+            105.42588411044562,
+            241.98805664631072
+          ],
+          "worst_case": [
+            "dk_data100_e",
+            63.20967310544802
+          ]
+        },
+        "DIST_SLOT": {
+          "mean": 176.3755073047825,
+          "by_seed": {
+            "56831": 119.67289284579456,
+            "56832": 233.07812176377047
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": 147.41562379297102,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 291.28706987190526,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 196.30523652996635,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 183.65993322362192,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 63.20967310544802
+          },
+          "wins": 5,
+          "geometries": 5,
+          "positive_seeds": 2,
+          "ci95": [
+            111.38977715271758,
+            243.51641398773063
+          ],
+          "worst_case": [
+            "dk_data100_e",
+            63.20967310544802
+          ]
+        }
+      },
+      "scores": {
+        "FLEET_PRICE": 943937.3910551801,
+        "FLEET_PRICE_D": 943921.5686960248,
+        "PREFIX_DISTANCE": 943944.2281200474,
+        "ORDER_SPLIT": 943952.9029019348,
+        "DIST": 943766.3489484829,
+        "DIST_SLOT": 943761.0155478753
+      },
+      "accepted_prefix_gain": {
+        "FLEET_PRICE": {
+          "mean": 764.5538505646516,
+          "by_seed": {
+            "56831": 756.0021635342855,
+            "56832": 773.1055375950178
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": 691.0963272030931,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 861.3972330652759,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 472.8330671218573,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 500.9336377896252,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 1296.5089876434067
+          },
+          "wins": 5,
+          "geometries": 5,
+          "positive_seeds": 2,
+          "ci95": [
+            527.7259474052116,
+            1044.7514526234706
+          ],
+          "worst_case": [
+            "dk_data100_c",
+            472.8330671218573
+          ]
+        },
+        "FLEET_PRICE_D": {
+          "mean": 722.0308624896337,
+          "by_seed": {
+            "56831": 650.1271669104696,
+            "56832": 793.934558068798
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": 710.9632959247101,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 776.0014638628345,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 400.97555805236334,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 454.7091552669881,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 1267.5048393412726
+          },
+          "wins": 5,
+          "geometries": 5,
+          "positive_seeds": 2,
+          "ci95": [
+            484.4665445126826,
+            995.8983079878032
+          ],
+          "worst_case": [
+            "dk_data100_c",
+            400.97555805236334
+          ]
+        },
+        "PREFIX_DISTANCE": {
+          "mean": 722.0308624896337,
+          "by_seed": {
+            "56831": 650.1271669104696,
+            "56832": 793.934558068798
+          },
+          "by_geometry": {
+            "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": 710.9632959247101,
+            "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 776.0014638628345,
+            "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 400.97555805236334,
+            "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 454.7091552669881,
+            "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 1267.5048393412726
+          },
+          "wins": 5,
+          "geometries": 5,
+          "positive_seeds": 2,
+          "ci95": [
+            484.4665445126826,
+            995.8983079878032
+          ],
+          "worst_case": [
+            "dk_data100_c",
+            400.97555805236334
+          ]
+        }
+      },
+      "cases": 5,
+      "prefix_only_delta": {
+        "mean": 42.52298807501793,
+        "by_seed": {
+          "56831": 105.87499662381597,
+          "56832": -20.829020473780112
+        },
+        "by_geometry": {
+          "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": -19.866968721617013,
+          "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": 85.39576920244144,
+          "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": 71.85750906949397,
+          "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 46.22448252263712,
+          "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 29.004148302134126
+        },
+        "wins": 4,
+        "geometries": 5,
+        "positive_seeds": 1,
+        "ci95": [
+          8.252150241355412,
+          72.14620781330159
+        ],
+        "worst_case": [
+          "dk_data100_a",
+          -19.866968721617013
+        ]
+      },
+      "change_after_prefix": {
+        "mean": -49.36005294232164,
+        "by_seed": {
+          "56831": -109.79596685220022,
+          "56832": 11.075860967556945
+        },
+        "by_geometry": {
+          "f72f1b5f0d901627d00f8de882d3f64785129466e1cc2911ef4a8cca6b69197b": -31.069344888499472,
+          "40e4cfc93a23d4d687706fac4a61d8b24d108560e9796bdb25c819bea57a62bd": -112.40961447084555,
+          "79301795b8f9c0e558d79a81d99563dbafd21008136a1573c3b9688338a3e2de": -120.04038035921985,
+          "09242277d0094c919d0433972856fa58087c41be3609cefcb26a33e102b0585a": 1.0804216760443524,
+          "d5a51293437ad30786c7ba909b37d7ff7423b2b7bcdb7526c72f58bf3ef959f9": 15.638653330912348
+        },
+        "wins": 2,
+        "geometries": 5,
+        "positive_seeds": 1,
+        "ci95": [
+          -99.19386690972605,
+          0.4737610250827856
+        ],
+        "worst_case": [
+          "dk_data100_c",
+          -120.04038035921985
+        ]
+      }
+    },
+    "XTW-p100": {
+      "contrasts": {
+        "FLEET_PRICE_D": {
+          "mean": -31.420372263116104,
+          "by_seed": {
+            "56831": -119.898582600142,
+            "56832": 57.05783807390981
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 17.495567647238204,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": -38.81204902698664,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": -72.94463540959987
+          },
+          "wins": 1,
+          "geometries": 3,
+          "positive_seeds": 1,
+          "ci95": [
+            -72.94463540959987,
+            17.495567647238204
+          ],
+          "worst_case": [
+            "xtw_n322_p100",
+            -72.94463540959987
+          ]
+        },
+        "PREFIX_DISTANCE": {
+          "mean": -41.240641694417114,
+          "by_seed": {
+            "56831": -142.82220732055188,
+            "56832": 60.34092393171765
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": -4.7214254610662465,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": -39.975374698029555,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": -79.02512492415553
+          },
+          "wins": 0,
+          "geometries": 3,
+          "positive_seeds": 1,
+          "ci95": [
+            -79.02512492415553,
+            -4.7214254610662465
+          ],
+          "worst_case": [
+            "xtw_n322_p100",
+            -79.02512492415553
+          ]
+        },
+        "ORDER_SPLIT": {
+          "mean": -1.3519906376338138,
+          "by_seed": {
+            "56831": -25.997072055092456,
+            "56832": 23.293090779824826
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": -73.87934551281796,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 0.3831521640458959,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 69.44022143587063
+          },
+          "wins": 2,
+          "geometries": 3,
+          "positive_seeds": 1,
+          "ci95": [
+            -73.87934551281796,
+            69.44022143587063
+          ],
+          "worst_case": [
+            "xtw_n298_p100",
+            -73.87934551281796
+          ]
+        },
+        "DIST": {
+          "mean": 243.05221652361706,
+          "by_seed": {
+            "56831": 86.04921865153119,
+            "56832": 400.05521439570293
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 263.8091019730491,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 205.16258760617075,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 260.18495999163133
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            205.16258760617075,
+            263.8091019730491
+          ],
+          "worst_case": [
+            "xtw_n308_p100",
+            205.16258760617075
+          ]
+        },
+        "DIST_SLOT": {
+          "mean": 344.69448214626027,
+          "by_seed": {
+            "56831": 227.96118780597558,
+            "56832": 461.42777648654493
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 376.1311735392519,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 141.09460196881264,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 516.8576709307163
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            141.09460196881264,
+            516.8576709307163
+          ],
+          "worst_case": [
+            "xtw_n308_p100",
+            141.09460196881264
+          ]
+        }
+      },
+      "scores": {
+        "FLEET_PRICE": 81619.19424211959,
+        "FLEET_PRICE_D": 81650.61461438269,
+        "PREFIX_DISTANCE": 81660.43488381398,
+        "ORDER_SPLIT": 81620.5462327572,
+        "DIST": 81376.14202559597,
+        "DIST_SLOT": 81274.49975997332
+      },
+      "accepted_prefix_gain": {
+        "FLEET_PRICE": {
+          "mean": 539.7183509546727,
+          "by_seed": {
+            "56831": 612.5715219753807,
+            "56832": 466.8651799339647
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 553.1255416305285,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 155.66766686451228,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 910.3618443689775
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            155.66766686451228,
+            910.3618443689775
+          ],
+          "worst_case": [
+            "xtw_n308_p100",
+            155.66766686451228
+          ]
+        },
+        "FLEET_PRICE_D": {
+          "mean": 536.8594326624913,
+          "by_seed": {
+            "56831": 627.4557731470692,
+            "56832": 446.2630921779134
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 647.3431608599421,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 122.78693884623044,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 840.4481982813013
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            122.78693884623044,
+            840.4481982813013
+          ],
+          "worst_case": [
+            "xtw_n308_p100",
+            122.78693884623044
+          ]
+        },
+        "PREFIX_DISTANCE": {
+          "mean": 536.8594326624913,
+          "by_seed": {
+            "56831": 627.4557731470692,
+            "56832": 446.2630921779134
+          },
+          "by_geometry": {
+            "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 647.3431608599421,
+            "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 122.78693884623044,
+            "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 840.4481982813013
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            122.78693884623044,
+            840.4481982813013
+          ],
+          "worst_case": [
+            "xtw_n308_p100",
+            122.78693884623044
+          ]
+        }
+      },
+      "cases": 3,
+      "prefix_only_delta": {
+        "mean": 2.8589182921814427,
+        "by_seed": {
+          "56831": -14.884251171688447,
+          "56832": 20.602087756051333
+        },
+        "by_geometry": {
+          "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": -94.21761922941369,
+          "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": 32.88072801828184,
+          "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": 69.91364608767617
+        },
+        "wins": 2,
+        "geometries": 3,
+        "positive_seeds": 1,
+        "ci95": [
+          -94.21761922941369,
+          69.91364608767617
+        ],
+        "worst_case": [
+          "xtw_n298_p100",
+          -94.21761922941369
+        ]
+      },
+      "change_after_prefix": {
+        "mean": -44.09955998659856,
+        "by_seed": {
+          "56831": -127.93795614886342,
+          "56832": 39.738836175666314
+        },
+        "by_geometry": {
+          "6d844f0503154afc5c0530e8c2a7bddb005c9f7c71d0751bd5a305a4999741c8": 89.49619376834744,
+          "8518a6a898232dbbd0d6af6f9f8b3cd86eb3526bd9c44f3ff7e6c03f9df9b6bd": -72.8561027163114,
+          "a02750d7352485ce0f3e20a5830a93acb86bebfd3241f0d76d520c971af6d496": -148.9387710118317
+        },
+        "wins": 1,
+        "geometries": 3,
+        "positive_seeds": 1,
+        "ci95": [
+          -148.9387710118317,
+          89.49619376834744
+        ],
+        "worst_case": [
+          "xtw_n322_p100",
+          -148.9387710118317
+        ]
+      }
+    },
+    "GH-p100": {
+      "contrasts": {
+        "FLEET_PRICE_D": {
+          "mean": 42.993337354700394,
+          "by_seed": {
+            "56831": 66.45627093970931,
+            "56832": 19.530403769691475
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 52.54793285593041,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": -6.330952632240951,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 82.76303184041171
+          },
+          "wins": 2,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            -6.330952632240951,
+            82.76303184041171
+          ],
+          "worst_case": [
+            "gh_r1_6_1_p100",
+            -6.330952632240951
+          ]
+        },
+        "PREFIX_DISTANCE": {
+          "mean": 17.331170589575777,
+          "by_seed": {
+            "56831": 19.66697508292661,
+            "56832": 14.995366096224947
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 46.304395064507844,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 18.471780410502106,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": -12.78266370628262
+          },
+          "wins": 2,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            -12.78266370628262,
+            46.304395064507844
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            -12.78266370628262
+          ]
+        },
+        "ORDER_SPLIT": {
+          "mean": 20.36700644042382,
+          "by_seed": {
+            "56831": 21.55379172519315,
+            "56832": 19.180221155654483
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 21.817904175957665,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 32.040727182960836,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 7.24238796235295
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            7.24238796235295,
+            32.040727182960836
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            7.24238796235295
+          ]
+        },
+        "DIST": {
+          "mean": 380.599336881045,
+          "by_seed": {
+            "56831": 364.4172232854374,
+            "56832": 396.78145047665265
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 257.74642498552566,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 674.9407414587913,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 209.11084419881809
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            209.11084419881809,
+            674.9407414587913
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            209.11084419881809
+          ]
+        },
+        "DIST_SLOT": {
+          "mean": 369.04178777804674,
+          "by_seed": {
+            "56831": 324.9122610433454,
+            "56832": 413.1713145127481
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 278.01702970452607,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 619.9974894307961,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 209.11084419881809
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            209.11084419881809,
+            619.9974894307961
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            209.11084419881809
+          ]
+        }
+      },
+      "scores": {
+        "FLEET_PRICE": 275515.7972242956,
+        "FLEET_PRICE_D": 275472.8038869409,
+        "PREFIX_DISTANCE": 275498.466053706,
+        "ORDER_SPLIT": 275495.43021785514,
+        "DIST": 275135.19788741454,
+        "DIST_SLOT": 275146.75543651753
+      },
+      "accepted_prefix_gain": {
+        "FLEET_PRICE": {
+          "mean": 5794.998651745608,
+          "by_seed": {
+            "56831": 5635.1388094939275,
+            "56832": 5954.858493997289
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 5393.998128298321,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 7349.624287554878,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 4641.373539383625
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            4641.373539383625,
+            7349.624287554878
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            4641.373539383625
+          ]
+        },
+        "FLEET_PRICE_D": {
+          "mean": 5750.308209776563,
+          "by_seed": {
+            "56831": 5569.5916768805955,
+            "56832": 5931.02474267253
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 5393.998128298321,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 7313.87366056774,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 4543.052840463628
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            4543.052840463628,
+            7313.87366056774
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            4543.052840463628
+          ]
+        },
+        "PREFIX_DISTANCE": {
+          "mean": 5750.308209776563,
+          "by_seed": {
+            "56831": 5569.5916768805955,
+            "56832": 5931.02474267253
+          },
+          "by_geometry": {
+            "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 5393.998128298321,
+            "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 7313.87366056774,
+            "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 4543.052840463628
+          },
+          "wins": 3,
+          "geometries": 3,
+          "positive_seeds": 2,
+          "ci95": [
+            4543.052840463628,
+            7313.87366056774
+          ],
+          "worst_case": [
+            "gh_rc1_6_1_p100",
+            4543.052840463628
+          ]
+        }
+      },
+      "cases": 3,
+      "prefix_only_delta": {
+        "mean": 44.69044196904482,
+        "by_seed": {
+          "56831": 65.54713261333139,
+          "56832": 23.833751324758243
+        },
+        "by_geometry": {
+          "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 0.0,
+          "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": 35.750626987137366,
+          "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": 98.32069891999708
+        },
+        "wins": 2,
+        "geometries": 3,
+        "positive_seeds": 2,
+        "ci95": [
+          0.0,
+          98.32069891999708
+        ],
+        "worst_case": [
+          "gh_c1_6_1_p100",
+          0.0
+        ]
+      },
+      "change_after_prefix": {
+        "mean": -27.35927137946904,
+        "by_seed": {
+          "56831": -45.88015753040478,
+          "56832": -8.838385228533298
+        },
+        "by_geometry": {
+          "f53d8443f9990bb4d9b33212f3326c6d03cfc894c5a19231b3a148ca4726a1a3": 46.304395064507844,
+          "e71e6fc01a3b7b2f90a110f5ac74e39c920b9a1ad10d1e20f2cbfb9cf9be78c8": -17.27884657663526,
+          "12fb156a97cfa04d60fa5982302251a51ea67aa27b8b3e5d02924d794c2d51d5": -111.1033626262797
+        },
+        "wins": 1,
+        "geometries": 3,
+        "positive_seeds": 0,
+        "ci95": [
+          -111.1033626262797,
+          46.304395064507844
+        ],
+        "worst_case": [
+          "gh_rc1_6_1_p100",
+          -111.1033626262797
+        ]
+      }
+    }
+  },
+  "equal_source": {
+    "FLEET_PRICE_D": {
+      "mean": 9.131774748966887,
+      "by_seed": {
+        "56831": -2.94861391691164,
+        "56832": 21.212163414845417
+      }
+    },
+    "PREFIX_DISTANCE": {
+      "mean": -10.248845324048348,
+      "by_seed": {
+        "56831": -42.358734155336506,
+        "56832": 21.86104350723981
+      }
+    },
+    "ORDER_SPLIT": {
+      "mean": 1.167723016018378,
+      "by_seed": {
+        "56831": 0.8528205620996024,
+        "56832": 1.4826254699371522
+      }
+    },
+    "DIST": {
+      "mean": 264.89788670060386,
+      "by_seed": {
+        "56831": 193.5230215861123,
+        "56832": 336.2727518150955
+      }
+    },
+    "DIST_SLOT": {
+      "mean": 296.70392574302986,
+      "by_seed": {
+        "56831": 224.18211389837185,
+        "56832": 369.22573758768783
+      }
+    }
+  },
+  "gates": {
+    "PDPCDPG-D100": {
+      "positive_matched_mean": true,
+      "strict_majority_geometries": true,
+      "positive_DIST_mean": true,
+      "positive_DIST_SLOT_mean": true
+    },
+    "XTW-p100": {
+      "positive_matched_mean": false,
+      "strict_majority_geometries": false,
+      "positive_DIST_mean": true,
+      "positive_DIST_SLOT_mean": true
+    },
+    "GH-p100": {
+      "positive_matched_mean": true,
+      "strict_majority_geometries": true,
+      "positive_DIST_mean": true,
+      "positive_DIST_SLOT_mean": true
+    },
+    "equal_source": {
+      "positive_matched_all_seeds": false,
+      "positive_prefix_all_seeds": false
+    }
+  }
+}

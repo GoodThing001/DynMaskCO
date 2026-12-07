@@ -1,0 +1,576 @@
+{
+  "date": "2026-10-24",
+  "version_id": "MASKCO_STATIC_COLDCHAIN_FIXED_ADAPT_HANDOFF_V1",
+  "status": "DEVELOPMENT_VERSION_LOCKED_FOR_HANDOFF",
+  "method": "maskco_base",
+  "method_identity": "MASKCO静态冷链任务适配",
+  "independent_improvement_established": false,
+  "full_author_reproduction": false,
+  "formal_comparison_qualified": false,
+  "algorithm_changes": 0,
+  "source_authority": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022/remote/repeat03/postrun_identity.json",
+  "source_base_archive": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022/remote/repeat03/payload.zip",
+  "source_delta_archive": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022/remote/repeat03/code_delta.zip",
+  "runtime_source_bindings": "SOURCE_BINDINGS.csv",
+  "working_tree_differences": [],
+  "business": {
+    "protocol": "static_delivery_isothermal_quality_net_benefit_v1",
+    "model_reference": "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json",
+    "objective": "max U = sum_routes sum_customers(P*m_i*q_i_at_service_completion) - distance_U_per_km*total_distance - refrigeration_U_per_vehicle_min*sum_route_dispatch_to_return_minutes",
+    "quality_formula": "q_i=1-k_min(T)*(completion_i-departure_of_own_route)",
+    "units": {
+      "time": "min",
+      "mass": "kg",
+      "distance": "km",
+      "temperature": "K",
+      "money": "U"
+    },
+    "hard_constraints": [
+      "all original 100 customers exactly once",
+      "capacity <=20000 kg per nonempty route",
+      "service-start customer windows",
+      "completion retention >= configured threshold",
+      "continuous waiting and canonical latest feasible dispatch",
+      "return within original depot window",
+      "at most 100 nonempty single-tour vehicle routes; no splits"
+    ],
+    "main_condition": {
+      "profile": "main_Product1",
+      "minimum_quality": 0.8,
+      "reference_value_multiplier": 1
+    },
+    "model_limits": [
+      "This is a new literature-grounded composite numerical benchmark, not reproduction of any complete source model.",
+      "Ideal isothermal transport is a declared simplification; no multi-compartment or coupled door-opening physics claimed.",
+      "At constant temperature the quality constraint reduces to a maximum dispatch-to-delivery age; this is not claimed as a new problem structure.",
+      "Only four distinct source coordinate geometries exist; window variants and repeated seeds are not independent new spatial samples.",
+      "No generated customers, coordinate perturbations, arbitrary time compression, market profit or MaskCO gain is claimed."
+    ],
+    "price_U_per_kg": 1.6666666666666667,
+    "distance_U_per_km": 1,
+    "refrigeration_U_per_vehicle_min": 0.0972,
+    "common_fixed_costs_excluded": "unconfigured common constants excluded; no fabricated absolute business profit"
+  },
+  "architecture": {
+    "encoder_layers": 16,
+    "decoder_layers": 6,
+    "width": 256,
+    "heads": 8,
+    "parameters": 19127808,
+    "batch_size": 1
+  },
+  "recipe": {
+    "variant": "maskco_base",
+    "profile": "maskco_256",
+    "steps": 1440,
+    "mask20": true,
+    "train_precision": "default",
+    "inference_precision": "highest",
+    "remove": 10,
+    "topk": 8,
+    "fallback": false,
+    "repair": "exact regret2 vectorized",
+    "accept": "strict improvement EPS1e-7",
+    "loss": "original customer CE",
+    "optimizer": "original AdamW lr1e-4 wd1e-4 clip1"
+  },
+  "input": {
+    "feature_schema": "static-profit-maskco-features-v0-16channels-partial-only",
+    "features": "original problem attributes and visible indicators; visible partial-route adjacency; no hidden teacher positions or service timestamps",
+    "heatmap": "single forward per reconstruction, symmetric adjacency scores for position shortlisting"
+  },
+  "training": {
+    "batch_size": 1,
+    "mask_customers": 20,
+    "steps_each": 1440,
+    "models": 12,
+    "loss": "original customer-row mean cross entropy",
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "clip_global_norm": 1,
+    "root_seed_rule": "2000+100*fold+10*repeat",
+    "mask_seed": "root",
+    "shuffle_seed": "root+1",
+    "train_precision": "default",
+    "selection": "all twelve final1440 endpoints; no ranking or online ensemble",
+    "teacher_conditions": [
+      {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      },
+      {
+        "profile": "slow_Product3",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      },
+      {
+        "profile": "main_Product1",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      },
+      {
+        "profile": "main_Product1",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      },
+      {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.8,
+        "value_multiplier": 1
+      },
+      {
+        "profile": "fast_Product2",
+        "minimum_quality": 0.85,
+        "value_multiplier": 1
+      }
+    ],
+    "teacher_references": {
+      "0": {
+        "source": "results/static_delivery/algorithm_dev_20261021/remote/dev09/outputs/upgraded_teachers/train/teachers.json",
+        "sha256": "23119db7f536072606db21e540d3e86b418034a010a51acf88fbd3de1d50df00",
+        "remote_path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/algorithm_dev_20261021/remote/dev09/outputs/upgraded_teachers/train/teachers.json",
+        "count": 228
+      },
+      "1": {
+        "source": "results/static_delivery/algorithm_crossfold_20261021/teachers_3080_attempt03/outputs/fold1/teachers.json",
+        "sha256": "c136fd8fd235a9ff63cb046ecda30d6f239f97ad5fa7e536c8a2a7bcd6caec63",
+        "remote_path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/algorithm_crossfold_20261021/teachers_3080_attempt03/outputs/fold1/teachers.json",
+        "count": 120
+      },
+      "2": {
+        "source": "results/static_delivery/algorithm_crossfold_20261021/teachers_3080_attempt03/outputs/fold2/teachers.json",
+        "sha256": "3435d4c8facdd952d5153a0cbe09a71924b3d44285323b2703cd3de011b8ce88",
+        "remote_path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/algorithm_crossfold_20261021/teachers_3080_attempt03/outputs/fold2/teachers.json",
+        "count": 54
+      },
+      "3": {
+        "source": "results/static_delivery/algorithm_crossfold_20261021/teachers_3080_attempt03/outputs/fold3/teachers.json",
+        "sha256": "80b8634ef60913efc0a1cf388fce1810537d33227e4735b398997bb54451ae34",
+        "remote_path": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/workspace/C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/algorithm_crossfold_20261021/teachers_3080_attempt03/outputs/fold3/teachers.json",
+        "count": 162
+      }
+    },
+    "fold_roles": [
+      {
+        "fold": 0,
+        "test_geometry": "77291a9feec063054ac528a9cadfd35a95b3f0b56ae4945853c7969e46dc6b8f",
+        "validation_geometry": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "train_geometries": [
+          "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+          "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b"
+        ],
+        "train": [
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211",
+          "rc101",
+          "rc102",
+          "rc103",
+          "rc104",
+          "rc105",
+          "rc106",
+          "rc107",
+          "rc108",
+          "rc201",
+          "rc202",
+          "rc203",
+          "rc204",
+          "rc206",
+          "rc207",
+          "rc208"
+        ],
+        "validation": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "test": [
+          "c105",
+          "c106",
+          "c107",
+          "c108",
+          "c109"
+        ]
+      },
+      {
+        "fold": 1,
+        "test_geometry": "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+        "validation_geometry": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "train_geometries": [
+          "77291a9feec063054ac528a9cadfd35a95b3f0b56ae4945853c7969e46dc6b8f",
+          "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b"
+        ],
+        "train": [
+          "c105",
+          "c106",
+          "c107",
+          "c108",
+          "c109",
+          "rc101",
+          "rc102",
+          "rc103",
+          "rc104",
+          "rc105",
+          "rc106",
+          "rc107",
+          "rc108",
+          "rc201",
+          "rc202",
+          "rc203",
+          "rc204",
+          "rc206",
+          "rc207",
+          "rc208"
+        ],
+        "validation": [
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211"
+        ],
+        "test": [
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ]
+      },
+      {
+        "fold": 2,
+        "test_geometry": "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346",
+        "validation_geometry": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "train_geometries": [
+          "77291a9feec063054ac528a9cadfd35a95b3f0b56ae4945853c7969e46dc6b8f",
+          "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b"
+        ],
+        "train": [
+          "c105",
+          "c106",
+          "c107",
+          "c108",
+          "c109",
+          "c205",
+          "c206",
+          "c207",
+          "c208"
+        ],
+        "validation": [
+          "rc101",
+          "rc102",
+          "rc103",
+          "rc104",
+          "rc105",
+          "rc106",
+          "rc107",
+          "rc108",
+          "rc201",
+          "rc202",
+          "rc203",
+          "rc204",
+          "rc206",
+          "rc207",
+          "rc208"
+        ],
+        "test": [
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211"
+        ]
+      },
+      {
+        "fold": 3,
+        "test_geometry": "a939a385528ec731cbd83803ec5eb3943ca6122a3bb0b40e8cfdc16acba6058b",
+        "validation_geometry": "77291a9feec063054ac528a9cadfd35a95b3f0b56ae4945853c7969e46dc6b8f",
+        "train_geometries": [
+          "a11fa7645e0af49715654c1997a52653c838e9f2febafffacd4e6124a22c0f8b",
+          "a7bbeeb04d345d13ad57759daab80b6bc067c6c7a3e5093bfcccc9c0b1fd4346"
+        ],
+        "train": [
+          "c205",
+          "c206",
+          "c207",
+          "c208",
+          "r101",
+          "r102",
+          "r103",
+          "r104",
+          "r105",
+          "r106",
+          "r107",
+          "r108",
+          "r109",
+          "r110",
+          "r111",
+          "r112",
+          "r201",
+          "r202",
+          "r203",
+          "r204",
+          "r205",
+          "r206",
+          "r207",
+          "r208",
+          "r209",
+          "r210",
+          "r211"
+        ],
+        "validation": [
+          "c105",
+          "c106",
+          "c107",
+          "c108",
+          "c109"
+        ],
+        "test": [
+          "rc101",
+          "rc102",
+          "rc103",
+          "rc104",
+          "rc105",
+          "rc106",
+          "rc107",
+          "rc108",
+          "rc201",
+          "rc202",
+          "rc203",
+          "rc204",
+          "rc206",
+          "rc207",
+          "rc208"
+        ]
+      }
+    ],
+    "fold_train_case_counts": [
+      38,
+      20,
+      9,
+      27
+    ],
+    "fold_teacher_counts": [
+      228,
+      120,
+      54,
+      162
+    ],
+    "checkpoint_manifest": "CHECKPOINTS.json"
+  },
+  "search": {
+    "predictor": "compiled",
+    "precision": "highest",
+    "remove": 10,
+    "topk": 8,
+    "repair": "vectorized exact net-benefit regret2 plus legal singleton insertion",
+    "extra_all_position_fallback": false,
+    "acceptance": "strict net benefit improvement EPS1e-7",
+    "best_solution": "independent complete-route audit before admission",
+    "max_iterations": 1000000,
+    "historical_search_seeds": [
+      3000,
+      3001,
+      3002
+    ]
+  },
+  "timing": {
+    "online_seconds": 60,
+    "incumbent_endpoints_seconds": [
+      1,
+      10,
+      60
+    ],
+    "included": [
+      "online initialization",
+      "features",
+      "transfers",
+      "forward and synchronization",
+      "shortlist and exact repair",
+      "independent audit before acceptance"
+    ],
+    "separate": [
+      "model import/loading",
+      "fold-train-only warmup/JIT",
+      "last unfinished operation/overrun",
+      "closing audit",
+      "process/export",
+      "queue"
+    ],
+    "admission": "only feasible audited candidate completed by endpoint; late work never improves credited result",
+    "evidence": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022/RESULTS.md"
+  },
+  "observed_resources": {
+    "cpu": "Intel Xeon Platinum 8455C",
+    "gpu": "RTX5090 shared GPU0",
+    "gpu_uuid": "GPU-923b857e-1d9c-df7c-6ce1-1f4518cbcf84",
+    "repeat02_training_cpu": 9,
+    "repeat03_training_search_cpu": 18,
+    "threads": 1,
+    "compile_prepare_cpu_count_max": 4,
+    "whole_pipeline_single_CPU_claim": false,
+    "runtime": {
+      "phase": "all",
+      "batch": "repeat03",
+      "cpu_affinity": [
+        18
+      ],
+      "versions": {
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "optax": "0.2.4",
+        "numpy": "2.2.6",
+        "psutil": "7.2.1"
+      },
+      "flags": {
+        "JAX_PLATFORMS": "cuda",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "XLA_FLAGS": "--xla_gpu_autotune_level=4",
+        "JAX_COMPILATION_CACHE_DIR": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat03/persistent_cache",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "started_utc": "2026-10-23T01:57:18.099014+00:00"
+    },
+    "jax_memory_fraction": 0.125,
+    "jax_preallocate": false,
+    "cost_reference": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022/batch_costs.csv"
+  },
+  "historical_evaluation": {
+    "repeat03": {
+      "cells": 705,
+      "models": 12,
+      "audit": "PASS_FULL_705",
+      "audited_incumbents": 60128,
+      "primary_geometry_macro_MASKCO_minus_ALNS_U": -119.01649270174676,
+      "reference": "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat03_20261022/RESULTS.md"
+    },
+    "run10": {
+      "cells": 72,
+      "geometry": "C2",
+      "CPU_only": true,
+      "seeds": [
+        1000,
+        1001,
+        1002
+      ],
+      "reference": "CC_Compare/results/ten_methods_20261021/final_dev_delivery_20261024/README.md"
+    },
+    "combine_historical_rankings": false,
+    "visibility": "all four geometries historically development-visible; not unseen spatial generalization"
+  },
+  "existing_evaluator_and_layout_identities": {
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1.py": "6cbde57c52174555c4238dfb8945eeae285b5ff84d355c03d7721860b8c93d57",
+    "C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/adapters/publication_model_v1_strict.py": "2df3be6fa63db3a5efbb31671560d8416b4081121e396cb38394a0c8b3bab556",
+    "C-VRP_Cold-chainVehicleRoutingProblem/configs/static_delivery/publication_model_v1.json": "d1e918f66922b5a92cef3273486653cb484554565f2e2b7a141fc3afc1640ac6",
+    "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/publication_protocol_v1_preflight_20261021/geometry_folds.json": "9c9d0086eb585c9ac2ace33e88fb50fbc935e9d4b7595b28e952f20cf11663f4",
+    "C-VRP_Cold-chainVehicleRoutingProblem/scripts/project_paths.py": "3afd25befe673c05318489b83ae259971b0da8b894a8efe7b88e1c8ad84f6658",
+    "C-VRP_Cold-chainVehicleRoutingProblem/tools/preflight_publication_model_v1.py": "8e222cc663031e47341537f0265808ab90d45cc9d9c24f614b4e59c7228895fa"
+  },
+  "qualification_gaps": [
+    "CPU-only MASKCO semantics, precision/rank boundaries and load/JIT cost NOT_VERIFIED",
+    "108-cell exact budget admission not approved or registered",
+    "modified_MaskCO and objective_adapted_MaskCO lack distinct treatments",
+    "comparator formal qualifications false; learned comparator weights only fold0 and one training seed",
+    "live remote binary availability NOT_VERIFIED this documentary handoff; 24 large files not downloaded"
+  ],
+  "budget": {
+    "main_cumulative_by_fold": [
+      16,
+      5,
+      4,
+      4
+    ],
+    "new_registration": 0,
+    "new_reservation": 0
+  },
+  "closures": {
+    "m1": "STOP",
+    "WM": "STOP",
+    "refresh": "STOP",
+    "teacher4": "STOP",
+    "preference_collection": "STOP_COLLECTION_V1",
+    "preference_training": "NOT_TRAINED",
+    "D_F": "NO_CONTINUATION",
+    "GVNS": "NO_FURTHER_PERFORMANCE_ITERATION",
+    "economic_phaseA": "COMPLETED_SEPARATE_DIAGNOSTIC_NO_RERUN",
+    "economic_phaseB": "NOT_AUTHORIZED",
+    "formal_seeds_101_110": "CLOSED",
+    "outer_test": "CLOSED",
+    "monitor": "PAUSED"
+  },
+  "execution": {
+    "new_training": 0,
+    "forward_calls": 0,
+    "route_search": 0,
+    "performance_tests": 0,
+    "large_binary_reads": 0,
+    "remote_access": 0,
+    "gpu_hours": 0,
+    "active_access_policy_created": false,
+    "protocol_modified": false,
+    "comparator_files_modified": false,
+    "commit": false,
+    "push": false
+  }
+}

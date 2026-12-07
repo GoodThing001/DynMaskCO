@@ -1,0 +1,486 @@
+
+--- PAGE 1 ---
+Published as a conference paper at ICLR 2026
+Towards Efficient Constraint Handling in Neural
+Solvers for Routing Problems
+Jieyi Bi1,5r, Zhiguang Cao2, Jianan Zhou1, Wen Song3, Yaoxin Wu4, Jie Zhang1,
+Yining Ma5†, Cathy Wu5
+1Nanyang Technological University
+2Singapore Management University
+3Shandong University
+4Eindhoven University of Technology
+5MIT
+jieyi001@e.ntu.edu.sg, zgcao@smu.edu.sg, jianan004@e.ntu.edu.sg,
+wensong@email.sdu.edu.cn, y.wu2@tue.nl, zhangj@ntu.edu.sg,
+{yiningma, cathywu}@mit.edu
+Abstract
+Neural solvers have achieved impressive progress in addressing simple routing prob-
+lems, particularly excelling in computational efficiency. However, their advantages
+under complex constraints remain nascent, for which current constraint-handling
+schemes via feasibility masking or implicit feasibility awareness can be inefficient
+or inapplicable for hard constraints. In this paper, we present Construct-and-Refine
+(CaR), the first general and efficient constraint-handling framework for neural
+routing solvers based on explicit learning-based feasibility refinement. Unlike prior
+construction-search hybrids that target reducing optimality gaps through heavy
+improvements yet still struggle with hard constraints, CaR achieves efficient con-
+straint handling by designing a joint training framework that guides the construction
+module to generate diverse and high-quality solutions well-suited for a lightweight
+improvement process, e.g., 10 steps versus 5k steps in prior work. Moreover, CaR
+presents the first use of construction-improvement-shared representation, enabling
+potential knowledge sharing across paradigms by unifying the encoder, especially
+in more complex constrained scenarios. We evaluate CaR on typical hard routing
+constraints to showcase its broader applicability. Results demonstrate that CaR
+achieves superior feasibility, solution quality, and efficiency compared to both
+classical and neural state-of-the-art solvers. Our code, pre-trained models, and
+datasets are available at: https://github.com/jieyibi/CaR-constraint.
+1
+Introduction
+Vehicle Routing Problems (VRPs) often involve complex real-world constraints (Wu et al., 2023).
+Classic VRP solvers, such as LKH-3 (Helsgaun, 2017) and OR-Tools (Furnon & Perron, 2024), have
+relied on heuristics carefully designed by human experts to handle these constraints and approximate
+near-optimal solutions. Recently, Neural Combinatorial Optimization (NCO) methods (Bengio et al.,
+2021) have offered a different path: they automate solver design with deep learning and exploit GPU-
+batched inference for high efficiency while ensuring solution quality (Kwon et al., 2020). However,
+recent work has primarily targeted simple variants, leaving their potential on hard-constrained VRPs
+underexplored. In those more complex settings, where hand-crafted heuristics often leave certain
+research gaps, reinforcement learning (RL)-based methods may offer a promising alternative by
+learning to navigate constraints directly from data. This makes effective constraint handling a key
+challenge in advancing the broader applicability of NCO to real-world VRPs.
+Most RL-based NCO solvers handle constraints via two schemes: feasibility masking and implicit
+feasibility awareness. Feasibility masking enforces constraints by excluding invalid actions in the
+Markov Decision Process (MDP). While effective for simple MDPs, it becomes intractable in complex
+cases where computing mask itself is NP-hard, e.g., with complex local search operators in neural
+improvement solvers (Ma et al., 2023), or with interdependent constraints in neural construction
+r Work done during the author’s internship at MIT.
+† Corresponding author.
+1
+
+
+--- PAGE 2 ---
+Published as a conference paper at ICLR 2026
+solvers (Bi et al., 2024), as in Traveling Salesman Problem with Time Windows (TSPTW). Moreover,
+even when computable, the impact of strict masking in multi-constraint VRPs is often overlooked.
+As shown in Section 4.1, enforcing strict masks in Capacitated VRP with backhaul, duration, and
+time-window constraints (CVRPBLTW) can largely hinder RL convergence to a better policy. A
+recent line of work instead explores feasibility awareness, implicitly informing MDP decisions via
+constraint-related features (Chen et al., 2024), reward shaping (Ma et al., 2023), or approximated
+learnable masks (Bi et al., 2024). However, they still remain limited: to our knowledge, no single
+method is generic to be eective across typical hard VRPs (e.g., TSPTW and CVRPBLTW), feasibility
+and optimality gaps persist, and they often incur substantial inference overheads that undermine the
+eciency. This motivates a practical research question: Can we develop a neural constraint handling
+framework that is simple, general, and crucially, preserves the eciency of the NCO solvers?
+To address this, we emphasize learning-based feasibility renement that has been overlooked for
+neural solvers: rather than purely focusing on enforcing feasibility via masking or implicitly learning
+feasibility signals by features or reward, we ask whether RL can explicitly rene infeasible solutions
+in very few post-construction steps while preserving optimality. To realize this, one may consider
+leveraging existing search techniques, such as random reconstruction (RRC) (Luo et al., 2023),
+ecient active search (EAS) (Hottung et al., 2022), or hybrid frameworks like collaborative policies
+(LCP) (Kim et al., 2021), RL4CO (Berto et al., 2025), and NCS (Kong et al., 2024). However, these
+methods are designed and evaluated to reduce optimality gaps on simple VRPs. When applied to
+hard VRPs, they can yield 100% infeasibility or rely on a prolonged improvement process that runs
+for hours and often fails when search steps are reduced during training or inference (see Table 2).
+In this paper, we present Construct-and-Rene (CaR), a simple yet eective feasibility renement
+framework as a rst step toward a general neural approach for ecient constraint handling. CaR
+introduces an end-to-end joint training framework that unies a neural construction module with a
+neural improvement module. By design, it unites the complementary strengths of both paradigms
+while targeting eciency: construction provides diverse and high-quality solutions conducive to fast
+renement guided by our tailored loss function. Unlike prior hybrids that rely on heavy improvement
+to reduce optimality gaps, CaR uses fewer renement steps, which can reduce runtime from hours to
+minutes or seconds. Moreover, the proposed feasibility renement scheme inherently motivates a novel
+form of synergized feasibility awareness. CaR thus further considers a construction-improvement
+shared encoder for realizing the cross-paradigm representation learning, enabling potential knowledge
+sharing, thereby improving performance, particularly for more complex constrained scenarios.
+We demonstrate the eectiveness of CaR on VRPs with diverse constraints, with particular emphasis
+on hard-constrained settings. When feasibility masking is NP-hard (e.g., TSPTW), CaR achieves
+6-8 speedups over state-of-the-art neural baselines while improving feasibility and solution quality,
+even nding feasible solutions that the strong classic solver LKH-3 fails to produce. When masking is
+tractable but overly restrictive (e.g., multi-constraint CVRPBLTW), CaR shows dominant superiority
+over both neural and classic solvers. We also provide detailed analysis and ablation studies.
+Our contributions are as follows: 1) We comprehensively analyze the limitations of existing feasibility
+masking and implicit feasibility awareness schemes, and introduce the learning-based feasibility
+renement scheme for ecient constraint handling; 2) We present Construct-and-Rene (CaR), a
+simple, general, eciency-preserving framework that performs feasibility renement via end-to-end
+joint training that constructs diverse and high-quality solutions well-suited for rapid renement guided
+by our tailored losses; 3) CaR enables novel synergized feasibility awareness via cross-paradigm
+representation learning that further boosts the constraint handling especially in complex cases; 4)
+Experiments showcase that CaR can be potentially applicable to enhance most RL-based construction
+and improvement solvers in solving various hard-constrained VRPs, delivering superior feasibility,
+solution quality, and eciency compared to classical and neural state-of-the-art solvers.
+2
+Literature review
+We highlight the dierence between CaR and existing neural solvers in Table 1: most existing neural
+solvers emphasize masking-based feasibility handling, whereas CaR integrates three complementary
+schemes for broader and more eective constraint handling.
+2
+
+
+--- PAGE 3 ---
+Published as a conference paper at ICLR 2026
+Table 1: Comparison between CaR and other existing neural solvers. CaR is the rst to cover
+both simple and complex VRPs by combining exible z masking, shared-representation to implicitly
+enhance feasibility awareness, and explicit feasibility renement.
+Methods
+VRP applicability
+Research focus
+Feasibility
+Feasibility Awareness
+Feasibility
+Simple
+Complex
+Optimality
+Feasibility
+Masking
+Penalty
+Features
+Shared Rep.
+Renement
+Most existing neural solvers
+X
+
+X
+
+X
+
+
+
+
+(e.g. POMO, UDC, LCP, RL4CO, NCS)
+NeuOpt-GIRE (Ma et al., 2023)
+X
+
+X
+
+X
+
+X
+
+
+Tang et al. (2022)
+
+X
+X
+X
+X
+X
+
+
+
+MUSLA (Chen et al., 2024)
+
+X
+X
+X
+X
+
+X
+
+
+PIP (Bi et al., 2024)
+
+X
+X
+X
+X
+X
+
+
+
+CaR (Ours)
+X
+X
+X
+X
+Xz
+X
+X
+X
+X
+Neural VRP solvers. End-to-end neural VRP solvers mainly fall into two paradigms: 1) Construction
+solvers learn to construct solutions from scratch in an autoregressive (AR) fashion. Among them,
+Attention Model (AM) (Kool et al., 2018) is a milestone for VRPs. POMO (Kwon et al., 2020)
+further improved AM using diverse rollouts inspired by VRP symmetries. Subsequent studies have
+advanced AR solvers in inference strategies (Choo et al., 2022), training paradigms (Drakulic et al.,
+2023; Hottung et al., 2025), scalability (Jin et al., 2023; Hou et al., 2023), robustness (Geisler et al.,
+2022), and generalization over dierent distributions (Bi et al., 2022), scales (Zhou et al., 2023; Gao
+et al., 2024), and constraints (Zhou et al., 2024; Berto et al., 2024); 2) Improvement solvers learn to
+iteratively improve initial solutions, inspired by classic local search such as k-opt (Costa et al., 2020;
+Ma et al., 2023) , ruin-and-repair (Hottung & Tierney, 2022; Ma et al., 2022), and crossover (Kim
+et al., 2023). In general, they achieve near-optimal solutions with prolonged searches. Overall, either
+construction or improvement solvers mainly focus on simple VRP benchmarks, leaving complex
+constraint handling underexplored. See Appendix A for further discussion.
+Constraint handling for VRPs. Existing neural solvers handle constraints mainly through two
+schemes: feasibility masking and implicit feasibility awareness. Most methods enforce constraint
+satisfaction by excluding invalid actions, such as local search moves in neural improvement solvers
+or node selection in neural construction solvers, via strict feasibility masking. While eective in
+simple VRPs, masking becomes intractable or ineective in complex ones (e.g., TSPTW, CVRP-
+BLTW; see Section 4.1). Recent works have thus explored implicit feasibility awareness, enhancing
+neural policies via reward/penalty-based guidance or feature augmentation, such as Lagrangian
+reformulation (Tang et al., 2022), reward shaping for infeasible-region exploration (Ma et al., 2023),
+constraint-related features (Chen et al., 2024), or approximated learnable masks (Bi et al., 2024).
+However, they often incur high computational cost and still yield high infeasibility. Overall, even
+with these two constraint handling schemes, no existing solvers is generic enough to be eective
+across both simple and complex VRPs, motivating a new perspective: explicit feasibility renement.
+Hybrid neural solvers. Recent works have explored hybridizing construction with policy search
+or heavy improvement. One line extends construction with additional search, e.g., active search
+(EAS) (Hottung et al., 2022) or beam search (SGBS) (Choo et al., 2022), but these remain conned
+to the underlying construction policy and struggle with complex constraints. Another line employs
+reconstruction or decomposition, such as random reconstruction (RRC) (Luo et al., 2023) and
+collaborative policies (LCP) (Kim et al., 2021). While eective on simple VRPs, these methods
+often break feasibility when reconstructing or decomposing solutions, simlilar as other divide-and-
+conquer frameworks (Ye et al., 2024; Zheng et al., 2024), leading to high infeasibility even with
+penalties. Another line combines construction with heavy improvement (e.g., thousands of steps).
+RL4CO (Berto et al., 2025) couples pretrained POMO (Kwon et al., 2020) and NeuOpt (Ma et al.,
+2023) only at inference, while NCS (Kong et al., 2024) integrates them via a shared critic. However,
+both remain limited on hard-constrained VRPs, with NCS yielding 100% infeasibility on TSPTW in
+our tests. We dier from them in three key aspects: 1) we jointly targets feasibility and optimality,
+rather than only focusing on optimality; 2) we tightly couples construction and renement via joint
+training and shared representation learning, enabling knowledge transfer, instead of treating both
+paradigms separately (Berto et al., 2025) or loosely coupled (Kong et al., 2024); 3) we promote
+ecient and precise renement rather than lengthy improvement (e.g., from 5k to 10 steps).
+3
+Preliminaries
+VRP denitions. We dene VRP on a directed graph
+G = (V; E ), where V consists of n customer
+nodes fv1; : : : ; vngand a depot v0 (except TSP variants). Each edge e(vi ! v
+j) (or ei j) 2 E connects
+3
+
+
+--- PAGE 4 ---
+Published as a conference paper at ICLR 2026
+node vi to vj (i , j ) with weight given by the 2D Euclidean distance. The objective is to minimize
+the total cost of a solution subject to variant-specic constraints. Empirically, we distinguish between
+simple VRPs (e.g., CVRP), where feasibility masking is tractable and eective, and complex VRPs
+(e.g., CVRPBLTW with multiple constraints or TSPTW where computing masks is NP-hard since
+future time-feasibility must be evaluated for all possible actions), where masking is ineective or
+intractable. See Appendix B for problem denitions and instance generation details.
+MDP formulations. We consider neural solvers trained with reinforcement learning (RL), where
+construction and improvement are formulated as Constrained Markov Decision Process (CMDP),
+dened by the tuple ( S; A; P; R; C ), with S as the state space, A as the action space, P : SA S!
+[0; 1] as the state transition probability, R : SA!R
+as the reward function, and C : SA!R
+m as the
+constraint function penalizing violations of m constraints. The goal is to learn a policy   : S!P
+(A)
+that maximizes the reward while satisying the constraint(s), i.e.,
+max
+
+J(
+ ) = E
+ [R (jG)] ; s.t.   2  F;  F
+= f 2  jJ
+C(  ) = 0mg;
+(1)
+where J and J C are the expected returns of the reward and constraint function for m constraints,
+respectively; and  F represents a feasible space for the policy. Construction solvers construct
+solutions sequentially from scratch: state st includes the partial solution, vehicle status (e.g., load,
+time), and unvisited node representations; action at selects the next node; and the reward R is the
+negative tour cost at completion, R(jG) =  C ( ). Improvement solvers learn to rene an existing
+solution. At step t, the state st includes the current solution  t, the best-so-far solution  
+t , and
+instance features; the action at applies an operator (e.g., exible k-opt (Ma et al., 2023), remove-
+and-reinsert (Ma et al., 2022); see Appendix C). Following the convention (Chen & Tian, 2019), the
+reward is the cost reduction in the best-so-far solution, i.e., Rt = min[C( 
+t 1 )   C(
+t); 0].
+Relaxation of CMDP. Following Bi et al. (2024), we apply Lagrangian relaxation to train the
+construction policy by penalizing constraint violations, adding a cost term to the objective in Eq. (1):
+C() =
+X
+eij2
+26666664CL
+
+ei j
+
++
+m
+X
+=1
+C
+V
+
+ei j
+37777775;
+(2)
+where CL and CV represent the objective cost (i.e., tour length) and the constraint violations, respec-
+tively. For example, if the arrival time t j to node vj exceeds the time window ends uj, the node-level
+cost for time window violation is calculated as CV(ei j)= tj   u j. The total violation cost CV also
+accounts for the number of nodes with constraint violations to enhance constraint awareness.
+4
+Methodology
+We revisit existing constraint-handling schemes for neural solvers and then introduce our CaR
+framework, which proposes a new perspective via feasibility renement and further explores shared
+representations across construction and renement to enhance feasibility awareness.
+4.1
+Discussion of existing constraint handling schemes
+Feasibility masking excludes invalid actions at each node-selection step in construction MDPs and
+each local-search step in improvement MDPs. It is widely used in prevailing neural solvers and works
+well when VRP constraints are simple. For instance, Table 12 shows that removing masking in CVRP
+increases POMO’s optimality gap from 0.86% to 0.92%, conrming its eectiveness. However,
+masking faces two fundamental challenges in complex VRPs. First, mask computation itself can be
+intractable. For example, in TSPTW evaluating time-interdependent feasibility at each construction
+step requires checking all future actions, which is NP-hard (Bi et al., 2024); similarly, computing
+feasible moves for local search operators such as k-opt is intractable in improvement solvers (Ma
+et al., 2023). Second, even when tractable, masks can be overly restrictive in multi-constraint VRPs.
+In CVRPBLTW, for instance, strict masking lters out more than 60% of nodes (Figure 6), severely
+limiting the search space and hindering RL convergence toward a high-quality policy (more discussion
+in Appendix E.1). In these complex VRPs, approximate mask (Bi et al., 2024) or relaxed masks (as
+seen in POMO* vs. POMO in Table 2) provide partial relief but cannot fully resolve these issues:
+they may still fail to guarantee feasibility, introduce computational ineciency, or degrade solution
+4
+
+
+--- PAGE 5 ---
+Published as a conference paper at ICLR 2026
+Figure 1: Overall framework of CaR, where the construction module provides diverse and high-
+quality solutions for the renement module to generate better solutions.
+quality. Beyond masking, recent works have turned to feasibility awareness, implicitly guiding MDP
+decisions via rewards/penalties or constraint-related features. However, the former has been shown
+in Bi et al. (2024) to lose eectiveness in complex VRPs, while the latter serves only as an auxiliary
+signal for policy learning. This motivates the need for alternative schemes that explicitly handle
+feasibility through renement.
+4.2
+Joint training feasibility refinement with a construction module
+To enable ecient feasibility renement, we leverage the eciency of construction and propose our
+CaR framework. CaR jointly trains construction and renement by guiding construction module
+to generate diverse, high-quality solutions that are well-suited for rapid renement with tailored
+losses. To integrate construction and renement eectively, we design a joint training framework
+that optimizes both processes simultaneously in each gradient step, allowing them to co-evolve.
+As illustrated in Figure 1, for each batch of training instances G, the construction module rst
+generates a small set of diverse, high-quality initial solutions in parallel. These solutions are then
+rened by a lightweight neural improvement process within TR steps (i.e., TR = 10 vs. 5k in classic
+improvement methods), enabling rapid enhancement of high-potential candidates. The rened outputs
+then supervise construction, promoting collaborative correction of infeasibility and sub-optimality.
+Construction policy loss. The policy 
+C
+ is trained by REINFORCE (Williams, 1992) with loss:
+L C
+RL = 1
+S
+S
+X
+i=1
+26666664
+0BBBBBB@R( i)  1
+S
+S
+X
+j=1
+R( j)
+1CCCCCCAlog  C
+ ( i)
+37777775;
+(3)
+where the solution probability is factorized as  C
+ ( ) = Q jj
+t=1  C
+ (et j  <t), with  <t denoting the partial
+solution prior to selecting edge et at step t. We employ a group baseline with diverse rollouts to reduce
+the variance. For simpler variants like CVRP, S solutions are generated via POMO’s multi-start
+strategy (Kwon et al., 2020), while for time-constrained variants (e.g., TSPTW and CVRPBLTW),
+we sample S solutions to avoid infeasibility (Hottung et al., 2025; Bi et al., 2024).
+Tailored losses in construction module. To compensate for reduced diversity due to the removal of
+the multi-start mechanism and to enhance the diversity of initial constructed solutions for renement,
+we introduce an auxiliary entropy-based diversity loss:
+L DIV =  jj
+X
+t=1
+ C
+ (et j  <t) log  C
+ (et j  <t);
+(4)
+which largely encourages policy exploration during RL training. To avoid ineciency, we evaluate
+candidates using the cost in Eq. (2), and only feed the top p high-quality candidates to subsequent
+renement. If the renement module improves a constructed solution (indicated by
+I = 1), the
+best-rened solution   is used as a pseudo ground truth to supervise  C
+ :
+L SL =  I 
+j  j
+X
+t=1
+log  C
+ (e
+t j  
+<t);
+(5)
+where I indicates whether such renement led to improvement of the feasibility and objective. The
+nal construction loss integrates three components, i.e., L(
+C) = L C
+RL +  1L DIV +  2L SL.
+5
+
+
+--- PAGE 6 ---
+
+
+--- PAGE 7 ---
+
+
+--- PAGE 8 ---
+
+
+--- PAGE 9 ---
+
+
+--- PAGE 10 ---
+
+
+--- PAGE 11 ---
+
+
+--- PAGE 12 ---
+
+
+--- PAGE 13 ---
+
+
+--- PAGE 14 ---
+
+
+--- PAGE 15 ---
+
+
+--- PAGE 16 ---
+
+
+--- PAGE 17 ---
+
+
+--- PAGE 18 ---
+
+
+--- PAGE 19 ---
+
+
+--- PAGE 20 ---
+
+
+--- PAGE 21 ---
+
+
+--- PAGE 22 ---
+
+
+--- PAGE 23 ---
+
+
+--- PAGE 24 ---
+
+
+--- PAGE 25 ---
+
+
+--- PAGE 26 ---
+
+
+--- PAGE 27 ---
+
+
+--- PAGE 28 ---
+
+
+--- PAGE 29 ---
+
+
+--- PAGE 30 ---

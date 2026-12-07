@@ -1,0 +1,148 @@
+{
+  "status": "LOCKED_BEFORE_NUMERICAL_ACCESS",
+  "locked_utc": "2026-11-11T04:56:54.200830+00:00",
+  "method": "TAIL_LABELLED",
+  "source_selection": "source_selection.json",
+  "source_ids": "depot1 plus customer IDs2..101",
+  "mapping": "20000/Q;1440/H; exact Euclidean",
+  "geometries": 10,
+  "seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004
+  ],
+  "arms": [
+    "OFS_C",
+    "TAIL_PAIR",
+    "TAIL_TRIPLE",
+    "TAIL_LABELLED",
+    "ALNS"
+  ],
+  "cells": 250,
+  "total_guard_s": 25200,
+  "stage_caps_s": {
+    "preparation": 3600,
+    "remote_qualification": 600,
+    "admission_loading": 600,
+    "nominal_online": 15000,
+    "cell_overhead": 2000,
+    "post_audit": 1200,
+    "recovery_report": 1800,
+    "shared": 400
+  },
+  "native_prefixes": 75000000,
+  "per_tail_native_prefixes": 500000,
+  "request_budget": {
+    "limits": {
+      "prep_strict": 20000,
+      "core_strict": 3810000000,
+      "post_closing_strict": 5145000,
+      "independent": 7242000,
+      "forward_attempts": 3000002,
+      "total": 3822407000
+    },
+    "stage_limits": {
+      "load": {
+        "prep_strict": 20000,
+        "independent": 2000,
+        "forward_attempts": 2
+      },
+      "online": {
+        "prep_strict": 0,
+        "core_strict": 3810000000,
+        "post_closing_strict": 25000,
+        "independent": 2120000,
+        "forward_attempts": 3000000
+      },
+      "post": {
+        "prep_strict": 0,
+        "core_strict": 0,
+        "post_closing_strict": 5120000,
+        "independent": 5120000,
+        "forward_attempts": 0
+      }
+    },
+    "cell_limits": {
+      "OFS_C": {
+        "core_strict": 15000000,
+        "post_closing_strict": 100,
+        "independent": 8000,
+        "forward_attempts": 15000
+      },
+      "TAIL_PAIR": {
+        "core_strict": 15400000,
+        "post_closing_strict": 100,
+        "independent": 8800,
+        "forward_attempts": 15000
+      },
+      "TAIL_TRIPLE": {
+        "core_strict": 15400000,
+        "post_closing_strict": 100,
+        "independent": 8800,
+        "forward_attempts": 15000
+      },
+      "TAIL_LABELLED": {
+        "core_strict": 15400000,
+        "post_closing_strict": 100,
+        "independent": 8800,
+        "forward_attempts": 15000
+      },
+      "ALNS": {
+        "core_strict": 15000000,
+        "post_closing_strict": 100,
+        "independent": 8000,
+        "forward_attempts": 0
+      }
+    },
+    "state_limits": {
+      "OFS_C": 200,
+      "TAIL_PAIR": 208,
+      "TAIL_TRIPLE": 208,
+      "TAIL_LABELLED": 208,
+      "ALNS": 200
+    },
+    "post_limits": {
+      "OFS_C": {
+        "post_closing_strict": 20000,
+        "independent": 20000,
+        "forward_attempts": 0
+      },
+      "TAIL_PAIR": {
+        "post_closing_strict": 20800,
+        "independent": 20800,
+        "forward_attempts": 0
+      },
+      "TAIL_TRIPLE": {
+        "post_closing_strict": 20800,
+        "independent": 20800,
+        "forward_attempts": 0
+      },
+      "TAIL_LABELLED": {
+        "post_closing_strict": 20800,
+        "independent": 20800,
+        "forward_attempts": 0
+      },
+      "ALNS": {
+        "post_closing_strict": 20000,
+        "independent": 20000,
+        "forward_attempts": 0
+      }
+    }
+  },
+  "decision": {
+    "mean_L_C_ge25": true,
+    "improved_geometries_C_ge7": true,
+    "worst_geometry_C_ge_minus25": true,
+    "mean_L_PAIR_positive": true,
+    "mean_L_TRIPLE_ge_minus5": true,
+    "mean_L_ALNS_ge25": true,
+    "improved_geometries_ALNS_ge7": true,
+    "complete_audit_cost_recovery_required": true
+  },
+  "statistic": "within geometry mean across5 matched seeds, then equal weight of10 geometries; no old result pooling",
+  "automatic_retry": false,
+  "training_updates": 0,
+  "formal_test": false
+}

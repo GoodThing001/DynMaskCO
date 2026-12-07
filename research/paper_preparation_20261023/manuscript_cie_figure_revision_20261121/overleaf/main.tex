@@ -1,0 +1,37 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={MaskCO-guided route reconstruction with profit-based splitting for cold-chain delivery},pdfauthor={}}
+\journal{Computers \& Industrial Engineering}
+\setlength{\emergencystretch}{1em}
+\setlength{\floatsep}{14pt}
+\setlength{\textfloatsep}{16pt}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\begin{document}
+\begin{frontmatter}
+\title{MaskCO-guided route reconstruction with profit-based splitting for cold-chain delivery}
+\begin{abstract}
+A shorter delivery route can earn less if a valuable consignment reaches its customer later. We study static cold-chain routing with mandatory service, hard time windows and a minimum delivery quality. A frozen MaskCO model scores missing customer links in a partially masked fleet. Several repair operators reuse these scores to propose visit orders across nearby routes. For each order, a dynamic program chooses the route boundaries that maximize quality-adjusted delivery value less travel and refrigeration cost. We compare the solver with twelve external methods under a common 60-second, model-ready budget on one physical CPU core. Across 26 prospectively selected 100-customer cases, the solver ranks first on average in each of three sources and in the top three on every case. Relative to the strongest external method in each source, it reduces controllable economic loss by 0.90\% on freight delivery days, 0.84\% on time-window benchmarks and 0.11\% on retail-city layouts. The retail advantage is concentrated in one city. Replacing distance scores with neural scores inside the same solver adds 12.11 profit units on average across sources, with a descriptive 95\% interval of $[-3.04,32.74]$. Only the time-window benchmark meets the prespecified heatmap stability criterion. These results support the combined reconstruction method and identify where learning adds value beyond economic route splitting.
+\end{abstract}
+\begin{keyword}
+cold-chain logistics \sep vehicle routing with time windows \sep masked reconstruction \sep dynamic programming \sep perishable distribution
+\end{keyword}
+\end{frontmatter}
+\input{sections/introduction}
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{figures/mechanism.pdf}
+\caption{Example of masked reconstruction. Circles and squares identify customers from two incumbent routes. The network guides the proposed order. A cut starts a new depot trip and a new quality clock. The dynamic program chooses feasible cuts by net benefit. The letters illustrate the mechanism.}
+\label{fig:mechanism}
+\end{figure}
+\input{sections/method}
+\input{sections/protocol}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/appendix}
+\bibliographystyle{elsarticle-harv}
+\bibliography{references,method_refs}
+\end{document}

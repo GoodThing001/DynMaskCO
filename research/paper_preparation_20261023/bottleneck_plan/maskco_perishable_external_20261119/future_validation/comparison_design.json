@@ -1,0 +1,32 @@
+{
+  "panel": "heldout_sources.json",
+  "admission": "heldout_admission.json",
+  "source_selection": "selection.json",
+  "opening_condition": "one common candidate and its distance-only implementation pass complete development and are frozen before scoring",
+  "seeds": [56101, 56102, 56103],
+  "methods": ["LOCKED_CANDIDATE", "LOCKED_CANDIDATE_D", "DIST", "DIST_SLOT", "ALNS", "VNS", "NDS-Econ", "CaR", "DeepACO", "POMO", "AttentionModel", "ORDER_SPLIT", "ORDER_SPLIT_D"],
+  "method_roles": {
+    "LOCKED_CANDIDATE": "one new development-qualified solver",
+    "LOCKED_CANDIDATE_D": "same solver and reconstruction rules with pure distance ranking",
+    "ORDER_SPLIT": "previously confirmed strongest MASKCO version",
+    "ORDER_SPLIT_D": "matched distance-only version of ORDER_SPLIT"
+  },
+  "matrix": "every registered case x every seed x every method",
+  "sources": {"VRPPDL-p100": {"cases": 10, "groups": 10}, "XTW-p100": {"cases": 10, "groups": 10}, "GH-p100": {"cases": 12, "groups": 5}},
+  "cases": 32,
+  "case_seed_blocks": 96,
+  "expected_audited_endpoints": 1248,
+  "seconds_per_method_per_block": 60,
+  "total_single_physical_core_search_seconds": 74880,
+  "measure": "independently audited final total net benefit U",
+  "aggregation": "mean across seeds for each case, then average within each geometry, then equally across geometries in each source",
+  "gate_per_source": {
+    "minimum_mean_differences_strictly_positive_against": ["LOCKED_CANDIDATE_D", "DIST", "DIST_SLOT"],
+    "matched_distance_geometry_wins": "strict majority",
+    "matched_distance_positive_seeds_at_least": 2,
+    "rank_among_all_methods_at_most": 3,
+    "tie_rule": "other method within 0.000001 U counts ahead",
+    "difference_epsilon_U": 0.000001
+  },
+  "additional_uncertainty_report": "Preserve all seeds; resample whole geometries within source and report descriptive 95% intervals per source and for the equally weighted three-source mean. For freight show both country-specific means. Report worst geometries and per-seed ranks."
+}

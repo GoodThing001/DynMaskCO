@@ -1,0 +1,1233 @@
+=== PDF PAGE 1 ===
+ CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+
+
+                 Han Li * 1  Fei Liu * 2 Zhi Zheng 1 Yu Zhang 1 Zhenkun Wang 1
+
+
+                 Abstract                         1. Introduction
+
+     Vehicle routing problems (VRPs) are signifi-        Vehicle routing problems (VRPs) involve optimizing trans-
+     cant combinatorial optimization problems (COPs)         portation costs for a fleet of vehicles to meet all customers’
+     holding substantial practical importance.  Re-       demands while adhering to various constraints. Numer-
+     cently, neural combinatorial optimization (NCO),        ous studies have focused on VRPs due to their extensive
+    which involves training deep learning models on         real-world applications in transportation, logistics, and man-
+     extensive data to learn vehicle routing heuristics,         ufacturing (Cattaruzza et al., 2017; Rodrigue, 2020). Tradi-
+    has emerged as a promising approach due to its          tional methods for solving VRPs include exact solvers and
+     efficiency and the reduced need for manual algo-          heuristic methods. Exact solvers, however, struggle with the
+     rithm design. However, applying NCO across        NP-hard nature of the problem, making them prohibitively
+     diverse real-world scenarios with various con-        expensive to implement. On the other hand, heuristic meth-
+      straints necessitates cross-problem capabilities.        ods are more cost-effective and provide near-optimal so-
+     Current cross-problem NCO methods for VRPs          lutions but require significant expert input in their design.
+     typically employ a constraint-unaware model, lim-         Recently, learning-based neural solvers have gained con-
+     iting their cross-problem performance. Further-         siderable attention and have been successfully applied to
+    more, they rely solely on global connectivity,      VRPs (Bengio et al., 2021; Kool et al., 2019; Bogyrbayeva
+    which fails to focus on key nodes and leads to           et al., 2024; Berto et al., 2025). These solvers train networks
+     inefficient representation learning.  This paper          to learn a heuristic, reducing the need for extensive manual
+     introduces a Constraint-Aware Dual-Attention         algorithm design and minimizing computational overhead.
+    Model (CaDA), designed to address these lim-
+                                                         Despite the promising performance of neural solvers on      itations. CaDA incorporates a constraint prompt
+                                                VRPs, the majority of existing works require training a     that efficiently represents different problem vari-
+                                                   model for each type of routing problem (Kwon et al., 2020;     ants.  Additionally, it features a dual-attention
+                                                          Drori et al., 2020; Duan et al., 2020; Gao et al., 2020; Cap-    mechanism with a global branch for capturing
+                                                                part et al., 2021; Zhao et al., 2021; Kool et al., 2022; Tyas-     broader graph-wide information and a sparse
+                                                                 nurita et al., 2017; Berto et al., 2024a). Given the diversity    branch that selectively focuses on the key node
+                                                            of real-world vehicle routing problems with varying con-     connections. We comprehensively evaluate our
+                                                                     straints (Tan & Yeh, 2021), developing a distinct model    model on 16 different VRPs and compare its per-
+                                                                for each routing problem is costly and hinders practical    formance against existing cross-problem VRP
+                                                                 application.     solvers. CaDA achieves state-of-the-art results
+     across all tested VRPs. Our ablation study con-       To tackle this challenge, recent efforts have been made to
+     firms that each component contributes to its cross-        develop cross-problem learning methods that can solve mul-
+    problem learning performance. The source code           tiple VRPs with a single model (Liu et al., 2024; Zhou et al.,
+     for CaDA is publicly available at https://        2024a; Berto et al., 2024b; Lin et al., 2024). These cross-
+   github.com/CIAM-Group/CaDA.               problem methods typically employ an encoder-decoder
+                                                     framework and are trained using reinforcement learning. For  *Equal contribution  1Guangdong Provincial Key Labora-
+tory of Fully Actuated System Control Theory and Technol-    example, MTPOMO (Liu et al., 2024) jointly trains a unified
+ogy, School of Automation and Intelligent Manufacturing, South-   model across five VRPs, each with one or two constraints,
+ern University of Science and Technology, Shenzhen, China    enabling zero-shot generalization to problems that feature
+2Department of Computer Science, City University of Hong                                                       combinations of these constraints. MVMoE (Zhou et al.,
+Kong, Hong Kong, China. Correspondence to: Zhenkun Wang
+                                                        2024a) employs a mixture-of-experts (MoE) (Shazeer et al.,<wangzhenkun90@gmail.com>.
+                                                     2017) structure in the feed-forward layer of a transformer-
+Proceedings of the 42 st International Conference on Machine    based model to enhance its cross-problem learning capac-
+Learning, Vancouver, Canada. PMLR 267, 2025. Copyright 2025      ity. Furthermore, RouteFinder (Berto et al., 2024b) directly
+by the author(s).
+
+
+                                                1
+
+=== PDF PAGE 2 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+trains and tests sixteen VRPs using a proposed unified re-
+inforcement learning (RL) environment, which enables the
+simultaneous handling of different VRPs in the same train-                                                                                                                       (C)                     (O)
+ing batch. Additionally, RouteFinder leverages a modern
+transformer-based model structure (Dubey et al., 2024),
+along with global embeddings, to enhance performance.
+                                                                                    (TW)                      (B)                      (L)
+Despite these advancements, existing cross-problem models
+                                                                                                                                              Feasible           Time
+remain unaware of constraints (Liu et al., 2024; Zhou et al.,             Depot     Linehaul     Backhaul`            route           window
+2024a; Berto et al., 2024b). As different constraints signifi-
+                                                                 Figure 1. The feasible solutions for different VRP variants.cantly alter the feasible solution space, this oversight notably
+limits the models’ capabilities in cross-problem applications.                                                             (O), backhaul (B), duration limit (L), and time window
+Furthermore, existing methods employ a transformer en-                                                  (TW). The illustrations of the constraints are presented in
+coder which maintains global connectivity throughout the                                                         Figure 1. In this section, we begin by outlining a general
+node encoding process, leading to the inclusion of irrelevant                                                                 definition of the VRP instance, then introduce the basic
+nodes and adversely affecting node representation.                                              CVRP, and proceed to describe four additional constraints.
+This study proposes a novel Constraint-Aware Dual-                                  A VRP instance G is a fully-connected graph defined by a
+Attention Model (CaDA) to mitigate these challenges.                                                                   set of nodes V = {v0, v1, . . . , vN} with the total number
+Firstly, we introduce a constraint prompt to enhance the                                                            of nodes given by |V| = N + 1, and edges E = V × V.
+model’s awareness of the activated constraints.  Further-                                                         Furthermore, v0 represents the depot, while {v1, . . . , vN}
+more, we propose a dual-attention mechanism consisting of                                                               represent the N customer nodes. Each node vi ∈V consists
+a global branch and a sparse branch. Since, in the encoder-                                                            of the pair { ⃗Xi, Ai}, where ⃗Xi ∼U(0, 1)2 represents the
+decoder framework, node pairs with higher attention scores                                                   node coordinates, and Ai denotes other attributes of the
+are more likely to be adjacent in the solution, the sparse                                                            nodes. Additionally, the travel cost between different nodes
+branch with Top-k sparse attention focuses on the more                                                                            is defined by their Euclidean distance, which is denoted by
+promising connections between these key node pairs. Mean-                                                              the cost matrix D = {di,j, i = 0, . . . , N, j = 0 . . . , N}.
+while, the global branch enhances the model’s capacity by
+capturing information from the entire graph, ensuring that    In CVRP, the depot node v0 has A0 = ∅, and each cus-
+the solution is informed globally. The effectiveness and su-   tomer node vi is associated with Ai = {δi}, where δi is
+periority of CaDA have been comprehensively demonstrated    the customer’s demand at vi that the fleet of vehicles must
+across 16 VRPs and real-world benchmarks.                   service. This fleet comprises homogeneous vehicles, each
+                                                          with a specific capacity C. Each vehicle leaves the depot v0,
+The contributions of this paper are as follows:                                                                       visits a subset of customers, and returns to the depot upon
+                                                       completion of deliveries. The solution to CVRP consists
+   • We introduce CaDA, an efficient cross-problem learn-                                                            of the routes taken by all vehicles, i.e., {σ1, σ2, . . . , σK},
+     ing method for VRPs that enhances model awareness                                                    where K is the total number of sub-routes. Each sub-route
+     of constraints and representation learning.           σk = (σk1, σk2, . . . , σknk), k ∈{1, 2, . . . , K}, where σki  is
+   • We propose a constraint prompt, which facilitates high-    the index of the visited node at step i, and σk1 = σknk = 0.
+     quality constraint-aware learning, and a dual-attention    nk = |σk| represents the number of nodes in  it, and
+    mechanism, which ensures the encoding process is  PKk=1 nk = T is the total number of visit steps.
+     both selectively focused and globally informed.
+                                                 The basic CVRP could be easily extended to various VRPs
+   • We conduct a comprehensive evaluation of CaDA   by adding additional constraints. This study explores four
+     across 16 VRP variants. CaDA achieves state-of-the-    additional constraints as discussed in recent studies (Liu
+      art (SOTA) performance, surpassing existing cross-     et al., 2024; Zhou et al., 2024a; Berto et al., 2024b).
+    problem learning methods. Additionally, our ablation
+     study validates the effectiveness of both the constraint   Open Route (O)  In the OVRP, vehicles do not return to
+    prompt and the dual-attention mechanism.                the depot v0 after completing their sub-route.
+
+2. Preliminaries                               Time Window (TW)  This constraint requires that each
+                                                   node must be visited within a specific time window, such
+2.1. Problem Definition
+                                                                   that each node Ai = {δi, ei, li, si}, where ei is the earliest
+In this study, we focus on 16 VRP variants that encompass     start time, li is the latest permissible time, and si represents
+five different constraints, including capacity (C), open route    the time taken to service this customer. The depot v0 has
+
+                                                2
+
+=== PDF PAGE 3 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+s0 = 0, e0 = 0, and l0 = T , indicating that each sub-tour   Where b(V) is the shared baseline function used to stabilize
+must be completed within a time limit of T . Time window    learning, r(·) is the reward function and is defined as the
+constraints are stringent; if a vehicle arrives earlier than ei,    negative solution length, as detailed in Appendix B.1.
+it must wait until the start of the window.
+                                                        For the structure of policy πθ, existing approaches primarily
+                                                         use transformer-based models.
+Backhaul (B)  Customers with δi > 0 are linehaul cus-
+tomers, requiring vehicles to load goods at the depot and
+                                                                    2.3. Transformer Layer
+deliver them to their locations, while those with δi < 0 are
+backhaul customers, where vehicles collect |δi| goods from   The Transformer (Vaswani et al., 2017) comprises a multi-
+customers and return them to the depot. While all customers    head attention layer (MHA) and a feed-forward layer (FFD).
+in the standard CVRP are linehaul, the VRP with backhauls    In some modern large language models (Chowdhery et al.,
+(VRPB) includes types of customers, and linehaul tasks    2023; Touvron et al., 2023; Naveed et al., 2023), the FFD
+must precede backhaul tasks to avoid reloading.                  is replaced by gated linear units (GLUs), with a detailed
+                                                              introduction to GLUs provided in the Appendix B.2.
+Duration Limit (L)  In this constraint, the depot v0 has
+A0 = {ρ}, where ρ is the length limit that each sub-tour    Attention Layer  The classical attention function is:
+must adhere to.
+                                                               Attention (X, Y ) = A (Y WV ) ,
+2.2. Learning to Construct Solutions for VRPs                            XWQ(Y WK)⊤     (3)
+                                                             where A = Softmax      √dk            ,The process of constructing solutions autoregressively (i.e.,
+decoding) can be modeled as a Markov decision process                                                   where X ∈Rn×d and Y ∈Rm×d represent the input
+(MDP), and the policy can be trained using RL methods.                                                      embeddings.  The parameters WQ, WK ∈Rd×dk, and
+As the model sequentially expands each sub-route, for sim-                                    WV ∈Rd×dv are trainable matrices for the query, key, and
+plicity, at any decoding step t, τt represents the sequence of                                                          value projections, respectively. After calculating the atten-
+nodes visited up to that point:                                                                tion matrix using the query and key matrices, the Softmax
+                                                            function is applied independently across each row to nor-           Kt
+      τt = [ (τ 1k , τ2k , . . . , τnk)k = (τ1, τ2, . . . , τt),    (1)    malize the attention scores. These scores are then rescaled                                                  by √dk, resulting in the scaled attention score matrix A.          k=1
+                                                 The eventual output, denoted as Z, is a matrix in Rn×dv.
+where S denotes the concatenation of sequences from dif-
+                                                              Additionally, for efficiency, the MHA projects X into Mh
+ferent sub-routes, Kt denotes the number of sub-tours up to                                                             separate sets of queries, keys, and values, upon which the
+the current step. The MDP for the decoding step at time t is                                                                 attention function is applied:
+defined in the Appendix B.1.
+                                         MHA(X, Y ) = Concat(Z1, . . . , ZMh)Wp,Subsequently, policy πθ can be optimized using RL methods
+to maximize the expected reward J. This study employs       where  Zi = Attentioni(X, Y ), ∀i ∈{1, . . . , Mh},
+the REINFORCE algorithm (Williams, 1992) with a shared                                                              (4)
+baseline proposed by Kwon et al. (2020), to update the pol-   where dk = dv = Mhd  in each Attentioni. Wp ∈Rd×d is a
+icy. Specifically, for a VRP instance V, N trajectories are    learnable parameter. For self-attention, we have Y = X.
+generated, starting with the first action {a11, a21, . . . , aN1 },
+which is always 0. Each of the N trajectories then assigns    3. Methodology
+a unique one of the N customer nodes as the second point,
+i.e., {a12, a22, . . . , aN2 } = {1, 2, . . . , N}. The policy subse-    3.1. Overall Pipeline
+quently samples actions for each trajectory until all have
+                                             As shown in Figure 2, CaDA follows the general cross-
+derived feasible solutions {τ 1, τ 2, . . . , τ N}. Finally, the
+                                                    problem learning framework for VRPs which consists of
+gradient of the policy is approximated by:
+                                                  two stages: encoding the instance V to node embeddings
+             N                                   H(L), and decoding to construct solutions based on H(L)
+ ∇θJ(θ | V) ≈1     X(r(τ i) −bi(V))∇θ log πθ(τ i | V),     sequentially. CaDA employs a prompt to introduce con-
+        N                  i=1                                              straint information during the encoding process, so that the
+             N                                    encoder can identify whether certain constraints are valid.
+              1
+      bi(V) = X r(τ j)   for all  i.                      In addition, CaDA utilizes a dual-attention mechanism. The
+        N                 j=1                                       sparse branch uses Top-k sparse attention to concentrate on
+                                                          (2)    the most promising adjacent node candidates. This enables
+
+                                                3
+
+=== PDF PAGE 4 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+                                 Encoding                                               Decoding
+  (1) Constraint Prompt
+                           Q              Top-K Sparse Attention                                         Action    C 1                  Prompt                                                                                                                                                   selection                                                     Top-k selection    O 0                           K                                                                            …
+   TW 1            𝑃(0)                               Softmax
+     L 0                       V
+    B 1                                                                                       Decoder
+                                                           Layer 𝑖
+   Constraint tag 𝑉
+                                                                           Sparse branch 𝑓𝑠               (L)         (L)        (L)
+                                                                                        𝐡𝝉𝟏      𝐡𝝉𝟐      𝐡𝝉𝟑     Current node                              …               …
+                                     𝐻(0)
+  𝑣1  𝑣2                                                                                 H(L)          𝑣3            𝐻(0)
+                                                                  Node embedding
+    𝑣0    𝑣4                             Init node
+  (VRPBTW)                   embedding     𝐻(0)  𝑃(0)   …               …                                                   Loss
+      Input 𝒱                                                              Global branch 𝑓g                                            calculation
+                                                      (2) Dual-Attention Model                                   Solution 𝝉
+
+      Linear     Global attention      Sparse Attention                                                Element-wise
+                                           SwiGLU layer     Matrix Multiplication                          Action Probabilities      layer       layer                  layer                                                            Addition
+
+
+Figure 2. The pipeline of the proposed CaDA for VRPs. CaDA adopts the typical encoder-decoder framework and incorporates two new
+components in the encoder: a dual-attention mechanism and a constraint prompt. The dual-attention mechanism comprises a global
+branch with the standard Softmax function and a sparse branch with Top-k selection operation.
+
+the model to identify and focus on highly relevant node pairs    fuse information at the end of each layer.
+based on learnable attention scores.
+                                                                  Finally, the output from the global branch, H(L)g    , is used
+                                                                for autoregressive decoding, with the likelihood of node
+3.2. Constraint Prompt
+                                                                 selection being primarily determined by the similarity of the
+To generate prompts that carry the problem’s constraint in-    nodes’ embeddings.
+formation, we represent the problem as a multi-hot vec-
+tor V ∈R5, corresponding to five distinct constraints.   Global Layer  Each layer involves an MHA (Vaswani
+This multi-hot vector is subsequently processed through     et al., 2017) and a SwiGLU (Shazeer, 2020), along with root
+a straightforward multi-layer perceptron (MLP) to generate   mean square normalization (RMSNorm) (Zhang & Sennrich,
+the prompts:                                            2019) and residual connections (He et al., 2016). Following
+            (0)                                            Berto et al. (2024b), we employ SwiGLU and RMSNorm
+     P  = LayerNorm(V Wa + ba)Wb + bb,      (5)                                                                to improve convergence. The i-th layer is formulated as
+                                                              follows:where Wa ∈R5×dh, ba ∈Rdh, Wb ∈Rdh×dh, and bb ∈
+Rdh are learnable parameters. dh is the node’s embedding                                                                        ˆH(i)g = RMSNorm(i)  H(i−1)g  + MHA(i)dimension. Then this prompt can be concatenated with the
+node embeddings.                                                H(i−1)g      , Concat H(i−1)g      , P (i−1)       ,        (6)
+
+3.3. Dual-Attention Mechanism                                   ˜H(i)g = RMSNorm(i)  ˆH(i)g + SwiGLU(i)(ˆH(i)g  )   ,  (7)
+The input instance V with |V| = N + 1, is first transformed        ˆP (i) = RMSNorm(i) P (i−1) + MHA(i)
+into high-dimensional initial node embeddings by a linear
+projection. The initial node embedding is denoted as H(0) ∈          P (i−1), Concat H(i−1)g      , P (i−1)       ,        (8)
+R(N+1)×dh.
+                                                 (0)             P (i) = RMSNorm(i)  ˆP (i) + SwiGLU(i)(ˆP (i))   ,   (9)Subsequently, H(0) is concatenated with P   and processed
+through a global branch fg, which consists of L layers. Each
+consists of a standard MHA layer (Vaswani et al., 2017) and    where H(i−1)g    ∈R(N+1)×dh represents the node embed-
+a SwiGLU (Shazeer, 2020). The standard attention function    dings output from the (i −1)-th global layer.
+with Softmax never allocates exactly zero weight to any
+node, thereby allowing each node access to the entire graph.   Sparse Layer  In the sparse branch fs, each layer also
+Concurrently, to capture information from closely related     consists of an attention layer and a SwiGLU activation func-
+nodes, a sparse branch denoted as fs with Top-k sparse     tion. However, to focus more precisely on related nodes, we
+attention layers is introduced. Both branches adaptively    replace the attention function Attention(·, ·) in MHA(·, ·)
+
+                                                4
+
+=== PDF PAGE 5 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+with SparseAtt(·, ·), which masks attention scores smaller           2.5                                                                                                                                                                  3.9                                                                                                               2.4
+                                                                                                               2.45than the Top-k scores by setting them to zero. This can be           2.3                                                3.7   3.97
+                                                                                                               2.2                                                                                                                      2.29                                                                                                                                                                      3.68  3.64                                                                                                                                                                 3.5formulated as follows:                                                                                                               2.1                                                                                                                           (%)                                                                                                                            2.14  2.16                    (%)                                                                                                                                                                  3.3                                                                                                                                                                                  3.39                                                                                                               2.0
+                                                                                                               1.9                                                                                                                                        1.97             Gap 3.1    SparseAtt(X, Y ) = Softmax (M(A)) Y WV ,    (10)         Gap                                                                                                                                                                                        3.13                                                                                                               1.8                                                                                                                                                                 2.9
+                                                                                                               1.7
+where A is the attention score calculated as shown in Equa-           1.6                                 1.71        2.7                                  2.81
+tion 3. M(·) is the Top-k selection operation:                                  1.5                                                2.5
+
+         (                 Aij    if Aij ∈Top-k(Ai∗),
+     [M(A)]ij =                                   (11)     (a) Average gap of different  (b) Average gap of different
+                 0     otherwise.                                                                     neural solvers on VRPs with 50  neural solvers on VRPs with
+                                                                 nodes.                     100 nodes.
+where Ai∗represents the attention scores of the i-th node
+with all other nodes, i.e., Ai∗= {Aij | j ∈{0, 1, . . . , N}},    Figure 3. Comparison results of CaDA with SOTA cross-problem
+and the Top-k operation selects the top k highest attention     neural solvers, showing the average gap on 16 VRPs.
+scores from this set.
+                                                   where ξ is a predefined clipping hyperparameter. Finally,
+Fusion Layer  In our model, a simple linear projection is    the action probabilities πθ(τt = i | V, τ1:t−1) are obtained
+applied at the end of each layer to transform embeddings    by applying the Softmax function to u = {ui}i∈I. Addi-
+between two branches. For the i-th layer, the outputs from     tionally, the feasibility testing process for determining the
+the global and sparse branches are denoted as ˜H(i)g  and ˜H(i)s   ,    set of feasible actions It at the current step is detailed in
+                                                   Appendix B.3.respectively. The final outputs are given by:
+            H(i)g = ˜H(i)g + (˜H(i)s Ws + bs),         (12)                                                        4. Experiments
+            H(i)s = ˜H(i)s + (˜H(i)g Wg + bg),         (13)
+                                                To evaluate the effectiveness of the proposed CaDA for
+where Ws, bs, Wg, and bg are learnable parameters.         VRPs, we conduct experiments on 16 VRP variants with
+                                                                     five constraints. Furthermore, we perform ablation studies
+3.4. Decoder                                                   to validate the efficiency of the proposed components.
+
+After encoding, the output of the global branch, H(L) =
+                                                                    4.1. Baselines
+[h(L)0   , h(L)1   , . . . , h(L)N  ], is utilized to construct the solution.
+During the autoregressive decoding process, at step t, the   We utilize SOTA traditional and neural solvers as base-
+context embedding is defined as:                                  lines. For the traditional solvers, we use PyVRP (Wouda
+                                                                     et al., 2024), an extension of HGS-CVRP (Vidal, 2022),
+      Hc = Concat h(L)τt  , clt, cbt, zt, lt, ot Wt,     (14)    and Google’s OR-Tools. Both baselines run on a single
+where τt is the partial solution already generated, and τt   CPU core with time limits of 10s for VRP50 and 20s for
+is the last node of the partial solution. The terms clt, cbt   VRP100. For the neural solvers, we compare our method
+represent the remaining capacity of the vehicle for linehaul    against representative multi-task learning models: MT-
+and backhaul customers, respectively. The terms zt, lt,  POMO (Liu et al., 2024), MVMoE (Zhou et al., 2024a), and
+and ot represent the current time, the remaining length of    RouteFinder (Berto et al., 2024b), including RF-POMO, RF-
+the current partial route (if the problem includes a length   MoE, and RF-TE. We utilize the open-source code published
+limitation), and the presence indicator of the open route,   by RouteFinder (Berto et al., 2024b). For each method, we
+respectively. The matrix Wc ∈R(dh+5)×dh is a learnable     train two models from scratch on VRP50 and VRP100 using
+parameter.                                                    the same hyperparameters and problem settings as in Berto
+                                                                     et al. (2024b). The detailed problem setup can be found in
+Then the context embeddings are processed through an                                                  Appendix C.1. However, for RF-MoE and MVMoE, due
+MHA to generate the final query:                                                                 to their higher memory demands, we utilize the pre-trained
+                                                         parameters provided by RouteFinder (Berto et al., 2024b)         qc = MHA(Hc, Concat h(L)i    : i ∈It ),     (15)
+                                                     and test them under the same hardware settings as ours. All
+where It represents the set of feasible actions at the current    neural methods are trained using the same data budget. For
+step. The compatibility ui is computed as:               CaDA, we train two models on VRP50 and VRP100, with
+                                                               the hyperparameters outlined in Appendix C.2. Mixed-batch
+                 qc(h(L)i  )⊤                                                                  training is employed to stabilize the training process (Berto      ξ · tanh    √dk          if i ∈It,                                                     (16)        ui =                                                                      et al., 2024b). Among the neural solvers, MVMoE has the
+      −∞                   otherwise,                                                                  largest model size (3.7 M), followed by CaDA (3.4 M),
+
+                                                5
+
+=== PDF PAGE 6 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+
+Table 1. Performance on 1K test instances of 16 VRPs. The best learning-based results are highlighted with a gray background.
+
+                       n = 50               n = 100                             n = 50               n = 100
+         Solver                                                                     Solver
+                        Obj.    Gap    Time    Obj.    Gap    Time                        Obj.    Gap    Time    Obj.    Gap    Time
+
+      HGS-PyVRP   10.372     *     10.4m   15.628     *     20.8m     HGS-PyVRP   16.031     *     10.4m   25.423     *     20.8m
+       OR-Tools      10.572  1.907%  10.4m   16.280  4.178%  20.8m      OR-Tools      16.089  0.347%  10.4m   25.814  1.506%  20.8m
+     MTPOMO     10.520  1.423%     2s    15.941  2.030%     8s     MTPOMO     16.419  2.423%     2s    26.433  3.962%     9s
+     MVMoE      10.499  1.229%     3s    15.888  1.693%    11s     MVMoE      16.400  2.298%     3s    26.390  3.789%    11s      CVRP  RF-POMO     10.506  1.300%     2s    15.908  1.833%     8s          VRPTW  RF-POMO     16.363  2.066%     2s    26.361  3.675%     9s
+      RF-MoE       10.499  1.225%     3s    15.877  1.625%    11s      RF-MoE       16.389  2.232%     3s    26.321  3.516%    11s
+      RF-TE        10.502  1.257%     2s    15.860  1.524%     8s       RF-TE        16.341  1.933%     2s    26.228  3.154%     8s
+      CaDA         10.494  1.182%     2s    15.870  1.578%     8s      CaDA         16.278  1.536%     2s    26.070  2.530%     8s
+
+      HGS-PyVRP   6.507     *     10.4m   9.725     *     20.8m     HGS-PyVRP   10.587     *     10.4m   15.766     *     20.8m
+       OR-Tools      6.553   0.686%  10.4m   9.995   2.732%  20.8m      OR-Tools      10.570  2.343%  10.4m   16.466  5.302%  20.8m
+     MTPOMO     6.717   3.194%     2s    10.216  5.028%     8s     MTPOMO     10.775  1.733%     2s    16.157  2.483%     8s
+     MVMoE       6.705   3.003%     3s    10.177  4.617%    11s     MVMoE      10.753  1.525%     3s    16.099  2.113%    11s      OVRP  RF-POMO     6.699   2.926%     2s    10.190  4.761%     8s        VRPL  RF-POMO     10.748  1.498%     2s    16.117  2.241%     8s
+      RF-MoE       6.697   2.880%     3s    10.139  4.234%    11s      RF-MoE       10.737  1.390%     3s    16.070  1.937%    11s
+      RF-TE         6.682   2.658%     2s    10.115  3.996%     8s       RF-TE        10.747  1.485%     2s    16.057  1.858%     8s
+      CaDA          6.670   2.468%     2s    10.121  4.045%     8s      CaDA         10.731  1.333%     2s    16.057  1.847%     8s
+
+      HGS-PyVRP   9.687     *     10.4m   14.377     *     20.8m     HGS-PyVRP   10.510     *     10.4m   16.926     *     20.8m
+       OR-Tools      9.802   1.159%  10.4m   14.933  3.853%  20.8m      OR-Tools      10.519  0.078%  10.4m   17.027  0.583%  20.8m
+     MTPOMO     10.036  3.596%     2s    15.102  5.052%     8s     MTPOMO     10.676  1.558%     2s    17.442  3.022%     9s
+     MVMoE      10.007  3.292%     3s    15.023  4.505%    10s     MVMoE      10.674  1.541%     3s    17.416  2.870%    12s      VRPB  RF-POMO     9.992   3.135%     2s    15.025  4.534%     8s      RF-POMO     10.656  1.361%     2s    17.405  2.809%     9s                                                                                                                                                                                                            OVRPTW
+      RF-MoE       9.980   3.017%     3s    14.973  4.168%    10s      RF-MoE       10.674  1.540%     3s    17.388  2.704%    12s
+      RF-TE         9.979   3.000%     2s    14.935  3.906%     8s       RF-TE        10.645  1.264%     2s    17.328  2.352%     9s
+      CaDA          9.960   2.800%     2s    14.960  4.038%     8s      CaDA         10.613  0.957%     2s    17.226  1.751%     9s
+
+      HGS-PyVRP   10.186     *     10.4m   14.779     *     20.8m     HGS-PyVRP   18.361     *     10.4m   29.026     *     20.8m
+       OR-Tools      10.331  1.390%  10.4m   15.426  4.338%  20.8m      OR-Tools      18.422  0.332%  10.4m   29.830  2.770%  20.8m
+     MTPOMO     10.679  4.760%     2s    15.718  6.294%     8s     MTPOMO     19.001  2.199%     3s    30.948  3.794%     9s
+     MVMoE      10.639  4.384%     3s    15.642  5.771%    11s     MVMoE      18.983  2.097%     3s    30.892  3.609%    12s       VRPBL  RF-POMO     10.590  3.926%     2s    15.632  5.725%     8s      RF-POMO     18.938  1.863%     2s    30.847  3.452%     9s      RF-MoE       10.575  3.765%     3s    15.542  5.125%    10s            VRPBLTW  RF-MoE       18.957  1.960%     3s    30.809  3.325%    12s
+      RF-TE        10.569  3.713%     2s    15.523  5.008%     8s       RF-TE        18.910  1.713%     2s    30.705  2.978%     9s
+      CaDA         10.543  3.461%     2s    15.525  5.001%     8s      CaDA         18.848  1.376%     2s    30.520  2.359%     9s
+
+      HGS-PyVRP   18.292     *     10.4m   29.467     *     20.8m     HGS-PyVRP   16.356     *     10.4m   25.757     *     20.8m
+       OR-Tools      18.366  0.383%  10.4m   29.945  1.597%  20.8m      OR-Tools      16.441  0.499%  10.4m   26.259  1.899%  20.8m
+     MTPOMO     18.649  1.938%     2s    30.478  3.426%     9s     MTPOMO     16.832  2.877%     2s    26.913  4.455%     9s
+     MVMoE      18.632  1.841%     3s    30.437  3.284%    12s     MVMoE      16.817  2.783%     3s    26.866  4.272%    12s     RF-POMO     18.603  1.684%     2s    30.384  3.102%     9s            VRPLTW  RF-POMO     16.756  2.419%     2s    26.818  4.084%     9s         VRPBTW
+      RF-MoE       18.616  1.757%     3s    30.340  2.951%    12s      RF-MoE       16.777  2.548%     3s    26.773  3.910%    12s
+      RF-TE        18.573  1.517%     2s    30.249  2.641%     9s       RF-TE        16.728  2.248%     2s    26.706  3.645%     9s
+      CaDA         18.500  1.117%     2s    30.059  1.999%     9s      CaDA         16.669  1.879%     2s    26.540  2.995%     9s
+
+      HGS-PyVRP   6.898     *     10.4m   10.335     *     20.8m     HGS-PyVRP   6.899     *     10.4m   10.335     *     20.8m
+       OR-Tools      6.928   0.412%  10.4m   10.577  2.315%  20.8m      OR-Tools      6.927   0.386%  10.4m   10.582  2.363%  20.8m
+     MTPOMO     7.105   2.973%     2s    10.882  5.264%     8s     MTPOMO     7.112   3.053%     2s    10.888  5.318%     8s
+     MVMoE       7.089   2.744%     3s    10.841  4.869%    11s     MVMoE       7.094   2.799%     3s    10.847  4.929%    11s        OVRPB  RF-POMO     7.085   2.686%     2s    10.839  4.857%     8s            OVRPBL  RF-POMO     7.088   2.703%     2s    10.842  4.883%     8s
+      RF-MoE       7.081   2.617%     3s    10.806  4.528%    11s      RF-MoE       7.082   2.630%     3s    10.807  4.537%    11s
+      RF-TE         7.065   2.385%     2s    10.774  4.233%     8s       RF-TE         7.068   2.417%     2s    10.778  4.266%     8s
+      CaDA          7.049   2.159%     2s    10.762  4.099%     8s      CaDA          7.051   2.166%     2s    10.762  4.102%     8s
+
+      HGS-PyVRP   11.668     *     10.4m   19.156     *     20.8m     HGS-PyVRP   11.669     *     10.4m   19.156     *     20.8m
+       OR-Tools      11.681  0.106%  10.4m   19.305  0.767%  20.8m      OR-Tools      11.682  0.109%  10.4m   19.303  0.757%  20.8m
+     MTPOMO     11.823  1.315%     3s    19.658  2.602%     9s     MTPOMO     11.823  1.307%     3s    19.656  2.592%     9s
+     MVMoE      11.816  1.249%     4s    19.640  2.514%    12s     MVMoE      11.816  1.245%     4s    19.637  2.499%    13s
+     RF-POMO     11.810  1.192%     3s    19.618  2.393%    10s      RF-POMO     11.809  1.182%     3s    19.620  2.403%    10s            OVRPBLTW  RF-MoE       11.824  1.309%     4s    19.607  2.334%    12s            OVRPBTW  RF-MoE       11.823  1.303%     4s    19.605  2.324%    12s
+      RF-TE        11.789  1.017%     2s    19.554  2.061%     9s       RF-TE        11.790  1.027%     2s    19.555  2.062%     9s
+      CaDA         11.760  0.771%     2s    19.435  1.439%     9s      CaDA         11.761  0.779%     2s    19.436  1.441%     9s
+
+      HGS-PyVRP   6.507     *     10.4m   9.724     *     20.8m     HGS-PyVRP   10.510     *     10.4m   16.926     *     20.8m
+       OR-Tools      6.552   0.668%  10.4m   10.001  2.791%  20.8m      OR-Tools      10.497  0.114%  10.4m   17.023  0.728%  20.8m
+     MTPOMO     6.720   3.248%     2s    10.224  5.112%     8s     MTPOMO     10.677  1.572%     2s    17.442  3.020%     9s
+     MVMoE       6.706   3.028%     3s    10.184  4.693%    11s     MVMoE      10.677  1.564%     3s    17.418  2.880%    12s        OVRPL  RF-POMO     6.701   2.944%     2s    10.190  4.762%     8s      RF-POMO     10.656  1.362%     3s    17.404  2.802%     9s      RF-MoE       6.695   2.859%     3s    10.140  4.252%    11s            OVRPLTW  RF-MoE       10.673  1.531%     3s    17.386  2.696%    12s
+      RF-TE         6.683   2.680%     2s    10.121  4.054%     8s       RF-TE        10.646  1.267%     2s    17.328  2.352%     9s
+      CaDA          6.671   2.475%     2s    10.122  4.052%     8s      CaDA         10.613  0.961%     2s    17.226  1.752%     9s
+
+
+
+RF-TE (1.7 M), and MTPOMO (1.3 M).                      stances for each VRP variant, at scales of 50 and 100. For
+                                                                             all neural solvers, we employ a greedy rollout strategy with
+4.2. Testing and Hardware                          ×8aug (Kool et al., 2019). This approach conducts equiva-
+                                                                     lent transformations to augment the original instance and re-
+We utilize the test dataset published by Routefinder (Berto                                                               ports the best results among the eight augmented instances.
+et al., 2024b), which includes 1K randomly generated in-
+
+
+                                                6
+
+=== PDF PAGE 7 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+
+
+                                                                                                                2.00                                                  1.82
+Table 2. Average objective function value and gap across 16 VRPs           1.95                                                  1.80
+                                                                                                                       1.942                                                                                                                1.90                                                                                                                                                                          1.795                                                                                                                                                                       1.78for ablation models and CaDA.
+                                                                                                                1.85
+                                                                                                                                                                       1.76                                                                                                                                                                                   1.771    1.774                                                                                                                                                                                                     (%)                                                                                                                                   (%)                                                                                                                1.80                     Obj.          Gap
+                                                                                                                                   Gap 1.75                                                                                                                                    1.804                            Gap 1.741.72
+                                                                                                                 1.70
+ CaDA w/o Prompt   11.534         1.926%                           1.65                               1.714             1.70                              1.714
+                                                                                                                 1.60                                                  1.68
+ CaDA w/o Sparse   11.521         1.795%                           1.55                                                  1.66
+                                                                                                         Prompt on   Prompt on   Prompt on
+ CaDA             11.513         1.714%                               Both Branch    BranchSprase    Global(Ours)Branch
+
+                                                                              (a) CaDA with different prompt    (b) CaDA  with   different
+    0.60                                                                 positions: concatenated to the    sparse operations in the sparse
+    0.50                                               CaDA w/o Prompt            input  of  the  global  branch,   branch  or  only  standard
+    0.40                                         CaDA w/o Sparse            sparse branch, or both, where   softmax  in  both  branches;(%)
+    0.30                                                               the first is the standard setting.   Top-k is the standard setting.
+Gap
+Δ 0.20                                                           Figure 5. The average gap across 16 VRPs for CaDA variants under
+    0.10                                                                    different model settings.
+
+    0.00
+
+                                                                                                               1.80
+                                                                                                                      1.800
+                                                                                                                                 (%) 1.75
+Figure 4. Ablation study on the proposed components of CaDA                Gap                         1.733                      1.754
+                                                                                                               1.70                                 1.722                      1.714
+across 16 VRPs. The height of the bars represents the increased
+gap in performance between the model with specific components                 1.65
+                                                                                                           k=N/25       k=N/8       k=N/5       k=N/4     k=N/2 (Ours)
+ablated and the baseline CaDA.
+                                                                 Figure 6. Average gap on 16 VRPs for CaDA variants with differ-
+                                                                      ent k values in the Top-k selection operation, where k = N2  is the
+All experiments are run on a platform with NVIDIA     standard setting.
+GeForce RTX 3090 GPUs and Intel(R) Xeon(R) Gold 6348
+CPUs at 2.60 GHz. Training our model from scratch takes
+                                                           “without”.  In CaDA w/o Sparse, both branches use the
+about 17 hours for VRP50 and 25 hours for VRP100.
+                                                           standard Softmax with global connectivity. CaDA and its
+                                                                  variants are trained and evaluated on VRP50. During testing,
+4.3. Main Results
+                                               ×8aug (Kool et al., 2019) is employed.
+In Table 1, we report the average performances for each                                                The results in Table 2 show the average gap on 16 VRPs
+dataset and the gaps compared to the best-performing tradi-                                                    and demonstrate that all components of CaDA make sub-
+tional VRP solvers, as indicated by asterisks (*). Addition-                                                                        stantial contributions, with the prompt playing a particularly
+ally, we present the total time required to solve the dataset.                                                          important role. Additionally, to study the effect of differ-
+The best learning-based results for each dataset are high-                                                             ent components on various problems, we demonstrate the
+lighted with a gray background. Furthermore, we present                                                            increased gap of these two ablation models compared with
+the comparison results with the average gap on 16 VRPs for                                        CaDA on different VRP datasets in Figure 4. These re-
+both 50-node and 100-node instances in Figure 3.                                                                       sults illustrate that both the prompt and the sparse operation
+Results illustrate that the proposed CaDA method can ef-   improve performance on all VRP variants.
+fectively manage various VRP variants at different scales.                                                        Then, we further explore the influence of different CaDA set-
+Specifically, for VRP50 and VRP100, CaDA surpasses the                                                                      tings. Specifically, using CaDA as the baseline, we conduct
+second-best method by 0.26% and 0.32%, respectively. It                                                         experiments on VRP50, focusing on the following aspects:
+ranks first among all neural network-based solvers for all
+VRP50 variants and for 13 out of 16 VRP100 variants. Sim-
+                                                           Position of Prompt  We consider three positions to intro-
+ilar to other neural solvers, CaDA significantly reduces the
+                                                     duce prompts, as shown in Figure 5(a), which illustrates
+running time compared to SOTA heuristic solvers.
+                                                             the average gap across 16 VRP variants for the different
+                                                          models. The results indicate that integrating both sparse and
+4.4. Ablation Study
+                                                     prompt mechanisms within the same branch yields inferior
+In this section, we conduct ablation studies to validate the    performance, whereas concatenating the prompt only to the
+efficacy of the proposed components in CaDA. Specifically,    input of the global branch achieves the best performance.
+we separately remove the constraint prompt and the Top-
+k operation, resulting in two CaDA variants: CaDA w/o    Different Sparse Function  To validate the efficacy of our
+prompt and CaDA w/o Sparse, where “w/o” stands for    Top-k sparse operation, we compare CaDA against three
+
+                                                7
+
+=== PDF PAGE 8 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+
+
+
+
+                              (a) CaDA on OVRP                                                                 (b) CaDA w/o Prompt on OVRP
+
+
+
+
+
+                              (c) CaDA on CVRP                                                                 (d) CaDA w/o Prompt on CVRP
+
+
+Figure 7. The distribution of attention weights between customers and the depot Ai0, i ∈{1, 2, . . . , N} for CaDA and CaDA w/o Prompt
+on CVRP and OVRP. Kernel density estimation (KDE) with Gaussian kernels is applied to estimate the attention weight distribution,
+which is visualized using a heatmap. CaDA w/o Prompt exhibits a similar attention distribution across both problems, leading to increased
+interference between tasks. In contrast, CaDA shows a significantly lower density of high attention values for OVRP, indicating that the
+proposed prompt effectively provides constraint information as depot will never be the next action for any customer in OVRP.
+
+
+variants: 1) removing the Top-k selection in the sparse    Figure 7 shows the distribution of Ai0 for CaDA and CaDA
+branch, 2) replacing it with 1.5-entmax (Peters et al., 2019),   w/o Prompt on CVRP and OVRP. We apply KDE with Gaus-
+and 3) replacing it with sparsemax (Martins & Astudillo,    sian kernels to estimate the distribution of attention weights
+2016). Figure 5(b) shows the average gap across 16 VRPs.   between 0.2 and 0.8. The bandwidth parameter is set to
+Firstly, CaDA with different sparse functions consistently     0.1, and the KDE is visualized using a heatmap.  Firstly,
+outperforms the version of CaDA with standard Softmax,   CaDA exhibits a significantly different distribution of atten-
+which only has global connectivity. This indicates that the     tion scores between CVRP and OVRP, whereas CaDA w/o
+model benefits from focusing on promising nodes. Further-   Prompt shows a similar attention distribution across both
+more, the Top-k operation outperforms the other two sparse    problems. When no prompt is provided, the encoder cannot
+operations, demonstrating its effectiveness for VRPs.          distinguish between CVRP and OVRP instances, because
+                                                        both variants share identical input structures, with values
+k for Top-k  To explore the  different k  values’  ef-   sampled from the same distribution. This limitation leads
+fects on CaDA, we conducted experiments with k ∈    the encoder to view instances of different variants as the
+ N  2 , N4 , N5 , N8 , 25N  and trained these models from scratch    same and process them with the same attention patterns.
+respectively. Figure 6 shows the average gap on 16 VRP50                                                          Furthermore, when comparing CaDA on CVRP and CaDA
+datasets. It indicates that when k = N2 , the sparse branch    on OVRP, we observe a significantly lower density of high
+can better cooperate with the global branch. This is the                                                                attention values for OVRP, indicating that the proposed
+standard setting for CaDA.                                                      prompt effectively provides constraint information and helps
+                                                              the model better understand the problem.
+4.5. Visualization of Constraint Awareness
+
+                                                                    4.6. Generalization to Unseen ConstriantsTo explore the influence of the prompt, we conducted fur-
+ther statistical experiments on the distribution of attention                                      We further conduct experiments to evaluate both zero-shot
+scores within the encoder. While the results related to the                                                     and fine-tuning performance on two unseen constraints:
+influence of the open route constraint are detailed below,
+the study on the influence of the time window constraint
+                                                                            • Multi-Depot (MD): Vehicles may start from any of
+is provided in Appendix C.3. All experiments involve 100
+                                                                   the multiple depots but must return to their respective
+VRP50 instances randomly selected from the test dataset,
+                                                                       starting depot. Evaluation involves 16 variants, each
+and attention scores were collected from all heads across all
+                                                                 created by adding an MD constraint to one of the 16
+global layers.
+                                                          problems in Table 1. The number of depots is set to
+                                                                         three, following Berto et al. (2024b).
+Influence on Open Route Constraint  In the case of the
+open route constraint, where the vehicle does not return        • Mixed Backhaul (MB): Linehaul and backhaul cus-
+to the depot v0, the depot will never be the next node for        tomers can be served in any order, subject to vehicle
+any customer node vi. Whereas in CVRP, the vehicle must         capacity limits. We evaluate 8 variants, each formed
+return to the depot, making it a potential next node for any        by replacing the Backhaul constraint with the MB con-
+customer. As a result, the model should exhibit different          straint in the 8 Backhaul-constrained problems listed
+customer-depot attention patterns for CVRP and OVRP.         in Table 1.
+Specifically, in CVRP, the model should exhibit a greater
+number of high attention scores Ai0 compared to OVRP.      Table 3 shows the zero-shot performance of different mod-
+
+                                                8
+
+=== PDF PAGE 9 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+                                         Acknowledgements
+Table 3. Zero-shot results on unseen constraints. Reported values
+ are the average performance gap.                             This work was partially supported by the National Natu-
+  Zero-shot     MD        MB                     ral Science Foundation of China (Grant Nos. 62476118
+                                                     and 12202472), the Natural Science Foundation of Guang-
+ MTPOMO       42.29%         9.28%
+                                                  dong Province (Grant No.   2024A1515011759),  the
+ MVMoE        45.56%         8.74%
+                                                          Natural Science Foundation of Shenzhen (Grant No.
+ RF-TE          41.93%         9.12%
+                                                   JCYJ20220530113013031), the Guangdong Science and
+ CaDA          39.34%         8.46%
+                                                     Technology Program (Grant No. 2024B1212010002), and
+ CaDA×32       28.86%        7.40%
+                                                                the Foundation of National Key Laboratory of Aircraft Con-
+                                                                  figuration Design (Grant No. ZYTS-202404).
+    17.5           MTPOMO     MVMoE
+    15.5               RF-TE        CaDA            Impact Statement
+    13.5
+    11.5                                                    This paper presents work whose goal is to advance the fieldGap(%)     9.5                                                     of Machine Learning. There are many potential societal
+     7.5                                                 consequences of our work, none of which we feel must be
+                                                                   specifically highlighted here.     5.5
+          1   2   3   4   5   6   7   8   9   10
+                       Epoch
+                                              References
+Figure 8. Average performance gap on 16 MD VRP variants during
+ fine-tuning.                                                     Ainslie, J., Ontanon, S., Alberti, C., Cvicek, V., Fisher,
+                                                                      Z., Pham, P., Ravula, A., Sanghai, S., Wang, Q., and
+                                                        Yang, L.  Etc: Encoding long and structured inputs inels on VRP50. For CaDA, we initialized the prompt using
+                                                                 transformers. In Proceedings of the 2020 Conference onthe “closest” trained task (e.g., MDOVRPBL →OVRPBL,
+                                                            Empirical Methods in Natural Language Processing, pp.OVRPMB →OVRPB). We additionally provide a ×32 data
+                                                        268–284, 2020.augmentation method for CaDA, which reports the best solu-
+tion among utilizing 32 prompts. Specifically, we generate
+                                                            Baevski, A. and Auli, M. Adaptive input representations for all possible combinations of a 5-dimensional binary vector
+                                                               neural language modeling. In International ConferenceV (i.e., 25). Given the relatively poor zero-shot performance
+                                                     on Learning Representations, 2019.across all evaluated models, generalization to the MD con-
+ straint appears more challenging. CaDA achieves SOTA
+                                                             Beltagy,   I.,  Peters, M.  E., and Cohan, A.   Long-results on both MD and MB constraints.
+                                                             former: The long-document transformer. arXiv preprint
+For the more challenging MD constraint, we further com-      arXiv:2004.05150, 2020.
+pare the fine-tuning performance of different models. We
+use a batch size of 128, 10,000 samples per epoch, a learn-    Bengio, Y., Lodi, A., and Prouvost, A. Machine learning
+ing rate of 3 × 10−4, and employ mixed-batch training.       for combinatorial optimization: a methodological tour
+Figure 8 shows the convergence curves of each model dur-      d’horizon. European Journal of Operational Research,
+ing fine-tuning, where CaDA consistently achieves SOTA      290(2):405–421, 2021.
+performance.
+                                                             Berto, F., Hua, C., Park, J., Luttmann, L., Ma, Y., Bu, F.,
+5. Conclusion                                     Wang, J., Ye, H., Kim, M., Choi, S., Zepeda, N. G.,
+                                                           Hottung, A., Zhou, J., Bi, J., Hu, Y., Liu, F., Kim, H.,
+In this paper, we have proposed the Constraint-Aware Dual-      Son, J., Kim, H., Angioni, D., Kool, W., Cao, Z., Zhang,
+Attention Model (CaDA), a novel cross-problem neural         J., Shin, K., Wu, C., Ahn, S., Song, G., Kwon, C., Xie,
+solver for the VRPs. CaDA incorporates a constraint prompt       L., and Park, J. RL4CO: an Extensive Reinforcement
+and a dual-attention mechanism, which consists of a global      Learning for Combinatorial Optimization Benchmark.
+branch and a sparse branch, to efficiently generate constraint-      arXiv preprint arXiv:2306.17100, 2024a. https://
+aware node embeddings. We have thoroughly evaluated     github.com/ai4co/rl4co.
+CaDA across 16 VRP variants and real-world benchmark in-
+stances. CaDA shows superior performance when compared    Berto, F., Hua, C., Zepeda, N. G., Hottung, A., Wouda, N.,
+to the current leading neural solvers. Additional ablation      Lan, L., Tierney, K., and Park, J. Routefinder: Towards
+studies confirm the effectiveness of the proposed constraint       foundation models for vehicle routing problems. In ICML
+prompt and dual-attention mechanism.                      2024 Workshop on Foundation Models in the Wild, 2024b.
+
+                                                 9
+
+=== PDF PAGE 10 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+Berto, F., Hua, C., Park, J., Luttmann, L., Ma, Y., Bu, F.,   Dong, X., Bao, J., Chen, D., Zhang, W., Yu, N., Yuan, L.,
+  Wang, J., Ye, H., Kim, M., Choi, S., et al. Rl4co: an      Chen, D., and Guo, B. Cswin transformer: A general
+  extensive reinforcement learning for combinatorial opti-       vision transformer backbone with cross-shaped windows.
+  mization benchmark. In Proceedings of the 31st ACM       In Proceedings of the IEEE/CVF conference on computer
+  SIGKDD Conference on Knowledge Discovery and Data       vision and pattern recognition, pp. 12124–12134, 2022.
+  Mining V. 2, pp. 5278–5289, 2025.
+                                                            Drakulic, D., Michel, S., and Andreoli, J.-M.  Goal: A
+Bi, J., Ma, Y., Wang, J., Cao, Z., Chen, J., Sun, Y., and Chee,       generalist combinatorial optimization agent learner. In
+  Y. M. Learning generalizable models for vehicle routing     The Thirteenth International Conference on Learning
+  problems via knowledge distillation. Advances in Neural       Representations, 2024.
+  Information Processing Systems, 35:31226–31238, 2022.
+                                                              Drori, I., Kharkar, A., Sickinger, W. R., Kates, B., Ma, Q.,
+Blondel, M., Martins, A., and Niculae, V. Learning classi-     Ge, S., Dolev, E., Dietrich, B., Williamson, D. P., and
+   fiers with fenchel-young losses: Generalized entropies,      Udell, M. Learning to solve combinatorial optimization
+  margins, and algorithms. In The 22nd International Con-      problems on real-world graphs in linear time. In 2020
+  ference on Artificial Intelligence and Statistics, pp. 606–      19th IEEE International Conference on Machine Learn-
+  615. PMLR, 2019.                                          ing and Applications, pp. 19–24. IEEE, 2020.
+
+Bogyrbayeva, A., Meraliyev, M., Mustakhov, T., and Daulet-   Duan, L., Zhan, Y., Hu, H., Gong, Y., Wei, J., Zhang, X., and
+  bayev, B.  Machine learning to solve vehicle routing      Xu, Y. Efficiently solving the practical vehicle routing
+  problems: A survey. IEEE Transactions on Intelligent      problem: A novel joint learning approach. In Proceed-
+  Transportation Systems, 2024.                                ings of the 26th ACM SIGKDD international conference
+                                                    on knowledge discovery & data mining, pp. 3054–3063,
+Cappart,  Q., Moisan,  T., Rousseau,  L.-M.,  Pr´emont-                                                          2020.
+  Schwarz, I., and Cire, A. A. Combining reinforcement
+  learning and constraint programming for combinatorial    Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle,
+  optimization. In Proceedings of the AAAI Conference on       A., Letman, A., Mathur, A., Schelten, A., Yang, A., Fan,
+   Artificial Intelligence, volume 35, pp. 3677–3687, 2021.       A., et al. The llama 3 herd of models. arXiv preprint
+                                                           arXiv:2407.21783, 2024.
+Cattaruzza, D., Absi, N., Feillet, D., and Gonz´alez-Feliu, J.
+  Vehicle routing problems for city logistics. EURO Journal    Elfwing, S., Uchibe, E., and Doya, K. Sigmoid-weighted
+  on Transportation and Logistics, 6(1):51–79, 2017.            linear units for neural network function approximation
+                                                                  in reinforcement learning. Neural networks, 107:3–11,
+Chen, X., Li, H., Li, M., and Pan, J. Learning a sparse                                                          2018.
+  transformer network for effective image deraining. In
+  Proceedings of the IEEE/CVF Conference on Computer    Fang, H., Song, Z., Weng, P., and Ban, Y. Invit: A general-
+  Vision and Pattern Recognition, pp. 5896–5905, 2023.         izable routing problem solver with invariant nested view
+                                                                transformer.  In International Conference on Machine
+Child, R., Gray, S., Radford, A., and Sutskever, I. Gen-                                                            Learning, pp. 12973–12992. PMLR, 2024.
+  erating long sequences with sparse transformers. arXiv
+  preprint arXiv:1904.10509, 2019.                        Fu, J., Liu, J., Tian, H., Li, Y., Bao, Y., Fang, Z., and Lu,
+                                                     H. Dual attention network for scene segmentation. In
+Chowdhery, A., Narang, S., Devlin, J., Bosma, M., Mishra,                                                         Proceedings of the IEEE/CVF conference on computer
+  G., Roberts, A., Barham, P., Chung, H. W., Sutton, C.,                                                                  vision and pattern recognition, pp. 3146–3154, 2019.
+  Gehrmann, S., et al. Palm: Scaling language modeling
+  with pathways. Journal of Machine Learning Research,   Gao, C., Shang, H., Xue, K., Li, D., and Qian, C. Towards
+  24(240):1–113, 2023.                                         generalizable neural solvers for vehicle routing problems
+                                                                 via ensemble with transferrable local policy. In Proceed-
+Correia, G. M., Niculae, V., and Martins, A. F.  Adap-                                                              ings of the Thirty-Third International Joint Conference
+   tively sparse transformers. In Proceedings of the 2019                                                     on Artificial Intelligence, pp. 6914–6922, 2024.
+  Conference on Empirical Methods in Natural Language
+  Processing and the 9th International Joint Conference on    Gao, L., Chen, M., Chen, Q., Luo, G., Zhu, N., and Liu, Z.
+  Natural Language Processing, pp. 2174–2184, 2019.         Learn to design the heuristics for vehicle routing problem.
+                                                           arXiv preprint arXiv:2002.08539, 2020.
+Dauphin, Y. N., Fan, A., Auli, M., and Grangier, D. Lan-
+  guage modeling with gated convolutional networks. In     Geisler, S., Sommer, J., Schuchardt, J., Bojchevski, A., and
+  International conference on machine learning, pp. 933–      G¨unnemann, S. Generalization of neural combinatorial
+  941. PMLR, 2017.                                           solvers through the lens of adversarial robustness.  In
+
+                                                10
+
+=== PDF PAGE 11 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+  International Conference on Learning Representations,     IEEE/CAA Journal of Automatica Sinica, 9(7):1115–
+  2022.                                                   1138, 2022a.
+
+Gu, J., Kwon, H., Wang, D., Ye, W., Li, M., Chen, Y.-H.,    Li,  J., Ma, Y., Gao, R., Cao, Z., Lim, A., Song, W.,
+  Lai, L., Chandra, V., and Pan, D. Z. Multi-scale high-     and Zhang, J. Deep reinforcement learning for solving
+  resolution vision transformer for semantic segmentation.      the heterogeneous capacitated vehicle routing problem.
+  In Proceedings of the IEEE/CVF conference on computer     IEEE Transactions on Cybernetics, 52(12):13572–13585,
+   vision and pattern recognition, pp. 12094–12103, 2022.      2022b.
+
+Guo, M.-H., Lu, C.-Z., Hou, Q., Liu, Z., Cheng, M.-M., and     Li, S., Jin, X., Xuan, Y., Zhou, X., Chen, W., Wang, Y.-
+  Hu, S.-M. Segnext: Rethinking convolutional attention       X., and Yan, X. Enhancing the locality and breaking the
+  design for semantic segmentation. Advances in Neural     memory bottleneck of transformer on time series forecast-
+  Information Processing Systems, 35:1140–1156, 2022.         ing. Advances in neural information processing systems,
+                                                               32, 2019.
+Guo, Q., Qiu, X., Liu, P., Shao, Y., Xue, X., and Zhang, Z.
+   Star-transformer. In Proceedings of the 2019 Conference    Lin, Z., Wu, Y., Zhou, B., Cao, Z., Song, W., Zhang, Y.,
+   of the North American Chapter of the Association for      and Senthilnath, J. Cross-problem learning for solving
+  Computational Linguistics: Human Language Technolo-       vehicle routing problems. In The 33rd International Joint
+   gies, Volume 1 (Long and Short Papers), pp. 1315–1325,      Conference on Artificial Intelligence, 2024.
+  2019.
+                                                              Liu, F., Lin, X., Wang, Z., Zhang, Q., Tong, X., and Mingx-
+He, K., Zhang, X., Ren, S., and Sun, J. Deep residual learn-      uan, Y.  Multi-task learning for routing problem with
+  ing for image recognition. In Proceedings of the IEEE       cross-problem zero-shot generalization. In The 30th ACM
+  conference on computer vision and pattern recognition,    SIGKDD Conference on Knowledge Discovery and Data
+  pp. 770–778, 2016.                                       Mining. Association for Computing Machinery, 2024.
+
+Jiang, Y., Wu, Y., Cao, Z., and Zhang, J. Learning to solve    Martins, A. and Astudillo, R. From softmax to sparsemax: A
+  routing problems via distributionally robust optimization.      sparse model of attention and multi-label classification. In
+  In Proceedings of the AAAI Conference on Artificial In-       International conference on machine learning, pp. 1614–
+   telligence, volume 36, pp. 9786–9794, 2022.                1623. PMLR, 2016.
+
+Kim, M., Park, J., et al. Learning collaborative policies    Naveed, H., Khan, A. U., Qiu, S., Saqib, M., Anwar, S.,
+   to solve np-hard routing problems. Advances in Neural     Usman, M., Akhtar, N., Barnes, N., and Mian, A. A
+  Information Processing Systems, 34:10418–10430, 2021.      comprehensive overview of large language models. arXiv
+                                                                 preprint arXiv:2307.06435, 2023.
+Kim, M., Park, J., and Park, J.  Sym-nco: Leveraging
+  symmetricity for neural combinatorial optimization. Ad-    Nazari, M., Oroojlooy, A., Snyder, L., and Tak´ac, M. Rein-
+  vances in Neural Information Processing Systems, 35:      forcement learning for solving the vehicle routing prob-
+  1936–1949, 2022.                                          lem. Advances in neural information processing systems,
+                                                               31, 2018.
+Kool, W., van Hoof, H., and Welling, M. Attention, learn to
+                                                         Pan, W., Xiong, H., Ma, J., Zhao, W., Li, Y., and Yan,  solve routing problems! In International Conference on
+                                                                                 J.  Unico: On unified combinatorial optimization via  Learning Representations, 2019.
+                                                      problem reduction to matrix-encoded general tsp.  In
+Kool, W., van Hoof, H., Gromicho, J., and Welling, M.     The Thirteenth International Conference on Learning
+  Deep policy dynamic programming for vehicle routing       Representations, 2025.
+  problems.  In International conference on integration
+                                                       Peng, B., Wang, J., and Zhang, Z. A deep reinforcement   of constraint programming, artificial intelligence, and
+                                                               learning algorithm using dynamic attention model for  operations research, pp. 190–213. Springer, 2022.
+                                                                vehicle routing problems. In Artificial Intelligence Algo-
+Kwon, Y.-D., Choo, J., Kim, B., Yoon, I., Gwon, Y., and       rithms and Applications: 11th International Symposium,
+  Min, S. Pomo: Policy optimization with multiple optima      ISICA 2019, Guangzhou, China, November 16–17, 2019,
+   for reinforcement learning. Advances in Neural Informa-      Revised Selected Papers 11, pp. 636–650. Springer, 2020.
+   tion Processing Systems, 33:21188–21198, 2020.
+                                                                  Peters, B., Niculae, V., and Martins, A. F. Sparse sequence-
+Li, B., Wu, G., He, Y., Fan, M., and Pedrycz, W. An      to-sequence models. In Proceedings of the 57th Annual
+  overview and experimental study of learning-based op-      Meeting of the Association for Computational Linguistics,
+  timization algorithms for the vehicle routing problem.      pp. 1504–1519, 2019.
+
+                                                11
+
+=== PDF PAGE 12 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+Rodrigue, J.-P. The geography of transport systems. Rout-   Wang, C., Yang, Y., Han, C., Guo, T., Zhang, H., and Wang,
+  ledge, New York, 5 edition, 2020.   doi:  10.4324/        J. A game-theoretic approach for improving generaliza-
+  9780429346323.                                               tion ability of tsp solvers. In ICLR 2022 Workshop on
+                                                            Gamification and Multiagent Solutions, 2022a.
+Ronneberger, O., Fischer, P., and Brox, T.  U-net: Con-
+  volutional networks for biomedical image segmenta-   Wang, H., Shen,  J., Liu, Y., Gao, Y., and Gavves, E.
+   tion. In Medical image computing and computer-assisted      Nformer: Robust person re-identification with neighbor
+  intervention–MICCAI 2015: 18th international confer-       transformer. In Proceedings of the IEEE/CVF conference
+  ence, Munich, Germany, October 5-9, 2015, proceedings,     on computer vision and pattern recognition, pp. 7297–
+  part III 18, pp. 234–241. Springer, 2015.                    7307, 2022b.
+
+Shazeer, N.  Glu variants improve transformer.  arXiv
+                                                Wang, J., Sun, K., Cheng, T., Jiang, B., Deng, C., Zhao,
+  preprint arXiv:2002.05202, 2020.
+                                                                      Y., Liu, D., Mu, Y., Tan, M., Wang, X., et al. Deep
+Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le,       high-resolution representation learning for visual recogni-
+  Q., Hinton, G., and Dean, J. Outrageously large neural        tion. IEEE transactions on pattern analysis and machine
+  networks: The sparsely-gated mixture-of-experts layer.       intelligence, 43(10):3349–3364, 2020.
+  In International Conference on Learning Representations,
+                                                Wang, P., Wang, X., Wang, F., Lin, M., Chang, S., Li,  2017.
+                                                               H., and Jin, R. Kvt: k-nn attention for boosting vision
+Sun, K., Zhao, Y., Jiang, B., Cheng, T., Xiao, B., Liu, D.,       transformers. In European conference on computer vision,
+  Mu, Y., Wang, X., Liu, W., and Wang, J. High-resolution       pp. 285–302. Springer, 2022c.
+  representations for labeling pixels and regions. CoRR,
+  abs/1904.04514, 2019.                             Wang, W., Chen, W., Qiu, Q., Chen, L., Wu, B., Lin, B.,
+                                                       He, X., and Liu, W. Crossformer++: A versatile vision
+Tan, S.-Y. and Yeh, W.-C. The vehicle routing problem:                                                               transformer hinging on cross-scale attention. IEEE Trans-
+   State-of-the-art classification and review. Applied Sci-                                                              actions on Pattern Analysis and Machine Intelligence,
+  ences, 11(21):10295, 2021.                                                          2023.
+
+Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux,
+                                                          Williams, R. J. Simple statistical gradient-following algo-
+  M.-A., Lacroix, T., Rozi`ere, B., Goyal, N., Hambro, E.,
+                                                               rithms for connectionist reinforcement learning. Machine
+  Azhar, F., et al. Llama: Open and efficient foundation lan-
+                                                                 learning, 8:229–256, 1992.
+  guage models. arXiv preprint arXiv:2302.13971, 2023.
+
+                                                 Wouda, N. A., Lan, L., and Kool, W.  Pyvrp: A high-Tyasnurita, R., ¨Ozcan, E., and John, R. Learning heuristic
+                                                        performance vrp solver package. INFORMS Journal  selection using a time delay neural network for open
+                                                     on Computing, 2024.  vehicle routing. In 2017 IEEE Congress on Evolutionary
+  Computation, pp. 1474–1481. Ieee, 2017.
+                                                         Xin, L., Song, W., Cao, Z., and Zhang, J. Multi-decoder
+Uchoa, E., Pecin, D., Pessoa, A., Poggi, M., Vidal, T., and       attention model with embedding glimpse for solving ve-
+  Subramanian, A. New benchmark instances for the ca-       hicle routing problems. In Proceedings of the AAAI Con-
+  pacitated vehicle routing problem. European Journal of       ference on Artificial Intelligence, volume 35, pp. 12042–
+  Operational Research, 257(3):845–858, 2017.               12049, 2021.
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones,    Xin, L., Song, W., Cao, Z., and Zhang, J. Generative ad-
+   L., Gomez, A. N., Kaiser, Ł., and Polosukhin, I.  At-       versarial training for neural combinatorial optimization
+  tention is all you need. Advances in neural information      models, 2022. URL https://openreview.net/
+  processing systems, 30, 2017.                       forum?id=9vsRT9mc7U.
+
+Vidal, T. Hybrid genetic search for the cvrp: Open-source                                                     Zhang, B. and Sennrich, R. Root mean square layer nor-
+  implementation and swap* neighborhood. Computers &                                                                malization. Advances in Neural Information Processing
+  Operations Research, 140:105643, 2022.                                                              Systems, 32, 2019.
+Vinyals, O., Fortunato, M., and Jaitly, N. Pointer networks.
+                                                     Zhang, H., Dana, K., Shi, J., Zhang, Z., Wang, X., Tyagi,  Advances in neural information processing systems, 28,
+                                                               A., and Agrawal, A.  Context encoding for semantic  2015.
+                                                            segmentation. In Proceedings of the IEEE conference
+Wang, C. and Yu, T. Efficient training of multi-task neural      on Computer Vision and Pattern Recognition, pp. 7151–
+  solver with multi-armed bandits. CoRR, 2023.               7160, 2018.
+
+                                                12
+
+=== PDF PAGE 13 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+Zhang,  J., Tu,  Z., Yang,  J., Chen,  Y., and Yuan,  J.
+  Mixste: Seq2seq mixed spatio-temporal encoder for 3d
+  human pose estimation in video. In Proceedings of the
+  IEEE/CVF conference on computer vision and pattern
+  recognition, pp. 13232–13242, 2022a.
+
+Zhang, Z., Zhang, Z., Wang, X., and Zhu, W. Learning to
+  solve travelling salesman problem with hardness-adaptive
+  curriculum. In Proceedings of the AAAI Conference on
+   Artificial Intelligence, volume 36, pp. 9136–9144, 2022b.
+
+Zhao, G., Lin, J., Zhang, Z., Ren, X., Su, Q., and Sun, X. Ex-
+   plicit sparse transformer: Concentrated attention through
+   explicit selection.  arXiv preprint arXiv:1912.11637,
+  2019.
+
+Zhao, H., Gou, Y., Li, B., Peng, D., Lv, J., and Peng, X.
+  Comprehensive and delicate: An efficient transformer
+   for image restoration. In Proceedings of the IEEE/CVF
+  conference on computer vision and pattern recognition,
+  pp. 14122–14132, 2023.
+
+Zhao, J., Mao, M., Zhao, X., and Zou, J. A hybrid of
+  deep reinforcement learning and local search for the vehi-
+   cle routing problems. IEEE Transactions on Intelligent
+  Transportation Systems, 22(11):7208–7218, 2021.
+
+Zhou, J., Wu, Y., Song, W., Cao, Z., and Zhang, J. Towards
+  omni-generalizable neural methods for vehicle routing
+  problems. In International Conference on Machine Learn-
+   ing, pp. 42769–42789. PMLR, 2023.
+
+Zhou, J., Cao, Z., Wu, Y., Song, W., Ma, Y., Zhang, J.,
+  and Xu, C. Mvmoe: Multi-task vehicle routing solver
+  with mixture-of-experts. In International Conference on
+  Machine Learning, 2024a.
+
+Zhou, S., Chen, D., Pan, J., Shi, J., and Yang, J. Adapt or
+   perish: Adaptive sparse transformer with attentive feature
+  refinement for image restoration. In Proceedings of the
+  IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition, pp. 2952–2963, 2024b.
+
+
+
+
+
+                                                13
+
+=== PDF PAGE 14 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+A. Related Work
+
+A.1. Neural Combinatorial Optimization
+
+Neural combinatorial optimization (NCO) approaches utilize deep reinforcement learning to train a policy that constructs
+solutions in an autoregressive manner. Nazari et al. (2018) are the first to apply pointer networks (Vinyals et al., 2015) to
+solve the VRP. Subsequently, the pioneering work attention model (AM) (Kool et al., 2019) employs a powerful Transformer-
+based architecture. This model is optimized using the REINFORCE algorithm (Williams, 1992) with a greedy rollout
+baseline. Building on this, Kwon et al. (2020) introduce the policy optimization with multiple optima (POMO) method,
+which leverages solution symmetries and has demonstrated significantly improved performance. Subsequently, numerous
+studies have further refined both AM and POMO, enhancing Transformer-based methods (Xin et al., 2021; Kim et al., 2021;
+Peng et al., 2020; Kim et al., 2022). Given the diverse constraints and attributes in real-world transportation needs, some
+research focuses on various VRP variants, including heterogeneous capacitated VRP (HCVRP) (Li et al., 2022b), VRP with
+time windows (VRPTW) (Gao et al., 2020; Cappart et al., 2021; Zhao et al., 2021; Kool et al., 2022), and open route VRP
+(OVRP) (Tyasnurita et al., 2017). More information can be found in recent reviews (Bogyrbayeva et al., 2024; Li et al.,
+2022a).
+
+
+A.2. Cross-Problem Learning for VRPs
+
+Neural methods for solving VRPs typically train and evaluate deep models on the same instance distributions. Some studies
+have explored generalization across multiple distributions (Zhang et al., 2022b; Xin et al., 2022; Geisler et al., 2022; Wang
+et al., 2022a; Jiang et al., 2022; Bi et al., 2022). Additionally, Zhou et al. (2023) consider both problem size and distribution
+variations. Recent developments have begun to address cross-problem generalization (Wang & Yu, 2023; Lin et al., 2024;
+Drakulic et al., 2024; Liu et al., 2024; Zhou et al., 2024a; Berto et al., 2024b; Pan et al., 2025). Wang & Yu (2023) use
+multi-armed bandits to achieve task scheduling. Lin et al. (2024) demonstrate how a model pre-trained on the travelling
+salesman problem (TSP) could be effectively adapted to targeted VRPs through efficient fine-tuning, e.g., inside tuning, side
+tuning, and low-rank adaptation (LoRA).
+
+To tackle multiple VRP variants in a unified model, MTPOMO (Liu et al., 2024) conceptualizes VRP variants as combinations
+of underlying constraints, enabling the model to achieve zero-shot generalizability to more tasks. MVMoE proposes a new
+model architecture using the MoE (Shazeer et al., 2017) approach to improve performance. Furthermore, RouteFinder (Berto
+et al., 2024b) proposes to use a modern transformer encoder structure incorporating SwiGLU (Dauphin et al., 2017),
+RMSNorm (Zhang & Sennrich, 2019), and Pre-Norm (Baevski & Auli, 2019; Child et al., 2019), which considerably
+improves the model’s capability. However, these approaches remain unaware of constraints and maintain only global
+connectivity throughout the encoding process, which limits their cross-problem capabilities.
+
+
+A.3. Multi-Branch Architecture
+
+Multi-branch architectures have been widely used and have achieved success in computer vision. Some research employs
+multiple branches to capture both low and high-resolution image information, ultimately producing a comprehensive and
+powerful semantic representation that can be used for downstream tasks such as image segmentation (Ronneberger et al.,
+2015; Guo et al., 2022; Gu et al., 2022) or human pose estimation (Sun et al., 2019; Wang et al., 2020). Other studies
+assign different branches to focus on distinct aspects by utilizing attention mechanisms (Fu et al., 2019; Zhang et al.,
+2022a; Dong et al., 2022; Wang et al., 2023). For instance, DANet (Fu et al., 2019) proposes a dual attention network
+for scene segmentation, with one branch responsible for capturing pixel-to-pixel dependencies and another for capturing
+channel dependencies across different feature maps, thereby capturing global context (Zhang et al., 2018). Similarly,
+Crossformer++ (Wang et al., 2023) groups image patches in both local and global ways, incorporating short-distance and
+long-distance attention to achieve better representation, retaining both small-scale and large-scale features in the embeddings.
+Recent NCO methods adopt similar strategies for VRPs. Gao et al. (2024) propose global and local policies for CVRP and
+TSP, defining “local” by Euclidean distance. Fang et al. (2024) suggest learning from multiple nested local views. They both
+focusing on generalization across distributions and scales. In contrast, CaDA addresses 16 VRP variants using a learnable
+mechanism (Top-k sparse attention) to dynamically select related nodes based on attention scores.
+
+
+
+
+
+                                                14
+
+=== PDF PAGE 15 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+A.4. Sparse Attention
+
+Recent studies have proposed using sparse attention to reduce computational complexity and minimize the harmful influence
+of unnecessary and irrelevant items, thereby improving performance (Zhao et al., 2019; Wang et al., 2022c;b; Chen et al.,
+2023; Zhao et al., 2023). To achieve this, many researchers utilize pre-defined sparse attention patterns based on prior
+knowledge, such as local or strided attention, or combinations of multiple patterns (Guo et al., 2019; Li et al., 2019;
+Beltagy et al., 2020; Ainslie et al., 2020). For instance, LogSparse (Li et al., 2019) ensured that each token only attends to
+itself and its preceding tokens, using an exponential step size. However, these methods can be overly harsh and require
+well-informed prior knowledge. Another category of methods achieves sparse attention by adding an additive operation that
+eliminates small attention scores to exactly zero, such as the Top-k operation (Zhao et al., 2019; Wang et al., 2022c;b; Chen
+et al., 2023) and the ReLU2 operation (Zhou et al., 2024b), or employs a sparsity-inducing alternative to Softmax, such as
+sparsemax (Martins & Astudillo, 2016) and α-entmax (Peters et al., 2019; Blondel et al., 2019; Correia et al., 2019). In this
+study, we use the simple yet efficient Top-k selection operation to achieve sparse attention and enhance the representation
+learning from the most relevant nodes.
+
+B. Method Details
+
+B.1. MDP for Learning to Construct Solutions
+
+When the policy autoregressively builds the VRP solution, the MDP for the decoding step t can be defined as follows:
+
+State   st ∈S is the ordered tuple (τt−1, V) given by the current partial solution τt−1 = (τ1, τ2, . . . , τt−1) and the instance
+V. Initially, τ0 = ∅, and at the end, sT contains a feasible solution τT .
+
+Action  at ∈A is the selected index in the current step, which will be added at the end of the partial solution. If at = 0,
+i.e., the vehicle returns to the depot node, it signifies the end of the current sub-tour and the start of a new one.
+
+Policy A neural model πθ with learnable parameters θ is used as a policy to generate solutions sequentially, where the
+probability of generating the final feasible solution is:
+
+                                          T             T
+                              πθ(τ|V) = Y πθ(at|st) = Y πθ(τt | τt−1, V).                               (17)
+                                            t=1            t=1
+
+Reward  r ∈R can only be obtained when a whole feasible solution τT is generated and is defined as the negative solution
+length:
+                                                  T −1
+                                         r(τT ) = − X dτtτt+1.                                            (18)
+                                                       t=1
+
+B.2. Gated Linear Unit
+
+The standard transformer blocks include an FFD that processes the input X through two learned linear projections, with a
+ReLU activation function applied between them. In many recent modern transformer-based large language models (Chowd-
+hery et al., 2023; Touvron et al., 2023; Naveed et al., 2023), this configuration has been replaced by GLUs (Dauphin et al.,
+2017). GLUs consist of a component-wise product of two linear projections, where one projection is first passed through a
+nonlinear function. We employ SwiGLU (Dauphin et al., 2017), which utilizes the sigmoid linear unit (SiLU) (Elfwing
+et al., 2018) as the nonlinear function, as recommended in the RouteFinder(Berto et al., 2024b). The SwiGLU is defined as:
+
+                      SwiGLU(X) = X ⊙σ(XW1 + b1) ⊗SiLU(XW2 + b2),                           (19)
+
+where ⊙denotes element-wise multiplication, ⊗is matrix multiplication, σ is the sigmoid function, and W1, W2, b1, b2 are
+learnable parameters.
+
+
+B.3. Feasibility Evaluation
+
+During decoding, at step t, we use the following feasibility testing procedure to identify the set of feasible actions, denoted
+as It.
+
+                                                15
+
+=== PDF PAGE 16 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+  1. Each customer node can only be visited once. If the depot is the last action in a partial solution, the next action cannot
+    be the depot (to avoid a self-loop).
+
+                                                i ∈τ1:t−1, i ∈{1, 2, . . . , N} ⇒    i /∈It,                               (20)
+                                                       τt−1 = 0 ⇒   0 /∈It.                               (21)
+
+  2. For a problem without the open route constraint (V1 = 0), each sub-route needs to return to the depot v0 within the
+     given limit. There are two types of constraints that enforce limits on when each sub-route must reach the depot: the
+     time window constraint (V2 = 1) with a time limit T , and the Distance Limit constraint (V3 = 1) with a distance limit
+     ρ.
+
+                              (V1 = 0) ∧(V2 = 1) ∧  (zt + dτt−1i + si + di0) > T
+                     ∨ (V1 = 0) ∧(V3 = 1) ∧  lt < dτt−1i + di0  ⇒i /∈It.                        (22)
+
+  3. For problems with a time window constraint (V2 = 1), each customer node vi has a time window [ei, li] and a service
+    time si. The vehicle must visit vi and complete its service within the specified time window.
+
+                                    (V2 = 1) ∧(zt + dτt−1i + si > li) ⇒i /∈It.                              (23)
+
+  4. For the problem with the backhaul constraint (V4 = 1), the backhaul will be masked if there are still linehaul services
+     that have not been completed.
+
+                                (δi < 0) ∧(∃j ∈{1, 2, . . . , N}(δj > 0) ∧(j /∈τ1:t−1)) ⇒i /∈It.                    (24)
+
+  5. For customers, service is available when their demand does not exceed the current available capacity.
+
+                                     (δi > 0) ∧(δi > clt) ∨  (δi < 0) ∧(−δi > cbt) ⇒i /∈It.                       (25)
+
+C. Experiment Details
+
+C.1. Problem Setup
+
+
+                                        Table 4. 16 VRP variants with five constraints.
+                                            Capacity  Open Route   Backhaul   Duration Limit  Time Window
+ CVRP                     ✓
+ OVRP                     ✓     ✓
+ VRPB                     ✓            ✓
+ VRPL                     ✓                   ✓
+ VRPTW                    ✓                            ✓
+ OVRPTW                   ✓     ✓                     ✓
+ OVRPB                    ✓     ✓      ✓
+ OVRPL                    ✓     ✓             ✓
+ VRPBL                    ✓            ✓      ✓
+ VRPBTW                   ✓            ✓               ✓
+ VRPLTW                    ✓                   ✓       ✓
+ OVRPBL                    ✓     ✓      ✓      ✓
+ OVRPBTW                   ✓     ✓      ✓               ✓
+ OVRPLTW                   ✓     ✓             ✓       ✓
+ VRPBLTW                   ✓            ✓      ✓       ✓
+ OVRPBLTW                  ✓     ✓      ✓      ✓       ✓
+
+
+In this section, we provide a detailed description of the problem setup used in this study, with the associated constraints
+summarized in Table 4.
+
+                                                16
+
+=== PDF PAGE 17 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+Locations  The nodes’ locations are represented by a two-dimensional vector ⃗Xi, i ∈{0, . . . , N}, and are derived from a
+uniform distribution U(0, 1).
+
+Capacity  In this study, we consider only homogeneous vehicles, with the same vehicle capacity C shared among all
+vehicles, and the number of vehicles is unlimited. Following the common capacity setup used in previous studies (Kool
+et al., 2019; Kwon et al., 2020), for N = 50 and N = 100, the vehicle capacity C is set to 40 and 50 respectively.
+
+Node Demands  In our study, there are two types of customers: linehaul customers with demand δi < 0 and backhaul
+customers with δi > 0 (when the backhaul constraint is active). We generate node demands as follows: we generate linehaul
+demands δli for all customers i ∈{1, . . . , N} by uniform sampling from the set of integers {1, 2, ..., 9}. If the backhaul
+constraint is inactive, each node’s true demand δi is equal to δli. The demand generation process is now complete. Otherwise,
+we generate backhaul demands δbi by sampling uniformly from the same set of integers {1, 2, ..., 9}. Subsequently, generate
+a temporary variable yi ∼U(0, 1) for each customer i. The demand δi for each customer i is determined by the following
+rule:
+                           (δli    if yi ≥0.2,
+                                                      δi =                                                              (26)
+                                                      δbi   otherwise.
+
+For each node, there is a 20% probability that it represents backhaul customers in an instance.
+
+Furthermore, before passing the demands δi to the policy, for training stability, we normalize the demand δi to the range
+[0, 1] by δ′i = δiC . We set the normalized capacity to 1 to ensure that at each step of the decoding process, the remaining
+capacity ct also falls within the range [0, 1].
+
+Time Windows  For problems with time window constraints, several related factors must be considered: time windows
+[ei, li] and service times si. For the depot, e0 = s0 = 0, l0 = T = 4.6, where T represents the overall time limit for each
+sub-route. Additionally, the vehicle speed is 1.0.
+
+For customers i ∈{1, 2, . . . , N}, service times si are uniformly sampled from [0.15, 0.18]. Additionally, time window
+lengths ∆ti are uniformly sampled from [0.18, 0.2]. Moreover, each customer’s time window must be feasible for the tour
+(0, i, 0); otherwise, there is no feasible tour to service this customer. Consequently, the upper bounds for the start times of
+the time windows are calculated as:
+                                        T −si −∆ti
+                                                  eupi =           −1.                                          (27)
+                                                            d0i
+Subsequently, the start times of the time windows ei are determined as follows:
+
+                                                 ei = (1 + (eupi −1) · yi) · d0i,                                        (28)
+
+where yi ∼U(0, 1). Finally, the end times of the time windows are determined by:
+
+                                                                          li = ei + ∆ti.                                                (29)
+
+
+Distance Limit  For problems with the Distance Limit constraint, each sub-tour must be completed within a limit ρ. To
+ensure each instance has a feasible solution, i.e., the length of the tour (0, i, 0) should remain within this limit, ρ is sampled
+from U(2 · max(d0∗), ρmax), where ρmax = 3.0 is a predefined upper bound.
+
+C.2. Hyperparameters
+
+The hyperparameters used for training CaDA are summarized in Table 5.
+
+
+C.3. Visualization of Constraint Awareness for Time Window Constraints
+
+For the time window constraint, nodes vi can only be visited within their respective time windows (ei, li), and serving each
+customer costs si time. Thus, the relationship between node pairs (vi, vj) is influenced by their time-related factors and
+positional distances, i.e., (ei, li, si), (ej, lj, sj), and dij.
+
+If an edge (i, j) is legal, then it must satisfy ei + si + dij ≤lj −sj. This condition means that if a vehicle starts at time ei,
+spends si time servicing vi, and takes dij time to reach vj, it must arrive by (lj −sj) at the latest to successfully service vj
+
+                                                17
+
+=== PDF PAGE 18 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+
+                                            Table 5. Experiment hyperparameters.
+
+ Hyperparameter                                       Value
+
+ Model
+ Embedding dimension dh                            128
+ Number of attention heads Mh                        8
+ Number of encoder layers L                          6
+ Top-k                                                  (N)2
+ Feedforward hidden dimension da                     512
+ Tanh clipping ξ                                          10.0
+
+ Training
+ Batch size                                         256
+ Train data per epoch                                   100,000
+ Optimizer                              AdamW
+ Learning rate (LR)                                  3e−4
+ Weight decay                                       1e−6
+ LR scheduler                                        MultiStepLR
+ LR milestones                                             [270, 295]
+ LR gamma                                                0.1
+ Gradient clip value                                        1.0
+ Training epochs                                    300
+ Number of tasks used for training                      16
+
+
+            Table 6. Average gap on CVRPLIB datasets for CaDA tested with different values of k ∈{10, 25, 50, 100}.
+
+ k     Obj.                                      Gap
+
+ 10    6440.8                                       4.61%
+ 25    6431.8                                     4.17%
+ 50    6458.6                                       4.79%
+ 75    6463.7                                       4.88%
+ 100   6475.7                                       5.15%
+
+
+
+and leave the node within the service window. Accordingly, we derive the following inequality:
+
+                                                ei + si + dij            ≤lj −sj
+                                                                                                                 (30)
+                   =⇒   (lj −ei) −dij −(si + sj)     ≥0.
+
+
+Define Pi,j = (lj −ei) −dij −(si + sj). Figure 9 visualizes the distribution of Aij across varying Pij. Firstly, CaDA
+exhibits fewer high attention values for Pi, j < 0. Additionally, for Pij values that are too high, the vehicle may need to
+wait a long time at vj to wait until the start of the time window ej. For example, consider Pij = 4 while the overall time
+limit for the sub-route is T = 4.6. Including the edge (i, j) in the solution may result in significant time wasted waiting.
+Compared to the CaDA w/o Prompt, CaDA also exhibits fewer high attention values for Pij > 3, indicating that CaDA
+more efficiently understands the problem constraints.
+
+
+C.4. Result on Real-World Instances
+
+To further validate the effectiveness of CaDA in real-world instances, we conducted experiments using five test suites from
+CVRPLib1 benchmark datasets. These datasets comprise a total of 99 instances from Sets A, B, F, P, and X (Uchoa et al.,
+2017), with graph scales ranging from 16 to 200, various node distributions, and customer demands. CaDA is trained on 16
+different VRP types, each with a graph size of 100 nodes.
+
+  1http://vrp.atd-lab.inf.puc-rio.br/
+
+
+                                                18
+
+=== PDF PAGE 19 ===
+                  CaDA: Cross-Problem Routing Solver with Constraint-Aware Dual-Attention
+
+
+
+
+
+                                    (a) CaDA                                            (b) CaDA w/o Prompt
+
+
+Figure 9. For 100 VRPTW instances, the distribution of attention scores Aij across varying Pi,j, where Aij is the attention score from
+node vi to node vj, and Pi,j = (lj −ei) −dij −(si + sj) represents the surplus time when the vehicle starts from vi at time ei and
+travels to vj. If Pi,j < 0, the edge (i, j) is illegal; if Pi,j becomes too large, including (i, j) in the solution may result in the vehicle
+having to wait a long time for vj to open. The shade represents the density in that region. For CaDA, the attention scores at extremely
+high and low Pi,j values are diminished, indicating that the model successfully comprehends the time window constraint.
+
+
+                                            Table 7. Results on CVRPLib datasets.
+              MTPOMO       MVMoE       RF-POMO        RF-MoE          RF-TE          CaDA25       CaDA25 × 32
+            Opt.      Obj.     Gap      Obj.     Gap      Obj.     Gap      Obj.     Gap      Obj.     Gap      Obj.    Gap      Obj.    Gap
+
+  Set A   1041.9    1087.9   5.07%    1071.3   3.07%    1064.1   2.11%    1072.2   2.83%    1070.3   2.86%    1069.9   2.76%   1062.9   2.00%
+
+  Set B    963.7    1006.9   4.86%    999.2    3.94%    991.6    2.89%    994.0    3.17%    987.4    2.58%    987.5   2.58%    982.7   2.02%
+
+  Set F    707.7     820.0   16.23%    791.3   12.16%    804.0   13.93%    813.0   14.31%    794.7   12.95%    748.7   5.74%    745.3   4.99%
+
+  Set P    587.4     629.3   11.10%    614.0    6.76%    606.4    4.72%    603.3    3.39%    608.7    4.59%    607.9   4.82%    601.2   3.16%
+
+  Set X   27220.1   28952.5   6.09%   28688.4   5.19%   28825.4   5.54%   29125.2   6.37%   28520.3   4.46%   28745.0  4.97%   28573.9  4.41%
+
+  Avg.    6104.2    6499.3   8.67%    919.8    5.29%    6458.3   5.84%    6521.5   6.01%    6396.3   5.49%    6431.8   4.17%   6393.2   3.32%
+
+
+
+We initially explore the effect of different k values on the Top-k sparse operation during testing. Table 6 demonstrates the
+average gap compared to the best-known results from CVRPLIB across all instances when testing CaDA with different
+k ∈{10, 25, 50, 100}. The results show that when k = 25, CaDA achieves the best performance across different scales.
+
+Furthermore, we compared CaDA with existing cross-problem neural solvers. Table 7 exhibits the comparison results of five
+test suites with the average objective function values, and the gap with the best-known solution for each dataset. The best
+results for each dataset are highlighted in bold. CaDA25 represents CaDA tested with k = 25. Results demonstrate that the
+proposed CaDA25 × 32 achieves the best performance.
+
+
+
+
+
+                                                19

@@ -1,0 +1,2418 @@
+{
+  "title": "热图参与实际搜索",
+  "method": "ORDER_SPLIT",
+  "phase": "reserve02",
+  "source_root": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation",
+  "source_mechanism_report": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\分车机制.md",
+  "source_analysis": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\analysis.json",
+  "source_code": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\solver\\pool_search.py",
+  "source_code_lines": {
+    "ranking_trials": "190-218",
+    "continued_search": "219-229",
+    "split_guidance": "146-178"
+  },
+  "scope": {
+    "cases": 27,
+    "geometries": 20,
+    "paired_seeds": [
+      33001,
+      33002,
+      33003
+    ],
+    "method_runs": 81,
+    "all_method_endpoints": 1053,
+    "all_audited_routes": 30899,
+    "budget_seconds_per_run": 60,
+    "physical_cpu_cores": 1,
+    "total_selection_periods": 3078,
+    "selection_periods_per_run": 38
+  },
+  "aggregation": "Within each run: selected ranking count / sum of its three ranking counts. Average seeds within case, cases within geometry, then geometries equally within source. Raw totals are separately provided and their pooled ratios are not the chart estimand.",
+  "chart": {
+    "type": "100% stacked column",
+    "categories": [
+      "丹麦",
+      "XTW",
+      "GH"
+    ],
+    "series": [
+      {
+        "name": "距离排序",
+        "key": "distance",
+        "values": [
+          38.771929824561404,
+          33.59649122807017,
+          28.24561403508772
+        ]
+      },
+      {
+        "name": "原热图排序",
+        "key": "raw_heatmap",
+        "values": [
+          33.50877192982456,
+          37.01754385964912,
+          40.30701754385965
+        ]
+      },
+      {
+        "name": "校准热图排序",
+        "key": "calibrated_heatmap",
+        "values": [
+          27.719298245614034,
+          29.385964912280702,
+          31.44736842105263
+        ]
+      }
+    ],
+    "units": "% of selection periods, geometry-equal mean",
+    "heatmap_total_labels": [
+      "61.2%",
+      "66.4%",
+      "71.8%"
+    ]
+  },
+  "sources": [
+    {
+      "source": "PDPCDPG-D100",
+      "label": "丹麦",
+      "cases": 5,
+      "geometries": 5,
+      "runs": 15,
+      "geometry_macro_percent": {
+        "distance": 38.771929824561404,
+        "raw_heatmap": 33.50877192982456,
+        "calibrated_heatmap": 27.719298245614034
+      },
+      "geometry_macro_heatmap_percent": 61.228070175438596,
+      "geometry_macro_regret_percent": 40.0,
+      "selection_counts_raw": {
+        "distance": 221,
+        "raw_heatmap": 191,
+        "calibrated_heatmap": 158
+      },
+      "selection_periods_raw": 570,
+      "heatmap_periods_raw": 349,
+      "pooled_percent_raw": {
+        "distance": 38.771929824561404,
+        "raw_heatmap": 33.50877192982456,
+        "calibrated_heatmap": 27.719298245614034
+      },
+      "epochs_raw": 570,
+      "forwards_raw": 570,
+      "geometry_macro_forward_seconds": 8.23196728611365,
+      "split_geometry_macro": {
+        "blocks_per_run": 13,
+        "orders_per_run": 12562.333333333334,
+        "record_improvements_per_run": 2.4,
+        "runs_with_record_improvement_percent": 100
+      },
+      "matched_ablation": {
+        "U_order_split": 989574.9417614583,
+        "U_order_split_d": 989575.893810719,
+        "difference_U": -0.9520492607417206,
+        "ci95_U": [
+          -22.535345232354786,
+          20.264141952114493
+        ],
+        "improved_geometries": 3,
+        "geometries": 5,
+        "positive_seeds": 1,
+        "by_seed_U": {
+          "33001": 42.410406823875384,
+          "33002": -8.309023601259105,
+          "33003": -36.95753100484144
+        }
+      }
+    },
+    {
+      "source": "XTW-p100",
+      "label": "XTW",
+      "cases": 10,
+      "geometries": 10,
+      "runs": 30,
+      "geometry_macro_percent": {
+        "distance": 33.59649122807017,
+        "raw_heatmap": 37.01754385964912,
+        "calibrated_heatmap": 29.385964912280702
+      },
+      "geometry_macro_heatmap_percent": 66.40350877192982,
+      "geometry_macro_regret_percent": 35.175438596491226,
+      "selection_counts_raw": {
+        "distance": 383,
+        "raw_heatmap": 422,
+        "calibrated_heatmap": 335
+      },
+      "selection_periods_raw": 1140,
+      "heatmap_periods_raw": 757,
+      "pooled_percent_raw": {
+        "distance": 33.59649122807018,
+        "raw_heatmap": 37.01754385964912,
+        "calibrated_heatmap": 29.385964912280702
+      },
+      "epochs_raw": 1140,
+      "forwards_raw": 1140,
+      "geometry_macro_forward_seconds": 8.213743387643868,
+      "split_geometry_macro": {
+        "blocks_per_run": 12.366666666666667,
+        "orders_per_run": 9774.966666666667,
+        "record_improvements_per_run": 2.7,
+        "runs_with_record_improvement_percent": 100
+      },
+      "matched_ablation": {
+        "U_order_split": 144963.44658564558,
+        "U_order_split_d": 144934.10021027026,
+        "difference_U": 29.34637537529502,
+        "ci95_U": [
+          -0.8223062096928465,
+          60.524880976761246
+        ],
+        "improved_geometries": 6,
+        "geometries": 10,
+        "positive_seeds": 3,
+        "by_seed_U": {
+          "33001": 45.95811219307986,
+          "33002": 33.492746003658986,
+          "33003": 8.588267929146202
+        }
+      }
+    },
+    {
+      "source": "GH-p100",
+      "label": "GH",
+      "cases": 12,
+      "geometries": 5,
+      "runs": 36,
+      "geometry_macro_percent": {
+        "distance": 28.24561403508772,
+        "raw_heatmap": 40.30701754385965,
+        "calibrated_heatmap": 31.44736842105263
+      },
+      "geometry_macro_heatmap_percent": 71.75438596491227,
+      "geometry_macro_regret_percent": 31.535087719298243,
+      "selection_counts_raw": {
+        "distance": 396,
+        "raw_heatmap": 541,
+        "calibrated_heatmap": 431
+      },
+      "selection_periods_raw": 1368,
+      "heatmap_periods_raw": 972,
+      "pooled_percent_raw": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.546783625730995,
+        "calibrated_heatmap": 31.505847953216374
+      },
+      "epochs_raw": 1368,
+      "forwards_raw": 1368,
+      "geometry_macro_forward_seconds": 8.239142253800916,
+      "split_geometry_macro": {
+        "blocks_per_run": 13,
+        "orders_per_run": 11175.183333333332,
+        "record_improvements_per_run": 3.2666666666666666,
+        "runs_with_record_improvement_percent": 100
+      },
+      "matched_ablation": {
+        "U_order_split": 173650.8444982514,
+        "U_order_split_d": 173620.62340816885,
+        "difference_U": 30.22109008253222,
+        "ci95_U": [
+          8.058303220597008,
+          51.79953492200657
+        ],
+        "improved_geometries": 4,
+        "geometries": 5,
+        "positive_seeds": 3,
+        "by_seed_U": {
+          "33001": 44.39219914356981,
+          "33002": 19.740447491440865,
+          "33003": 26.530623612585988
+        }
+      }
+    }
+  ],
+  "selection_mechanism": {
+    "ranking_choices": [
+      "negative distance",
+      "raw frozen MASKCO edge score",
+      "scaled negative distance + 0.25 * clipped log(distance rank / learned rank)"
+    ],
+    "insertion_operators": [
+      "greedy",
+      "regret-2"
+    ],
+    "trial_combinations": 6,
+    "trial_seconds_each": 0.04,
+    "period_seconds_limit": 1.6,
+    "trial_condition": "At least 0.30 s remains in current period; combinations are attempted sequentially, so the deadline can truncate the list. Only a completed 0.04-s trial enters selection.",
+    "selection_objective": "Maximum independently evaluated net benefit of the best solution reached by each trial.",
+    "shared_trial_state": "Every combination starts from copies of the same current state, with the same random seed and candidate pool.",
+    "tie_breaking": "Exact equal trial score uses deterministic epoch-rotating proposal order. These selections are included in all reported shares.",
+    "continued_use": "Continue the remaining period from the selected trial state using its edge ranking and greedy/regret-2 operator.",
+    "count_unit": "One ranking selection per period with at least one valid trial; counts are not customer edges, reconstruction iterations, milliseconds, accepted moves, or strict wins.",
+    "split_guidance": "Every third epoch attempts a 2-4-route bundle with at most 24 customers, if available. ORDER_SPLIT uses its raw MASKCO edge scores for sequence proposals; ORDER_SPLIT_D uses negative distance. This occurs before ordinary reinsertion selection and is outside the three-category use-share denominator."
+  },
+  "notes": [
+    "Percentages include tie-break selections; archived counters do not separate strict wins and ties.",
+    "Raw count totals and geometry-equal chart percentages use different weighting; do not label the macro percentage as the raw count ratio.",
+    "Usage share demonstrates participation in search, not causal profit contribution. Use the matched ORDER_SPLIT minus ORDER_SPLIT_D comparison for end-to-end net contribution.",
+    "The regret-2 share crosses the three edge-ranking classes and must not be a fourth segment of the 100% stacked chart."
+  ],
+  "runs": [
+    {
+      "case": "xtw_n376_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "2e5c0ee6b2aec25fd2698c6dba2b2c2f81a4c24141e09d197f4a0b93c00fbe75",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\0_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.546045743860304,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 8,
+      "split_orders": 5540,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_rc1_8_1_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\1_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.578846324700862,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 10552,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_r2_8_1_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "5283d494850ceaf37894f42ff203b39cfa821ddabbeffd5fc40ae57bbf43385e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\2_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.571590372826904,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 9386,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_rc2_8_2_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\3_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.610700224526227,
+      "regret_periods": 8,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 21.05263157894737,
+      "split_blocks": 13,
+      "split_orders": 8818,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n420_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "66525fc2d844cdeccd0da267d72c095857312642418f15aacdbf90f40476de39",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\4_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 9
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.511293700896204,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 23.68421052631579
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 11111,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n401_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "5d6de7b54281ad941d43f668467afbb128d8c803b92c7839f96d56a9a33d47f1",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\5_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.882245835382491,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 9269,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_r1_8_2_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "3d72588c791bb4d630e29affebfeeb0191e225d11c073265689a0a5980e4dabc",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\6_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 18,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.609836068935692,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 47.36842105263158,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 10301,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n359_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "96a07a3165028a3da2883412176b479087b89c08ea217ea10b40bf29c7909b1c",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\7_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.662472430616617,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 8869,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n384_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "113fd744c679cc9254cd543fa832312c270327e273fe38eabec646671a1d3fd9",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\8_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.753378349356353,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 9081,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "dk_complement_e",
+      "seed": 33003,
+      "source": "PDPCDPG-D100",
+      "geometry": "11be1af5c72842e31177e2a5051187163c3b4e4bd4170fc71adc5316210d996e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\9_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.486374241299927,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 11023,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n429_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "b412b240e228dd8ff224ef6a00f277acdfd23720eefe61bfa1890a09720bf40e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\10_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.771280033513904,
+      "regret_periods": 17,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 44.73684210526316,
+      "split_blocks": 13,
+      "split_orders": 9676,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_c2_8_1_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "15c415bf320fdd9784bf33272ebf14250a54229fafcc4cd408db7f605d0c3b46",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\11_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.665430904831737,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 10699,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_r1_8_2_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "3d72588c791bb4d630e29affebfeeb0191e225d11c073265689a0a5980e4dabc",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\12_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 18,
+        "calibrated_heatmap": 9
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.356538292951882,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 47.36842105263158,
+        "calibrated_heatmap": 23.68421052631579
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 11176,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_rc1_8_2_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\13_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 11,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.757325093261898,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 28.94736842105263,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 11429,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n393_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "2940cb5ba3383211380e715263cb0f0ce49324e892907f7a1834d4f20b36a656",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\14_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.13437222596258,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 10139,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "dk_complement_c",
+      "seed": 33003,
+      "source": "PDPCDPG-D100",
+      "geometry": "11571984bd4466a7f9ebfdb650fceba63de9f4660a38d76d8a6e9d993b2e3a00",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\15_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.54077735869214,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 11068,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "dk_complement_c",
+      "seed": 33001,
+      "source": "PDPCDPG-D100",
+      "geometry": "11571984bd4466a7f9ebfdb650fceba63de9f4660a38d76d8a6e9d993b2e3a00",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\16_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 11,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.073931641876698,
+      "regret_periods": 17,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 28.94736842105263,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 44.73684210526316,
+      "split_blocks": 13,
+      "split_orders": 11636,
+      "split_record_improvements": 1
+    },
+    {
+      "case": "gh_c2_8_1_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "15c415bf320fdd9784bf33272ebf14250a54229fafcc4cd408db7f605d0c3b46",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\17_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 9,
+        "raw_heatmap": 19,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.746277008205652,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 23.68421052631579,
+        "raw_heatmap": 50.0,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 10364,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_c1_8_2_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "fae9d5b979459b6e4248265a1b7771a8ae1347872bfd8a05bae3821a18379617",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\18_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 18,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.741168195847422,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 47.36842105263158,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 10980,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_c1_8_1_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "fae9d5b979459b6e4248265a1b7771a8ae1347872bfd8a05bae3821a18379617",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\19_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.648215893656015,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 11572,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n367_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "eb73f8a5bdc956c5fb6fdb7d836fc2ad71aab10cdb54d55f9b3d2e57194a85f2",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\20_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 12,
+        "raw_heatmap": 16,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.702425800263882,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 31.57894736842105,
+        "raw_heatmap": 42.10526315789474,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 9976,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_rc1_8_2_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\21_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 18,
+        "raw_heatmap": 10,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.163766057696193,
+      "regret_periods": 7,
+      "percent": {
+        "distance": 47.36842105263158,
+        "raw_heatmap": 26.31578947368421,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 18.42105263157895,
+      "split_blocks": 13,
+      "split_orders": 11343,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n376_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "2e5c0ee6b2aec25fd2698c6dba2b2c2f81a4c24141e09d197f4a0b93c00fbe75",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\22_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 11,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.270076158456504,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 28.94736842105263,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 3,
+      "split_orders": 1862,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_c2_8_2_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "15c415bf320fdd9784bf33272ebf14250a54229fafcc4cd408db7f605d0c3b46",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\23_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 18,
+        "raw_heatmap": 8,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.530797742772847,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 47.36842105263158,
+        "raw_heatmap": 21.05263157894737,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 10000,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n393_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "2940cb5ba3383211380e715263cb0f0ce49324e892907f7a1834d4f20b36a656",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\24_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 19,
+        "calibrated_heatmap": 8
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.0680594118312,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 50.0,
+        "calibrated_heatmap": 21.05263157894737
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 10577,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_r2_8_2_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "5283d494850ceaf37894f42ff203b39cfa821ddabbeffd5fc40ae57bbf43385e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\25_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 10,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.014081553556025,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 26.31578947368421,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 10641,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n420_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "66525fc2d844cdeccd0da267d72c095857312642418f15aacdbf90f40476de39",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\26_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 10,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.202672036830336,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 26.31578947368421,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 10383,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_r2_8_2_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "5283d494850ceaf37894f42ff203b39cfa821ddabbeffd5fc40ae57bbf43385e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\27_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 15
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.100471913348883,
+      "regret_periods": 9,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 39.473684210526315
+      },
+      "regret_percent": 23.68421052631579,
+      "split_blocks": 13,
+      "split_orders": 10395,
+      "split_record_improvements": 5
+    },
+    {
+      "case": "gh_r2_8_1_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "5283d494850ceaf37894f42ff203b39cfa821ddabbeffd5fc40ae57bbf43385e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\28_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 8,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 16
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.446224538609385,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 21.05263157894737,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 42.10526315789474
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 10284,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n351_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "9c5d1d89ef02112b33c5b724900104225e2c88e7e4af5b0b6e483ff6ed67260e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\29_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.751629990525544,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 9502,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n359_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "96a07a3165028a3da2883412176b479087b89c08ea217ea10b40bf29c7909b1c",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\30_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.42768748709932,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 9263,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "dk_complement_a",
+      "seed": 33002,
+      "source": "PDPCDPG-D100",
+      "geometry": "2aef93247b546984faeb3842db87d20af0dc5d450d1ba9b3a9a5d698f26a53b7",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\31_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.679232046939433,
+      "regret_periods": 17,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 44.73684210526316,
+      "split_blocks": 13,
+      "split_orders": 11499,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n401_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "5d6de7b54281ad941d43f668467afbb128d8c803b92c7839f96d56a9a33d47f1",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\32_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.971270394977182,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 10597,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_c2_8_2_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "15c415bf320fdd9784bf33272ebf14250a54229fafcc4cd408db7f605d0c3b46",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\33_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.610863669309765,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 10576,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_rc1_8_1_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\34_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.023454818408936,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 11293,
+      "split_record_improvements": 5
+    },
+    {
+      "case": "gh_c1_8_1_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "fae9d5b979459b6e4248265a1b7771a8ae1347872bfd8a05bae3821a18379617",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\35_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 9,
+        "raw_heatmap": 16,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.341843703296036,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 23.68421052631579,
+        "raw_heatmap": 42.10526315789474,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 11526,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_rc2_8_2_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\36_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 12,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.505463489331305,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 31.57894736842105,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 8909,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "dk_complement_d",
+      "seed": 33002,
+      "source": "PDPCDPG-D100",
+      "geometry": "64f7566a0c788620ef7d47b4cb66da27317bd0ab9a874a981ab589d039377132",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\37_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 8
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.447974939830601,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 21.05263157894737
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 11919,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_r2_8_2_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "5283d494850ceaf37894f42ff203b39cfa821ddabbeffd5fc40ae57bbf43385e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\38_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.802898754831403,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 9041,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n367_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "eb73f8a5bdc956c5fb6fdb7d836fc2ad71aab10cdb54d55f9b3d2e57194a85f2",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\39_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.527011444792151,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 9799,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_r1_8_1_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "3d72588c791bb4d630e29affebfeeb0191e225d11c073265689a0a5980e4dabc",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\40_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.563230596482754,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 10679,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_rc2_8_1_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\41_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 16,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.395410344935954,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 42.10526315789474,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 9428,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_r1_8_1_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "3d72588c791bb4d630e29affebfeeb0191e225d11c073265689a0a5980e4dabc",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\42_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 9,
+        "raw_heatmap": 16,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.372788607142866,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 23.68421052631579,
+        "raw_heatmap": 42.10526315789474,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 10983,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_rc2_8_2_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\43_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.476980263367295,
+      "regret_periods": 7,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 18.42105263157895,
+      "split_blocks": 13,
+      "split_orders": 9457,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "dk_complement_a",
+      "seed": 33001,
+      "source": "PDPCDPG-D100",
+      "geometry": "2aef93247b546984faeb3842db87d20af0dc5d450d1ba9b3a9a5d698f26a53b7",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\44_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.60444069467485,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 12261,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "dk_complement_b",
+      "seed": 33003,
+      "source": "PDPCDPG-D100",
+      "geometry": "7c5e81b0329b4505eaf066dfb5351ce5aa4dc09fd5d61e49b60f4aa573c27d56",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\45_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.401856480631977,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 11318,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n359_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "96a07a3165028a3da2883412176b479087b89c08ea217ea10b40bf29c7909b1c",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\46_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.6686483444646,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 9144,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n411_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "e1c2e105888f24cf5513ea19492c70d93d6a54d94d7b995ad52cea0b61a4459d",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\47_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.750190686434507,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 9519,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n411_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "e1c2e105888f24cf5513ea19492c70d93d6a54d94d7b995ad52cea0b61a4459d",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\48_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 16,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.7793307630345225,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 42.10526315789474,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 10614,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_r2_8_1_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "5283d494850ceaf37894f42ff203b39cfa821ddabbeffd5fc40ae57bbf43385e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\49_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 7,
+        "raw_heatmap": 21,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.188527940306813,
+      "regret_periods": 8,
+      "percent": {
+        "distance": 18.42105263157895,
+        "raw_heatmap": 55.26315789473684,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 21.05263157894737,
+      "split_blocks": 13,
+      "split_orders": 10298,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "dk_complement_b",
+      "seed": 33002,
+      "source": "PDPCDPG-D100",
+      "geometry": "7c5e81b0329b4505eaf066dfb5351ce5aa4dc09fd5d61e49b60f4aa573c27d56",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\50_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 12,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.695646078325808,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 31.57894736842105,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 12172,
+      "split_record_improvements": 1
+    },
+    {
+      "case": "xtw_n393_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "2940cb5ba3383211380e715263cb0f0ce49324e892907f7a1834d4f20b36a656",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\51_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.294090677984059,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 10395,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n384_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "113fd744c679cc9254cd543fa832312c270327e273fe38eabec646671a1d3fd9",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\52_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.10945228440687,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 10064,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "gh_rc1_8_2_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\53_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 20,
+        "raw_heatmap": 8,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.428643464110792,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 52.63157894736842,
+        "raw_heatmap": 21.05263157894737,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 11352,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_c1_8_2_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "fae9d5b979459b6e4248265a1b7771a8ae1347872bfd8a05bae3821a18379617",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\54_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 18,
+        "calibrated_heatmap": 9
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.668712567072362,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 47.36842105263158,
+        "calibrated_heatmap": 23.68421052631579
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 10781,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n376_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "2e5c0ee6b2aec25fd2698c6dba2b2c2f81a4c24141e09d197f4a0b93c00fbe75",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\55_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.870854140259326,
+      "regret_periods": 17,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 44.73684210526316,
+      "split_blocks": 9,
+      "split_orders": 6812,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "dk_complement_e",
+      "seed": 33001,
+      "source": "PDPCDPG-D100",
+      "geometry": "11be1af5c72842e31177e2a5051187163c3b4e4bd4170fc71adc5316210d996e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\56_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 9,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.76361492741853,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 23.68421052631579,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 13564,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_r1_8_2_p100",
+      "seed": 33003,
+      "source": "GH-p100",
+      "geometry": "3d72588c791bb4d630e29affebfeeb0191e225d11c073265689a0a5980e4dabc",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\57_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 9,
+        "raw_heatmap": 19,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.573770393617451,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 23.68421052631579,
+        "raw_heatmap": 50.0,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 10919,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n351_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "9c5d1d89ef02112b33c5b724900104225e2c88e7e4af5b0b6e483ff6ed67260e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\58_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.556967312470078,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 9830,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n367_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "eb73f8a5bdc956c5fb6fdb7d836fc2ad71aab10cdb54d55f9b3d2e57194a85f2",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\59_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 14,
+        "raw_heatmap": 14,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.334901282098144,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 36.8421052631579,
+        "raw_heatmap": 36.8421052631579,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 9997,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n411_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "e1c2e105888f24cf5513ea19492c70d93d6a54d94d7b995ad52cea0b61a4459d",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\60_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 8,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 15
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.808345517609268,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 21.05263157894737,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 39.473684210526315
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 10177,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_c2_8_2_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "15c415bf320fdd9784bf33272ebf14250a54229fafcc4cd408db7f605d0c3b46",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\61_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 8,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.036937896162271,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 21.05263157894737,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 10229,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "gh_c2_8_1_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "15c415bf320fdd9784bf33272ebf14250a54229fafcc4cd408db7f605d0c3b46",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\62_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.494282472413033,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 11664,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n429_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "b412b240e228dd8ff224ef6a00f277acdfd23720eefe61bfa1890a09720bf40e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\63_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.14123672945425,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 9615,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_rc2_8_1_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\64_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 5,
+        "raw_heatmap": 21,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.9676543031819165,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 13.157894736842104,
+        "raw_heatmap": 55.26315789473684,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 9916,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_rc1_8_1_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\65_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.139013240113854,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 11467,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "dk_complement_d",
+      "seed": 33001,
+      "source": "PDPCDPG-D100",
+      "geometry": "64f7566a0c788620ef7d47b4cb66da27317bd0ab9a874a981ab589d039377132",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\66_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.388823305722326,
+      "regret_periods": 18,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 47.36842105263158,
+      "split_blocks": 13,
+      "split_orders": 11737,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "dk_complement_b",
+      "seed": 33001,
+      "source": "PDPCDPG-D100",
+      "geometry": "7c5e81b0329b4505eaf066dfb5351ce5aa4dc09fd5d61e49b60f4aa573c27d56",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\67_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 13,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.9285101080313325,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 34.21052631578947,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 11592,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "dk_complement_c",
+      "seed": 33002,
+      "source": "PDPCDPG-D100",
+      "geometry": "11571984bd4466a7f9ebfdb650fceba63de9f4660a38d76d8a6e9d993b2e3a00",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\68_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 15,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.279156704898924,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 39.473684210526315,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 11538,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n351_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "9c5d1d89ef02112b33c5b724900104225e2c88e7e4af5b0b6e483ff6ed67260e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\69_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 10,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.644068143330514,
+      "regret_periods": 11,
+      "percent": {
+        "distance": 26.31578947368421,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 28.94736842105263,
+      "split_blocks": 13,
+      "split_orders": 10683,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "dk_complement_a",
+      "seed": 33003,
+      "source": "PDPCDPG-D100",
+      "geometry": "2aef93247b546984faeb3842db87d20af0dc5d450d1ba9b3a9a5d698f26a53b7",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\70_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 22,
+        "raw_heatmap": 8,
+        "calibrated_heatmap": 8
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.441796766594052,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 57.89473684210526,
+        "raw_heatmap": 21.05263157894737,
+        "calibrated_heatmap": 21.05263157894737
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 12251,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "xtw_n401_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "5d6de7b54281ad941d43f668467afbb128d8c803b92c7839f96d56a9a33d47f1",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\71_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 12,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 13
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.154304014053196,
+      "regret_periods": 13,
+      "percent": {
+        "distance": 31.57894736842105,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 34.21052631578947
+      },
+      "regret_percent": 34.21052631578947,
+      "split_blocks": 13,
+      "split_orders": 9238,
+      "split_record_improvements": 2
+    },
+    {
+      "case": "xtw_n384_p100",
+      "seed": 33003,
+      "source": "XTW-p100",
+      "geometry": "113fd744c679cc9254cd543fa832312c270327e273fe38eabec646671a1d3fd9",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\72_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 7
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 5.910006389487535,
+      "regret_periods": 9,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 18.42105263157895
+      },
+      "regret_percent": 23.68421052631579,
+      "split_blocks": 13,
+      "split_orders": 13561,
+      "split_record_improvements": 1
+    },
+    {
+      "case": "dk_complement_e",
+      "seed": 33002,
+      "source": "PDPCDPG-D100",
+      "geometry": "11be1af5c72842e31177e2a5051187163c3b4e4bd4170fc71adc5316210d996e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\73_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 6.411191223654896,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 18256,
+      "split_record_improvements": 4
+    },
+    {
+      "case": "dk_complement_d",
+      "seed": 33003,
+      "source": "PDPCDPG-D100",
+      "geometry": "64f7566a0c788620ef7d47b4cb66da27317bd0ab9a874a981ab589d039377132",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\74_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 17,
+        "raw_heatmap": 11,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 8.33618277311325,
+      "regret_periods": 17,
+      "percent": {
+        "distance": 44.73684210526316,
+        "raw_heatmap": 28.94736842105263,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 44.73684210526316,
+      "split_blocks": 13,
+      "split_orders": 16601,
+      "split_record_improvements": 1
+    },
+    {
+      "case": "gh_rc2_8_1_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "96f1a628ac2982c6773db87ddfdd6a7e5f99942db16fde18f61fb428c111fd6a",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\75_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 13,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 6.738368665333837,
+      "regret_periods": 10,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 34.21052631578947,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 26.31578947368421,
+      "split_blocks": 13,
+      "split_orders": 15717,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_r1_8_1_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "3d72588c791bb4d630e29affebfeeb0191e225d11c073265689a0a5980e4dabc",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\76_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 9,
+        "raw_heatmap": 17,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 6.227422150783241,
+      "regret_periods": 14,
+      "percent": {
+        "distance": 23.68421052631579,
+        "raw_heatmap": 44.73684210526316,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 36.8421052631579,
+      "split_blocks": 13,
+      "split_orders": 16164,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n429_p100",
+      "seed": 33002,
+      "source": "XTW-p100",
+      "geometry": "b412b240e228dd8ff224ef6a00f277acdfd23720eefe61bfa1890a09720bf40e",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\77_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 11,
+        "raw_heatmap": 15,
+        "calibrated_heatmap": 12
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 6.266893811989576,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 28.94736842105263,
+        "raw_heatmap": 39.473684210526315,
+        "calibrated_heatmap": 31.57894736842105
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 14494,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_c1_8_1_p100",
+      "seed": 33001,
+      "source": "GH-p100",
+      "geometry": "fae9d5b979459b6e4248265a1b7771a8ae1347872bfd8a05bae3821a18379617",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\78_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 8,
+        "raw_heatmap": 16,
+        "calibrated_heatmap": 14
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 7.305904165375978,
+      "regret_periods": 16,
+      "percent": {
+        "distance": 21.05263157894737,
+        "raw_heatmap": 42.10526315789474,
+        "calibrated_heatmap": 36.8421052631579
+      },
+      "regret_percent": 42.10526315789474,
+      "split_blocks": 13,
+      "split_orders": 14350,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "xtw_n420_p100",
+      "seed": 33001,
+      "source": "XTW-p100",
+      "geometry": "66525fc2d844cdeccd0da267d72c095857312642418f15aacdbf90f40476de39",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\79_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 16,
+        "raw_heatmap": 12,
+        "calibrated_heatmap": 10
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 6.941090487875044,
+      "regret_periods": 12,
+      "percent": {
+        "distance": 42.10526315789474,
+        "raw_heatmap": 31.57894736842105,
+        "calibrated_heatmap": 26.31578947368421
+      },
+      "regret_percent": 31.57894736842105,
+      "split_blocks": 13,
+      "split_orders": 13462,
+      "split_record_improvements": 3
+    },
+    {
+      "case": "gh_c1_8_2_p100",
+      "seed": 33002,
+      "source": "GH-p100",
+      "geometry": "fae9d5b979459b6e4248265a1b7771a8ae1347872bfd8a05bae3821a18379617",
+      "source_file": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\maskco_perishable_external_20261119\\reserved_validation\\results\\reserve02\\out\\80_ORDER_SPLIT.cell.json",
+      "counts": {
+        "distance": 8,
+        "raw_heatmap": 19,
+        "calibrated_heatmap": 11
+      },
+      "selection_periods": 38,
+      "epochs": 38,
+      "forwards": 38,
+      "forward_s": 6.163639067206532,
+      "regret_periods": 15,
+      "percent": {
+        "distance": 21.05263157894737,
+        "raw_heatmap": 50.0,
+        "calibrated_heatmap": 28.94736842105263
+      },
+      "regret_percent": 39.473684210526315,
+      "split_blocks": 13,
+      "split_orders": 17407,
+      "split_record_improvements": 3
+    }
+  ],
+  "same_batch_ablation_table": {
+    "identity": "All rows are existing reserve02 60-second main-validation endpoints from the same 13-method panel. HYBRID rows are the earlier reinsertion version without cross-route order-split.",
+    "columns": [
+      "PDPCDPG-D100",
+      "XTW-p100",
+      "GH-p100"
+    ],
+    "unit": "net benefit U, geometry-equal mean",
+    "rows": [
+      {
+        "method": "HYBRID_D",
+        "uses_heatmap": false,
+        "uses_order_split": false,
+        "values": [
+          989546.1382904277,
+          144851.86142934405,
+          173593.98203898635
+        ]
+      },
+      {
+        "method": "HYBRID",
+        "uses_heatmap": true,
+        "uses_order_split": false,
+        "values": [
+          989568.6512409534,
+          144867.40750150324,
+          173641.9091658289
+        ]
+      },
+      {
+        "method": "ORDER_SPLIT_D",
+        "uses_heatmap": false,
+        "uses_order_split": true,
+        "values": [
+          989575.893810719,
+          144934.10021027026,
+          173620.62340816885
+        ]
+      },
+      {
+        "method": "ORDER_SPLIT",
+        "uses_heatmap": true,
+        "uses_order_split": true,
+        "values": [
+          989574.9417614583,
+          144963.44658564558,
+          173650.8444982514
+        ]
+      }
+    ]
+  }
+}

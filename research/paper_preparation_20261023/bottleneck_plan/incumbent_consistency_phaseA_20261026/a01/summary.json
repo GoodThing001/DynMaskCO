@@ -1,0 +1,369 @@
+{
+  "status": "PASS_PHASE_A_NO_SOLVE",
+  "phase": "A_ONLY",
+  "build_identity": "222cce7+storage_guard_v1",
+  "complete_native_build": true,
+  "phase_A_s": 682.290546946926,
+  "preparation_wall_s": 213.209732,
+  "end_to_end_including_preparation_recovery_reporting_s": 923.023742,
+  "stages": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build",
+        "-G",
+        "Ninja",
+        "-DCMAKE_C_COMPILER=/usr/bin/gcc",
+        "-DCMAKE_CXX_COMPILER=/usr/bin/g++",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_SHARED_LIBS=OFF",
+        "-DBUILD_TESTING=OFF",
+        "-DZLIB=OFF",
+        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+        "-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF"
+      ],
+      "started_s": 0.0991366938687861,
+      "exit_code": 0,
+      "elapsed_s": 8.251821590121835
+    },
+    {
+      "name": "native_compile",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build",
+        "--target",
+        "highs",
+        "--parallel",
+        "1"
+      ],
+      "started_s": 8.352421134943143,
+      "exit_code": 0,
+      "elapsed_s": 599.397130467929
+    },
+    {
+      "name": "binding_compile",
+      "command": [
+        "/usr/bin/g++",
+        "-O3",
+        "-DNDEBUG",
+        "-shared",
+        "-std=c++17",
+        "-fPIC",
+        "-fvisibility=hidden",
+        "-fvisibility-inlines-hidden",
+        "-pthread",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/src",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/extern",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/extern/pdqsort",
+        "-I/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/extern/filereaderlp",
+        "-I/home/hzeng/envs/MASKCO_env/include/python3.10",
+        "-I/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/pybind11/include",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/patched_source/src/highs_bindings.cpp",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/native_build/lib/libhighs.a",
+        "-o",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/isolated_binding/_core.cpython-310-x86_64-linux-gnu.so"
+      ],
+      "started_s": 607.7515546260402,
+      "exit_code": 0,
+      "elapsed_s": 74.00642423192039
+    },
+    {
+      "name": "submission_readback",
+      "command": [
+        "/home/hzeng/envs/MASKCO_env/bin/python",
+        "-B",
+        "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/readback_once.py"
+      ],
+      "started_s": 681.7594143338501,
+      "exit_code": 0,
+      "elapsed_s": 0.5273850241210312
+    }
+  ],
+  "peak_tree_RSS_bytes": 1354797056,
+  "CPU_affinity": [
+    1
+  ],
+  "numeric_threads": 1,
+  "GPU": false,
+  "call_counts": {
+    "passModel": 1,
+    "setSolution": 1,
+    "getSolution": 1,
+    "run": 0,
+    "solve": 0,
+    "presolve": 0,
+    "route_evaluations": 0
+  },
+  "readback": {
+    "status": "B_SUBMITTED_READ_BACK_NATIVE_CHECKED_NO_OPTIMIZATION",
+    "id": "r101_1006_wall60_U_iteration1071",
+    "scipy": "1.15.3",
+    "highs_version": "1.8.0",
+    "highs_githash": "222cce7",
+    "core_file": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/isolated_binding/_core.cpython-310-x86_64-linux-gnu.so",
+    "columns": 9279,
+    "rows": 18320,
+    "call_order": [
+      "options",
+      "passModel",
+      "getLp_normalization_check",
+      "setSolution",
+      "getSolution"
+    ],
+    "counts": {
+      "passModel": 1,
+      "setSolution": 1,
+      "getSolution": 1,
+      "run": 0,
+      "solve": 0,
+      "presolve": 0,
+      "clear": 0
+    },
+    "options": {
+      "output_flag": true,
+      "threads": 1,
+      "presolve": "on",
+      "time_limit": 119.0,
+      "mip_rel_gap": 0.0,
+      "log_file": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/incumbent_consistency_phaseA_20261026/a01/submission_native.log"
+    },
+    "option_status": {
+      "output_flag": "HighsStatus.kOk",
+      "threads": "HighsStatus.kOk",
+      "presolve": "HighsStatus.kOk",
+      "time_limit": "HighsStatus.kOk",
+      "mip_rel_gap": "HighsStatus.kOk",
+      "log_file": "HighsStatus.kOk"
+    },
+    "pass_model_status": "HighsStatus.kWarning",
+    "set_solution_status": "HighsStatus.kOk",
+    "normalization": {
+      "small_matrix_threshold": 1e-09,
+      "ignored_coefficients": 1925,
+      "maximum_ignored_absolute_value": 6.721734279570699e-12,
+      "archived_nnz": 68530,
+      "native_nnz": 66605,
+      "max_normalized_matrix_error": 0.0,
+      "costs_bounds_integrality_unchanged": true
+    },
+    "complete_B_submitted": true,
+    "complete_B_read_back": true,
+    "value_valid": true,
+    "dual_valid": false,
+    "max_column_roundtrip_error": 0.0,
+    "maximum_native_row_violation": 5.684341886080802e-14,
+    "maximum_bound_violation": 0.0,
+    "maximum_integrality_violation": 0.0,
+    "maximum_row_activity_error": 0.0,
+    "B_minimization_objective": 21491.60817499546,
+    "nominal_value_U": 243000.0,
+    "native_retained_model_U": 221508.39182500454,
+    "archived_B_U": 221508.39182500454,
+    "objective_bridge_error_U": 0.0,
+    "native_feasibility_objective_verified": true,
+    "model_status": "HighsModelStatus.kNotset",
+    "info_valid_before_run": false,
+    "initial_incumbent_verified": false,
+    "runtime_adoption_verified": false,
+    "initial_primal_bound": null,
+    "solver_reported_bound": null,
+    "valid_upper_U": null,
+    "audited_business_endpoint": null,
+    "business_delta_U": null,
+    "column_mapping": "/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p05_5090/outputs/contexts/r101_1006_wall60_U_iteration1071/model_metadata.json:variables",
+    "elapsed_s": 0.18743600696325302,
+    "build_identity": "222cce7+storage_guard_v1",
+    "full_process_s": 0.4092647328507155,
+    "cpu_affinity": [
+      1
+    ],
+    "route_evaluations": 0,
+    "solver_calls": 0
+  },
+  "error": null,
+  "message": null,
+  "artifacts": [
+    {
+      "path": "build_result.json",
+      "bytes": 5279,
+      "sha256": "e9be67753e0e2a4d48f701207510fb82ca675fac1ca9e6800334da2c4500b05d",
+      "download": true
+    },
+    {
+      "path": "prerequisites.json",
+      "bytes": 1949,
+      "sha256": "aaeaa7f94359188ef6ba9c39f7d4a75f6e056c61caa2f8891c18f1a388e11579",
+      "download": true
+    },
+    {
+      "path": "source_inspection.json",
+      "bytes": 49657,
+      "sha256": "a326864a910292f1e597c87260038ed0e33e95fc97d5f8b734ea7074447401eb",
+      "download": true
+    },
+    {
+      "path": "readback_started.json",
+      "bytes": 86,
+      "sha256": "6c756c636168b18b9b5b73af2ecbf57dc4dae17d72da30fe3be89bd01eb25407",
+      "download": true
+    },
+    {
+      "path": "first_context_evidence.json",
+      "bytes": 2043,
+      "sha256": "233f8a9e1f1ed68fc83e8140f9b6e76ee09228d74d0565149759c2be2e8c7e0a",
+      "download": true
+    },
+    {
+      "path": "readback_result.json",
+      "bytes": 2919,
+      "sha256": "cbb4ced811faf8bd7c447352d118492a45a43b01b8d7379e48bf86efcfeaef1e",
+      "download": true
+    },
+    {
+      "path": "binding_compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "download": true
+    },
+    {
+      "path": "configure.stdout",
+      "bytes": 3708,
+      "sha256": "0cc4c85800093e6cef580f84dbb6abc2f652ebeb104725ba31406ddff5d2bf99",
+      "download": true
+    },
+    {
+      "path": "submission_readback.stdout",
+      "bytes": 2887,
+      "sha256": "e0701f2f85db91ae088c9a099896ba024ea3b2fa89bc5ba282ea3bcff96b69fa",
+      "download": true
+    },
+    {
+      "path": "native_compile.stdout",
+      "bytes": 14193,
+      "sha256": "7c0e3a370935a995044c2b1367ca0bc46b0db5f73949eed71c6d753214fb3cf0",
+      "download": true
+    },
+    {
+      "path": "worker.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "download": true
+    },
+    {
+      "path": "submission_readback.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "download": true
+    },
+    {
+      "path": "native_compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "download": true
+    },
+    {
+      "path": "configure.stderr",
+      "bytes": 173,
+      "sha256": "c4c699ff3b3f310b54e5704a222877beabc1f390bfd56965e39812ea8868b9cd",
+      "download": true
+    },
+    {
+      "path": "binding_compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "download": true
+    },
+    {
+      "path": "worker.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "download": true
+    },
+    {
+      "path": "submission_native.log",
+      "bytes": 213,
+      "sha256": "aa981bbcfad59e402d200e16d682c53d98567b7d27b8c99e54895cc8a6f14520",
+      "download": true
+    },
+    {
+      "path": "launcher.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "download": true
+    },
+    {
+      "path": "run.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "download": true
+    },
+    {
+      "path": "HiGHS-222cce7.tar.gz",
+      "bytes": 2258667,
+      "sha256": "023c703d59f59b57a95096c0e24f9af854bc550322ce00c74610459b23efa5d1",
+      "download": true
+    },
+    {
+      "path": "native_build/HConfig.h",
+      "bytes": 648,
+      "sha256": "252b8563cbc77d94c0317bd821fd32fc4b1482182faf7d88588611c474ecd53e",
+      "download": true
+    },
+    {
+      "path": "native_build/CMakeCache.txt",
+      "bytes": 23382,
+      "sha256": "07ab8cbcf9907e5ace40bfa7be455cec29fef34872e95ccde5f2529ef732fe7f",
+      "download": true
+    },
+    {
+      "path": "native_build/build.ninja",
+      "bytes": 752322,
+      "sha256": "f12cae9735246416877f21b7b46b674bf5dd73a2eae4721983239dae4c622c3f",
+      "download": true
+    },
+    {
+      "path": "isolated_binding/_core.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 6684104,
+      "sha256": "e6fb8ccb56d8b0a98b775ad23b0842441c65127cdec93626f7a19f598e932e0a",
+      "download": true
+    },
+    {
+      "path": "native_build/lib/libhighs.a",
+      "bytes": 9981096,
+      "sha256": "a976bfa52a0e3556201a94faad385fbc6e59d6307d216e3a0e7e4b07e3ed6400",
+      "download": false
+    }
+  ],
+  "download_identity_verified": true,
+  "inherited_tests": 19,
+  "tests_rerun": 0,
+  "runtime_adoption_verified": false,
+  "native_MIP_runtime_consistency_verified": false,
+  "phase_B_authorized": false,
+  "p07_started": false,
+  "retries": 0,
+  "validation_added": 0,
+  "base_budget_before": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "base_budget_after": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "monitor": "PAUSED",
+  "formal_tests": false,
+  "shared_environment_modified": false,
+  "dependency_installations": 0,
+  "completed_utc": "2026-10-26T05:22:37.840310+00:00"
+}

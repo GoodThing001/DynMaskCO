@@ -1,0 +1,49 @@
+状态：PREPARED_NOT_AUTHORIZED。本文件是未来命令，不是本轮数值启动授权。
+
+工作区：D:\PyCharm_\MASKCO-Main
+准备包：D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_prepared_20261109
+配方：RBS_FIXED_20261109；四臂C/D_block/G_block/ALNS；38例fold0/train、8400/8401，共304项。
+检查点f0_r0，训练种子2000、1440步；许可对象：/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_adapt_repeat_20261022/repeat02/outputs/panel/training/f0_r0/checkpoint/checkpoint.json
+
+只有随后明确批准本固定包单次执行后，执行端才能调用下述对象。
+使用exec_command的完整参数对象：D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_prepared_20261109\EXEC_TOOL_REQUEST_DISABLED.json
+必须保留sandbox_permissions="require_escalated"及workdir；这是工具结构化参数，不是PowerShell选项或环境变量。
+审批拒绝或不支持则记录APPROVAL_BLOCKED并停止，不能回退默认沙箱或更换通道。
+不设置通用Python前缀批准，不改变全局权限、代理或防火墙。
+
+唯一调度命令（一个完整命令）：
+& "D:\AA_Py\A_Anaconda\python.exe" -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_prepared_20261109\runtime\dispatch.py" run --prepared "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_prepared_20261109" --authorized AUTHORIZED_ROUTE_BLOCK_ECONOMIC_SPLIT_ONCE
+
+已有人工验收在源码及固定计划未改变时直接复用；调度器读取LOCAL_ACCEPTANCE.json核对已验收身份，不重复人工测试。
+不再调用prepare，不直接调用数值entry，不单独启动ALNS，不创建第二套调度器。
+若exec_command返回session_id，只以write_stdin等待同一会话；不得重新调用run命令。
+调度器独占建立execution_activity_once.json、authorization_once.json和新结果目录；任何既有批次/启动记录均拒绝覆盖，不换目录重试。
+
+连续流程：
+1. 继承activity.json原始精度的累计准备扣账，启动连续perf_counter活动计时；读取已批准固定计划和本地验收身份。
+2. 一次连接原.vscode/sftp.json配置的服务器；不打印凭据。一次资源准入，记录CPU/GPU共享负载，不排队、不临时安装依赖。
+3. 维持项目层级传输原依赖和新模块，上传新载荷；实际远端解释器核对真实入口、配置、fold、FREEZE_LOCK、checkpoint_catalog与checkpoint.json/weights.npz可读性。
+4. 单次启动自有tmux/工作器，按已批准剩余秒数设独立硬截止。一次实际加载/JIT及既定预热；成功后同工作器继续矩阵。
+5. 固定顺序完成304项：各臂独立60秒，D/G仅前8次B接受机会之后运行最多0.5秒增量，G评分截止为t_C+0.15秒。单元外层68秒。池、种子、算法及门槛不改。
+6. 独立后处理审计及逐生产记录费用重建；完整证据才形成业务判断。工程异常/审计失败/硬保护触发停止下一单元，保留首个失败和当前消耗。
+7. 确认自有工作器退出，最终原件落盘后封包一次；下载、成员核验、回收报告、配对统计及累计费用关账。必要恢复连接仅用于停止确认与回收，不重启数值。
+8. 回收/费用不完整为NOT_COMPLETE；完整未过门槛为COMPLETE / STOP_FIXED_RECIPE；全部研究门槛和经济优先实际暴露满足才为DEVELOPMENT_CANDIDATE。
+
+远端Python：/home/hzeng/envs/MASKCO_env/bin/python
+远端项目：/home/hzeng/project/MASKCO-Main
+远端入口：/home/hzeng/project/MASKCO-Main/_rbs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/canonical_split_entry.py
+远端输出：/home/hzeng/project/MASKCO-Main/_rbs01r/outputs
+远端封包：/home/hzeng/project/MASKCO-Main/_rbs01r/recovery/evidence.zip
+本地批次：D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\results\static_delivery\route_block_economic_split_20261109\attempt01
+本地回收原件：D:\PyCharm_\MASKCO-Main\_rbs01\recovered
+报告：本地批次/report/RESULTS.md、summary.json、paired_by_case.csv、cell_metrics_and_costs.csv、matrix_status_304.csv。
+累计执行账：本地批次/activity_close.json及准备包/execution_activity_once.json。
+
+总保护36000秒包含本轮全部准备。准备扣账见activity.json，未来可用=36000−累计已用。
+传输/资格/加载共1800秒；304×60=18240秒；单元附加2432秒；远端审计3600秒；封包/下载/报告共3600秒；其他共享928秒。
+始终保护7200秒审计与回收，阶段上限及全局上限同时生效，预留不重复扣账。
+整数请求池、单元及阶段额度以plan_DISABLED.json和REQUEST_BUDGET_DISABLED.json为准；不跨池、不扩额。
+不够容纳剩余矩阵×68及必要收尾就停止启动，失败原件仍在回收预留内处理。
+
+零数值重试、零修复重启、不重跑成功单元、不补种子、不自动追加版本。
+METHOD_FINAL、12终点、16/5/4/4及历史STOP不变。正式测试、统一比较、周期监控、提交、推送关闭。

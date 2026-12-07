@@ -1,0 +1,22 @@
+{
+  "purpose": "train-only global cached masked pair acceptance",
+  "files": [
+    "runner.py",
+    "pool_search.py",
+    "masked_repair.cpp"
+  ],
+  "seconds": 9,
+  "worker": "pool_search.py",
+  "block_timeout_s": 180,
+  "blocks": [
+    {
+      "case": "r101",
+      "role": "train",
+      "seed": 1000,
+      "arms": [
+        "BANKPAIR",
+        "BANKPAIR_D"
+      ]
+    }
+  ]
+}

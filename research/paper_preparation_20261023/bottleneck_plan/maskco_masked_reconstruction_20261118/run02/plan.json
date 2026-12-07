@@ -1,0 +1,56 @@
+{
+  "registered_utc": "2026-11-18 10:05:01 UTC",
+  "condition": "Run01 A is COMPLETE, pass_gate=false. No second training or strong-baseline slots from run01 have started.",
+  "evidence_available_at_registration": "Training completion, counts and end-to-end execution status only. Arm U and diagnostic rates not read.",
+  "training_root": 2000,
+  "checkpoint": "original fold0 repeat0; no new training",
+  "geometries": [
+    101,
+    106,
+    110,
+    115,
+    120,
+    125,
+    129,
+    134,
+    139,
+    143,
+    148
+  ],
+  "search_seeds": [
+    24700,
+    24701
+  ],
+  "arms": [
+    "SINGLE",
+    "REPLAY",
+    "REFRESH"
+  ],
+  "seconds_per_cell": 60,
+  "midpoint": "after five of ten customers have been inserted",
+  "readout": "same frozen Top8 and strict regret-2 at every insertion",
+  "mechanism": "on the same 22 archived-solution masks, first five placements identical across three arms, and replay must reproduce single final routes without deadline",
+  "gate": {
+    "refresh_minus_replay": {
+      "mean_U_at_least": 15,
+      "positive_geometries_at_least": 7,
+      "both_seed_means_positive": true
+    },
+    "refresh_minus_single": {
+      "mean_U_at_least": 25,
+      "positive_geometries_at_least": 7,
+      "both_seed_means_positive": true
+    },
+    "refresh_minus_registered_A_dist_descriptive_only": true
+  },
+  "ceiling": {
+    "additional_training": 0,
+    "additional_timed_cells": 66,
+    "nominal_search_s": 3960,
+    "stage_protection_s": 4800,
+    "combined_campaign_cells": 132,
+    "combined_campaign_s": 18000,
+    "deadline_utc": "2026-11-18T14:40:56Z"
+  },
+  "stop": "Always close after this panel. A primary pass retains the original conditional B/strong branch and excludes this alternative."
+}

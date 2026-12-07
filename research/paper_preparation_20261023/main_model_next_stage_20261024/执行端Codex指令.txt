@@ -1,0 +1,32 @@
+工作区：D:\PyCharm_\MASKCO-Main
+
+本轮执行“固定MASKCO冷链适配版的开发收口与统一比较交接准备”。只整理既有材料，不启动数值实验。主模型定型不以超过ALNS为条件；不为名次追加调参。
+
+先读当前AGENTS.md、项目当前状态、算法实现交付与后续评估方案_v1.md、repeat03完整RESULTS和checkpoint_catalog；再读CC_Compare/results/ten_methods_20261021/final_dev_delivery_20261024/下README、METHODS_FINAL.json、comparison_results.csv、后续评估计划.md。
+
+以research/paper_preparation_20261023/main_model_next_stage_20261024/下的主模型下一阶段方案.md、MODEL_SELECTION.json、统一比较准备.md及UNIFIED_COMPARISON_DRAFT.json为本轮指导。
+
+一、版本决定
+固定当前maskco_base冷链适配，算法改动0，不把它命名为已成立的新改进方法。1440步、mask20、batch1、AdamW lr/wd1e-4、clip1、default训练；compiled/highest、remove10/top8、vectorized精确regret2、singleton、无全位置回退、严格改善及预算内独立审计保持。
+实现以repeat03实际运行源码快照为准；复用postrun_identity已有记录。工作区若存在不同源码，列出差异和身份，不静默覆盖、混用或重新实验。不要重做全仓SHA、72冻结件或60128个incumbent审计。
+
+二、检查点和训练策略
+保留f0_r0至f3_r2全部12份最终1440步权重，不按验证成绩选最好种子、不选中间点、不合成在线集成。训练根种子2000+100*fold+10*repeat，mask根种子、shuffle根+1；训练实例/教师依现行各fold角色。权重和优化器保留远端原位置，本地只引用既有目录/身份；不下载或加载大权重。
+repeat03的705完整结果和3000/3001/3002搜索种子保留原身份；不重启、不补跑、不改种子。已经STOP的方案不恢复。经济候选诊断不是本轮封版前置，不调用旧codex_phaseA_prompt_20261024.txt；若执行端另有独立授权的已启动作业，只记录实际状态，不因本次交接重启或扩大。
+
+三、交付开发版本清单
+在尚不存在的新目录research/paper_preparation_20261023/main_model_locked_handoff_20261024/内生成README.md、METHOD_FINAL.json、CHECKPOINTS.json及证据引用表。
+逐项固定业务模型/单位与约束、实现快照、依赖/精度、教师与训练角色、训练种子/更新数、12份checkpoint、推理与搜索参数、GPU/CPU实际资源、在线计时/加载JIT/收尾边界。使用已有报告和身份，不启动模型验证。新清单不得写入ACTIVE访问策略或改变全局协议。
+资料齐全时标DEVELOPMENT_VERSION_LOCKED_FOR_HANDOFF，同时formal_comparison_qualified=false。未能核实的字段明确NOT_VERIFIED并列具体缺口，不用猜测填满。不以未超过ALNS为由追加工作。
+
+四、统一比较只形成预算申请和执行前规格
+只读使用ALNS、VNS、AM、POMO、DeepACO、CaR交付，不修改任何CC_Compare文件或RF/CaDA分支。run10均值仅作其原C2/CPU/种子面板参照，绝不与repeat03宏平均混排。
+主模型和六对照的最小新C2对齐草案为108单元：三份fold0主权重各四实例×三搜索种子，共36；六对照各12，共72。条件为main_Product1/0.8/名义价值，搜索1000/1001/1002，新批次新登记。使用已给草案逐单元列真实父谱系、配置、权重、种子和资格状态。
+拟统一全CPU单线程、60秒；主模型CPU资格尚未验证，必须写明未就绪，本轮不做前向、暖机或性能测试。对比方法保留run10原生机制和推理参数。旧分数不能拼入新统一表；四个对比权重只有fold0角色，不跨其他折套用。
+为108项形成预算申请表及前置资格的限量方案草案，不登记、不预留、不上传、不启动。纯在线1.80 CPU小时，拟外层容量4 CPU小时只是后续审批用的规划，不是已测时长或本次授权。
+
+五、正式协议和统计交接
+主要比较与统计家族保持publication_experiment_freeze_v1.json不变，记录modified_MaskCO和基础适配目前没有不同处理对象这一缺口。不得将同一模型列作两个方法，不自行取消或更换比较、增加Holm家族或给虚构差额。
+正式101—110、outer-test、正式新训练和全部新评估均关闭。四几何的开发可见性、训练重复与搜索重复区别、原VNS身份和对比端formal资格缺口如实保留。
+
+本轮资源为本地普通CPU、GPU0小时，预计30—60分钟材料整理；不能因资料缺口转成新实验。最终汇报当前模型身份、锁定资产、缺失字段、108项草案及所需独立授权，交付后结束。基础预算16/5/4/4不变，不合并或退款其他账本；监控保持PAUSED，不提交或推送。

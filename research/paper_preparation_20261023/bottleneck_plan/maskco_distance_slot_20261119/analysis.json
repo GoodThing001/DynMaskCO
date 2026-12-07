@@ -1,0 +1,350 @@
+{
+  "decision": "POSITIVE_OVER_DIST_CONFIRMED",
+  "winner": "SLOT",
+  "mechanism": {
+    "blocks": 22,
+    "improved": 12,
+    "tied": 10,
+    "worse": 0,
+    "geometry_wins": 8,
+    "mean_gain_U": 244.34633609545867,
+    "counts": {
+      "BASE": {
+        "ranked_positions": 131780,
+        "exact_positions": 9680
+      },
+      "SLOT": {
+        "slot_decisions": 1210,
+        "ranked_positions": 131296,
+        "exact_positions": 11198,
+        "slot_changed": 282
+      }
+    },
+    "differences": {
+      "quality_loss_value_U": 136.99921093006228,
+      "distance_km": -360.20281013780317,
+      "refrigeration_cost_U": -21.142736887718375,
+      "used_vehicles": -0.5454545454545454
+    }
+  },
+  "cells": 120,
+  "worker_cpu_s": 7074.266884738,
+  "stages": {
+    "dev_SLOT": {
+      "candidate": "SLOT",
+      "comparisons": {
+        "BASE": {
+          "left": "SLOT",
+          "right": "BASE",
+          "mean_U": 102453.22915342297,
+          "mean_delta_U": 482.3510699728595,
+          "baseline_mean_U": 101970.87808345012,
+          "positive_geometries": 6,
+          "total_geometries": 11,
+          "positive_cells": 22,
+          "cells": 22,
+          "by_geo": {
+            "xtw_n101_derived": 207.53552743997716,
+            "xtw_n106_p100": -153.69943345986394,
+            "xtw_n110_p100": 67.79885130763364,
+            "xtw_n115_p100": 43.994923695980106,
+            "xtw_n120_p100": -47.214906099050495,
+            "xtw_n125_p100": 5066.222696387034,
+            "xtw_n129_p100": 334.9731517172904,
+            "xtw_n134_p100": -60.44271160924836,
+            "xtw_n139_p100": -305.1708844175082,
+            "xtw_n143_p100": 250.54371798213288,
+            "xtw_n148_p100": -98.6791632429231
+          },
+          "by_seed": {
+            "24800": 437.8867432375195,
+            "24801": 526.8153967081995
+          },
+          "worst_block": [
+            "xtw_n139_p100",
+            24801,
+            -594.2844945393881
+          ],
+          "passed": true,
+          "bootstrap95_U": [
+            -61.77869286383022,
+            1441.1072246242475
+          ],
+          "delta_percent": 0.473028259674411,
+          "profit_contributions_U": {
+            "quality_loss_value_U": -298.2577415038517,
+            "distance_km": 741.008626388968,
+            "refrigeration_cost_U": 39.60018508774584
+          }
+        },
+        "DIST": {
+          "left": "SLOT",
+          "right": "DIST",
+          "mean_U": 102453.22915342297,
+          "mean_delta_U": 419.4350563440078,
+          "baseline_mean_U": 102033.79409707896,
+          "positive_geometries": 6,
+          "total_geometries": 11,
+          "positive_cells": 22,
+          "cells": 22,
+          "by_geo": {
+            "xtw_n101_derived": 309.3536838659347,
+            "xtw_n106_p100": -252.12830284696975,
+            "xtw_n110_p100": 878.2794072306692,
+            "xtw_n115_p100": -211.1302639992282,
+            "xtw_n120_p100": -212.0719174705864,
+            "xtw_n125_p100": 3861.7307777786336,
+            "xtw_n129_p100": 187.17800649273795,
+            "xtw_n134_p100": -203.11296158016557,
+            "xtw_n139_p100": -228.12520941167168,
+            "xtw_n143_p100": 341.62954638903557,
+            "xtw_n148_p100": 142.18285333569656
+          },
+          "by_seed": {
+            "24800": 473.79607676675494,
+            "24801": 365.0740359212607
+          },
+          "worst_block": [
+            "xtw_n139_p100",
+            24801,
+            -714.4623443005112
+          ],
+          "passed": true,
+          "bootstrap95_U": [
+            -77.75939156965387,
+            1179.6641708783852
+          ],
+          "delta_percent": 0.4110746444897862,
+          "profit_contributions_U": {
+            "quality_loss_value_U": -103.4119691417316,
+            "distance_km": 473.06130118479547,
+            "refrigeration_cost_U": 49.78572430094815
+          }
+        }
+      },
+      "accounting": {
+        "BASE": {
+          "cells": 22,
+          "selected_positive": 22,
+          "mean_U": 101970.87808345012,
+          "mean_iterations": 3150.2727272727275,
+          "cpu_s": 1267.6061886390005,
+          "timed_s": 1320.0361167029478,
+          "forward_s": 430.794673522003,
+          "recorded_forwards": 69328,
+          "route_cache_requests": 54450433,
+          "misses": 1164717,
+          "closing_audit_routes": 397
+        },
+        "DIST": {
+          "cells": 22,
+          "selected_positive": 22,
+          "mean_U": 102033.79409707896,
+          "mean_iterations": 5092.863636363636,
+          "cpu_s": 1317.3236929790007,
+          "timed_s": 1320.032108195126,
+          "forward_s": 0.0,
+          "recorded_forwards": 0,
+          "route_cache_requests": 82009162,
+          "misses": 1557998,
+          "closing_audit_routes": 396
+        },
+        "SLOT": {
+          "cells": 22,
+          "selected_positive": 22,
+          "mean_U": 102453.22915342297,
+          "mean_iterations": 2814.409090909091,
+          "cpu_s": 1272.9923672480002,
+          "timed_s": 1320.0508915260434,
+          "forward_s": 342.52453991770744,
+          "recorded_forwards": 61939,
+          "route_cache_requests": 52981237,
+          "misses": 1270840,
+          "closing_audit_routes": 372
+        }
+      }
+    },
+    "check_1_SLOT": {
+      "candidate": "SLOT",
+      "comparisons": {
+        "DIST": {
+          "left": "SLOT",
+          "right": "DIST",
+          "mean_U": 122494.51236802083,
+          "mean_delta_U": 73.97592264688653,
+          "baseline_mean_U": 122420.53644537395,
+          "positive_geometries": 6,
+          "total_geometries": 9,
+          "positive_cells": 18,
+          "cells": 18,
+          "by_geo": {
+            "xtw_n153_p100": 236.4237670849252,
+            "xtw_n157_p100": -3.6604339353798423,
+            "xtw_n162_p100": -13.97593614445941,
+            "xtw_n167_p100": 132.57031536490922,
+            "xtw_n172_p100": -85.4127184482204,
+            "xtw_n176_p100": 34.235124606460886,
+            "xtw_n181_p100": 180.64174287291826,
+            "xtw_n186_p100": 131.87597438556804,
+            "xtw_n190_p100": 53.08546803525678
+          },
+          "by_seed": {
+            "24810": 45.106168901636515,
+            "24811": 102.84567639213654
+          },
+          "worst_block": [
+            "xtw_n176_p100",
+            24810,
+            -316.7162376940032
+          ],
+          "passed": true,
+          "bootstrap95_U": [
+            12.300180960685895,
+            138.4288880916538
+          ],
+          "delta_percent": 0.060427706653528514,
+          "profit_contributions_U": {
+            "quality_loss_value_U": 67.73400882650347,
+            "distance_km": -1.9910457346995178,
+            "refrigeration_cost_U": 8.232959555081305
+          }
+        },
+        "DIST_MATCHED": {
+          "left": "SLOT",
+          "right": "DIST_MATCHED",
+          "mean_U": 122494.51236802083,
+          "mean_delta_U": 37.90051353054029,
+          "baseline_mean_U": 122456.6118544903,
+          "positive_geometries": 6,
+          "total_geometries": 9,
+          "positive_cells": 18,
+          "cells": 18,
+          "by_geo": {
+            "xtw_n153_p100": 189.30272626425722,
+            "xtw_n157_p100": -93.00619232514873,
+            "xtw_n162_p100": 120.52170775370905,
+            "xtw_n167_p100": 158.29366968087106,
+            "xtw_n172_p100": -258.9327988998266,
+            "xtw_n176_p100": -59.15305283207272,
+            "xtw_n181_p100": 16.482217014417984,
+            "xtw_n186_p100": 185.59486380314866,
+            "xtw_n190_p100": 82.00148131550668
+          },
+          "by_seed": {
+            "24810": 84.49003838618127,
+            "24811": -8.689011325100687
+          },
+          "worst_block": [
+            "xtw_n172_p100",
+            24811,
+            -454.04922495779465
+          ],
+          "passed": true,
+          "bootstrap95_U": [
+            -61.22240528592475,
+            126.70163541158611
+          ],
+          "delta_percent": 0.030950156922172376,
+          "profit_contributions_U": {
+            "quality_loss_value_U": 49.4322113399298,
+            "distance_km": -23.33452106459473,
+            "refrigeration_cost_U": 11.802823255206643
+          }
+        }
+      },
+      "accounting": {
+        "DIST": {
+          "cells": 18,
+          "selected_positive": 18,
+          "mean_U": 122420.53644537395,
+          "mean_iterations": 5810.166666666667,
+          "cpu_s": 1077.7966290129993,
+          "timed_s": 1080.0234347698279,
+          "forward_s": 0.0,
+          "recorded_forwards": 0,
+          "route_cache_requests": 77629247,
+          "misses": 1328227,
+          "closing_audit_routes": 298
+        },
+        "DIST_MATCHED": {
+          "cells": 18,
+          "selected_positive": 18,
+          "mean_U": 122456.6118544903,
+          "mean_iterations": 4948.222222222223,
+          "cpu_s": 1077.805804227,
+          "timed_s": 1080.0205962643959,
+          "forward_s": 0.0,
+          "recorded_forwards": 0,
+          "route_cache_requests": 66561278,
+          "misses": 1220421,
+          "closing_audit_routes": 290
+        },
+        "SLOT": {
+          "cells": 18,
+          "selected_positive": 18,
+          "mean_U": 122494.51236802083,
+          "mean_iterations": 3139.8888888888887,
+          "cpu_s": 1035.3922428309993,
+          "timed_s": 1080.0408436674625,
+          "forward_s": 293.41506607830524,
+          "recorded_forwards": 56536,
+          "route_cache_requests": 46621816,
+          "misses": 1052181,
+          "closing_audit_routes": 293
+        }
+      },
+      "distance_rule_effect": {
+        "left": "DIST_MATCHED",
+        "right": "DIST",
+        "mean_U": 122456.6118544903,
+        "mean_delta_U": 36.075409116346236,
+        "baseline_mean_U": 122420.53644537395,
+        "positive_geometries": 5,
+        "total_geometries": 9,
+        "positive_cells": 18,
+        "cells": 18,
+        "by_geo": {
+          "xtw_n153_p100": 47.121040820667986,
+          "xtw_n157_p100": 89.34575838976889,
+          "xtw_n162_p100": -134.49764389816846,
+          "xtw_n167_p100": -25.723354315961842,
+          "xtw_n172_p100": 173.5200804516062,
+          "xtw_n176_p100": 93.3881774385336,
+          "xtw_n181_p100": 164.15952585850027,
+          "xtw_n186_p100": -53.71888941758061,
+          "xtw_n190_p100": -28.9160132802499
+        },
+        "by_seed": {
+          "24810": -39.38386948454475,
+          "24811": 111.53468771723722
+        },
+        "worst_block": [
+          "xtw_n167_p100",
+          24810,
+          -378.93320227159165
+        ],
+        "passed": true,
+        "bootstrap95_U": [
+          -29.302734504786713,
+          99.19994880467473
+        ]
+      }
+    }
+  },
+  "accounting": {
+    "cells": 120,
+    "selected_positive": 120,
+    "mean_U": 111289.69767807398,
+    "mean_iterations": 4111.958333333333,
+    "cpu_s": 7048.916924937,
+    "timed_s": 7200.203991125803,
+    "forward_s": 1066.7342795180157,
+    "recorded_forwards": 187803,
+    "route_cache_requests": 380253173,
+    "misses": 7594384,
+    "closing_audit_routes": 2046
+  },
+  "closed_utc": "2026-11-19T03:11:54.178465+00:00",
+  "campaign_wall_s": 7678.178465,
+  "worker_wall_s": 7227.178465
+}

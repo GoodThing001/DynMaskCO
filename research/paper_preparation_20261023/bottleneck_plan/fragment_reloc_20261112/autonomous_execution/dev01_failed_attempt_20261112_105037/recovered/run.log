@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/fragment_worker.py", line 79, in <module>
+    worker.main()
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py", line 301, in main
+    run(workspace, Path(args.outputs), plan)
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py", line 237, in run
+    result = solve_tail(cell, predictor, quota, out)
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py", line 164, in solve_tail
+    result = run_online_cell(factory, Provider('B', predictor, quota, meter), 'maskco_base',
+  File "/home/hzeng/project/MASKCO-Main/_ofs01r/w/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/ofs_search.py", line 112, in run_online_cell
+    enter_closing()
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py", line 160, in closing
+    holder['tail'] = append_tail(holder['clock'], holder['cached'], bridge,
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/pilot_worker.py", line 109, in append_tail
+    tail = polish(clock.task, tuple(map(tuple, source['routes'])), source['score']['net_benefit_U'],
+  File "/home/hzeng/project/MASKCO-Main/_fra_dev01_20261112/fragment_worker.py", line 41, in polish
+    raise ValueError("Unknown fragment mode: " + mode)
+ValueError: Unknown fragment mode: ABLATION

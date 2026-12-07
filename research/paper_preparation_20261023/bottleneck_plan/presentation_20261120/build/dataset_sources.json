@@ -1,0 +1,212 @@
+{
+  "verified_at": "2026-11-20",
+  "scope": "固定 f0_r0 训练来源与 ORDER_SPLIT 已完成的 27 例主验证面板",
+  "slide_columns": ["数据集", "直接原件来源", "关联论文 / 发布", "本项目选取"],
+  "datasets": [
+    {
+      "id": "vrptwq_solomon",
+      "name": "VRPTWQ-Solomon",
+      "role": "固定模型训练来源",
+      "direct_source": {
+        "publisher": "Selin Hülagü 作者仓库",
+        "title": "vrptwq-solomon-instances",
+        "url": "https://github.com/SelinHulagu/vrptwq-solomon-instances",
+        "file": "vrptwq_instances.zip",
+        "project_commit": "58eadb8fe16a354b29877f402d17350ce639795d",
+        "project_archive_url": "https://codeload.github.com/SelinHulagu/vrptwq-solomon-instances/zip/58eadb8fe16a354b29877f402d17350ce639795d"
+      },
+      "publications": [
+        {
+          "authors": ["Selin Hülagü", "Claudio Ciancio", "Said Dabia", "Wout Dullaert"],
+          "title": "An Exact Algorithm for the Vehicle Routing Problem with Time Windows and Perishable Products",
+          "venue": "Transportation Science",
+          "year": 2026,
+          "volume_issue_pages": "60(5):675–695",
+          "online_date": "2026-05-04",
+          "doi": "10.1287/trsc.2025.0262",
+          "url": "https://pubsonline.informs.org/doi/10.1287/trsc.2025.0262",
+          "relation": "转换后 VRPTWQ 数据的关联论文"
+        },
+        {
+          "authors": ["Marius M. Solomon"],
+          "title": "Algorithms for the Vehicle Routing and Scheduling Problems with Time Window Constraints",
+          "venue": "Operations Research",
+          "year": 1987,
+          "volume_issue_pages": "35(2):254–265",
+          "doi": "10.1287/opre.35.2.254",
+          "url": "https://pubsonline.informs.org/doi/10.1287/opre.35.2.254",
+          "relation": "原始 Solomon 布局与时窗底座"
+        }
+      ],
+      "project_selection": {
+        "source_cases": 56,
+        "customers_per_case": 100,
+        "coldchain_eligible_cases": 47,
+        "coldchain_geometry_groups": 4,
+        "checkpoint": "f0_r0 / seed 2000 / 1440 updates",
+        "checkpoint_training_cases": 38,
+        "checkpoint_training_geometry_groups": 2,
+        "checkpoint_training_composition": "R 23 + RC 15；R101–R112、R201–R211、RC101–RC108、RC201–RC204、RC206–RC208",
+        "mapping": "读取作者已转换的 100 客户原件；坐标 km、需求 kg、时域 1440 分钟，服务 90 分钟。任务目标与严格评价由本项目统一定义。"
+      },
+      "slide_row": ["VRPTWQ-Solomon\n训练来源", "Hülagü 作者 GitHub\nvrptwq-solomon-instances", "Hülagü et al.\nTransportation Science, 2026\n底座：Solomon, OR, 1987", "原始 56 × 100 客；可行 47 / 4 几何\n固定 f0_r0：38 例 / 2 几何"],
+      "local_evidence": [
+        "C-VRP_Cold-chainVehicleRoutingProblem/data/classic_static_sources_20261020/VRPTWQ_Solomon/SNAPSHOT_PROVENANCE.json",
+        "C-VRP_Cold-chainVehicleRoutingProblem/docs/static_delivery_research_20261021/组合模型与数据尺度_v1.md",
+        "C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_adapt_repeat02_20261022/remote/repeat02/outputs/panel/training/f0_r0/training_plan.json"
+      ]
+    },
+    {
+      "id": "pdpcdpg_d100",
+      "name": "Dynamic PDPCDPG with Rolling-Horizon / PDPCDPG-D100",
+      "role": "丹麦配送请求主验证",
+      "direct_source": {
+        "publisher": "Emmanouil Nisyrios / Mendeley Data",
+        "title": "Dynamic PDPCDPG with Rolling-Horizon",
+        "version": "V2",
+        "date": "2026-07-14",
+        "doi": "10.17632/93w8ynrk59.2",
+        "url": "https://data.mendeley.com/datasets/93w8ynrk59/2",
+        "base_dataset_url": "https://orbit.dtu.dk/en/datasets/vehicle-routing-with-cross-docking/",
+        "base_dataset_doi": "10.11583/DTU.11786763.v1",
+        "base_dataset_release_year": 2020
+      },
+      "publications": [
+        {
+          "authors": ["E. Nisyrios", "K. Gkiotsalitis"],
+          "title": "The dynamic pickup and delivery problem for perishable goods with crossdock and time-windows using an event-based rolling-horizon approach",
+          "venue": null,
+          "year": null,
+          "url": "https://data.mendeley.com/datasets/93w8ynrk59/2",
+          "relation": "Mendeley V2 作者说明关联的论文；该来源未给出可核实的期刊、卷期和出版年份"
+        },
+        {
+          "authors": ["Min Wen", "Jesper Larsen", "Jens Clausen", "Jean-François Cordeau", "Gilbert Laporte"],
+          "title": "Vehicle routing with cross-docking",
+          "venue": "Journal of the Operational Research Society",
+          "year": 2009,
+          "volume_issue_pages": "60(12):1708–1718",
+          "doi": "10.1057/jors.2008.108",
+          "url": "https://orbit.dtu.dk/en/publications/vehicle-routing-with-cross-docking-2/",
+          "relation": "丹麦 Transvision 业务数据底座；与直接采用的 2026 V2 易腐品数据包分列"
+        }
+      ],
+      "project_selection": {
+        "source_parent_instances": ["Data200_a", "Data200_b", "Data200_c", "Data200_d", "Data200_e"],
+        "cases": 5,
+        "customers_per_case": 100,
+        "geometry_groups": 5,
+        "identifiers": ["dk_complement_a", "dk_complement_b", "dk_complement_c", "dk_complement_d", "dk_complement_e"],
+        "selection": "每个 200 请求母实例取与前批 100 请求集合不重复的其余 100 个配送请求，保留作者配送时窗。",
+        "mapping": "配送阶段投影；米转公里，需求按原 33 托盘容量对应本任务 20 吨。采用共同冷链净效益目标。"
+      },
+      "slide_row": ["PDPCDPG-D100\n丹麦配送投影", "Nisyrios / Mendeley Data\nV2，2026-07-14\nDOI 10.17632/93w8ynrk59.2", "底座：Wen et al.\nJORS, 2009\nDTU 数据归档 V1, 2020", "a–e 五个 200 请求母实例\n各取 100 请求补集\n5 例 / 5 几何"],
+      "local_evidence": [
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_requests.json",
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/RESULTS.md",
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/来源输入对照.md"
+      ]
+    },
+    {
+      "id": "xtw_p100",
+      "name": "XTW / XTW-p100",
+      "role": "XTW 主验证",
+      "direct_source": {
+        "publisher": "CVRPLIB / XTW 作者团队",
+        "url": "https://galgos.inf.puc-rio.br/cvrplib/en/vrptw/instances",
+        "release_date": "2026-11-02",
+        "documentation_url": "https://galgos.inf.puc-rio.br/cvrplib/uploads/files/vrptw_challenge/instances.pdf"
+      },
+      "publications": [
+        {
+          "authors": ["Eduardo Uchoa", "Igor Malheiros", "Eduardo Queiroga", "Rafael Martinelli", "Anand Subramanian"],
+          "title": "Generation of the XTW and XLTW Instances",
+          "venue": "CVRPLIB technical note",
+          "year": 2026,
+          "date": "2026-10-31",
+          "doi": null,
+          "url": "https://galgos.inf.puc-rio.br/cvrplib/uploads/files/vrptw_challenge/instances.pdf",
+          "relation": "XTW 的时窗、服务时间、时域和容量生成说明"
+        },
+        {
+          "authors": ["Eduardo Uchoa", "Diego Pecin", "Artur Pessoa", "Marcus Poggi", "Thibaut Vidal", "Anand Subramanian"],
+          "title": "New benchmark instances for the Capacitated Vehicle Routing Problem",
+          "venue": "European Journal of Operational Research",
+          "year": 2017,
+          "volume_issue_pages": "257(3):845–858",
+          "doi": "10.1016/j.ejor.2016.08.012",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0377221716306270",
+          "relation": "X 系列坐标和需求底座；2017 不是 XTW 的发布年份"
+        }
+      ],
+      "project_selection": {
+        "source_family_cases": 100,
+        "source_family_customers": "100–1000",
+        "cases": 10,
+        "customers_per_case": 100,
+        "geometry_groups": 10,
+        "identifiers": ["xtw_n351_p100", "xtw_n359_p100", "xtw_n367_p100", "xtw_n376_p100", "xtw_n384_p100", "xtw_n393_p100", "xtw_n401_p100", "xtw_n411_p100", "xtw_n420_p100", "xtw_n429_p100"],
+        "selection": "预定连续十例，保留各自原仓库及前 100 个客户。",
+        "mapping": "原时窗、服务与需求按原时域、容量统一至 1440 分钟 / 20 吨冷链模型。"
+      },
+      "slide_row": ["XTW-p100", "CVRPLIB 原件\n2026-11-02 发布", "Uchoa et al.\nXTW 技术说明, 2026\nX 底座：EJOR, 2017", "n351–n429 固定连续十例\n原仓库 + 前 100 客\n10 例 / 10 几何"],
+      "local_evidence": [
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/heldout_sources.json",
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/RESULTS.md"
+      ]
+    },
+    {
+      "id": "gh800_p100",
+      "name": "Gehring–Homberger 800-customer VRPTW / GH800-p100",
+      "role": "GH800 主验证",
+      "direct_source": {
+        "publisher": "Gehring–Homberger 作者基准；SINTEF TOP 托管",
+        "url": "https://www.sintef.no/projectweb/top/vrptw/800-customers/",
+        "family_url": "https://www.sintef.no/projectweb/top/vrptw/homberger-benchmark/",
+        "version": "800-customer instance definitions"
+      },
+      "publications": [
+        {
+          "authors": ["Jörg Homberger", "Hermann Gehring"],
+          "title": "Two Evolutionary Metaheuristics for the Vehicle Routing Problem with Time Windows",
+          "venue": "INFOR",
+          "year": 1999,
+          "volume_issue_pages": "37(3):297–318",
+          "doi": "10.1080/03155986.1999.11732386",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/03155986.1999.11732386"
+        },
+        {
+          "authors": ["Jörg Homberger", "Hermann Gehring"],
+          "title": "A two-phase hybrid metaheuristic for the vehicle routing problem with time windows",
+          "venue": "European Journal of Operational Research",
+          "year": 2005,
+          "volume_issue_pages": "162(1):220–238",
+          "doi": "10.1016/j.ejor.2004.01.027",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0377221704000736"
+        }
+      ],
+      "project_selection": {
+        "source_customers_per_case": 800,
+        "cases": 12,
+        "customers_per_case": 100,
+        "geometry_groups": 5,
+        "selection": "C1、C2、R1、R2、RC1、RC2 六类各前两例；每例保留原仓库及原编号 1–100 客户。",
+        "identifiers": ["gh_c1_8_1_p100", "gh_c1_8_2_p100", "gh_c2_8_1_p100", "gh_c2_8_2_p100", "gh_r1_8_1_p100", "gh_r1_8_2_p100", "gh_r2_8_1_p100", "gh_r2_8_2_p100", "gh_rc1_8_1_p100", "gh_rc1_8_2_p100", "gh_rc2_8_1_p100", "gh_rc2_8_2_p100"],
+        "mapping": "原时窗、服务与需求按原时域、容量统一至 1440 分钟 / 20 吨冷链模型；5 几何按实际 p100 客户投影分组。"
+      },
+      "slide_row": ["GH800-p100", "Gehring–Homberger 基准\nSINTEF TOP 原件", "Homberger & Gehring\nINFOR, 1999\nEJOR, 2005", "800 客原件六类各前两例\n原仓库 + 前 100 客\n12 例 / 5 几何"],
+      "local_evidence": [
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/heldout_sources.json",
+        "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/reserved_validation/RESULTS.md"
+      ]
+    }
+  ],
+  "main_validation": {"cases": 27, "geometry_groups": 20, "search_seeds": 3, "methods": 13, "completed_endpoints": 1053},
+  "completed_xtw_low_overlap_supplement": {
+    "replaced": ["xtw_n359_p100", "xtw_n384_p100", "xtw_n420_p100"],
+    "added": ["xtw_n439_p100", "xtw_n459_p100", "xtw_n480_p100"],
+    "reused_cases": 7,
+    "new_endpoints": 117,
+    "local_evidence": "research/paper_preparation_20261023/bottleneck_plan/maskco_perishable_external_20261119/xtw_low_overlap/selection.json"
+  }
+}

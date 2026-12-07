@@ -1,0 +1,21 @@
+PREPARED_NOT_AUTHORIZED。未来需另获明确授权。
+授权须同时覆盖一次f0_r0/1440加载与既定预热、187项后审、一次中断D从0重做、116项首跑、117项后审及一次最终回收。
+按对应EXEC_TOOL_*_DISABLED.json的完整对象调用exec_command。仅使用工具层require_escalated，工作目录为D:\PyCharm_\MASKCO-Main。工具审批拒绝时停止，不改通道或权限重试。
+
+提交入口只执行一次，等待它返回持久启动回执。若返回UNKNOWN或工具会话失效，转到只读观察。禁止重复submit-once、旧dispatch.py run和直接启动worker。
+
+工作器在远端独立完成资源资格后的单次加载、继承审计、剩余搜索、剩余审计、累计费用闭合和终态保存。远端监管进程确认退出后生成唯一归档。
+
+观察按需查询同一job，退出码2表示信息尚不确定。观察会话失效只重新观察同一job。
+退出回执和归档回执均可读后调用回收入口。回收只读该归档，核验并发布一次报告，重复回收读取已有本地交付回执。
+
+未完成、超限、审计失败或归档失败不启动额外任务。保留首个失败、部分收据及实际消耗。原attempt01 NOT_COMPLETE原件保留。
+
+SUBMIT
+& "D:\AA_Py\A_Anaconda\python.exe" -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_resume_prepared_20261109\runtime\resume_dispatch.py" submit-once --prepared "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_resume_prepared_20261109" --authorized AUTHORIZED_RBS_FIXED_20261109_RESUME_ONCE
+
+OBSERVE
+& "D:\AA_Py\A_Anaconda\python.exe" -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_resume_prepared_20261109\runtime\resume_dispatch.py" observe-existing --prepared "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_resume_prepared_20261109" --job rbs_resume_attempt02
+
+RECOVER
+& "D:\AA_Py\A_Anaconda\python.exe" -B -X utf8 "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_resume_prepared_20261109\runtime\resume_dispatch.py" recover-existing --prepared "D:\PyCharm_\MASKCO-Main\research\paper_preparation_20261023\bottleneck_plan\route_block_economic_split_resume_prepared_20261109" --job rbs_resume_attempt02

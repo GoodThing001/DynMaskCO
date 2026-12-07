@@ -1,0 +1,93 @@
+{
+  "purpose": "train-only full comparator entrypoint",
+  "training_only": true,
+  "worker": "independent.py",
+  "seconds": 4,
+  "block_timeout_s": 170,
+  "files": [
+    "independent.py",
+    "runner.py",
+    "pool_search.py",
+    "masked_repair.cpp",
+    "qualification_method.json"
+  ],
+  "blocks": [
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "POOL"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "POOL_D"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "DIST"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "DIST_SLOT"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "ALNS"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "VNS"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "NDS-Econ"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "AttentionModel"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "POMO"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "CaR"
+      ]
+    },
+    {
+      "case": "r101",
+      "seed": 1000,
+      "arms": [
+        "DeepACO"
+      ]
+    }
+  ]
+}

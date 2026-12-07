@@ -1,0 +1,18 @@
+ERROR:2026-11-28 20:00:25,278:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+rw_ru120_p100 68501 value_half ORDER_SPLIT_D U=301412.022710
+rw_ru120_p100 68501 value_double ORDER_SPLIT_D U=1210230.346359
+rw_ru120_p100 68501 refrigeration_double ORDER_SPLIT_D U=604001.694252
+rw_ru120_p100 68501 distance_double ORDER_SPLIT_D U=603032.437014
+rw_ru120_p100 68501 ambient_303 ORDER_SPLIT_D U=604104.448998
+rw_ru120_p100 68501 base ORDER_SPLIT_D U=604244.730995
+rw_ru120_p100 68501 slow_decay ORDER_SPLIT_D U=605857.698970
+rw_ru120_p100 68501 fast_decay ORDER_SPLIT_D U=603181.497255
+rw_ru120_p100 68501 quality_085 ORDER_SPLIT_D U=604244.614292

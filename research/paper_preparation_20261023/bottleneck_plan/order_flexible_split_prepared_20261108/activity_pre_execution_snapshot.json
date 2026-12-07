@@ -1,0 +1,61 @@
+{
+  "schema": "ofs-activity-v1",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "local_acceptance": "LOCAL_ACCEPTANCE",
+  "local_acceptance_cases": 33,
+  "authorization": "NOT_AUTHORIZED",
+  "total_limit_s": 43200,
+  "preparation_limit_s": 5400,
+  "prior_package_activity_s": 0,
+  "preparation_actual_s": 4381.9065517,
+  "cumulative_activity_s": 4381.9065517,
+  "remaining_total_s": 38818.0934483,
+  "remaining_preparation_s": 1018.0934483000001,
+  "old_campaign_transfer_s": 0,
+  "sessions": [
+    {
+      "activity_id": "OFS_PREPARATION_01",
+      "phase": "preparation_and_local_acceptance",
+      "started_utc": "2026-11-08T05:49:45.1183534Z",
+      "ended_utc": "2026-11-08T07:02:46.7877255Z",
+      "started_tick": 2642501693834,
+      "ended_tick": 2686320759351,
+      "frequency_hz": 10000000,
+      "clock": "Windows QueryPerformanceCounter via System.Diagnostics.Stopwatch",
+      "actual_s": 4381.9065517,
+      "debit_s": 4381.9065517,
+      "approval_idle_excluded_s": 0,
+      "evidence": "activity_start.json and this recorded closing counter",
+      "real_instance_evaluations": 0,
+      "weights_loaded": 0,
+      "backbone_forwards": 0,
+      "remote_connections": 0
+    }
+  ],
+  "future_stage_base_s": {
+    "transport_qualification_load": 1800,
+    "online_nominal": 22800,
+    "audit_recovery_report_close": 7200,
+    "shared_once": 6000
+  },
+  "real_request_debits": {
+    "prep_strict": 0,
+    "core_strict": 0,
+    "post_closing_strict": 0,
+    "independent": 0,
+    "forward_attempts": 0,
+    "training": 0
+  },
+  "remote_qualification": "PENDING",
+  "scope_status": "DRAFT_NOT_AUTHORIZED",
+  "matrix_enabled": false,
+  "monitor": "PAUSED",
+  "formal_test": false,
+  "commit": false,
+  "push": false,
+  "notes": [
+    "人工接口计数仅属于验收夹具；真实请求池未发生消耗。",
+    "未来活动从新的单调时钟会话开始，并继承本文件cumulative_activity_s；审批空闲不自动计入。",
+    "共享6000秒只有一笔，阶段与总保护同时生效；旧专项费用及余额均不转入。"
+  ]
+}

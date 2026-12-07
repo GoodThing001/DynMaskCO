@@ -1,0 +1,47 @@
+{
+  "status": "STATIC_CHAIN_CONFIRMED",
+  "environment_initialized_per_process": true,
+  "initializer": "initialize_cpu_environment",
+  "before_all_worker_dispatches": [
+    "launcher",
+    "tests",
+    "real"
+  ],
+  "shared_output_directory": "D:\\PyCharm_\\MASKCO-Main\\research\\paper_preparation_20261023\\bottleneck_plan\\repair_reuse_replay_20261025\\r03",
+  "resource_get_has_no_default": true,
+  "unset_recorded_as_json_null": true,
+  "disk_interface": "shutil.disk_usage(str(out)).free",
+  "single_resource_regression_passed": true,
+  "original_algorithm_and_eight_tests_byte_identical": true,
+  "parent_failure_artifacts": [
+    "launcher_failure.log",
+    "process_completion.json"
+  ],
+  "child_failure_pattern": [
+    "worker_<phase>_failure.log",
+    "worker_<phase>_failure.json"
+  ],
+  "locked_actual_commands": {
+    "launcher": [
+      "D:\\AA_Py\\A_Anaconda\\python.exe",
+      "-B",
+      "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\tools\\run_repair_reuse_replay_r03.py",
+      "--worker",
+      "launcher"
+    ],
+    "tests": [
+      "D:\\AA_Py\\A_Anaconda\\python.exe",
+      "-B",
+      "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\tools\\run_repair_reuse_replay_r03.py",
+      "--worker",
+      "tests"
+    ],
+    "real": [
+      "D:\\AA_Py\\A_Anaconda\\python.exe",
+      "-B",
+      "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\tools\\run_repair_reuse_replay_r03.py",
+      "--worker",
+      "real"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+test_real_resource_capture_and_json_write (__main__.launcher_test_worker.<locals>.ActualResourceRegression.test_real_resource_capture_and_json_write) ... ERROR
+
+======================================================================
+ERROR: test_real_resource_capture_and_json_write (__main__.launcher_test_worker.<locals>.ActualResourceRegression.test_real_resource_capture_and_json_write)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\run_repair_reuse_replay_r02.py", line 121, in test_real_resource_capture_and_json_write
+    record_resources(OUT)
+  File "D:\PyCharm_\MASKCO-Main\C-VRP_Cold-chainVehicleRoutingProblem\tools\run_repair_reuse_replay_r02.py", line 113, in record_resources
+    thread_environment={k:os.environ[k] for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS','CUDA_VISIBLE_DEVICES','JAX_PLATFORMS')},
+                          ~~~~~~~~~~^^^
+  File "<frozen os>", line 714, in __getitem__
+KeyError: 'CUDA_VISIBLE_DEVICES'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.678s
+
+FAILED (errors=1)

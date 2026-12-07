@@ -1,0 +1,15 @@
+{
+  "status": "ISOLATED_SOURCE_PATCH_AND_FRAGMENT_EXTRACTION_PREPARED",
+  "source_revision": "222cce7",
+  "isolated_original": "source_original/HighsMipSolverData.cpp",
+  "isolated_patched": "source_patched/HighsMipSolverData.cpp",
+  "patch_matches_approved_draft": true,
+  "shared_environment_modified": false,
+  "original_storage_fragment": "      // if (!allow_try_again)\n      //   printf(\"repaired solution with value %g\\n\",\n      //   mipsolver_objective_value);\n      // store\n      mipsolver.row_violation_ = row_violation_;\n      mipsolver.bound_violation_ = bound_violation_;\n      mipsolver.integrality_violation_ = integrality_violation_;\n      mipsolver.solution_ = std::move(solution.col_value);\n      mipsolver.solution_objective_ = mipsolver_objective_value;\n",
+  "patched_storage_fragment": "      // if (!allow_try_again)\n      //   printf(\"repaired solution with value %g\\n\",\n      //   mipsolver_objective_value);\n      const bool current_feasible =\n          mipsolver.solution_objective_ != kHighsInf &&\n          mipsolver.bound_violation_ <=\n              mipsolver.options_mip_->mip_feasibility_tolerance &&\n          mipsolver.integrality_violation_ <=\n              mipsolver.options_mip_->mip_feasibility_tolerance &&\n          mipsolver.row_violation_ <=\n              mipsolver.options_mip_->mip_feasibility_tolerance;\n      const int sense = (int)mipsolver.orig_model_->sense_;\n      if (!current_feasible ||\n          sense * mipsolver_objective_value <\n              sense * mipsolver.solution_objective_) {\n        mipsolver.row_violation_ = row_violation_;\n        mipsolver.bound_violation_ = bound_violation_;\n        mipsolver.integrality_violation_ = integrality_violation_;\n        mipsolver.solution_ = std::move(solution.col_value);\n        mipsolver.solution_objective_ = mipsolver_objective_value;\n      }\n",
+  "caller_fragment": "  const bool possibly_store_as_new_incumbent = solobj < upper_bound;\n  const bool get_transformed_solution =\n      possibly_store_as_new_incumbent || execute_mip_solution_callback;\n  // Get the transformed objective and solution if required\n  const double transformed_solobj =\n      get_transformed_solution ? transformNewIntegerFeasibleSolution(\n                                     sol, possibly_store_as_new_incumbent)\n                               : 0;\n\n  if (possibly_store_as_new_incumbent) {\n    // #1463 use pre-computed transformed_solobj\n    solobj = transformed_solobj;\n    //    solobj = transformNewIntegerFeasibleSolution(sol);\n\n    if (solobj >= upper_bound) return false;\n\n    double prev_upper_bound = upper_bound;\n\n    upper_bound = solobj;",
+  "caller_unchanged": true,
+  "test_scope": "real source fragments compiled with state containers; no full HiGHS runtime or model",
+  "solver_calls": 0,
+  "route_evaluations": 0
+}

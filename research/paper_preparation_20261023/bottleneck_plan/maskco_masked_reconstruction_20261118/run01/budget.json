@@ -1,0 +1,83 @@
+{
+  "campaign": "MASKCO_RECONSTRUCTION_BALANCE_20261118",
+  "decision": "USER_DIRECTED_AUTONOMOUS_EXECUTION",
+  "start_utc": "2026-11-18T09:40:56Z",
+  "deadline_utc": "2026-11-18T14:40:56Z",
+  "wall_seconds": 18000,
+  "allocation_seconds": {
+    "preparation_resources_and_close": 1800,
+    "training_two_roots_including_compile": 6400,
+    "diagnostic_and_warmup": 1300,
+    "dev_A_66_cells": 4100,
+    "conditional_B_44_cells": 2800,
+    "conditional_strong_controls_22_cells": 1600
+  },
+  "candidate": "equal total visible/hidden teacher mass",
+  "single_candidate": true,
+  "stage_A": {
+    "roots": [
+      2000
+    ],
+    "geometries": [
+      101,
+      106,
+      110,
+      115,
+      120,
+      125,
+      129,
+      134,
+      139,
+      143,
+      148
+    ],
+    "search_seeds": [
+      24700,
+      24701
+    ],
+    "arms": [
+      "BASE",
+      "BALANCED",
+      "DIST"
+    ],
+    "seconds_per_cell": 60,
+    "pass": {
+      "balanced_minus_base_U": 25,
+      "positive_geometries": 7,
+      "balanced_minus_dist_U_strictly_above": 0
+    },
+    "diagnostic": "two common masks per geometry on one fixed archived development solution; reference-neighbour recovery, exact non-singleton best placement Top8 recall and whole repair U"
+  },
+  "stage_B": {
+    "condition": "A complete and all A gates pass",
+    "roots": [
+      2010
+    ],
+    "arms": [
+      "BASE",
+      "BALANCED"
+    ],
+    "same_geometries_and_seeds_as_A": true,
+    "pass": {
+      "balanced_minus_base_U": 25,
+      "positive_geometries": 7,
+      "both_search_seed_means_strictly_positive": true
+    }
+  },
+  "strong_comparison": {
+    "condition": "both gates pass",
+    "geometries": "same 11 development geometries",
+    "search_seed": 24700,
+    "arms": [
+      "ALNS",
+      "R"
+    ],
+    "candidate_reference": "fixed root 2000, A seed 24700, same host; measured in separate stage",
+    "pass": "positive mean and at least 7/11 vs both controls, descriptive development evidence"
+  },
+  "fresh_geometry_status": "separate locked panel required for an independent publication claim; formerly exposed panels excluded",
+  "max_optimizer_updates": 2880,
+  "max_timed_searches": 132,
+  "scope": "external XTW development, new loss only, existing historical budgets and formal outer-test untouched",
+  "resources": "one shared RTX5090, single CPU in timed search, up to four CPUs for compilation; stages serial"
+}

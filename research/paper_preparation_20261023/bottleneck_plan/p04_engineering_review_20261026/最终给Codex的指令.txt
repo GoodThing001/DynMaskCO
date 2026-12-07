@@ -1,0 +1,52 @@
+项目：D:\PyCharm_\MaskCO-main
+
+明确授权固定骨架局部诊断p04_5090的一次部署和单次执行。先读当前AGENTS、项目状态、p03报告及：
+research/paper_preparation_20261023/bottleneck_plan/p04_engineering_review_20261026/README.md
+
+一、使用已审查载荷
+直接复用同目录prepared_payload/中的独立启动器、工作器、数学模型、job.sh和原输入；不要重新生成Shell或重写一套启动框架。
+数学模型与p03原字节一致；原八上下文、顺序、局部域、目标、参数和判据保持。
+p01/p02/p03原件、失败与成本保持，只读复用已完成b02/workspace的冻结评价依赖。
+
+二、独占目录与路径
+本地结果：
+C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery/fixed_skeleton_gap_20261026/p04_5090/
+远端根：
+/home/hzeng/project/MASKCO-Main/C-VRP_Cold-chainVehicleRoutingProblem/research/fixed_skeleton_gap_20261026/p04_5090/
+任一已存在则停止。按prepared_payload相对结构上传source/、inputs/及job.sh，凭据原地使用。
+实际输出必须为远端根/outputs；P0为远端根/inputs/P0，上下文为远端根/inputs/archived_contexts8_DRAFT.json，工作器及数学模型均来自远端根/source/。
+冻结工作区仅来自原economic_destroy_region_20261025/b02/workspace，不改该目录或共享源码。
+
+三、上传后的LF和来源核验
+使用SFTP二进制上传；读回远端实际job.sh，与本地准备字节直接比较，要求无CR、无BOM、末尾LF，再执行bash -n <远端job.sh>。
+不能只依赖bash -n，也不能只检查本地脚本；不在远端p03修复重启。
+用指定解释器对远端p04实际源码做导入/路径预检，不调用main/numeric，不读客户TXT、不评价路线或求解。
+核对实际worker.OUT/P0、模型和profit_core的__file__、八ID及输入路径，不用重复填入同一个字符串充当路径一致性证据。
+
+四、固定服务器环境
+解释器：/home/hzeng/envs/MASKCO_env/bin/python
+Python3.10.19、NumPy2.2.6、SciPy1.15.3、psutil7.2.1。本条明确固定该服务器配方，不声称与本地版本一致。
+不安装、降级或升级共享环境。后台运行须用该绝对解释器及python -B。
+bash/tmux/taskset/timeout使用已核验的/usr/bin来源。
+
+五、只启动一次
+完成上述文件预检后，单次创建独立tmux会话maskco_fixed_skeleton_gap_p04_5090，以/usr/bin/bash执行已核验job.sh；不要把额外任务塞入此脚本。
+脚本将作业限制为CPU1；启动器再记录实际亲和性、一次资源准入及依赖。
+RAM≥4GiB、磁盘≥1GiB、RSS≤4GiB；GPU禁用、数值线程1、HiGHS threads=1。不足退出，不等待、重试、释放他人任务或降低门槛。
+启动器已经接入真实progress事件及服务器10项无数据检查（≤120秒，属于360秒非求解预留），必须实际执行通过；不得恢复为只继承本地结果，也不在正式启动之外重复运行这10项。
+全部通过才进入numeric。任何前置失败停止本批，不原地修复后再次启动。
+tmux发送后仅确认同一会话/标准启动或退出记录；确认不明时只读核对该作业，不能重发启动命令。
+
+六、预算与科学判据
+原8条各唯一求解，原生time_limit119秒/求解阶段120秒，建模及B审计30秒、端点审计30秒每条。
+数值作业保护1800秒，非求解预留360秒不借用；连接、上传、预检和回收合计≤600秒，端到端≤2400秒。
+求解调用≤8，不增加识别版本或性能pilot求解；完整状态≤16，严格路线请求≤1600、独立复算≤1600，总计≤3200，分池不借。
+每条先实际评分/独立审计B并检查其规范时刻嵌入，再求解；唯一返回端点重新按原口径审计，不调用repair补救。
+正常求解时限返回按原顺序继续；工程、模型、资源、额度或保存失败NOT_COMPLETE，停止后续启动，零自动重试。
+至少3/4实例各有一个独立审计通过、相对同源B改善>1U的见证，才支持锁定上下文存在性。无见证UNKNOWN；未认证浮点界valid_upper_U=null，不能宣称局部最优。
+
+七、回收与停止
+回收标准启动/退出原件、原生HiGHS日志、实际服务器10项检查、路径/版本/资源证据、逐上下文B及唯一端点、独立审计和分项成本。沿用现有回收与身份核验流程，不新增摘要体系。
+允许等待本次已启动作业结束并回收；不创建、启用或调整周期监控。
+完成后交付一次报告并停止，不自动追加、换求解器或进入在线算法。
+METHOD_FINAL、12终点、16/5/4/4及全部旧STOP、冻结对比方法保持；权重/前向/训练/在线MASKCO搜索0，新增validation0，正式测试关闭、监控PAUSED，不提交推送。

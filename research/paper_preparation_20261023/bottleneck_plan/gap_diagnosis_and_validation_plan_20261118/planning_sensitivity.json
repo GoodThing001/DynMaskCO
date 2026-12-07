@@ -1,0 +1,21 @@
+{
+  "purpose": "prospective sensitivity for a budget-limited independent geometry panel",
+  "input_source": "autonomous_timewindow_throughput_20261117/C/paired_blocks.csv",
+  "unit": "geometry mean over three archived seeds",
+  "prior_geometry_count": 9,
+  "planned_geometry_count": 10,
+  "planned_seeds_per_geometry": 3,
+  "test_model": "two-sided paired t; noncentral t power calculation",
+  "alpha": 0.05,
+  "target_power": 0.8,
+  "critical_value": "scipy.stats.t.ppf(0.975, 9)",
+  "power_formula": "nct.sf(critical, 9, d*sqrt(10)) + nct.cdf(-critical, 9, d*sqrt(10))",
+  "solver": "scipy.optimize.brentq for power(d)-0.8 on [0.001,10]",
+  "standardized_MDE": 0.9960013714742163,
+  "standard_deviation_multipliers": [0.75,1,1.5],
+  "prior_SD_P_minus_ALNS_U": 54.05287928157236,
+  "MDE_P_minus_ALNS_U": [40.37755642243224,53.83674189657632,80.75511284486448],
+  "prior_SD_P_minus_R_U": 16.06024369579956,
+  "MDE_P_minus_R_U": [11.997018560419873,15.996024747226498,23.994037120839746],
+  "limitations": "Prior seen-geometry variance need not transfer to new geometries or the split candidate. This is not observed power or a guarantee for a 25 U effect. The three seeds are not three independent geometries."
+}
