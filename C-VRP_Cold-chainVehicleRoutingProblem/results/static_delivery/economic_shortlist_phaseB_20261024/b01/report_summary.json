@@ -1,0 +1,161 @@
+{
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "decision": "STOP_PHASE_B_RULE",
+  "cells_saved": 48,
+  "cells_complete": 48,
+  "missing": [],
+  "incomplete": [],
+  "primary_mean_E_minus_H_U": -28.630123331106006,
+  "macro_differences": {
+    "fixed32_E_minus_H": 31.708564516236947,
+    "wall60_E_minus_H": -28.630123331106006,
+    "wall60_E_minus_D": 313.06346981033494
+  },
+  "positive_cases_wall60_E_H": 1,
+  "gates": {
+    "complete_audited_and_scope_resource_compliant": true,
+    "fixed32_E_minus_H_ge_0": true,
+    "wall60_E_minus_H_gt_1": false,
+    "wall60_positive_cases_ge_3": false,
+    "wall60_E_minus_D_gt_0": true
+  },
+  "scope_resource_compliant": true,
+  "resource_deviations": [],
+  "audit": {
+    "status": "PASS_ALL_RETAINED_COMPLETE_STATES",
+    "unique_states": 8610,
+    "max_absolute_error": 5.4569682106375694e-11,
+    "counts": {
+      "route_requests": 361560,
+      "independent_route_recomputations": 361560
+    },
+    "seconds": {
+      "independent_route_recomputation_s": 36.51841049850918,
+      "export_s": 45.45498100970872
+    }
+  },
+  "retained_candidate_records": 15064,
+  "incumbent_references": 1710,
+  "counters_from_saved_units": {
+    "direct_model_route_requests": 76608,
+    "total_route_requests": 12992571,
+    "route_requests": 12915963,
+    "route_requests_initialization": 4284,
+    "route_cache_misses": 179452,
+    "route_cache_hits": 12736511,
+    "route_requests_features": 615151,
+    "forward_attempts": 15087,
+    "forward_completions": 15087,
+    "repair_indices": 150711,
+    "ranked_positions": 110541832,
+    "top8_position_requests": 6631944,
+    "route_requests_exact_position": 6631944,
+    "route_requests_old_route_baseline": 2509181,
+    "singleton_requests": 828992,
+    "route_requests_singleton": 828992,
+    "inserted_customers": 150695,
+    "route_requests_repair_terminal_evaluate": 621107,
+    "route_requests_terminal_evaluate": 621107,
+    "route_requests_accept_audit": 67880,
+    "route_requests_closing_audit": 1995,
+    "route_requests_E_baseline_summary": 1014322
+  },
+  "warmup_forwards": 1,
+  "total_forwards": 15088,
+  "shell_main_wall_s": 1701.0,
+  "worker_phases": {
+    "preflight_s": 0.3480682959780097,
+    "loading_JIT_one_warmup_s": 21.912906367098913,
+    "closing_export_allowance_used_s": 2.191777502419427,
+    "unit_process_inclusive_s": 1553.9481973922811,
+    "fixed32_core_s": 111.75641988986172,
+    "wall60_core_s": 1440.0,
+    "independent_audit_report_s": 122.8426856151782,
+    "other_process_reserve_s": 0.023171528475359082
+  },
+  "authorized_end_to_main_finish_s": 1706.843848,
+  "selection_pack_upload_import_preflight_to_main_start_s": 5.843848,
+  "worker_full_wall_s": 1699.0750426528975,
+  "resource": {
+    "cpu": 3,
+    "gpu_index": 1,
+    "gpu_uuid": "GPU-2e4908ce-34eb-30fe-81e0-225de72fe8f2",
+    "admission": {
+      "utc": "2026-10-24T05:35:15.299565+00:00",
+      "gpu_index": 1,
+      "gpu_uuid": "GPU-2e4908ce-34eb-30fe-81e0-225de72fe8f2",
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_free_mib": 20376.0,
+      "shared_gpu_utilization_percent": 94.0,
+      "available_ram_gib": 170.8633041381836,
+      "free_disk_gib": 426.78746795654297,
+      "own_process_tree": [
+        {
+          "pid": 1836447,
+          "affinity": [
+            3
+          ]
+        }
+      ],
+      "main_process_sampled_rss_mib": 22.41015625,
+      "own_device_memory_peak_mib": null,
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8455C"
+    },
+    "telemetry_samples": 312,
+    "shared_gpu_utilization_mean": 48.717948717948715,
+    "gpu_free_min_mib": 19325.0,
+    "main_process_sampled_peak_rss_mib": 1097.3125,
+    "own_device_memory_peak_mib": null,
+    "wrapper_snapshot": "owned_tree_runtime_snapshot.json"
+  },
+  "versions": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "flax": "0.10.4",
+    "optax": "0.2.4",
+    "numpy": "2.2.6",
+    "psutil": "7.2.1"
+  },
+  "download_verification": {
+    "status": "PASS_SHA",
+    "files": 104,
+    "exit_code": 0
+  },
+  "validation_added": 0,
+  "base_budget": [
+    16,
+    5,
+    4,
+    4
+  ],
+  "formal_test": false,
+  "monitor": "PAUSED",
+  "retries": 0,
+  "stageA_checkpoint_only": true,
+  "repeat03_release_changed": false,
+  "next_experiment_authorized": false,
+  "observed_tradeoff": {
+    "wall60_E_completed_reconstructions": 2286,
+    "wall60_H_completed_reconstructions": 5576,
+    "E_to_H_reconstruction_fraction": 0.4099713055954089,
+    "E_minus_H_cost_components_U": {
+      "quality_loss_value_U": -149.39131011195968,
+      "distance_cost_U": 169.85543195344508,
+      "refrigeration_cost_U": 8.166001489614246
+    },
+    "interpretation": "better fixed-work quality did not produce same-time benefit; no exclusive causal bottleneck claim"
+  },
+  "postrun_identity": {
+    "status": "PASS",
+    "source_files": 10,
+    "root_files": 7,
+    "remaining_owned_workers": 0
+  },
+  "unmeasured_fields": [
+    "own_device_memory_peak",
+    "pure_device_and_transfer_exclusive_times",
+    "postprocess_frozen_cache_requests",
+    "isolated_import_preflight_elapsed"
+  ]
+}

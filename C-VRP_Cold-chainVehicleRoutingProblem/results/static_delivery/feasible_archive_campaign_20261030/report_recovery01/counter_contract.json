@@ -1,0 +1,95 @@
+{
+  "status": "PROVED_FOR_ATTEMPT01_SPARSE_COUNTERS",
+  "origin": "attempt01; original downloaded source; no module imports",
+  "source_identity_reference": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\feasible_archive_campaign_20261030\\attempt01\\postrun_identity.json",
+  "download_identity_reference": "D:\\PyCharm_\\MASKCO-Main\\C-VRP_Cold-chainVehicleRoutingProblem\\results\\static_delivery\\feasible_archive_campaign_20261030\\attempt01\\download_verification.json",
+  "producers": [
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\action_calibration_search.py",
+      "symbol": "Meter",
+      "line_start": 47,
+      "line_end": 59
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\completion_lookahead_accounting.py",
+      "symbol": "instrument",
+      "line_start": 107,
+      "line_end": 136
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\completion_lookahead_accounting.py",
+      "symbol": "solve_classical",
+      "line_start": 152,
+      "line_end": 194
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\completion_lookahead_amended_worker.py",
+      "symbol": "solve",
+      "line_start": 43,
+      "line_end": 95
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\profit_core.py",
+      "symbol": "ProfitTask",
+      "line_start": 56,
+      "line_end": 111
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\action_calibration_mechanism_v2.py",
+      "symbol": "Provider",
+      "line_start": 87,
+      "line_end": 108
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\feasible_archive_worker.py",
+      "symbol": "solve",
+      "line_start": 145,
+      "line_end": 173
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\feasible_archive_worker.py",
+      "symbol": "integrate",
+      "line_start": 176,
+      "line_end": 218
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\contextual_removal_worker.py",
+      "symbol": "audit_states",
+      "line_start": 222,
+      "line_end": 252
+    },
+    {
+      "file": "D:\\PyCharm_\\MASKCO-Main\\_fa01\\source\\C-VRP_Cold-chainVehicleRoutingProblem\\scripts\\static_profit\\economic_shortlist_phaseA.py",
+      "symbol": "independent_route",
+      "line_start": 70,
+      "line_end": 106
+    }
+  ],
+  "sparse_zero_rules": [
+    {
+      "kind": "integration",
+      "field": "direct_model_requests",
+      "evidence": "Meter.count is a fresh Counter; instrument direct_route increments this key by one on every entry; integrate saves the complete dict, with no counter deletion/reset. Cached task.route captures the original model.route before instrumentation; integration does not call task.initial/nearest_neighbour_witness. Absence is zero wrapper invocations."
+    },
+    {
+      "kind": "M-D",
+      "field": "forward_attempts",
+      "evidence": "Fresh Meter Counter; M-D installs Distance.heatmap returning -distance, with no Provider or quota.forward call. Final counts is the complete dict(meter.count)."
+    },
+    {
+      "kind": "ALNS",
+      "field": "forward_attempts",
+      "evidence": "Fresh Meter Counter inside solve_classical; timed.classical_search has no network Provider and CPU-only ALNS receives no predictor. Complete dict(meter.count) is saved before child result return."
+    }
+  ],
+  "prohibited_fallback": "No universal get(key,0); required or unproved missing fields remain Unknown; positive values are preserved; no global-balance imputation",
+  "other_fields_checked": [
+    "route_requests",
+    "online_independent_routes",
+    "forward_attempts",
+    "cache_hit",
+    "cache_miss"
+  ],
+  "numeric_calls": 0,
+  "original_records_modified": false
+}
