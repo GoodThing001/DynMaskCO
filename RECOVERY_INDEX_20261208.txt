@@ -135,3 +135,35 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
   CON（Windows 保留名，工作区内 0 字节占位）→ 无法提交
 
 维护：如后续新增/迁移目录，请同步更新本文件并在提交信息中注明。
+
+------------------------------------------------------------------------------
+十二、本地精简记录（2026-12-08，按用户决定只留 v1 + v2 + 论文稿）
+------------------------------------------------------------------------------
+本地精简后工作区：137104 文件 / 7.19 GiB（精简前 218,093 文件 / 32.90 GiB）。
+共删除 81 项、释放 25.73 GiB；逐项清单 tools/_local_slim_report.json。
+
+已删除（本地不保留，GitHub 与服务器仍可取证）：
+  C-VRP_Cold-chainVehicleRoutingProblem/archive/cc_compare_reorganization_20261021（7.46 GiB，第三方代码旧副本）
+  C-VRP_Cold-chainVehicleRoutingProblem/archive/transition_20261020 内 >5 MiB 文件（3 个证据 zip 已在服务器 _bulky_20261208/）
+  C-VRP_Cold-chainVehicleRoutingProblem/results/static_delivery 下 24 个历史运行目录（约 7.1 GiB；fixed_adapt_repeat03 保留）
+  C-VRP_Cold-chainVehicleRoutingProblem/results/workspace_sync_20261021 内 >5 MiB 文件
+  CC_Compare/results/{ten_methods_20261021, source_acquisition_20261021}（2.83 GiB）
+  research/paper_preparation_20261023/presentation_update_20261202/{archive,build,versions}（0.77 GiB）
+  research/paper_preparation_20261023/bottleneck_plan 下 11 个历史运行目录与 2 个证据 zip（约 3.6 GiB）
+
+保留（本地完整）：
+  C-VRP_…/{scripts,configs,data,docs,tools,comparisons,archive 的清单与 JSON}
+  C-VRP_…/results/static_delivery/fixed_adapt_repeat03_20261022（v1 完整复现：12 检查点 + 705 单元 + 审计）
+  C-VRP_…/results 其余小目录（README/JSON 摘要，< 50 MiB）
+  archive/project_baseline_20261203（checkpoints + 身份文件）、archive/p5_frozen_20261126
+  research/maskco_v2_20261203（v2 全部）、bottleneck_plan/final_paper_experiments（P5 全部）
+  research/paper_preparation_20261023 的稿件/图表/指南类小目录（manuscript*、supplementary、results_pipeline 等）
+  CC_Compare/{models,scripts,configs,docs}、project_guide_zh_20261202、根目录文档与 tools
+
+恢复方式：
+  git checkout -- <path>        从当前提交恢复任一被删文件（工作区 git 索引仍保留全部已发布文件）
+  git clone https://github.com/GoodThing001/DynMaskCO 取完整历史与全部已发布内容（提交 6f2189da）
+  sftp 5090:/home/hzeng/project/MASKCO-Main/_weights_20261208/ 与 _bulky_20261208/ 取权重与大文件
+
+注意：本地删除不改变 GitHub 内容；当前 git 工作区会显示大量 D（已删除）条目，
+     这是“本地精简”而非“仓库删除”，不要用 git commit -a 提交，否则会把删除同步到 GitHub。

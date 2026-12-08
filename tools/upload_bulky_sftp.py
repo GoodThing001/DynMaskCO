@@ -67,7 +67,8 @@ def _weights_sha() -> set[str]:
         data = json.loads((ROOT / "tools" / "_weights_upload_manifest.json").read_text(encoding="utf-8"))
     except Exception:
         return set()
-    return {str(x.get("sha256")) for x in data if x.get("ok")}
+    rows = data.get("files", data) if isinstance(data, dict) else data
+    return {str(x.get("sha256")) for x in rows if isinstance(x, dict) and x.get("ok")}
 
 
 WEIGHTS_SHA = _weights_sha()
