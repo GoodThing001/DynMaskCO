@@ -167,3 +167,24 @@ GitHub 已发布 HEAD 树：185,768 文件 / 11.73 GiB（2026-12-08 全量发布
 
 注意：本地删除不改变 GitHub 内容；当前 git 工作区会显示大量 D（已删除）条目，
      这是“本地精简”而非“仓库删除”，不要用 git commit -a 提交，否则会把删除同步到 GitHub。
+
+------------------------------------------------------------------------------
+十三、服务器（5090）清理 2026-12-08
+------------------------------------------------------------------------------
+  用户要求：5090 上也删掉没用的，避免服务器磁盘被占满。
+  结果：释放 177,658,302,095 B（约 165.45 GiB）；/home 由 1.4T/285G 可用变为
+        1.2T 已用 / 473G 可用（72%）；MASKCO-Main 由 191 GiB 降到 27 GiB。
+  远端已删（本地与 GitHub 均有副本，权重与大文件已备份）：
+    C-VRP_.../ckpts/*                     全部 21 个历史检查点目录（约 112 GiB，含 p0_fix 89 GiB）
+    C-VRP_.../results/*                   除 static_delivery 外的历史运行（a1_step3 19 GiB、a1_a3、i3_registered_* 等，约 30 GiB）
+    C-VRP_.../research/*                  历史运行目录与服务端 paper_preparation_20261023 副本（约 18 GiB）
+    C-VRP_.../archive/server_sync_20261021（1.6 GiB）与根 archive/*（1.3 GiB）
+    _maskco_* / _dpc_* / _fra_* / _ofs01r / _xtw* / _route_* / _throughput_* 等探针与实验脚手架目录
+    /home/hzeng/.cache/pip（pip cache purge：3569 文件 / 24.5 GB）
+  远端保留：
+    _weights_20261208（6.9 GiB，334 文件含 f0_r0/f0_r1/f0_r2 npz 与 MASKCO_code 权重）
+    _bulky_20261208（15 GiB，716 件大文件）
+    C-VRP_Cold-chainVehicleRoutingProblem（4.4 GiB：scripts/configs/data/docs/tools/comparisons/archive 清单 + results/static_delivery）
+    MASKCO_code（753 MiB）、CC_Compare（258 MiB）、research/paper_preparation_20261023（稿件全文）
+  说明：locked f0_r0（seed2000、1440 更新）与 P0–P5 取证材料均在
+        _weights_20261208/archive/project_baseline_20261203/checkpoints/ 与 local+GitHub 中，可恢复。
