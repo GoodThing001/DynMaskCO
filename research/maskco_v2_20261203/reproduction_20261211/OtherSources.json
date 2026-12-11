@@ -1,0 +1,29 @@
+{
+  "MVMoE": {
+    "publication": "MVMoE: Multi-Task Vehicle Routing Solver with Mixture-of-Experts",
+    "venue": "ICML 2024",
+    "paper": "https://proceedings.mlr.press/v235/zhou24c.html",
+    "source": "https://github.com/RoyalSkye/Routing-MVMoE/tree/af29e5af0595f94f3ecc3bc46d72df1089a62682",
+    "checkpoint": "MVMoE/pretrained/mvmoe_4e_n100/epoch-5000.pt",
+    "checkpoint_sha256": "554d6daea825e17d62c1b9db40d56869312923848504bdf4970663673c971bdc",
+    "author_variant": "100-customer multitask MVMoE/4E, top-2 of four input-choice experts, all six encoder layers and decoder, greedy POMO starts"
+  },
+  "RRNCO": {
+    "publication": "RRNCO: Towards Real-World Routing with Neural Combinatorial Optimization",
+    "venue": "ICLR 2026",
+    "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9446c291a8744a125a0bda5b18f4d5a1-Abstract-Conference.html",
+    "source": "https://github.com/ai4co/real-routing-nco/tree/823d510dadf4dd711730ec4fbf337c356a0de6ae",
+    "checkpoint": "RRNCO/checkpoints/rcvrptw/epoch_199.ckpt",
+    "checkpoint_sha256": "b1ff3191ee2f28c19e4807748b3c1b83522e1e96c6fb7bf9238442cf859464b3",
+    "author_variant": "RCVRPTW RRNetPolicy, dual distance-duration encoder, greedy multistart decode",
+    "cpu_inference": "torch.set_flush_denormal(True) on the RRNCO worker only. Training-case tensor and complete route equivalence are in RRNCO_cpu_equivalence.json."
+  },
+  "adapter": {
+    "project_measure": "maximize frozen cold-chain net benefit, subject to exact capacity, time windows, quality and return constraints",
+    "operations_charged_to_search": "original data normalization, every forward and decoding step, exact action masks, online full independent candidate audit",
+    "common_start": "same independently audited incumbent; frozen neural checkpoint loading occurs before the solve clock",
+    "start_order": "uniform seed permutation of all 100 first customers, in batches of eight then four; new permutation and geometric view after all 100 starts",
+    "views": "eight distance-preserving Euclidean transformations in fixed order",
+    "adaptation": "native pretrained decoder and route-state updates with common strict cold-chain action mask and publication evaluation"
+  }
+}

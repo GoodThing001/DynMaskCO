@@ -1,0 +1,903 @@
+{
+  "mode": "wait-batch",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 12,
+      "strict_states": 1538,
+      "strict_routes": 18047,
+      "maximum_error_U": 0.0,
+      "contrasts": {
+        "pair_v1_minus_v1": {
+          "delta_U": 520.8678565216251,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 722.9253854271374,
+            "vrppdl_nl_fr_2_f_p100": 318.8103276161128
+          },
+          "by_country": {
+            "BE": 722.9253854271374,
+            "NL": 318.8103276161128
+          },
+          "interval_U": [
+            520.8678565216251,
+            520.8678565216251
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "pair_v1_minus_v2": {
+          "delta_U": -236.6370185159758,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -234.3995766097214,
+            "vrppdl_nl_fr_2_f_p100": -238.8744604222302
+          },
+          "by_country": {
+            "BE": -234.3995766097214,
+            "NL": -238.8744604222302
+          },
+          "interval_U": [
+            -236.6370185159758,
+            -236.6370185159758
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "pair_v1_minus_alns60": {
+          "delta_U": -150.65540956627228,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -222.41141868772684,
+            "vrppdl_nl_fr_2_f_p100": -78.89940044481773
+          },
+          "by_country": {
+            "BE": -222.41141868772684,
+            "NL": -78.89940044481773
+          },
+          "interval_U": [
+            -150.65540956627228,
+            -150.65540956627228
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "single_v1_minus_v1": {
+          "delta_U": 528.4175053903746,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 737.8653006442182,
+            "vrppdl_nl_fr_2_f_p100": 318.9697101365309
+          },
+          "by_country": {
+            "BE": 737.8653006442182,
+            "NL": 318.9697101365309
+          },
+          "interval_U": [
+            528.4175053903746,
+            528.4175053903746
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "single_v1_minus_v2": {
+          "delta_U": -229.0873696472263,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -219.45966139264056,
+            "vrppdl_nl_fr_2_f_p100": -238.71507790181204
+          },
+          "by_country": {
+            "BE": -219.45966139264056,
+            "NL": -238.71507790181204
+          },
+          "interval_U": [
+            -229.0873696472263,
+            -229.0873696472263
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "single_v1_minus_alns60": {
+          "delta_U": -143.10576069752278,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -207.47150347064598,
+            "vrppdl_nl_fr_2_f_p100": -78.74001792439958
+          },
+          "by_country": {
+            "BE": -207.47150347064598,
+            "NL": -78.74001792439958
+          },
+          "interval_U": [
+            -143.10576069752278,
+            -143.10576069752278
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "single_v1_minus_pair_v1": {
+          "delta_U": 7.5496488687495,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 14.939915217080852,
+            "vrppdl_nl_fr_2_f_p100": 0.1593825204181485
+          },
+          "by_country": {
+            "BE": 14.939915217080852,
+            "NL": 0.1593825204181485
+          },
+          "interval_U": [
+            7.5496488687495,
+            7.5496488687495
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "double_v1_minus_v1": {
+          "delta_U": 563.457295560831,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 731.3841536543914,
+            "vrppdl_nl_fr_2_f_p100": 395.53043746727053
+          },
+          "by_country": {
+            "BE": 731.3841536543914,
+            "NL": 395.53043746727053
+          },
+          "interval_U": [
+            563.457295560831,
+            563.457295560831
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "double_v1_minus_v2": {
+          "delta_U": -194.0475794767699,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -225.94080838246737,
+            "vrppdl_nl_fr_2_f_p100": -162.15435057107243
+          },
+          "by_country": {
+            "BE": -225.94080838246737,
+            "NL": -162.15435057107243
+          },
+          "interval_U": [
+            -194.0475794767699,
+            -194.0475794767699
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "double_v1_minus_alns60": {
+          "delta_U": -108.06597052706638,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -213.9526504604728,
+            "vrppdl_nl_fr_2_f_p100": -2.179290593659971
+          },
+          "by_country": {
+            "BE": -213.9526504604728,
+            "NL": -2.179290593659971
+          },
+          "interval_U": [
+            -108.06597052706638,
+            -108.06597052706638
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "double_v1_minus_pair_v1": {
+          "delta_U": 42.5894390392059,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 8.45876822725404,
+            "vrppdl_nl_fr_2_f_p100": 76.72010985115776
+          },
+          "by_country": {
+            "BE": 8.45876822725404,
+            "NL": 76.72010985115776
+          },
+          "interval_U": [
+            42.5894390392059,
+            42.5894390392059
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "double_v1_minus_single_v1": {
+          "delta_U": 35.0397901704564,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -6.4811469898268115,
+            "vrppdl_nl_fr_2_f_p100": 76.56072733073961
+          },
+          "by_country": {
+            "BE": -6.4811469898268115,
+            "NL": 76.56072733073961
+          },
+          "interval_U": [
+            35.0397901704564,
+            35.0397901704564
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 1,
+          "gate": false
+        }
+      },
+      "gate": {
+        "single_v1": false,
+        "double_v1": false
+      }
+    },
+    "smoke_exit": 0,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_round150"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 12,
+      "strict_states": 1538,
+      "strict_routes": 18047,
+      "maximum_error_U": 0.0,
+      "contrasts": {
+        "pair_v1_minus_v1": {
+          "delta_U": 520.8678565216251,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 722.9253854271374,
+            "vrppdl_nl_fr_2_f_p100": 318.8103276161128
+          },
+          "by_country": {
+            "BE": 722.9253854271374,
+            "NL": 318.8103276161128
+          },
+          "interval_U": [
+            520.8678565216251,
+            520.8678565216251
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "pair_v1_minus_v2": {
+          "delta_U": -236.6370185159758,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -234.3995766097214,
+            "vrppdl_nl_fr_2_f_p100": -238.8744604222302
+          },
+          "by_country": {
+            "BE": -234.3995766097214,
+            "NL": -238.8744604222302
+          },
+          "interval_U": [
+            -236.6370185159758,
+            -236.6370185159758
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "pair_v1_minus_alns60": {
+          "delta_U": -150.65540956627228,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -222.41141868772684,
+            "vrppdl_nl_fr_2_f_p100": -78.89940044481773
+          },
+          "by_country": {
+            "BE": -222.41141868772684,
+            "NL": -78.89940044481773
+          },
+          "interval_U": [
+            -150.65540956627228,
+            -150.65540956627228
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "single_v1_minus_v1": {
+          "delta_U": 528.4175053903746,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 737.8653006442182,
+            "vrppdl_nl_fr_2_f_p100": 318.9697101365309
+          },
+          "by_country": {
+            "BE": 737.8653006442182,
+            "NL": 318.9697101365309
+          },
+          "interval_U": [
+            528.4175053903746,
+            528.4175053903746
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "single_v1_minus_v2": {
+          "delta_U": -229.0873696472263,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -219.45966139264056,
+            "vrppdl_nl_fr_2_f_p100": -238.71507790181204
+          },
+          "by_country": {
+            "BE": -219.45966139264056,
+            "NL": -238.71507790181204
+          },
+          "interval_U": [
+            -229.0873696472263,
+            -229.0873696472263
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "single_v1_minus_alns60": {
+          "delta_U": -143.10576069752278,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -207.47150347064598,
+            "vrppdl_nl_fr_2_f_p100": -78.74001792439958
+          },
+          "by_country": {
+            "BE": -207.47150347064598,
+            "NL": -78.74001792439958
+          },
+          "interval_U": [
+            -143.10576069752278,
+            -143.10576069752278
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "single_v1_minus_pair_v1": {
+          "delta_U": 7.5496488687495,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 14.939915217080852,
+            "vrppdl_nl_fr_2_f_p100": 0.1593825204181485
+          },
+          "by_country": {
+            "BE": 14.939915217080852,
+            "NL": 0.1593825204181485
+          },
+          "interval_U": [
+            7.5496488687495,
+            7.5496488687495
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "double_v1_minus_v1": {
+          "delta_U": 563.457295560831,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 731.3841536543914,
+            "vrppdl_nl_fr_2_f_p100": 395.53043746727053
+          },
+          "by_country": {
+            "BE": 731.3841536543914,
+            "NL": 395.53043746727053
+          },
+          "interval_U": [
+            563.457295560831,
+            563.457295560831
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "double_v1_minus_v2": {
+          "delta_U": -194.0475794767699,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -225.94080838246737,
+            "vrppdl_nl_fr_2_f_p100": -162.15435057107243
+          },
+          "by_country": {
+            "BE": -225.94080838246737,
+            "NL": -162.15435057107243
+          },
+          "interval_U": [
+            -194.0475794767699,
+            -194.0475794767699
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "double_v1_minus_alns60": {
+          "delta_U": -108.06597052706638,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -213.9526504604728,
+            "vrppdl_nl_fr_2_f_p100": -2.179290593659971
+          },
+          "by_country": {
+            "BE": -213.9526504604728,
+            "NL": -2.179290593659971
+          },
+          "interval_U": [
+            -108.06597052706638,
+            -108.06597052706638
+          ],
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "gate": false
+        },
+        "double_v1_minus_pair_v1": {
+          "delta_U": 42.5894390392059,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 8.45876822725404,
+            "vrppdl_nl_fr_2_f_p100": 76.72010985115776
+          },
+          "by_country": {
+            "BE": 8.45876822725404,
+            "NL": 76.72010985115776
+          },
+          "interval_U": [
+            42.5894390392059,
+            42.5894390392059
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "gate": false
+        },
+        "double_v1_minus_single_v1": {
+          "delta_U": 35.0397901704564,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -6.4811469898268115,
+            "vrppdl_nl_fr_2_f_p100": 76.56072733073961
+          },
+          "by_country": {
+            "BE": -6.4811469898268115,
+            "NL": 76.56072733073961
+          },
+          "interval_U": [
+            35.0397901704564,
+            35.0397901704564
+          ],
+          "wins": 1,
+          "ties": 0,
+          "losses": 1,
+          "gate": false
+        }
+      },
+      "gate": {
+        "single_v1": false,
+        "double_v1": false
+      }
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 20,
+      "endpoints": 120,
+      "strict_states": 87776,
+      "strict_routes": 1069273,
+      "maximum_error_U": 0.0,
+      "contrasts": {
+        "pair_v1_minus_v1": {
+          "delta_U": 3.2194487552529605,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 10.320517694883165,
+            "vrppdl_be_mo_2_f_p100": 4.455792651395313,
+            "vrppdl_be_th_2_f_p100": 24.617437870794674,
+            "vrppdl_be_tu_2_f_p100": -8.705300016430556,
+            "vrppdl_be_we_2_f_p100": 15.58295634938986,
+            "vrppdl_nl_fr_2_f_p100": 13.355307178047951,
+            "vrppdl_nl_mo_2_f_p100": -17.789641189519898,
+            "vrppdl_nl_th_2_f_p100": 22.390703135453805,
+            "vrppdl_nl_tu_2_f_p100": -15.139913149789209,
+            "vrppdl_nl_we_2_f_p100": -16.8933729716955
+          },
+          "by_country": {
+            "BE": 9.254280910006491,
+            "NL": -2.8153833995005697
+          },
+          "interval_U": [
+            -5.391375870964311,
+            12.232472509435159
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 4,
+          "gate": false
+        },
+        "pair_v1_minus_v2": {
+          "delta_U": 18.337498177941598,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 15.606049936643103,
+            "vrppdl_be_mo_2_f_p100": 52.245113039025455,
+            "vrppdl_be_th_2_f_p100": 18.4455761029094,
+            "vrppdl_be_tu_2_f_p100": 7.464952372392872,
+            "vrppdl_be_we_2_f_p100": 6.689508230032516,
+            "vrppdl_nl_fr_2_f_p100": 48.475681937037734,
+            "vrppdl_nl_mo_2_f_p100": -18.751821737649152,
+            "vrppdl_nl_th_2_f_p100": 21.71738014368748,
+            "vrppdl_nl_tu_2_f_p100": 2.134518797902274,
+            "vrppdl_nl_we_2_f_p100": 29.348022957434296
+          },
+          "by_country": {
+            "BE": 20.090239936200668,
+            "NL": 16.584756419682527
+          },
+          "interval_U": [
+            6.013884510520293,
+            31.03383911234995
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 1,
+          "gate": true
+        },
+        "pair_v1_minus_alns60": {
+          "delta_U": 44.98298896224442,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 15.606049936643103,
+            "vrppdl_be_mo_2_f_p100": 153.08116519387113,
+            "vrppdl_be_th_2_f_p100": 34.437876207666704,
+            "vrppdl_be_tu_2_f_p100": 10.347387649206212,
+            "vrppdl_be_we_2_f_p100": 31.784166330762673,
+            "vrppdl_nl_fr_2_f_p100": 73.71311919894652,
+            "vrppdl_nl_mo_2_f_p100": -9.541028044026461,
+            "vrppdl_nl_th_2_f_p100": 21.71738014368748,
+            "vrppdl_nl_tu_2_f_p100": 29.84219184925314,
+            "vrppdl_nl_we_2_f_p100": 88.84158115643368
+          },
+          "by_country": {
+            "BE": 49.051329063629964,
+            "NL": 40.91464886085887
+          },
+          "interval_U": [
+            19.70578757916519,
+            75.01616391408271
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 1,
+          "gate": true
+        },
+        "single_v1_minus_v1": {
+          "delta_U": -4.7965464711931425,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -2.554367478529457,
+            "vrppdl_be_mo_2_f_p100": -11.165766909587546,
+            "vrppdl_be_th_2_f_p100": 30.284641183083295,
+            "vrppdl_be_tu_2_f_p100": -24.585361609271786,
+            "vrppdl_be_we_2_f_p100": 34.461187468856224,
+            "vrppdl_nl_fr_2_f_p100": -2.487075801764149,
+            "vrppdl_nl_mo_2_f_p100": -14.57502423976257,
+            "vrppdl_nl_th_2_f_p100": -7.576645667264529,
+            "vrppdl_nl_tu_2_f_p100": -17.249091088640853,
+            "vrppdl_nl_we_2_f_p100": -32.51796056905005
+          },
+          "by_country": {
+            "BE": 5.288066530910146,
+            "NL": -14.88115947329643
+          },
+          "interval_U": [
+            -15.646231251927384,
+            6.185104328053785
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 8,
+          "gate": false
+        },
+        "single_v1_minus_v2": {
+          "delta_U": 10.321502951495496,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 2.731164763230481,
+            "vrppdl_be_mo_2_f_p100": 36.623553478042595,
+            "vrppdl_be_th_2_f_p100": 24.11277941519802,
+            "vrppdl_be_tu_2_f_p100": -8.415109220448358,
+            "vrppdl_be_we_2_f_p100": 25.56773934949888,
+            "vrppdl_nl_fr_2_f_p100": 32.633298957225634,
+            "vrppdl_nl_mo_2_f_p100": -15.537204787891824,
+            "vrppdl_nl_th_2_f_p100": -8.249968659030856,
+            "vrppdl_nl_tu_2_f_p100": 0.02534085905062966,
+            "vrppdl_nl_we_2_f_p100": 13.723435360079748
+          },
+          "by_country": {
+            "BE": 16.124025557104325,
+            "NL": 4.518980345886666
+          },
+          "interval_U": [
+            0.031357513689345154,
+            20.65938652291106
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 3,
+          "gate": true
+        },
+        "single_v1_minus_alns60": {
+          "delta_U": 36.96699373579831,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 2.731164763230481,
+            "vrppdl_be_mo_2_f_p100": 137.45960563288827,
+            "vrppdl_be_th_2_f_p100": 40.105079519955325,
+            "vrppdl_be_tu_2_f_p100": -5.532673943635018,
+            "vrppdl_be_we_2_f_p100": 50.66239745022904,
+            "vrppdl_nl_fr_2_f_p100": 57.870736219134415,
+            "vrppdl_nl_mo_2_f_p100": -6.326411094269133,
+            "vrppdl_nl_th_2_f_p100": -8.249968659030856,
+            "vrppdl_nl_tu_2_f_p100": 27.733013910401496,
+            "vrppdl_nl_we_2_f_p100": 73.21699355907913
+          },
+          "by_country": {
+            "BE": 45.08511468453362,
+            "NL": 28.84887278706301
+          },
+          "interval_U": [
+            12.612283558958243,
+            64.7632611730078
+          ],
+          "wins": 7,
+          "ties": 0,
+          "losses": 3,
+          "gate": true
+        },
+        "single_v1_minus_pair_v1": {
+          "delta_U": -8.015995226446103,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -12.874885173412622,
+            "vrppdl_be_mo_2_f_p100": -15.62155956098286,
+            "vrppdl_be_th_2_f_p100": 5.6672033122886205,
+            "vrppdl_be_tu_2_f_p100": -15.88006159284123,
+            "vrppdl_be_we_2_f_p100": 18.878231119466363,
+            "vrppdl_nl_fr_2_f_p100": -15.8423829798121,
+            "vrppdl_nl_mo_2_f_p100": 3.2146169497573283,
+            "vrppdl_nl_th_2_f_p100": -29.967348802718334,
+            "vrppdl_nl_tu_2_f_p100": -2.1091779388516443,
+            "vrppdl_nl_we_2_f_p100": -15.624587597354548
+          },
+          "by_country": {
+            "BE": -3.9662143790963453,
+            "NL": -12.06577607379586
+          },
+          "interval_U": [
+            -15.737622494662808,
+            0.05672266281065873
+          ],
+          "wins": 3,
+          "ties": 0,
+          "losses": 7,
+          "gate": false
+        },
+        "double_v1_minus_v1": {
+          "delta_U": 0.4354102591372797,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 7.298694334662287,
+            "vrppdl_be_mo_2_f_p100": 17.947456561974832,
+            "vrppdl_be_th_2_f_p100": 21.74925834129681,
+            "vrppdl_be_tu_2_f_p100": -3.1200214476702968,
+            "vrppdl_be_we_2_f_p100": 9.648909195690067,
+            "vrppdl_nl_fr_2_f_p100": 14.230788836604916,
+            "vrppdl_nl_mo_2_f_p100": -42.20515271203476,
+            "vrppdl_nl_th_2_f_p100": 40.18251264533319,
+            "vrppdl_nl_tu_2_f_p100": -39.64136657083873,
+            "vrppdl_nl_we_2_f_p100": -21.736976593645522
+          },
+          "by_country": {
+            "BE": 10.70485939719074,
+            "NL": -9.83403887891618
+          },
+          "interval_U": [
+            -13.358033498869844,
+            15.57337279183197
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 4,
+          "gate": false
+        },
+        "double_v1_minus_v2": {
+          "delta_U": 15.553459681825917,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 12.584226576422225,
+            "vrppdl_be_mo_2_f_p100": 65.73677694960497,
+            "vrppdl_be_th_2_f_p100": 15.577396573411534,
+            "vrppdl_be_tu_2_f_p100": 13.050230941153131,
+            "vrppdl_be_we_2_f_p100": 0.7554610763327219,
+            "vrppdl_nl_fr_2_f_p100": 49.3511635955947,
+            "vrppdl_nl_mo_2_f_p100": -43.167333260164014,
+            "vrppdl_nl_th_2_f_p100": 39.509189653566864,
+            "vrppdl_nl_tu_2_f_p100": -22.366934623147245,
+            "vrppdl_nl_we_2_f_p100": 24.504419335484272
+          },
+          "by_country": {
+            "BE": 21.540818423384916,
+            "NL": 9.566100940266915
+          },
+          "interval_U": [
+            -2.803617123238655,
+            33.78811538074005
+          ],
+          "wins": 8,
+          "ties": 0,
+          "losses": 2,
+          "gate": true
+        },
+        "double_v1_minus_alns60": {
+          "delta_U": 42.198950466128736,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 12.584226576422225,
+            "vrppdl_be_mo_2_f_p100": 166.57282910445065,
+            "vrppdl_be_th_2_f_p100": 31.56969667816884,
+            "vrppdl_be_tu_2_f_p100": 15.93266621796647,
+            "vrppdl_be_we_2_f_p100": 25.85011917706288,
+            "vrppdl_nl_fr_2_f_p100": 74.58860085750348,
+            "vrppdl_nl_mo_2_f_p100": -33.95653956654132,
+            "vrppdl_nl_th_2_f_p100": 39.509189653566864,
+            "vrppdl_nl_tu_2_f_p100": 5.340738428203622,
+            "vrppdl_nl_we_2_f_p100": 83.99797753448365
+          },
+          "by_country": {
+            "BE": 50.50190755081421,
+            "NL": 33.89599338144326
+          },
+          "interval_U": [
+            12.401499963812967,
+            77.16351255716509
+          ],
+          "wins": 9,
+          "ties": 0,
+          "losses": 1,
+          "gate": true
+        },
+        "double_v1_minus_pair_v1": {
+          "delta_U": -2.7840384961156817,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -3.0218233602208784,
+            "vrppdl_be_mo_2_f_p100": 13.491663910579518,
+            "vrppdl_be_th_2_f_p100": -2.8681795294978656,
+            "vrppdl_be_tu_2_f_p100": 5.585278568760259,
+            "vrppdl_be_we_2_f_p100": -5.934047153699794,
+            "vrppdl_nl_fr_2_f_p100": 0.8754816585569642,
+            "vrppdl_nl_mo_2_f_p100": -24.415511522514862,
+            "vrppdl_nl_th_2_f_p100": 17.791809509879386,
+            "vrppdl_nl_tu_2_f_p100": -24.50145342104952,
+            "vrppdl_nl_we_2_f_p100": -4.843603621950024
+          },
+          "by_country": {
+            "BE": 1.450578487184248,
+            "NL": -7.018655479415611
+          },
+          "interval_U": [
+            -10.33310264149768,
+            5.0795335889138
+          ],
+          "wins": 4,
+          "ties": 0,
+          "losses": 6,
+          "gate": false
+        },
+        "double_v1_minus_single_v1": {
+          "delta_U": 5.23195673033042,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 9.853061813191744,
+            "vrppdl_be_mo_2_f_p100": 29.113223471562378,
+            "vrppdl_be_th_2_f_p100": -8.535382841786486,
+            "vrppdl_be_tu_2_f_p100": 21.46534016160149,
+            "vrppdl_be_we_2_f_p100": -24.812278273166157,
+            "vrppdl_nl_fr_2_f_p100": 16.717864638369065,
+            "vrppdl_nl_mo_2_f_p100": -27.63012847227219,
+            "vrppdl_nl_th_2_f_p100": 47.75915831259772,
+            "vrppdl_nl_tu_2_f_p100": -22.392275482197874,
+            "vrppdl_nl_we_2_f_p100": 10.780983975404524
+          },
+          "by_country": {
+            "BE": 5.416792866280593,
+            "NL": 5.047120594380249
+          },
+          "interval_U": [
+            -9.455051529669126,
+            20.106220664638148
+          ],
+          "wins": 6,
+          "ties": 0,
+          "losses": 4,
+          "gate": true
+        }
+      },
+      "gate": {
+        "single_v1": false,
+        "double_v1": false
+      }
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 20,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

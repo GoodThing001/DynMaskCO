@@ -1,0 +1,265 @@
+{
+  "mode": "wait-batch",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 6,
+      "strict_states": 131,
+      "strict_routes": 10309,
+      "max_error_U": 0.0,
+      "scale": {}
+    },
+    "smoke_exit": 0,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_round153_attempt04"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143",
+      "_maskco_v2_20261208/round142_round153_attempt04"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 6,
+      "strict_states": 131,
+      "strict_routes": 10309,
+      "max_error_U": 0.0,
+      "scale": {}
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 32,
+      "endpoints": 96,
+      "strict_states": 3899,
+      "strict_routes": 272238,
+      "max_error_U": 0.0,
+      "scale": {
+        "200": {
+          "contrasts": {
+            "v1": {
+              "delta_U": 317.8296309377889,
+              "by_source": {
+                "GH": 289.86755694292515,
+                "XTW": 345.7917049326527
+              },
+              "by_seed": {
+                "72993": 288.55125450529044,
+                "72994": 347.1080073702874
+              },
+              "by_case": {
+                "gh_c1_6_1_p200": 235.3382692708401,
+                "gh_c2_6_1_p200": 238.79044474872353,
+                "gh_r1_6_1_p200": 575.6365661950549,
+                "gh_r2_6_1_p200": 195.1991718054269,
+                "gh_rc1_6_1_p200": 204.3733326945803,
+                "xtw_n716_p200": 497.238434668674,
+                "xtw_n819_p200": -5.871253720752293,
+                "xtw_n979_p200": 546.0079338500364
+              },
+              "interval_U": [
+                146.01206135762774,
+                451.6401637250858
+              ],
+              "wins": 7,
+              "losses": 1
+            },
+            "economic": {
+              "delta_U": 20.23997761629252,
+              "by_source": {
+                "GH": 208.9439216679777,
+                "XTW": -168.46396643539265
+              },
+              "by_seed": {
+                "72993": -0.8842689797440926,
+                "72994": 41.364224212329134
+              },
+              "by_case": {
+                "gh_c1_6_1_p200": 140.57949495501816,
+                "gh_c2_6_1_p200": 20.922364187747007,
+                "gh_r1_6_1_p200": 597.3478337089182,
+                "gh_r2_6_1_p200": 127.32378029907704,
+                "gh_rc1_6_1_p200": 158.5461351891281,
+                "xtw_n716_p200": 98.72380429432997,
+                "xtw_n819_p200": 65.14751896510461,
+                "xtw_n979_p200": -669.2632225656125
+              },
+              "interval_U": [
+                -196.9196222079714,
+                205.88036237840006
+              ],
+              "wins": 7,
+              "losses": 1
+            }
+          },
+          "blocks": 16,
+          "graph_timely": 16,
+          "graph_positive": 16,
+          "intervention_committed": 16,
+          "opening_s": 46.37546909227967,
+          "min_forwards_after": 9,
+          "mean_forwards": {
+            "v1": 38.0,
+            "economic": 38.0,
+            "economic_first": 38.0
+          }
+        },
+        "500": {
+          "contrasts": {
+            "v1": {
+              "delta_U": 1615.1367618640843,
+              "by_source": {
+                "GH": 718.1726950813202,
+                "XTW": 2512.1008286468486
+              },
+              "by_seed": {
+                "72993": 2554.2389463423247,
+                "72994": 676.0345773858442
+              },
+              "by_case": {
+                "gh_c1_6_1_p500": 2153.5284945958992,
+                "gh_c2_6_1_p500": -2261.8570386685897,
+                "gh_r1_6_1_p500": 3622.659637521603,
+                "gh_r2_6_1_p500": -2454.241595615458,
+                "gh_rc1_6_1_p500": 2530.773977573146,
+                "xtw_n716_p500": 2173.1552882006763,
+                "xtw_n819_p500": 229.21263738687503,
+                "xtw_n979_p500": 5133.934560352995
+              },
+              "interval_U": [
+                51.311956192536776,
+                3182.1553080045733
+              ],
+              "wins": 6,
+              "losses": 2
+            },
+            "economic": {
+              "delta_U": -3101.6595711120654,
+              "by_source": {
+                "GH": -5665.412155055703,
+                "XTW": -537.9069871684273
+              },
+              "by_seed": {
+                "72993": -2110.590880378133,
+                "72994": -4092.728261845997
+              },
+              "by_case": {
+                "gh_c1_6_1_p500": -5212.6497855708,
+                "gh_c2_6_1_p500": -6660.675400871463,
+                "gh_r1_6_1_p500": -7370.08343448001,
+                "gh_r2_6_1_p500": -4946.489874396357,
+                "gh_rc1_6_1_p500": -4137.1622799598845,
+                "xtw_n716_p500": 367.7653728186051,
+                "xtw_n819_p500": -177.07294516300726,
+                "xtw_n979_p500": -1804.41338916088
+              },
+              "interval_U": [
+                -3857.9222835881797,
+                -2389.7216708793608
+              ],
+              "losses": 7,
+              "wins": 1
+            }
+          },
+          "blocks": 16,
+          "graph_timely": 0,
+          "graph_positive": 0,
+          "intervention_committed": 0,
+          "opening_s": 45.68005181662738,
+          "min_forwards_after": 8,
+          "mean_forwards": {
+            "v1": 36.875,
+            "economic": 36.5,
+            "economic_first": 36.125
+          }
+        }
+      }
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 32,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143",
+      "_maskco_v2_20261208/round142_round153_attempt04"
+    ]
+  }
+}

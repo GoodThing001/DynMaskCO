@@ -1,0 +1,389 @@
+{
+  "mode": "pull",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 8,
+      "strict_states": 1738,
+      "strict_routes": 19708,
+      "max_error_U": 0.0,
+      "pool_accepted": 1,
+      "mean_pool_gain_U": 0.18200740999600384,
+      "contrasts": {
+        "v2": {
+          "delta_U": 14.994702672120184,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.0,
+            "vrppdl_nl_fr_2_f_p100": 29.989405344240367
+          },
+          "by_country": {
+            "BE": 0.0,
+            "NL": 29.989405344240367
+          },
+          "interval_U": [
+            14.994702672120184,
+            14.994702672120184
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 0
+        },
+        "v1": {
+          "delta_U": 765.3209586595913,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 967.8713626879035,
+            "vrppdl_nl_fr_2_f_p100": 562.7705546312791
+          },
+          "by_country": {
+            "BE": 967.8713626879035,
+            "NL": 562.7705546312791
+          },
+          "interval_U": [
+            765.3209586595913,
+            765.3209586595913
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        },
+        "alns60": {
+          "delta_U": 85.1756503040815,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 11.98815792199457,
+            "vrppdl_nl_fr_2_f_p100": 158.36314268616843
+          },
+          "by_country": {
+            "BE": 11.98815792199457,
+            "NL": 158.36314268616843
+          },
+          "interval_U": [
+            85.1756503040815,
+            85.1756503040815
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "gate": false
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 20,
+      "endpoints": 80,
+      "strict_states": 164702,
+      "strict_routes": 1995570,
+      "max_error_U": 0.0,
+      "pool_accepted": 10,
+      "mean_pool_gain_U": 4.762273018135602,
+      "contrasts": {
+        "v2": {
+          "delta_U": -0.6875732927423087,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.14789087382087018,
+            "vrppdl_be_mo_2_f_p100": -2.236521043741959,
+            "vrppdl_be_th_2_f_p100": 2.248215556581272,
+            "vrppdl_be_tu_2_f_p100": 1.088864741846919,
+            "vrppdl_be_we_2_f_p100": 3.758355568526895,
+            "vrppdl_nl_fr_2_f_p100": -6.722532690066146,
+            "vrppdl_nl_mo_2_f_p100": 0.0,
+            "vrppdl_nl_th_2_f_p100": 0.0,
+            "vrppdl_nl_tu_2_f_p100": 0.0,
+            "vrppdl_nl_we_2_f_p100": -5.160005934390938
+          },
+          "by_country": {
+            "BE": 1.0013611394067994,
+            "NL": -2.376507724891417
+          },
+          "interval_U": [
+            -2.2773221856120287,
+            0.7960383758516401
+          ],
+          "wins": 4,
+          "ties": 3,
+          "losses": 3
+        },
+        "v1": {
+          "delta_U": 5.452059281773108,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 23.9586434380617,
+            "vrppdl_be_mo_2_f_p100": 14.128977240965469,
+            "vrppdl_be_th_2_f_p100": -6.733791936087073,
+            "vrppdl_be_tu_2_f_p100": 12.76009950284788,
+            "vrppdl_be_we_2_f_p100": -1.807494662614772,
+            "vrppdl_nl_fr_2_f_p100": -1.3282897281460464,
+            "vrppdl_nl_mo_2_f_p100": -25.0898033198755,
+            "vrppdl_nl_th_2_f_p100": 11.58556145671173,
+            "vrppdl_nl_tu_2_f_p100": 33.68945671078109,
+            "vrppdl_nl_we_2_f_p100": -6.642765884913388
+          },
+          "by_country": {
+            "BE": 8.46128671663464,
+            "NL": 2.4428318469115764
+          },
+          "interval_U": [
+            -4.256696473980081,
+            15.21023433932103
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 5
+        },
+        "alns60": {
+          "delta_U": 42.63284698896095,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.6896037419355707,
+            "vrppdl_be_mo_2_f_p100": 40.65574728437059,
+            "vrppdl_be_th_2_f_p100": 30.43810167213087,
+            "vrppdl_be_tu_2_f_p100": 6.7444290173007175,
+            "vrppdl_be_we_2_f_p100": 36.9193599124992,
+            "vrppdl_nl_fr_2_f_p100": 111.7269162965531,
+            "vrppdl_nl_mo_2_f_p100": 36.58579753691447,
+            "vrppdl_nl_th_2_f_p100": 98.75061488462234,
+            "vrppdl_nl_tu_2_f_p100": 16.27402064416674,
+            "vrppdl_nl_we_2_f_p100": 47.54387889911595
+          },
+          "by_country": {
+            "BE": 23.08944832564739,
+            "NL": 62.17624565227452
+          },
+          "interval_U": [
+            25.487843970325553,
+            60.54063471795443
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "gate": false
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 20,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 8,
+      "strict_states": 1738,
+      "strict_routes": 19708,
+      "max_error_U": 0.0,
+      "pool_accepted": 1,
+      "mean_pool_gain_U": 0.18200740999600384,
+      "contrasts": {
+        "v2": {
+          "delta_U": 14.994702672120184,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.0,
+            "vrppdl_nl_fr_2_f_p100": 29.989405344240367
+          },
+          "by_country": {
+            "BE": 0.0,
+            "NL": 29.989405344240367
+          },
+          "interval_U": [
+            14.994702672120184,
+            14.994702672120184
+          ],
+          "wins": 1,
+          "ties": 1,
+          "losses": 0
+        },
+        "v1": {
+          "delta_U": 765.3209586595913,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 967.8713626879035,
+            "vrppdl_nl_fr_2_f_p100": 562.7705546312791
+          },
+          "by_country": {
+            "BE": 967.8713626879035,
+            "NL": 562.7705546312791
+          },
+          "interval_U": [
+            765.3209586595913,
+            765.3209586595913
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        },
+        "alns60": {
+          "delta_U": 85.1756503040815,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 11.98815792199457,
+            "vrppdl_nl_fr_2_f_p100": 158.36314268616843
+          },
+          "by_country": {
+            "BE": 11.98815792199457,
+            "NL": 158.36314268616843
+          },
+          "interval_U": [
+            85.1756503040815,
+            85.1756503040815
+          ],
+          "wins": 2,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "gate": false
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 20,
+      "endpoints": 80,
+      "strict_states": 164702,
+      "strict_routes": 1995570,
+      "max_error_U": 0.0,
+      "pool_accepted": 10,
+      "mean_pool_gain_U": 4.762273018135602,
+      "contrasts": {
+        "v2": {
+          "delta_U": -0.6875732927423087,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.14789087382087018,
+            "vrppdl_be_mo_2_f_p100": -2.236521043741959,
+            "vrppdl_be_th_2_f_p100": 2.248215556581272,
+            "vrppdl_be_tu_2_f_p100": 1.088864741846919,
+            "vrppdl_be_we_2_f_p100": 3.758355568526895,
+            "vrppdl_nl_fr_2_f_p100": -6.722532690066146,
+            "vrppdl_nl_mo_2_f_p100": 0.0,
+            "vrppdl_nl_th_2_f_p100": 0.0,
+            "vrppdl_nl_tu_2_f_p100": 0.0,
+            "vrppdl_nl_we_2_f_p100": -5.160005934390938
+          },
+          "by_country": {
+            "BE": 1.0013611394067994,
+            "NL": -2.376507724891417
+          },
+          "interval_U": [
+            -2.2773221856120287,
+            0.7960383758516401
+          ],
+          "wins": 4,
+          "ties": 3,
+          "losses": 3
+        },
+        "v1": {
+          "delta_U": 5.452059281773108,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 23.9586434380617,
+            "vrppdl_be_mo_2_f_p100": 14.128977240965469,
+            "vrppdl_be_th_2_f_p100": -6.733791936087073,
+            "vrppdl_be_tu_2_f_p100": 12.76009950284788,
+            "vrppdl_be_we_2_f_p100": -1.807494662614772,
+            "vrppdl_nl_fr_2_f_p100": -1.3282897281460464,
+            "vrppdl_nl_mo_2_f_p100": -25.0898033198755,
+            "vrppdl_nl_th_2_f_p100": 11.58556145671173,
+            "vrppdl_nl_tu_2_f_p100": 33.68945671078109,
+            "vrppdl_nl_we_2_f_p100": -6.642765884913388
+          },
+          "by_country": {
+            "BE": 8.46128671663464,
+            "NL": 2.4428318469115764
+          },
+          "interval_U": [
+            -4.256696473980081,
+            15.21023433932103
+          ],
+          "wins": 5,
+          "ties": 0,
+          "losses": 5
+        },
+        "alns60": {
+          "delta_U": 42.63284698896095,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.6896037419355707,
+            "vrppdl_be_mo_2_f_p100": 40.65574728437059,
+            "vrppdl_be_th_2_f_p100": 30.43810167213087,
+            "vrppdl_be_tu_2_f_p100": 6.7444290173007175,
+            "vrppdl_be_we_2_f_p100": 36.9193599124992,
+            "vrppdl_nl_fr_2_f_p100": 111.7269162965531,
+            "vrppdl_nl_mo_2_f_p100": 36.58579753691447,
+            "vrppdl_nl_th_2_f_p100": 98.75061488462234,
+            "vrppdl_nl_tu_2_f_p100": 16.27402064416674,
+            "vrppdl_nl_we_2_f_p100": 47.54387889911595
+          },
+          "by_country": {
+            "BE": 23.08944832564739,
+            "NL": 62.17624565227452
+          },
+          "interval_U": [
+            25.487843970325553,
+            60.54063471795443
+          ],
+          "wins": 10,
+          "ties": 0,
+          "losses": 0
+        }
+      },
+      "gate": false
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 20,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

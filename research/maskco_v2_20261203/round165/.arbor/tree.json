@@ -1,0 +1,230 @@
+{
+  "_counter": 13,
+  "root": "n0",
+  "nodes": {
+    "n0": {
+      "id": "n0",
+      "parent": null,
+      "depth": 0,
+      "status": "root",
+      "hypothesis": "Improve strict 60s fleet net benefit from independent construction",
+      "insight": "[from n1] Measure usable headroom in each source before fitting.\n[from n3] Equivalent strict moves can be computed faster; examine endpoint gain and composability by scale.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "",
+        "branch_ref": null
+      },
+      "created_at": 1796826425,
+      "updated_at": 1796829392
+    },
+    "n1": {
+      "id": "n1",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Seven-stop spatial groups have usable strict economic headroom on both sources",
+      "insight": "Larger route-coherent groups create headroom.",
+      "metadata": {
+        "dev_score": 4.557,
+        "test_score": null,
+        "result": "Seven-customer oracle headroom +4.557 U, positive on only 2/4 GH mothers.",
+        "branch_ref": "diagnostic"
+      },
+      "created_at": 1796826472,
+      "updated_at": 1796826938
+    },
+    "n2": {
+      "id": "n2",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Route deletion distance improves same-budget full search",
+      "insight": "Action ranking must change terminal reward",
+      "metadata": {
+        "dev_score": -491.17,
+        "test_score": null,
+        "result": "Removal savings loses to same-cost random at 60s",
+        "branch_ref": "online"
+      },
+      "created_at": 1796826472,
+      "updated_at": 1796829390
+    },
+    "n3": {
+      "id": "n3",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Exact route pricing reuse improves search throughput and endpoint value",
+      "insight": "Preserve search decisions and reuse exact route pricing\n[from n10] Source fleet limits and directed times can invalidate complete geometric solutions. Independent feasible starts restore coverage before improving net benefit.",
+      "metadata": {
+        "dev_score": 104.28,
+        "test_score": null,
+        "result": "Matched scans faster at all sizes, plus 104.28 U at 500 and 615.80 U at 1000",
+        "branch_ref": "kernel"
+      },
+      "created_at": 1796826473,
+      "updated_at": 1796838298
+    },
+    "n4": {
+      "id": "n4",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Frozen MaskCO edge disagreement improves out-of-mother group choice beyond economic features",
+      "insight": "Check residual benefit over geometry by source",
+      "metadata": {
+        "dev_score": 2.93,
+        "test_score": null,
+        "result": "Frozen edge regressors miss the source-wise gate",
+        "branch_ref": "selection"
+      },
+      "created_at": 1796826473,
+      "updated_at": 1796829391
+    },
+    "n5": {
+      "id": "n5",
+      "parent": "n1",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Route-coherent 18-customer restarts translate offline gains into higher wall-clock endpoints",
+      "insight": "Separate larger groups from the membership rule",
+      "metadata": {
+        "dev_score": 691.1,
+        "test_score": null,
+        "result": "Mixed large route restarts beat the small baseline but all-spatial eighteen is competitive",
+        "branch_ref": "route_online"
+      },
+      "created_at": 1796826939,
+      "updated_at": 1796829391
+    },
+    "n6": {
+      "id": "n6",
+      "parent": "n4",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Actual stagnation parents and cross-route reconnection features improve held-out-mother selection",
+      "insight": "Direct component decoding needs equal-cost online controls",
+      "metadata": {
+        "dev_score": -153.56,
+        "test_score": null,
+        "result": "Learned ordering loses to equal-cost first by 153.56 U at zero wins",
+        "branch_ref": "policy"
+      },
+      "created_at": 1796826939,
+      "updated_at": 1796829391
+    },
+    "n7": {
+      "id": "n7",
+      "parent": "n0",
+      "depth": 1,
+      "status": "executed",
+      "hypothesis": "Matched-budget economic and frozen heatmap gap predictors improve independently constructed fleets",
+      "insight": "Immediate gain ranking is accurate yet closed-loop prefixes matter.\n[from n8] Compare complete equal-budget solutions and align the time after construction to interpret retention.\n[from n12] To attribute a gain to learned edge scores, preserve the search budget and compare against the same forward pass with permuted labels.",
+      "metadata": {
+        "dev_score": -117.9,
+        "test_score": null,
+        "result": "At fixed prices the heat-augmented head gains 139.49 U over the economic head but trails the analytical constructor by 117.90 U.",
+        "branch_ref": "insertion"
+      },
+      "created_at": 1796829392,
+      "updated_at": 1796835818
+    },
+    "n8": {
+      "id": "n8",
+      "parent": "n7",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Verifying predicted changes with eight downstream insertions improves full fleets under equal search time",
+      "insight": "Validate how much initially improved topology survives a strong equal-time solver.",
+      "metadata": {
+        "dev_score": -209.72,
+        "test_score": null,
+        "result": "Eight future customers improve construction by 2832.06 U vs distance but lose 209.72 U by 60s.",
+        "branch_ref": "lookahead"
+      },
+      "created_at": 1796830055,
+      "updated_at": 1796831397
+    },
+    "n9": {
+      "id": "n9",
+      "parent": "n3",
+      "depth": 2,
+      "status": "merged",
+      "hypothesis": "On the reused strict kernel, eighteen spatial neighbors improve fixed-time endpoints on independent 500-customer mothers",
+      "insight": "Larger feasible spatial restarts repay their extra pricing cost in the development search.",
+      "metadata": {
+        "dev_score": 715.43,
+        "test_score": 772.502486,
+        "result": "Paired open-mother gain over reuse is 715.43 U at 500 and 1597.94 U at 1000, with both sources positive.",
+        "branch_ref": "combined"
+      },
+      "created_at": 1796832103,
+      "updated_at": 1796836795
+    },
+    "n10": {
+      "id": "n10",
+      "parent": "n3",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Reselect capped refrigerated fleets using source-published directed road travel times at fixed economic scoring",
+      "insight": "A fleet-feasible alternate opening restores coverage. Strictly capped reinsertion has no independent average gain here.",
+      "metadata": {
+        "dev_score": null,
+        "test_score": null,
+        "result": "Directed time and source K. At 1000, legal submissions rose from 4/6 to 6/6. The same dual opening alone restored all 6. The capped search beat cached ALNS by 256.21 U on three mothers; independent capped minus free reinsertion was -12.99 U on two mothers.",
+        "branch_ref": "road"
+      },
+      "created_at": 1796835128,
+      "updated_at": 1796836858
+    },
+    "n11": {
+      "id": "n11",
+      "parent": "n3",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Use strict two-customer savings to rank spatial restart peers at 500 customers",
+      "insight": "Ranking neighbors by singleton-pair savings depends on the delivery geometry.",
+      "metadata": {
+        "dev_score": 124.85286,
+        "test_score": null,
+        "result": "Exact pair affinity gains 356.15 U on GH and loses 106.44 U on XLTW, 5 of 8 mothers improve.",
+        "branch_ref": "pair_group"
+      },
+      "created_at": 1796835129,
+      "updated_at": 1796835816
+    },
+    "n12": {
+      "id": "n12",
+      "parent": "n7",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Use a true MASKCO heatmap as a third independent raw opening at 100 customers",
+      "insight": "A different starting basin alone explains some of the multi-start benefit.",
+      "metadata": {
+        "dev_score": -18.86,
+        "test_score": null,
+        "result": "True minus shuffled third opening is -14.05 U on GH, -23.67 U on XLTW and +8.48 U on the correlated Solomon family.",
+        "branch_ref": "portfolio_heat"
+      },
+      "created_at": 1796835130,
+      "updated_at": 1796835817
+    },
+    "n13": {
+      "id": "n13",
+      "parent": "n3",
+      "depth": 2,
+      "status": "executed",
+      "hypothesis": "Recombine feasible routes from a single independent trajectory at the time limit",
+      "insight": "Late route pooling has limited headroom on the XLTW source.",
+      "metadata": {
+        "dev_score": 5.23,
+        "test_score": null,
+        "result": "At 500 customers the same-run pool gains 5.23 U in replay; the XLTW stratum is flat. At 1000 the XLTW stratum loses 15.86 U.",
+        "branch_ref": "terminal_pool"
+      },
+      "created_at": 1796835131,
+      "updated_at": 1796835140
+    }
+  }
+}

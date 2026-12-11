@@ -1,0 +1,24 @@
+ERROR:2026-12-10 00:39:19,764:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+shared_prepare_begin {"case": "field_pb-0215_p1000", "block": 15, "original_routes": 7, "original_longest": 149, "probe_routes": 128, "probe_longest": 8, "policy": "feasible_segments8"}
+shared_prepare_end {"case": "field_pb-0215_p1000", "block": 15, "original_routes": 7, "original_longest": 149, "probe_routes": 128, "probe_longest": 8, "policy": "feasible_segments8", "split_prepare_s": 340.78534972667694}
+field_pb-0215_p1000 73982 heatmap_start fixed 24333.945468723316
+field_pb-0215_p1000 73982 reuse_spatial18 fixed 24304.436423519623
+field_pb-0215_p1000 73982 current_v2 fixed 23931.987570744463
+field_pb-0215_p1000 73982 nearest_start fixed 24209.929043601373
+field_pb-0215_p1000 73982 economic fixed 24278.308971961982
+field_pb-0215_p1000 73982 NDS-Econ fixed 23967.639513860988
+field_pb-0215_p1000 73982 mixed18 fixed 24267.046211486948
+field_pb-0215_p1000 73982 ALNS+ fixed 24011.78963049691
+field_pb-0215_p1000 73982 PyVRP-HGS fixed 24096.69659674813
+field_pb-0215_p1000 73982 reuse_mixed18 fixed 24267.38147487645
+field_pb-0215_p1000 73982 cached_ALNS fixed 24115.577112683877
+field_pb-0215_p1000 73982 reuse fixed 24281.355242018406
+field_pb-0215_p1000 73982 v1 fixed 23931.987570744463

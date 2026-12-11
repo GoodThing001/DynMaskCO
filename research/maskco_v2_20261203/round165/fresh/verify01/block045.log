@@ -1,0 +1,24 @@
+ERROR:2026-12-10 00:27:28,206:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round157/bundle/C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/ALNS/alns/accept/SimulatedAnnealing.py:102: RuntimeWarning: overflow encountered in exp
+  probability = np.exp(
+fresh_xltw-test-n2681_p500 73982 cached_ALNS fixed -13396.645273768667
+fresh_xltw-test-n2681_p500 73982 economic fixed -13713.639530382958
+fresh_xltw-test-n2681_p500 73982 current_v2 fixed -21140.13894413752
+fresh_xltw-test-n2681_p500 73982 mixed18 fixed -12530.416579812556
+fresh_xltw-test-n2681_p500 73982 nearest_start fixed -12114.64257877068
+fresh_xltw-test-n2681_p500 73982 v1 fixed -22295.75997851372
+fresh_xltw-test-n2681_p500 73982 reuse fixed -13375.221773339726
+fresh_xltw-test-n2681_p500 73982 heatmap_start fixed -11891.423503693502
+fresh_xltw-test-n2681_p500 73982 reuse_spatial18 fixed -12340.620711220907
+fresh_xltw-test-n2681_p500 73982 PyVRP-HGS fixed -16495.78093078907
+fresh_xltw-test-n2681_p500 73982 reuse_mixed18 fixed -12495.812351088776
+fresh_xltw-test-n2681_p500 73982 NDS-Econ fixed -18729.128002072473
+fresh_xltw-test-n2681_p500 73982 ALNS+ fixed -13820.017404419415

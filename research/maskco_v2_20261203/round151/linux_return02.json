@@ -1,0 +1,89 @@
+{
+  "mode": "pull",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": 1,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": {
+      "cpu0.log": "/bundle/research/maskco_v2_20261203/round142/runner.py\", line 86, in work\n    result = v2_arms.run(task, initial, block['seed'], block['seconds'], arm, prepared_v2, started=t)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/online.py\", line 30, in execute\n    return module.run(task,initial,seed,seconds,arm,prepared)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/midpoint.py\", line 103, in run\n    result = v1_native.run(task,initial,seed,seconds,variant)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round142/v1_native.py\", line 192, in run\n    result = prepared.pool.solve(prepared.library, SimpleNamespace(ProfitTask=task_factory),\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round142/v1/pool_search.py\", line 47, in solve\n    for i in buffer:\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/midpoint.py\", line 71, in intervene\n    with base.core.operation_scope(current_task):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/contextlib.py\", line 135, in __enter__\n    return next(self.gen)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py\", line 76, in restricted_scope\n    raise ScopeViolation('nested scope cannot widen task/artifact/operation permissions')\nexperiment_scope.ScopeViolation: nested scope cannot widen task/artifact/operation permissions\n"
+    },
+    "batch_diagnostics": null,
+    "smoke_driver": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/online.py\", line 174, in <module>\n    core.batch(args.output,args.cpus,args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round142/runner.py\", line 210, in batch\n    raise RuntimeError('At least one work lane failed. See individual logs and exit receipts.')\nRuntimeError: At least one work lane failed. See individual logs and exit receipts.\n",
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": 1,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": {
+      "cpu0.log": "/bundle/research/maskco_v2_20261203/round142/runner.py\", line 86, in work\n    result = v2_arms.run(task, initial, block['seed'], block['seconds'], arm, prepared_v2, started=t)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/online.py\", line 30, in execute\n    return module.run(task,initial,seed,seconds,arm,prepared)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/midpoint.py\", line 103, in run\n    result = v1_native.run(task,initial,seed,seconds,variant)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round142/v1_native.py\", line 192, in run\n    result = prepared.pool.solve(prepared.library, SimpleNamespace(ProfitTask=task_factory),\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round142/v1/pool_search.py\", line 47, in solve\n    for i in buffer:\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/midpoint.py\", line 71, in intervene\n    with base.core.operation_scope(current_task):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/contextlib.py\", line 135, in __enter__\n    return next(self.gen)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/C-VRP_Cold-chainVehicleRoutingProblem/scripts/static_profit/experiment_scope.py\", line 76, in restricted_scope\n    raise ScopeViolation('nested scope cannot widen task/artifact/operation permissions')\nexperiment_scope.ScopeViolation: nested scope cannot widen task/artifact/operation permissions\n"
+    },
+    "batch_diagnostics": null,
+    "smoke_driver": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round151/online.py\", line 174, in <module>\n    core.batch(args.output,args.cpus,args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round151_attempt02/bundle/research/maskco_v2_20261203/round142/runner.py\", line 210, in batch\n    raise RuntimeError('At least one work lane failed. See individual logs and exit receipts.')\nRuntimeError: At least one work lane failed. See individual logs and exit receipts.\n",
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

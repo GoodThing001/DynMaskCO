@@ -1,0 +1,24 @@
+ERROR:2026-12-10 00:12:23,937:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+shared_prepare_begin {"case": "field_pb-0223_p500", "block": 19, "original_routes": 3, "original_longest": 248, "probe_routes": 63, "probe_longest": 8, "policy": "feasible_segments8"}
+shared_prepare_end {"case": "field_pb-0223_p500", "block": 19, "original_routes": 3, "original_longest": 248, "probe_routes": 63, "probe_longest": 8, "policy": "feasible_segments8", "split_prepare_s": 66.49388481769711}
+field_pb-0223_p500 73982 PyVRP-HGS fixed 13545.115619525728
+field_pb-0223_p500 73982 economic fixed 13912.770093406434
+field_pb-0223_p500 73982 heatmap_start fixed 13866.585858584236
+field_pb-0223_p500 73982 current_v2 fixed 13468.314619200457
+field_pb-0223_p500 73982 v1 fixed 13479.25566486956
+field_pb-0223_p500 73982 nearest_start fixed 13591.574393338915
+field_pb-0223_p500 73982 reuse fixed 13912.770093406434
+field_pb-0223_p500 73982 NDS-Econ fixed 13212.783300922294
+field_pb-0223_p500 73982 mixed18 fixed 13941.54109556026
+field_pb-0223_p500 73982 cached_ALNS fixed 13563.28831789504
+field_pb-0223_p500 73982 reuse_spatial18 fixed 13935.673940927498
+field_pb-0223_p500 73982 reuse_mixed18 fixed 13942.956570617946
+field_pb-0223_p500 73982 ALNS+ fixed 13521.271738622718

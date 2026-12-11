@@ -1,0 +1,164 @@
+{
+  "mode": "wait-batch",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "base_files": 172,
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      },
+      "role": "confirmation"
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 6,
+      "strict_states": 1414,
+      "strict_routes": 16039,
+      "max_error_U": 0.0
+    },
+    "smoke_exit": 0,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_confirm01"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_confirm01"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "base_files": 172,
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      },
+      "role": "confirmation"
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 6,
+      "strict_states": 1414,
+      "strict_routes": 16039,
+      "max_error_U": 0.0
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 54,
+      "endpoints": 162,
+      "strict_states": 294356,
+      "strict_routes": 3602960,
+      "max_error_U": 0.0,
+      "contrasts": {
+        "v1": {
+          "equal_country_delta_U": 10.097077633081764,
+          "interval_95_U": [
+            -0.4259799722926833,
+            20.983186124770903
+          ],
+          "country_delta_U": {
+            "BE": 10.976682449893108,
+            "NL": 9.21747281627042
+          },
+          "by_day": {
+            "vrppdl_be_fr_3_f_p100": 15.25397369011383,
+            "vrppdl_be_fr_4_f_p100": 26.124663950050792,
+            "vrppdl_be_mo_3_f_p100": 8.845032406417886,
+            "vrppdl_be_mo_4_f_p100": 61.30670541175641,
+            "vrppdl_be_th_3_f_p100": 1.5390899095218629,
+            "vrppdl_be_tu_3_f_p100": 22.798729166504927,
+            "vrppdl_be_tu_4_f_p100": -5.979280944826314,
+            "vrppdl_be_we_3_f_p100": -17.65142800072984,
+            "vrppdl_be_we_4_f_p100": -13.447343539771586,
+            "vrppdl_nl_fr_3_f_p100": -10.144962755303519,
+            "vrppdl_nl_fr_4_f_p100": -1.5632687966281082,
+            "vrppdl_nl_mo_3_f_p100": -3.74347948388701,
+            "vrppdl_nl_mo_4_f_p100": 23.386510676296894,
+            "vrppdl_nl_th_3_f_p100": -32.525726206610365,
+            "vrppdl_nl_tu_3_f_p100": 31.25259268214965,
+            "vrppdl_nl_tu_4_f_p100": 20.009106750551535,
+            "vrppdl_nl_we_3_f_p100": 2.7920362895238213,
+            "vrppdl_nl_we_4_f_p100": 53.494446190340874
+          },
+          "day_wins": 11,
+          "day_ties": 0,
+          "day_losses": 7
+        },
+        "alns60": {
+          "equal_country_delta_U": 26.02235581586299,
+          "interval_95_U": [
+            16.93349340719494,
+            35.791027814347785
+          ],
+          "country_delta_U": {
+            "BE": 23.22967633194208,
+            "NL": 28.8150352997839
+          },
+          "by_day": {
+            "vrppdl_be_fr_3_f_p100": 7.092806472666173,
+            "vrppdl_be_fr_4_f_p100": 0.21531258541896628,
+            "vrppdl_be_mo_3_f_p100": 4.442236922254476,
+            "vrppdl_be_mo_4_f_p100": 20.15593048260295,
+            "vrppdl_be_th_3_f_p100": 64.0827146472487,
+            "vrppdl_be_tu_3_f_p100": 26.22687381475892,
+            "vrppdl_be_tu_4_f_p100": 24.61142646919082,
+            "vrppdl_be_we_3_f_p100": 50.86269112981972,
+            "vrppdl_be_we_4_f_p100": 11.377094463518006,
+            "vrppdl_nl_fr_3_f_p100": 45.45941354485694,
+            "vrppdl_nl_fr_4_f_p100": 56.519695619955506,
+            "vrppdl_nl_mo_3_f_p100": 13.55376021830792,
+            "vrppdl_nl_mo_4_f_p100": 1.0468710407343071,
+            "vrppdl_nl_th_3_f_p100": 46.17767407957581,
+            "vrppdl_nl_tu_3_f_p100": 16.37949238582708,
+            "vrppdl_nl_tu_4_f_p100": 4.571072050205355,
+            "vrppdl_nl_we_3_f_p100": 53.772611995702995,
+            "vrppdl_nl_we_4_f_p100": 21.854726762889186
+          },
+          "day_wins": 18,
+          "day_ties": 0,
+          "day_losses": 0
+        }
+      },
+      "dual_advantage": false
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 54,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_confirm01"
+    ]
+  }
+}

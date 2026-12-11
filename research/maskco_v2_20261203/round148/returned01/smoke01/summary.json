@@ -1,0 +1,297 @@
+{
+  "status": "PASS",
+  "smoke": true,
+  "blocks": 2,
+  "endpoints": 8,
+  "strict_states": 1188,
+  "strict_routes": 13558,
+  "max_error_U": 0.0,
+  "native_qualification": {
+    "pairs": 80,
+    "parity": true,
+    "by_mode": {
+      "greedy": 1.0084316068053498,
+      "regret": 1.5320706549361807
+    },
+    "gate": true
+  },
+  "contrasts": {
+    "v1": {
+      "delta_U": 2.668997006767313,
+      "by_day": {
+        "vrppdl_be_fr_2_f_p100": 5.337994013534626,
+        "vrppdl_nl_fr_2_f_p100": 0.0
+      },
+      "by_country": {
+        "BE": 5.337994013534626,
+        "NL": 0.0
+      },
+      "interval_U": [
+        2.668997006767313,
+        2.668997006767313
+      ],
+      "wins": 1,
+      "ties": 1,
+      "losses": 0
+    },
+    "v2": {
+      "delta_U": -757.4958438738395,
+      "by_day": {
+        "vrppdl_be_fr_2_f_p100": -956.1909872685792,
+        "vrppdl_nl_fr_2_f_p100": -558.8007004790998
+      },
+      "by_country": {
+        "BE": -956.1909872685792,
+        "NL": -558.8007004790998
+      },
+      "interval_U": [
+        -757.4958438738395,
+        -757.4958438738395
+      ],
+      "wins": 0,
+      "ties": 0,
+      "losses": 2
+    },
+    "alns60": {
+      "delta_U": -675.3806294191454,
+      "by_day": {
+        "vrppdl_be_fr_2_f_p100": -944.2028293465846,
+        "vrppdl_nl_fr_2_f_p100": -406.5584294917062
+      },
+      "by_country": {
+        "BE": -944.2028293465846,
+        "NL": -406.5584294917062
+      },
+      "interval_U": [
+        -675.3806294191454,
+        -675.3806294191454
+      ],
+      "wins": 0,
+      "ties": 0,
+      "losses": 2
+    }
+  },
+  "gate": false,
+  "records": [
+    {
+      "case": "vrppdl_be_fr_2_f_p100",
+      "seed": 72319,
+      "cpu": 5,
+      "country": "BE",
+      "seconds": 4,
+      "arm_order": [
+        "v1",
+        "v2",
+        "cached",
+        "alns60"
+      ],
+      "key": "vrppdl_be_fr_2_f_p100_72319",
+      "arms": {
+        "v1": {
+          "U": 131393.75826751295,
+          "selected_s": 3.590110848657787,
+          "elapsed_s": 3.998233489692211,
+          "strict_states": 7,
+          "strict_routes": 76,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "forwards": 3,
+          "iterations": 22215,
+          "native_route_requests": 4222416
+        },
+        "v2": {
+          "U": 132355.28724879507,
+          "selected_s": 3.4124596742913127,
+          "elapsed_s": 4.00143139064312,
+          "strict_states": 263,
+          "strict_routes": 3505,
+          "max_error_U": 0.0,
+          "graph": {
+            "started_s": 3.388744921423495,
+            "attempted": true,
+            "timely": true,
+            "accepted": true,
+            "first_ready_s": 3.4070102740079165,
+            "first_certificate_U": 132355.2872487951,
+            "graph_ready_s": 3.411368918605149,
+            "certificate_U": 132355.2872487951,
+            "pairs": 0,
+            "reused_positive_edges": 64,
+            "evaluated_s": 3.4124596742913127,
+            "strict_gain_U": 2.6191811374155805,
+            "strict_U": 132355.28724879507,
+            "audit_error_U": 2.9103830456733704e-11
+          },
+          "telemetry": {
+            "alns_return_s": 2.4034925419837236,
+            "alns_cutoff_s": 2.4,
+            "alns_iterations": 222,
+            "alns_rejected_late": 0,
+            "alns_walk_rejected_late": 1,
+            "single_cutoff_s": 2.9,
+            "single_return_s": 3.118050489574671,
+            "single_calls": {
+              "reference_calls": 2,
+              "candidate_calls": 16,
+              "late_calls": 0,
+              "batches": 1
+            },
+            "single_U": 132351.19687511315,
+            "pair_cutoff_s": 3.2,
+            "pair_return_s": 3.2008200623095036,
+            "pair_calls": 38,
+            "pair_rejected_late": 1,
+            "pair_U": 132352.66806765765,
+            "triple_cutoff_s": 3.65,
+            "triple_return_s": 3.3887377493083477,
+            "triple_calls": 128,
+            "triple_rejected_late": 0,
+            "triple_U": 132352.66806765765,
+            "continued_calls": 454,
+            "continued_rejected_late": 1
+          }
+        },
+        "cached": {
+          "U": 131399.0962615265,
+          "selected_s": 3.64667418692261,
+          "elapsed_s": 3.9986965637654066,
+          "strict_states": 6,
+          "strict_routes": 65,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "forwards": 3,
+          "iterations": 20228,
+          "native_route_requests": 4169329
+        },
+        "alns60": {
+          "U": 132343.29909087307,
+          "selected_s": 0.544136811979115,
+          "elapsed_s": 4.0063447607681155,
+          "strict_states": 400,
+          "strict_routes": 5352,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": {
+            "alns_return_s": 4.0055559715256095,
+            "alns_cutoff_s": 4,
+            "alns_iterations": 367,
+            "alns_rejected_late": 0,
+            "alns_walk_rejected_late": 1
+          }
+        }
+      }
+    },
+    {
+      "case": "vrppdl_nl_fr_2_f_p100",
+      "seed": 72319,
+      "cpu": 5,
+      "country": "NL",
+      "seconds": 4,
+      "arm_order": [
+        "v1",
+        "v2",
+        "cached",
+        "alns60"
+      ],
+      "key": "vrppdl_nl_fr_2_f_p100_72319",
+      "arms": {
+        "v1": {
+          "U": 169006.194432488,
+          "selected_s": 3.589701743796468,
+          "elapsed_s": 3.9987573428079486,
+          "strict_states": 6,
+          "strict_routes": 53,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "forwards": 3,
+          "iterations": 14404,
+          "native_route_requests": 3345304
+        },
+        "v2": {
+          "U": 169564.9951329671,
+          "selected_s": 3.9978917250409722,
+          "elapsed_s": 4.001397999934852,
+          "strict_states": 208,
+          "strict_routes": 1877,
+          "max_error_U": 0.0,
+          "graph": {
+            "started_s": 3.6567547945305705,
+            "attempted": true,
+            "timely": true,
+            "accepted": true,
+            "first_ready_s": 3.7186591494828463,
+            "first_certificate_U": 169529.49784594777,
+            "graph_ready_s": 3.7861483162268996,
+            "certificate_U": 169550.35155845725,
+            "pairs": 2,
+            "reused_positive_edges": 6,
+            "evaluated_s": 3.788982318714261,
+            "strict_gain_U": 64.3060613652051,
+            "strict_U": 169550.35155845722,
+            "audit_error_U": 2.9103830456733704e-11
+          },
+          "telemetry": {
+            "alns_return_s": 2.402963949367404,
+            "alns_cutoff_s": 2.4,
+            "alns_iterations": 156,
+            "alns_rejected_late": 0,
+            "alns_walk_rejected_late": 1,
+            "single_cutoff_s": 2.9,
+            "single_return_s": 3.128560016863048,
+            "single_calls": {
+              "reference_calls": 2,
+              "candidate_calls": 16,
+              "late_calls": 0,
+              "batches": 1
+            },
+            "single_U": 169452.56353786745,
+            "pair_cutoff_s": 3.2,
+            "pair_return_s": 3.2093449449166656,
+            "pair_calls": 48,
+            "pair_rejected_late": 0,
+            "pair_U": 169461.62235239908,
+            "triple_cutoff_s": 3.65,
+            "triple_return_s": 3.6567447585985065,
+            "triple_calls": 224,
+            "triple_rejected_late": 0,
+            "triple_U": 169486.045497092,
+            "continued_calls": 83,
+            "continued_rejected_late": 1
+          }
+        },
+        "cached": {
+          "U": 169006.194432488,
+          "selected_s": 3.6394198341295123,
+          "elapsed_s": 3.99830624461174,
+          "strict_states": 7,
+          "strict_routes": 62,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "forwards": 3,
+          "iterations": 13889,
+          "native_route_requests": 3465240
+        },
+        "alns60": {
+          "U": 169412.7528619797,
+          "selected_s": 2.3773537408560514,
+          "elapsed_s": 4.005807605572045,
+          "strict_states": 291,
+          "strict_routes": 2568,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": {
+            "alns_return_s": 4.005378228612244,
+            "alns_cutoff_s": 4,
+            "alns_iterations": 268,
+            "alns_rejected_late": 0,
+            "alns_walk_rejected_late": 1
+          }
+        }
+      }
+    }
+  ]
+}

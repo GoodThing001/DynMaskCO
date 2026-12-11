@@ -1,0 +1,17 @@
+ERROR:2026-12-09 19:27:02,478:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+supp_xltw-test-n1841_p1000 73841 nearest_start 3.9318964267149568 -243.20935271751233
+supp_xltw-test-n1841_p1000 73841 heatmap_start 7.882286041975021 -942.3803298560504
+supp_xltw-test-n1841_p1000 73841 v1 4.499298237264156 -11641.815965021473
+supp_xltw-test-n1841_p1000 73841 ALNS+ 4.115445617586374 -2645.8761432030456
+supp_xltw-test-n1841_p1000 73841 NDS-Econ 4.858838060870767 -10421.542463889571
+supp_xltw-test-n1841_p1000 73841 candidate 2.767720171250403 -274.395710743674
+supp_xltw-test-n1841_p1000 73841 PyVRP-HGS 4.355032181367278 -981.1297502393475
+supp_xltw-test-n1841_p1000 73841 current_v2 3.5313745895400643 -11538.641940970989

@@ -1,0 +1,318 @@
+{
+  "mode": "wait-batch",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 16,
+      "endpoints": 32,
+      "strict_states": 627,
+      "strict_routes": 89761,
+      "gate": true,
+      "timely": 14,
+      "graph_accepted": 14,
+      "graph_latency_median_s": 0.08206422766670585,
+      "wins": 8,
+      "delta_U": 2999.3871878439436,
+      "by_source": {
+        "GH": 4358.379684641533,
+        "XTW": 1640.3946910463546
+      },
+      "by_case": {
+        "gh_c1_6_1_p500": 5918.276127623045,
+        "gh_c2_6_1_p500": 3012.128227578796,
+        "gh_r1_6_1_p500": 7016.05999445729,
+        "gh_r2_6_1_p500": 1323.93596620264,
+        "gh_rc1_6_1_p500": 4521.498107345891,
+        "xtw_n716_p500": 287.59955765012637,
+        "xtw_n819_p500": 280.7784237368601,
+        "xtw_n979_p500": 4352.806091752078
+      }
+    },
+    "smoke_exit": 0,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_round155_compact"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round155_speed",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round154",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round155",
+      "_maskco_v2_20261208/round142_round155_compact",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round155_profile02",
+      "_maskco_v2_20261208/round142_round155_profile",
+      "_maskco_v2_20261208/round142_round155_speed_compact",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143",
+      "_maskco_v2_20261208/round142_round153_attempt04"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 16,
+      "endpoints": 32,
+      "strict_states": 627,
+      "strict_routes": 89761,
+      "gate": true,
+      "timely": 14,
+      "graph_accepted": 14,
+      "graph_latency_median_s": 0.08206422766670585,
+      "wins": 8,
+      "delta_U": 2999.3871878439436,
+      "by_source": {
+        "GH": 4358.379684641533,
+        "XTW": 1640.3946910463546
+      },
+      "by_case": {
+        "gh_c1_6_1_p500": 5918.276127623045,
+        "gh_c2_6_1_p500": 3012.128227578796,
+        "gh_r1_6_1_p500": 7016.05999445729,
+        "gh_r2_6_1_p500": 1323.93596620264,
+        "gh_rc1_6_1_p500": 4521.498107345891,
+        "xtw_n716_p500": 287.59955765012637,
+        "xtw_n819_p500": 280.7784237368601,
+        "xtw_n979_p500": 4352.806091752078
+      }
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 32,
+      "endpoints": 96,
+      "strict_states": 4197,
+      "strict_routes": 296061,
+      "max_error_U": 0.0,
+      "handoff": {
+        "economic_committed": 32,
+        "graph_timely": 32,
+        "graph_accepted": 31
+      },
+      "scale": {
+        "200": {
+          "contrasts": {
+            "v1": {
+              "delta_U": 434.8297556021736,
+              "by_source": {
+                "GH": 125.52119458268571,
+                "XTW": 744.1383166216615
+              },
+              "by_seed": {
+                "73005": 345.23816756284435,
+                "73006": 524.4213436415027
+              },
+              "by_case": {
+                "gh_c1_6_1_p200": 157.54175434046192,
+                "gh_c2_6_1_p200": 70.52737902021909,
+                "gh_r1_6_1_p200": 137.86077828647103,
+                "gh_r2_6_1_p200": 57.629040849395096,
+                "gh_rc1_6_1_p200": 204.04702041688142,
+                "xtw_n716_p200": 1671.965097217072,
+                "xtw_n819_p200": -225.42250946387014,
+                "xtw_n979_p200": 785.8723621117824
+              },
+              "interval_U": [
+                -44.63595574650188,
+                892.0098059732537
+              ],
+              "wins": 7,
+              "losses": 1
+            },
+            "economic": {
+              "delta_U": -19.350483205221018,
+              "by_source": {
+                "GH": 29.405642774145235,
+                "XTW": -68.10660918458727
+              },
+              "by_seed": {
+                "73005": -75.22228469044182,
+                "73006": 36.52131827999979
+              },
+              "by_case": {
+                "gh_c1_6_1_p200": 80.66037735622376,
+                "gh_c2_6_1_p200": 30.534190222941106,
+                "gh_r1_6_1_p200": -133.36086667713244,
+                "gh_r2_6_1_p200": 89.00823743587534,
+                "gh_rc1_6_1_p200": 80.1862755328184,
+                "xtw_n716_p200": -250.46722211088763,
+                "xtw_n819_p200": -231.33647450740068,
+                "xtw_n979_p200": 277.4838690645265
+              },
+              "interval_U": [
+                -131.88550388936628,
+                137.11558200022031
+              ],
+              "wins": 5,
+              "losses": 3
+            }
+          },
+          "blocks": 16,
+          "graph_timely": 16,
+          "graph_positive": 15,
+          "intervention_committed": 16,
+          "opening_s": 46.37904786225408,
+          "min_forwards_after": 9,
+          "mean_forwards": {
+            "v1": 38.0,
+            "economic": 38.0,
+            "economic_first": 38.0
+          }
+        },
+        "500": {
+          "contrasts": {
+            "v1": {
+              "delta_U": 12372.162231957847,
+              "by_source": {
+                "GH": 19818.420123169537,
+                "XTW": 4925.904340746159
+              },
+              "by_seed": {
+                "73005": 9539.570745400584,
+                "73006": 15204.753718515112
+              },
+              "by_case": {
+                "gh_c1_6_1_p500": 30721.929859792464,
+                "gh_c2_6_1_p500": 17033.652921253757,
+                "gh_r1_6_1_p500": 26557.29673570837,
+                "gh_r2_6_1_p500": 7329.955259010661,
+                "gh_rc1_6_1_p500": 17449.26584008243,
+                "xtw_n716_p500": 1691.6110077198027,
+                "xtw_n819_p500": 928.1042478908603,
+                "xtw_n979_p500": 12157.997766627814
+              },
+              "interval_U": [
+                8034.064725452018,
+                16950.292596591782
+              ],
+              "wins": 8
+            },
+            "economic": {
+              "delta_U": 3256.245261299973,
+              "by_source": {
+                "GH": 4190.164849013597,
+                "XTW": 2322.3256735863497
+              },
+              "by_seed": {
+                "73005": 2737.6524336558623,
+                "73006": 3774.838088944084
+              },
+              "by_case": {
+                "gh_c1_6_1_p500": 6531.422170798993,
+                "gh_c2_6_1_p500": 2838.7220879940724,
+                "gh_r1_6_1_p500": 6055.4555041491985,
+                "gh_r2_6_1_p500": 857.5742155171465,
+                "gh_rc1_6_1_p500": 4667.650266608573,
+                "xtw_n716_p500": 2406.9201928437687,
+                "xtw_n819_p500": 772.510274493573,
+                "xtw_n979_p500": 3787.5465534217074
+              },
+              "interval_U": [
+                2077.7484672329897,
+                4370.248397423567
+              ],
+              "wins": 8
+            }
+          },
+          "blocks": 16,
+          "graph_timely": 16,
+          "graph_positive": 16,
+          "intervention_committed": 16,
+          "opening_s": 46.309479418210685,
+          "min_forwards_after": 7,
+          "mean_forwards": {
+            "v1": 35.5,
+            "economic": 35.0,
+            "economic_first": 34.75
+          }
+        }
+      }
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 32,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round155_speed",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round154",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round155",
+      "_maskco_v2_20261208/round142_round155_compact",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round155_profile02",
+      "_maskco_v2_20261208/round142_round155_profile",
+      "_maskco_v2_20261208/round142_round155_speed_compact",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143",
+      "_maskco_v2_20261208/round142_round153_attempt04"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+ERROR:2026-12-09 19:27:02,394:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+supp_xltw-test-n1608_p100 73841 candidate 0.1052526906132698 -8377.550358966277
+supp_xltw-test-n1608_p100 73841 heatmap_start 0.5454679941758513 -8426.811645138338
+/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round157/bundle/C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/ALNS/alns/accept/SimulatedAnnealing.py:102: RuntimeWarning: overflow encountered in exp
+  probability = np.exp(
+supp_xltw-test-n1608_p100 73841 ALNS+ 0.053361269645392895 -9057.56513144896
+supp_xltw-test-n1608_p100 73841 PyVRP-HGS 0.058311568573117256 -9479.5547561112
+supp_xltw-test-n1608_p100 73841 NDS-Econ 0.05539003759622574 -9153.336311779216
+supp_xltw-test-n1608_p100 73841 single_start 0.06182379741221666 -8377.550358966277
+supp_xltw-test-n1608_p100 73841 nearest_start 0.06301989406347275 -8453.540666668387
+supp_xltw-test-n1608_p100 73841 current_v2 0.06727770436555147 -8477.161229163186
+supp_xltw-test-n1608_p100 73841 v1 0.07219284400343895 -8752.95010475796

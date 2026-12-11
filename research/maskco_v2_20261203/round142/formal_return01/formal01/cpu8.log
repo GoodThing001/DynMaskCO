@@ -1,0 +1,14 @@
+ERROR:2026-12-08 11:54:31,551:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+vrppdl_be_tu_2_f_p100_72318 {'v1': 128625.06507, 'v2': 128619.19804, 'alns60': 128618.78841}
+vrppdl_nl_we_2_f_p100_72318 {'v1': 133815.47545, 'v2': 133837.84191, 'alns60': 133832.41402}
+vrppdl_nl_fr_2_f_p100_72319 {'v1': 169539.4508, 'v2': 169599.21685, 'alns60': 169458.88617}
+vrppdl_be_mo_2_f_p100_72320 {'v1': 146596.24249, 'v2': 146618.00443, 'alns60': 146578.35578}
+vrppdl_nl_th_2_f_p100_72320 {'v1': 126977.25239, 'v2': 126963.35341, 'alns60': 126963.35341}

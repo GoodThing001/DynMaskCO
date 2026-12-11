@@ -1,0 +1,19 @@
+ERROR:2026-12-09 23:32:12,338:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+field_pb-0095_p100 73982 NDS-Econ fixed 4670.380030740825
+field_pb-0095_p100 73982 PyVRP-HGS fixed 4667.55503437615
+field_pb-0095_p100 73982 v1 fixed 4646.140101845493
+field_pb-0095_p100 73982 economic fixed 4671.076265318477
+field_pb-0095_p100 73982 heatmap_start fixed 4671.076265318477
+field_pb-0095_p100 73982 reuse fixed 4671.076265318477
+field_pb-0095_p100 73982 ALNS+ fixed 4648.820569203347
+field_pb-0095_p100 73982 cached_ALNS fixed 4648.820569203347
+field_pb-0095_p100 73982 nearest_start fixed 4671.076265318477
+field_pb-0095_p100 73982 current_v2 fixed 4646.537856369042

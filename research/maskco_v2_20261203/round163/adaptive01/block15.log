@@ -1,0 +1,25 @@
+ERROR:2026-12-09 17:43:24,314:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+XLTW-Test-n1561_p1000 73751 NDS-Econ 3.519978715106845 1004650.075527614
+XLTW-Test-n1561_p1000 73751 NDS-Econ 3.240818860940635 1005137.0094490245
+XLTW-Test-n1561_p1000 73751 v1 3.1662075873464346 986955.6061872996
+XLTW-Test-n1561_p1000 73751 economic 2.4336203755810857 1028902.9390205834
+XLTW-Test-n1561_p1000 73751 PyVRP-HGS 3.5508080776780844 986955.6061872996
+XLTW-Test-n1561_p1000 73751 current_v2 3.1861667754128575 999524.608196813
+XLTW-Test-n1561_p1000 73751 v1 3.1907051652669907 986955.6061872996
+/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round157/bundle/C-VRP_Cold-chainVehicleRoutingProblem/comparisons/static_coldchain/upstream/ALNS/alns/accept/SimulatedAnnealing.py:102: RuntimeWarning: overflow encountered in exp
+  probability = np.exp(
+XLTW-Test-n1561_p1000 73751 ALNS+ 3.409231524914503 1029354.9151081393
+XLTW-Test-n1561_p1000 73751 economic 2.02723322622478 1028945.6557414577
+XLTW-Test-n1561_p1000 73751 current_v2 3.4778726352378726 999225.5049187001
+XLTW-Test-n1561_p1000 73751 heatmap 8.667683858424425 1026596.2688932706
+XLTW-Test-n1561_p1000 73751 ALNS+ 3.6186703024432063 1028916.687717728
+XLTW-Test-n1561_p1000 73751 PyVRP-HGS 4.266485965810716 986955.6061872996
+XLTW-Test-n1561_p1000 73751 heatmap 8.585760306566954 1026607.0123552952

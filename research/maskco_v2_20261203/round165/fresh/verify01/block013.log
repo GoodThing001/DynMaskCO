@@ -1,0 +1,19 @@
+ERROR:2026-12-09 23:45:43,942:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
+fresh_xltw-test-n1794_p100 73982 economic fixed 289627.892022624
+fresh_xltw-test-n1794_p100 73982 ALNS+ fixed 289598.6262283461
+fresh_xltw-test-n1794_p100 73982 reuse fixed 289627.892022624
+fresh_xltw-test-n1794_p100 73982 current_v2 fixed 289475.2119909909
+fresh_xltw-test-n1794_p100 73982 cached_ALNS fixed 289598.6262283461
+fresh_xltw-test-n1794_p100 73982 heatmap_start fixed 289659.409505916
+fresh_xltw-test-n1794_p100 73982 nearest_start fixed 289627.892022624
+fresh_xltw-test-n1794_p100 73982 v1 fixed 289423.0501729785
+fresh_xltw-test-n1794_p100 73982 PyVRP-HGS fixed 280000.4308533465
+fresh_xltw-test-n1794_p100 73982 NDS-Econ fixed 289545.07812984934

@@ -1,0 +1,21 @@
+C1_10_1_p500  500 customers  1330410.83 U
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_kernel/refs01/run.py", line 182, in <module>
+    run(sys.argv[1], list(map(int, sys.argv[2:])))
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_kernel/refs01/run.py", line 172, in run
+    list(pool.map(worker, range(len(cpus))))
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_kernel/refs01/run.py", line 170, in worker
+    subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, check=True)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskset', '-c', '47', '/home/hzeng/envs/MASKCO_env/bin/python', '-B', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_kernel/refs01/run.py', 'lane', 'refs01', '0']' returned non-zero exit status 1.

@@ -1,0 +1,4464 @@
+{
+  "status": "PASS",
+  "smoke": false,
+  "blocks": 24,
+  "endpoints": 120,
+  "strict_states": 7555,
+  "strict_routes": 362276,
+  "max_error_U": 0.0,
+  "cuts": {
+    "45": {
+      "graph_timely": 24,
+      "graph_accepted": 20,
+      "opening_median_s": 46.37908502668142,
+      "minimum_forwards_after": 9
+    },
+    "54": {
+      "graph_timely": 24,
+      "graph_accepted": 21,
+      "opening_median_s": 54.37649384094402,
+      "minimum_forwards_after": 4
+    }
+  },
+  "contrasts": {
+    "graph45_minus_v1": {
+      "delta_U": 265.1957144377388,
+      "by_source": {
+        "GH": 242.19743752713643,
+        "XTW": 288.19399134834117
+      },
+      "by_seed": {
+        "73021": 197.6035657023553,
+        "73022": 243.40474221167221,
+        "73023": 354.57883539918896
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": 209.18536711705383,
+        "gh_c2_6_1_p200": 184.28932472217517,
+        "gh_r1_6_1_p200": 394.3469424775103,
+        "gh_r2_6_1_p200": 122.59848089029644,
+        "gh_rc1_6_1_p200": 300.5670724286465,
+        "xtw_n716_p200": 559.3040619132067,
+        "xtw_n819_p200": -7.64193523931749,
+        "xtw_n979_p200": 312.91984737113427
+      },
+      "wins": 7,
+      "losses": 1,
+      "interval_U": [
+        125.73300959976171,
+        398.2611454806837
+      ],
+      "stable": true
+    },
+    "graph54_minus_v1": {
+      "delta_U": 218.87557911010748,
+      "by_source": {
+        "GH": 244.7777147673643,
+        "XTW": 192.9734434528507
+      },
+      "by_seed": {
+        "73021": 196.89475655060704,
+        "73022": 292.1364878786982,
+        "73023": 167.59549290101722
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": 179.83925075246952,
+        "gh_c2_6_1_p200": 181.70790916403834,
+        "gh_r1_6_1_p200": 464.53710032859817,
+        "gh_r2_6_1_p200": 147.0512346743635,
+        "gh_rc1_6_1_p200": 250.75307891735187,
+        "xtw_n716_p200": 517.8279987158458,
+        "xtw_n819_p200": 104.04397919318512,
+        "xtw_n979_p200": -42.95164755047881
+      },
+      "wins": 7,
+      "losses": 1,
+      "interval_U": [
+        93.66371816696326,
+        372.55722501086456
+      ],
+      "stable": true
+    },
+    "graph45_minus_economic45": {
+      "delta_U": 90.89587138145869,
+      "by_source": {
+        "GH": 142.80378921237815,
+        "XTW": 38.98795355053923
+      },
+      "by_seed": {
+        "73021": 187.34851590848228,
+        "73022": 108.50155617815767,
+        "73023": -23.162457942263885
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": 153.2500589042514,
+        "gh_c2_6_1_p200": 11.903885444015032,
+        "gh_r1_6_1_p200": 210.00619915682668,
+        "gh_r2_6_1_p200": 33.73264829088779,
+        "gh_rc1_6_1_p200": 305.12615426590975,
+        "xtw_n716_p200": -20.307804323999637,
+        "xtw_n819_p200": -122.89313113202532,
+        "xtw_n979_p200": 260.16479610764264
+      },
+      "wins": 6,
+      "losses": 2,
+      "interval_U": [
+        -3.579204829891758,
+        199.0445471095823
+      ],
+      "stable": false
+    },
+    "graph54_minus_economic54": {
+      "delta_U": -19.702702526376584,
+      "by_source": {
+        "GH": 125.94236081968799,
+        "XTW": -165.34776587244116
+      },
+      "by_seed": {
+        "73021": 55.24886019127442,
+        "73022": 12.104510641141289,
+        "73023": -126.46147841154543
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": 113.61942979045368,
+        "gh_c2_6_1_p200": 37.27835673073423,
+        "gh_r1_6_1_p200": 282.8302912957345,
+        "gh_r2_6_1_p200": 8.346664803335443,
+        "gh_rc1_6_1_p200": 187.63706147818206,
+        "xtw_n716_p200": 13.840864014679028,
+        "xtw_n819_p200": 75.2442579424835,
+        "xtw_n979_p200": -585.128419574486
+      },
+      "wins": 7,
+      "losses": 1,
+      "interval_U": [
+        -214.5571589026542,
+        118.0521729762825
+      ],
+      "stable": false
+    },
+    "graph54_minus_graph45": {
+      "delta_U": -46.320135327631334,
+      "by_source": {
+        "GH": 2.5802772402278302,
+        "XTW": -95.2205478954905
+      },
+      "by_seed": {
+        "73021": -0.708809151748248,
+        "73022": 48.73174566702598,
+        "73023": -186.98334249817174
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": -29.346116364584304,
+        "gh_c2_6_1_p200": -2.5814155581368445,
+        "gh_r1_6_1_p200": 70.19015785108786,
+        "gh_r2_6_1_p200": 24.452753784067074,
+        "gh_rc1_6_1_p200": -49.81399351129463,
+        "xtw_n716_p200": -41.47606319736102,
+        "xtw_n819_p200": 111.68591443250261,
+        "xtw_n979_p200": -355.8714949216131
+      },
+      "wins": 3,
+      "losses": 5,
+      "interval_U": [
+        -172.08761049313986,
+        54.456625755720474
+      ],
+      "stable": false
+    },
+    "economic54_minus_economic45": {
+      "delta_U": 64.27843858020391,
+      "by_source": {
+        "GH": 19.44170563291797,
+        "XTW": 109.11517152748986
+      },
+      "by_seed": {
+        "73021": 131.3908465654596,
+        "73022": 145.12879120404236,
+        "73023": -83.68432202889021
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": 10.284512749213414,
+        "gh_c2_6_1_p200": -27.955886844856042,
+        "gh_r1_6_1_p200": -2.6339342878200114,
+        "gh_r2_6_1_p200": 49.838737271619415,
+        "gh_rc1_6_1_p200": 67.67509927643307,
+        "xtw_n716_p200": -75.62473153603969,
+        "xtw_n819_p200": -86.4514746420062,
+        "xtw_n979_p200": 489.4217207605155
+      },
+      "wins": 4,
+      "losses": 4,
+      "interval_U": [
+        -41.610034015930374,
+        249.9877838100189
+      ],
+      "stable": false
+    },
+    "graph_difference_in_differences": {
+      "delta_U": -110.59857390783525,
+      "by_source": {
+        "GH": -16.86142839269014,
+        "XTW": -204.33571942298036
+      },
+      "by_seed": {
+        "73021": -132.09965571720787,
+        "73022": -96.39704553701637,
+        "73023": -103.29902046928154
+      },
+      "by_case": {
+        "gh_c1_6_1_p200": -39.63062911379772,
+        "gh_c2_6_1_p200": 25.3744712867192,
+        "gh_r1_6_1_p200": 72.82409213890787,
+        "gh_r2_6_1_p200": -25.38598348755234,
+        "gh_rc1_6_1_p200": -117.48909278772771,
+        "xtw_n716_p200": 34.14866833867867,
+        "xtw_n819_p200": 198.13738907450883,
+        "xtw_n979_p200": -845.2932156821286
+      },
+      "wins": 4,
+      "losses": 4,
+      "interval_U": [
+        -424.57681199735765,
+        88.60281914565633
+      ],
+      "stable": false
+    }
+  },
+  "phases": {
+    "73021": {
+      "45": {
+        "pre": 270.401321708939,
+        "economic": -72.71684538339721,
+        "graph": 57.23387813016112,
+        "module": -15.482967253236097,
+        "at_handoff": 254.9183544557029,
+        "resume": -67.56983854722063,
+        "final": 187.34851590848228,
+        "aligned_pre": 270.401321708939,
+        "aligned_module": -15.482967253236097,
+        "aligned_resume": -67.56983854722063
+      },
+      "54": {
+        "pre": -64.38579170564654,
+        "economic": 87.26474338518055,
+        "graph": 42.676651645822915,
+        "module": 129.94139503100345,
+        "at_handoff": 65.55560332535693,
+        "resume": -10.306743134082504,
+        "final": 55.24886019127442,
+        "aligned_pre": -64.38579170564654,
+        "aligned_module": 129.94139503100345,
+        "aligned_resume": -10.306743134082504
+      }
+    },
+    "73022": {
+      "45": {
+        "pre": 383.32499220090705,
+        "economic": -249.09531039661613,
+        "graph": 72.71248029918418,
+        "module": -176.38283009743193,
+        "at_handoff": 206.94216210347506,
+        "resume": -98.4406059253174,
+        "final": 108.50155617815767,
+        "aligned_pre": 383.32499220090705,
+        "aligned_module": -176.38283009743193,
+        "aligned_resume": -98.4406059253174
+      },
+      "54": {
+        "pre": -272.3511214859015,
+        "economic": 153.81077617019636,
+        "graph": 85.49389954291637,
+        "module": 239.30467571311272,
+        "at_handoff": -33.0464457727888,
+        "resume": 45.15095641393009,
+        "final": 12.104510641141289,
+        "aligned_pre": -272.3511214859015,
+        "aligned_module": 239.30467571311272,
+        "aligned_resume": 45.15095641393009
+      }
+    },
+    "73023": {
+      "45": {
+        "pre": -261.2480535947862,
+        "economic": 28.622155478653344,
+        "graph": 143.7040256190602,
+        "module": 172.32618109771352,
+        "at_handoff": -88.92187249707267,
+        "resume": 65.75941455480879,
+        "final": -23.162457942263885,
+        "aligned_pre": -261.2480535947862,
+        "aligned_module": 172.32618109771352,
+        "aligned_resume": 65.75941455480879
+      },
+      "54": {
+        "pre": -284.2606652263593,
+        "economic": 23.072828568183596,
+        "graph": 140.469019312994,
+        "module": 163.54184788117757,
+        "at_handoff": -120.71881734518173,
+        "resume": -5.742661066363705,
+        "final": -126.46147841154543,
+        "aligned_pre": -284.2606652263593,
+        "aligned_module": 163.54184788117757,
+        "aligned_resume": -5.742661066363705
+      }
+    },
+    "all": {
+      "45": {
+        "pre": 130.8260867716866,
+        "economic": -97.73000010045334,
+        "graph": 91.21679468280183,
+        "module": -6.5132054176515055,
+        "at_handoff": 124.3128813540351,
+        "resume": -33.417009972576416,
+        "final": 90.89587138145868,
+        "aligned_pre": 130.8260867716866,
+        "aligned_module": -6.5132054176515055,
+        "aligned_resume": -33.417009972576416
+      },
+      "54": {
+        "pre": -206.99919280596916,
+        "economic": 88.04944937452017,
+        "graph": 89.54652350057776,
+        "module": 177.5959728750979,
+        "at_handoff": -29.403219930871195,
+        "resume": 9.700517404494626,
+        "final": -19.70270252637657,
+        "aligned_pre": -206.99919280596916,
+        "aligned_module": 177.5959728750979,
+        "aligned_resume": 9.700517404494626
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "gh_c1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "gh_c1_6_1_p200_73021",
+      "cpu": 1,
+      "arm_order": [
+        "graph54",
+        "graph45",
+        "economic45",
+        "v1",
+        "economic54"
+      ],
+      "arms": {
+        "graph54": {
+          "U": 565386.0997715389,
+          "selected_s": 57.487336007878184,
+          "elapsed_s": 60.41276076808572,
+          "strict_states": 51,
+          "strict_routes": 4380,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565208.0143741086,
+            "opened_s": 54.378921068273485,
+            "resumed_s": 55.03069643769413,
+            "committed": true,
+            "module_gain_U": 141.37528625281993,
+            "continued_gain_U": 36.71011117741,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 85.78012237453368,
+            "strict_states": 7,
+            "strict_routes": 639
+          }
+        },
+        "graph45": {
+          "U": 565463.0704917263,
+          "selected_s": 55.844384039752185,
+          "elapsed_s": 60.36222714185715,
+          "strict_states": 63,
+          "strict_routes": 5440,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565248.1445121883,
+            "opened_s": 46.38366367202252,
+            "resumed_s": 47.05402212776244,
+            "committed": true,
+            "module_gain_U": 152.12923559336923,
+            "continued_gain_U": 62.796743944636546,
+            "forwards_after": 9,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 46.243714976357296,
+            "strict_states": 13,
+            "strict_routes": 1140
+          }
+        },
+        "economic45": {
+          "U": 565180.2412445999,
+          "selected_s": 57.548906612209976,
+          "elapsed_s": 60.400192476809025,
+          "strict_states": 60,
+          "strict_routes": 5342,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564678.0900476052,
+            "opened_s": 46.38724332302809,
+            "resumed_s": 47.16392481606454,
+            "committed": true,
+            "module_gain_U": 233.15877618768718,
+            "continued_gain_U": 268.99242080701515,
+            "forwards_after": 9,
+            "economic_committed": 7,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 11,
+            "strict_routes": 1017
+          }
+        },
+        "v1": {
+          "U": 565064.6240320145,
+          "selected_s": 59.914795571006835,
+          "elapsed_s": 59.99889663606882,
+          "strict_states": 44,
+          "strict_routes": 3748,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 565356.8056615045,
+          "selected_s": 57.49752281885594,
+          "elapsed_s": 60.400103867053986,
+          "strict_states": 52,
+          "strict_routes": 4428,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565230.7224160271,
+            "opened_s": 54.372094966471195,
+            "resumed_s": 55.14806757681072,
+            "committed": true,
+            "module_gain_U": 50.09805435419548,
+            "continued_gain_U": 75.98519112321083,
+            "forwards_after": 4,
+            "economic_committed": 2,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 4,
+            "strict_routes": 354
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 570.0544645830523,
+          "economic": -127.27325557067525,
+          "graph": 46.243714976357296,
+          "module": -81.02954059431795,
+          "at_handoff": 489.0249239887344,
+          "resume": -206.1956768623786,
+          "final": 282.82924712635577,
+          "aligned_pre": 570.0544645830523,
+          "aligned_module": -81.02954059431795,
+          "aligned_resume": -206.1956768623786
+        },
+        "54": {
+          "pre": -22.708041918464005,
+          "economic": 5.497109524090774,
+          "graph": 85.78012237453368,
+          "module": 91.27723189862445,
+          "at_handoff": 68.56918998016044,
+          "resume": -39.275079945800826,
+          "final": 29.29411003435962,
+          "aligned_pre": -22.708041918464005,
+          "aligned_module": 91.27723189862445,
+          "aligned_resume": -39.275079945800826
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 398.44645971176215,
+        "graph54_minus_v1": 321.4757395243505,
+        "graph45_minus_economic45": 282.82924712635577,
+        "graph54_minus_economic54": 29.29411003435962,
+        "graph54_minus_graph45": -76.97072018741164,
+        "economic54_minus_economic45": 176.5644169045845,
+        "graph_difference_in_differences": -253.53513709199615
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -319.2344475717982,
+        "54.0": -214.09195420145988,
+        "60.0": -76.97072018741164
+      }
+    },
+    {
+      "case": "gh_c2_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "gh_c2_6_1_p200_73021",
+      "cpu": 2,
+      "arm_order": [
+        "v1",
+        "economic54",
+        "graph45",
+        "economic45",
+        "graph54"
+      ],
+      "arms": {
+        "v1": {
+          "U": 169955.47904411936,
+          "selected_s": 59.99194558430463,
+          "elapsed_s": 59.998781736940145,
+          "strict_states": 50,
+          "strict_routes": 2458,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 170136.94613675046,
+          "selected_s": 55.9544151192531,
+          "elapsed_s": 60.45662311743945,
+          "strict_states": 55,
+          "strict_routes": 2672,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170097.24128746495,
+            "opened_s": 54.38735481444746,
+            "resumed_s": 55.16252852231264,
+            "committed": true,
+            "module_gain_U": 32.04541454609716,
+            "continued_gain_U": 7.659434739412973,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 296
+          }
+        },
+        "graph45": {
+          "U": 170225.48764481136,
+          "selected_s": 57.35807137656957,
+          "elapsed_s": 60.18880489375442,
+          "strict_states": 63,
+          "strict_routes": 3144,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 169950.3891708624,
+            "opened_s": 46.38642255123705,
+            "resumed_s": 47.051262540742755,
+            "committed": true,
+            "module_gain_U": 232.2405331864138,
+            "continued_gain_U": 42.8579407625366,
+            "forwards_after": 9,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 83.28629310816177,
+            "strict_states": 13,
+            "strict_routes": 679
+          }
+        },
+        "economic45": {
+          "U": 170190.15554022155,
+          "selected_s": 55.94507885444909,
+          "elapsed_s": 60.41759198345244,
+          "strict_states": 54,
+          "strict_routes": 2685,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170088.74146287615,
+            "opened_s": 46.38376434892416,
+            "resumed_s": 47.16248286515474,
+            "committed": true,
+            "module_gain_U": 25.666482141939923,
+            "continued_gain_U": 75.74759520345833,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 306
+          }
+        },
+        "graph54": {
+          "U": 170149.98588026405,
+          "selected_s": 55.02257634047419,
+          "elapsed_s": 60.25822773389518,
+          "strict_states": 51,
+          "strict_routes": 2511,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170064.33501188288,
+            "opened_s": 54.37336900830269,
+            "resumed_s": 55.02267035562545,
+            "committed": true,
+            "module_gain_U": 85.65086838116986,
+            "continued_gain_U": 0.0,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 7.6873967409774195,
+            "strict_states": 6,
+            "strict_routes": 307
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -138.35229201373295,
+          "economic": 123.28775793631212,
+          "graph": 83.28629310816177,
+          "module": 206.5740510444739,
+          "at_handoff": 68.22175903074094,
+          "resume": -32.88965444092173,
+          "final": 35.33210458981921,
+          "aligned_pre": -138.35229201373295,
+          "aligned_module": 206.5740510444739,
+          "aligned_resume": -32.88965444092173
+        },
+        "54": {
+          "pre": -32.906275582063245,
+          "economic": 45.918057094095275,
+          "graph": 7.6873967409774195,
+          "module": 53.605453835072694,
+          "at_handoff": 20.69917825300945,
+          "resume": -7.659434739412973,
+          "final": 13.039743513596477,
+          "aligned_pre": -32.906275582063245,
+          "aligned_module": 53.605453835072694,
+          "aligned_resume": -7.659434739412973
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 270.0086006920028,
+        "graph54_minus_v1": 194.50683614469017,
+        "graph45_minus_economic45": 35.33210458981921,
+        "graph54_minus_economic54": 13.039743513596477,
+        "graph54_minus_graph45": -75.50176454731263,
+        "economic54_minus_economic45": -53.2094034710899,
+        "graph_difference_in_differences": -22.292361076222733
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 15.358684571168851,
+        "54.0": -154.41021968435962,
+        "60.0": -75.50176454731263
+      }
+    },
+    {
+      "case": "gh_r1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "gh_r1_6_1_p200_73021",
+      "cpu": 3,
+      "arm_order": [
+        "v1",
+        "economic45",
+        "graph54",
+        "economic54",
+        "graph45"
+      ],
+      "arms": {
+        "v1": {
+          "U": 564536.738337656,
+          "selected_s": 59.88119244482368,
+          "elapsed_s": 59.998544967733324,
+          "strict_states": 45,
+          "strict_routes": 3162,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic45": {
+          "U": 564632.7563767286,
+          "selected_s": 57.429362882860005,
+          "elapsed_s": 60.348036863841116,
+          "strict_states": 62,
+          "strict_routes": 4375,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564395.003187226,
+            "opened_s": 46.39125924836844,
+            "resumed_s": 47.167145600542426,
+            "committed": true,
+            "module_gain_U": 137.2953809176106,
+            "continued_gain_U": 100.45780858502258,
+            "forwards_after": 9,
+            "economic_committed": 4,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 8,
+            "strict_routes": 570
+          }
+        },
+        "graph54": {
+          "U": 564905.0442535026,
+          "selected_s": 55.76289837807417,
+          "elapsed_s": 60.14608609303832,
+          "strict_states": 67,
+          "strict_routes": 4671,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564616.6920430919,
+            "opened_s": 54.37568215560168,
+            "resumed_s": 55.029216120019555,
+            "committed": true,
+            "module_gain_U": 148.55441372457426,
+            "continued_gain_U": 139.79779668617994,
+            "forwards_after": 4,
+            "economic_committed": 6,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 6.831238689715974,
+            "strict_states": 13,
+            "strict_routes": 913
+          }
+        },
+        "economic54": {
+          "U": 564394.6323146909,
+          "selected_s": 57.51401435956359,
+          "elapsed_s": 60.39019999001175,
+          "strict_states": 72,
+          "strict_routes": 5130,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564241.181399748,
+            "opened_s": 54.364906154572964,
+            "resumed_s": 55.14147635176778,
+            "committed": true,
+            "module_gain_U": 103.88853926304728,
+            "continued_gain_U": 49.56237567984499,
+            "forwards_after": 4,
+            "economic_committed": 9,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 14,
+            "strict_routes": 996
+          }
+        },
+        "graph45": {
+          "U": 564835.9586214897,
+          "selected_s": 59.32080064434558,
+          "elapsed_s": 60.33513602707535,
+          "strict_states": 63,
+          "strict_routes": 4434,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564687.7333405493,
+            "opened_s": 46.37581216264516,
+            "resumed_s": 47.02830406650901,
+            "committed": true,
+            "module_gain_U": 112.34670475497842,
+            "continued_gain_U": 35.87857618543785,
+            "forwards_after": 9,
+            "economic_committed": 4,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 71.68918250617571,
+            "strict_states": 9,
+            "strict_routes": 633
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 292.7301533232676,
+          "economic": -96.6378586688079,
+          "graph": 71.68918250617571,
+          "module": -24.948676162632182,
+          "at_handoff": 267.7814771606354,
+          "resume": -64.57923239958473,
+          "final": 203.20224476105068,
+          "aligned_pre": 292.7301533232676,
+          "aligned_module": -24.948676162632182,
+          "aligned_resume": -64.57923239958473
+        },
+        "54": {
+          "pre": 375.51064334390685,
+          "economic": 37.83463577181101,
+          "graph": 6.831238689715974,
+          "module": 44.66587446152698,
+          "at_handoff": 420.17651780543383,
+          "resume": 90.23542100633495,
+          "final": 510.4119388117688,
+          "aligned_pre": 375.51064334390685,
+          "aligned_module": 44.66587446152698,
+          "aligned_resume": 90.23542100633495
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 299.2202838336816,
+        "graph54_minus_v1": 368.3059158466058,
+        "graph45_minus_economic45": 203.20224476105068,
+        "graph54_minus_economic54": 510.4119388117688,
+        "graph54_minus_graph45": 69.08563201292418,
+        "economic54_minus_economic45": -238.12406203779392,
+        "graph_difference_in_differences": 307.2096940507181
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -272.2634170651436,
+        "54.0": -201.78990175493527,
+        "60.0": 69.08563201292418
+      }
+    },
+    {
+      "case": "gh_r2_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "gh_r2_6_1_p200_73021",
+      "cpu": 4,
+      "arm_order": [
+        "economic54",
+        "graph54",
+        "v1",
+        "economic45",
+        "graph45"
+      ],
+      "arms": {
+        "economic54": {
+          "U": 117316.07420158725,
+          "selected_s": 59.53358992841095,
+          "elapsed_s": 60.377967273816466,
+          "strict_states": 77,
+          "strict_routes": 3148,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117017.78235044618,
+            "opened_s": 54.37820809613913,
+            "resumed_s": 55.15542758908123,
+            "committed": true,
+            "module_gain_U": 255.7649528652255,
+            "continued_gain_U": 42.52689827584254,
+            "forwards_after": 4,
+            "economic_committed": 9,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 16,
+            "strict_routes": 689
+          }
+        },
+        "graph54": {
+          "U": 117455.32689534755,
+          "selected_s": 59.22785699367523,
+          "elapsed_s": 60.34155426826328,
+          "strict_states": 63,
+          "strict_routes": 2547,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117389.57886429396,
+            "opened_s": 54.37273189332336,
+            "resumed_s": 55.044395707547665,
+            "committed": true,
+            "module_gain_U": 39.91103500474128,
+            "continued_gain_U": 25.83699604884896,
+            "forwards_after": 4,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 23.54202239254664,
+            "strict_states": 5,
+            "strict_routes": 188
+          }
+        },
+        "v1": {
+          "U": 117400.99634139649,
+          "selected_s": 59.89997971430421,
+          "elapsed_s": 59.9984081517905,
+          "strict_states": 63,
+          "strict_routes": 2519,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic45": {
+          "U": 117366.21244934363,
+          "selected_s": 59.42072523292154,
+          "elapsed_s": 60.385274899192154,
+          "strict_states": 69,
+          "strict_routes": 2992,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117188.22384773243,
+            "opened_s": 46.37954885605723,
+            "resumed_s": 47.155863110907376,
+            "committed": true,
+            "module_gain_U": 83.13633878907422,
+            "continued_gain_U": 94.85226282212534,
+            "forwards_after": 9,
+            "economic_committed": 6,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 9,
+            "strict_routes": 421
+          }
+        },
+        "graph45": {
+          "U": 117408.0610093834,
+          "selected_s": 59.36918409448117,
+          "elapsed_s": 60.28828000742942,
+          "strict_states": 69,
+          "strict_routes": 2876,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117126.71523557222,
+            "opened_s": 46.38023239094764,
+            "resumed_s": 47.041655520908535,
+            "committed": true,
+            "module_gain_U": 131.7281493039918,
+            "continued_gain_U": 149.6176245071838,
+            "forwards_after": 9,
+            "economic_committed": 4,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 86.80602046009153,
+            "strict_states": 9,
+            "strict_routes": 394
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -61.50861216020712,
+          "economic": -38.214209945173934,
+          "graph": 86.80602046009153,
+          "module": 48.5918105149176,
+          "at_handoff": -12.916801645289524,
+          "resume": 54.76536168505845,
+          "final": 41.84856003976893,
+          "aligned_pre": -61.50861216020712,
+          "aligned_module": 48.5918105149176,
+          "aligned_resume": 54.76536168505845
+        },
+        "54": {
+          "pre": 371.7965138477739,
+          "economic": -239.39594025303086,
+          "graph": 23.54202239254664,
+          "module": -215.85391786048422,
+          "at_handoff": 155.94259598728968,
+          "resume": -16.68990222699358,
+          "final": 139.2526937602961,
+          "aligned_pre": 371.7965138477739,
+          "aligned_module": -215.85391786048422,
+          "aligned_resume": -16.68990222699358
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 7.064667986909626,
+        "graph54_minus_v1": 54.33055395106203,
+        "graph45_minus_economic45": 41.84856003976893,
+        "graph54_minus_economic54": 139.2526937602961,
+        "graph54_minus_graph45": 47.2658859641524,
+        "economic54_minus_economic45": -50.13824775637477,
+        "graph_difference_in_differences": 97.40413372052717
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 141.64059347518196,
+        "54.0": 20.735178163435194,
+        "60.0": 47.2658859641524
+      }
+    },
+    {
+      "case": "gh_rc1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "gh_rc1_6_1_p200_73021",
+      "cpu": 5,
+      "arm_order": [
+        "economic54",
+        "economic45",
+        "graph45",
+        "graph54",
+        "v1"
+      ],
+      "arms": {
+        "economic54": {
+          "U": 528201.1915719875,
+          "selected_s": 59.35307586658746,
+          "elapsed_s": 60.559629291296005,
+          "strict_states": 46,
+          "strict_routes": 2520,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 528082.3268408258,
+            "opened_s": 54.383945415727794,
+            "resumed_s": 55.16036740131676,
+            "committed": true,
+            "module_gain_U": 105.85731052304618,
+            "continued_gain_U": 13.00742063857615,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 316
+          }
+        },
+        "economic45": {
+          "U": 528194.4929395688,
+          "selected_s": 59.34198136627674,
+          "elapsed_s": 60.50156201887876,
+          "strict_states": 50,
+          "strict_routes": 2707,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527878.2620716719,
+            "opened_s": 46.39412020519376,
+            "resumed_s": 47.17205555271357,
+            "committed": true,
+            "module_gain_U": 193.09384732029866,
+            "continued_gain_U": 123.13702057662886,
+            "forwards_after": 9,
+            "economic_committed": 4,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 8,
+            "strict_routes": 410
+          }
+        },
+        "graph45": {
+          "U": 528244.0030184551,
+          "selected_s": 59.25784267950803,
+          "elapsed_s": 60.2427224367857,
+          "strict_states": 73,
+          "strict_routes": 3978,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527458.1168894818,
+            "opened_s": 46.37230999022722,
+            "resumed_s": 47.029917534440756,
+            "committed": true,
+            "module_gain_U": 666.2100399710471,
+            "continued_gain_U": 119.67608900228515,
+            "forwards_after": 9,
+            "economic_committed": 9,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 156.8011969703948,
+            "strict_states": 19,
+            "strict_routes": 1032
+          }
+        },
+        "graph54": {
+          "U": 528259.5045921741,
+          "selected_s": 55.04306625388563,
+          "elapsed_s": 60.28331410512328,
+          "strict_states": 40,
+          "strict_routes": 2244,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 528122.2717893231,
+            "opened_s": 54.378442449495196,
+            "resumed_s": 55.04329139366746,
+            "committed": true,
+            "module_gain_U": 137.23280285100918,
+            "continued_gain_U": 0.0,
+            "forwards_after": 4,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 86.91740336536895,
+            "strict_states": 5,
+            "strict_routes": 269
+          }
+        },
+        "v1": {
+          "U": 527711.1777004906,
+          "selected_s": 55.150888588279486,
+          "elapsed_s": 59.99848915915936,
+          "strict_states": 35,
+          "strict_routes": 1983,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -420.1451821901137,
+          "economic": 316.3149956803536,
+          "graph": 156.8011969703948,
+          "module": 473.1161926507484,
+          "at_handoff": 52.971010460634716,
+          "resume": -3.4609315743437037,
+          "final": 49.51007888629101,
+          "aligned_pre": -420.1451821901137,
+          "aligned_module": 473.1161926507484,
+          "aligned_resume": -3.4609315743437037
+        },
+        "54": {
+          "pre": 39.944948497228324,
+          "economic": -55.54191103740595,
+          "graph": 86.91740336536895,
+          "module": 31.375492327963002,
+          "at_handoff": 71.32044082519133,
+          "resume": -13.00742063857615,
+          "final": 58.31302018661518,
+          "aligned_pre": 39.944948497228324,
+          "aligned_module": 31.375492327963002,
+          "aligned_resume": -13.00742063857615
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 532.8253179645399,
+        "graph54_minus_v1": 548.3268916835077,
+        "graph45_minus_economic45": 49.51007888629101,
+        "graph54_minus_economic54": 58.31302018661518,
+        "graph54_minus_graph45": 15.501573718967848,
+        "economic54_minus_economic45": 6.698632418643683,
+        "graph_difference_in_differences": 8.802941300324164
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 579.50714579958,
+        "54.0": -83.86945940705482,
+        "60.0": 15.501573718967848
+      }
+    },
+    {
+      "case": "xtw_n716_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "xtw_n716_p200_73021",
+      "cpu": 7,
+      "arm_order": [
+        "graph54",
+        "economic54",
+        "v1",
+        "graph45",
+        "economic45"
+      ],
+      "arms": {
+        "graph54": {
+          "U": -12611.612749885679,
+          "selected_s": 59.30439683049917,
+          "elapsed_s": 60.33841833937913,
+          "strict_states": 88,
+          "strict_routes": 2245,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13411.559490301841,
+            "opened_s": 54.37811114359647,
+            "resumed_s": 55.03917418140918,
+            "committed": true,
+            "module_gain_U": 713.0990218858224,
+            "continued_gain_U": 86.84771853033999,
+            "forwards_after": 4,
+            "economic_committed": 12,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 31.607336278824732,
+            "strict_states": 24,
+            "strict_routes": 591
+          }
+        },
+        "economic54": {
+          "U": -12802.675212238331,
+          "selected_s": 59.499168964102864,
+          "elapsed_s": 60.37451588176191,
+          "strict_states": 101,
+          "strict_routes": 2500,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13108.928445995633,
+            "opened_s": 54.38776750583202,
+            "resumed_s": 55.16539698280394,
+            "committed": true,
+            "module_gain_U": 257.6417965274959,
+            "continued_gain_U": 48.61143722980523,
+            "forwards_after": 4,
+            "economic_committed": 16,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 32,
+            "strict_routes": 768
+          }
+        },
+        "v1": {
+          "U": -12853.845085792082,
+          "selected_s": 59.87290964927524,
+          "elapsed_s": 59.99872807133943,
+          "strict_states": 54,
+          "strict_routes": 1356,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph45": {
+          "U": -12692.150675540055,
+          "selected_s": 57.44122518226504,
+          "elapsed_s": 60.280738703906536,
+          "strict_states": 80,
+          "strict_routes": 1946,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13007.179054194026,
+            "opened_s": 46.37224049307406,
+            "resumed_s": 47.03347730822861,
+            "committed": true,
+            "module_gain_U": 232.4640374838782,
+            "continued_gain_U": 82.56434117009303,
+            "forwards_after": 9,
+            "economic_committed": 11,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 23,
+            "strict_routes": 529
+          }
+        },
+        "economic45": {
+          "U": -12577.500585605025,
+          "selected_s": 59.316421972587705,
+          "elapsed_s": 60.365108309313655,
+          "strict_states": 95,
+          "strict_routes": 2394,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13666.73282288382,
+            "opened_s": 46.3750740243122,
+            "resumed_s": 47.151155090890825,
+            "committed": true,
+            "module_gain_U": 764.0131467952087,
+            "continued_gain_U": 325.2190904835861,
+            "forwards_after": 9,
+            "economic_committed": 13,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 25,
+            "strict_routes": 600
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 659.5537686897933,
+          "economic": -531.5491093113305,
+          "graph": 0.0,
+          "module": -531.5491093113305,
+          "at_handoff": 128.00465937846275,
+          "resume": -242.65474931349308,
+          "final": -114.65008993503034,
+          "aligned_pre": 659.5537686897933,
+          "aligned_module": -531.5491093113305,
+          "aligned_resume": -242.65474931349308
+        },
+        "54": {
+          "pre": -302.6310443062084,
+          "economic": 423.84988907950174,
+          "graph": 31.607336278824732,
+          "module": 455.45722535832647,
+          "at_handoff": 152.82618105211805,
+          "resume": 38.236281300534756,
+          "final": 191.0624623526528,
+          "aligned_pre": -302.6310443062084,
+          "aligned_module": 455.45722535832647,
+          "aligned_resume": 38.236281300534756
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 161.6944102520265,
+        "graph54_minus_v1": 242.23233590640302,
+        "graph45_minus_economic45": -114.65008993503034,
+        "graph54_minus_economic54": 191.0624623526528,
+        "graph54_minus_graph45": 80.53792565437652,
+        "economic54_minus_economic45": -225.17462663330662,
+        "graph_difference_in_differences": 305.71255228768314
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -766.0241981699692,
+        "54.0": -674.0670027009892,
+        "60.0": 80.53792565437652
+      }
+    },
+    {
+      "case": "xtw_n819_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "xtw_n819_p200_73021",
+      "cpu": 8,
+      "arm_order": [
+        "v1",
+        "economic45",
+        "economic54",
+        "graph45",
+        "graph54"
+      ],
+      "arms": {
+        "v1": {
+          "U": -1561.8122619373767,
+          "selected_s": 59.825855425558984,
+          "elapsed_s": 59.99864276032895,
+          "strict_states": 38,
+          "strict_routes": 909,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic45": {
+          "U": -1401.3158780227477,
+          "selected_s": 59.45002543274313,
+          "elapsed_s": 60.38156478665769,
+          "strict_states": 58,
+          "strict_routes": 1348,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1641.7766948373037,
+            "opened_s": 46.38293773308396,
+            "resumed_s": 47.15908699668944,
+            "committed": true,
+            "module_gain_U": 173.6970518971791,
+            "continued_gain_U": 66.76376491737688,
+            "forwards_after": 9,
+            "economic_committed": 4,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 8,
+            "strict_routes": 168
+          }
+        },
+        "economic54": {
+          "U": -1532.3250393530054,
+          "selected_s": 59.311025358736515,
+          "elapsed_s": 60.36972548253834,
+          "strict_states": 66,
+          "strict_routes": 1569,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1623.1553471687046,
+            "opened_s": 54.37027932796627,
+            "resumed_s": 55.146916043013334,
+            "committed": true,
+            "module_gain_U": 70.83977270663809,
+            "continued_gain_U": 19.990535109061057,
+            "forwards_after": 4,
+            "economic_committed": 6,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 12,
+            "strict_routes": 264
+          }
+        },
+        "graph45": {
+          "U": -1419.7189257742743,
+          "selected_s": 59.28126108739525,
+          "elapsed_s": 60.243118872866035,
+          "strict_states": 71,
+          "strict_routes": 1635,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1623.9591424312287,
+            "opened_s": 46.37641926854849,
+            "resumed_s": 47.03027006145567,
+            "committed": true,
+            "module_gain_U": 135.22438417963917,
+            "continued_gain_U": 69.01583247731514,
+            "forwards_after": 9,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 14,
+            "strict_routes": 295
+          }
+        },
+        "graph54": {
+          "U": -1288.7260895700535,
+          "selected_s": 57.42118325550109,
+          "elapsed_s": 60.3060363298282,
+          "strict_states": 58,
+          "strict_routes": 1331,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1504.7669384658022,
+            "opened_s": 54.37286168150604,
+            "resumed_s": 55.03174353484064,
+            "committed": true,
+            "module_gain_U": 171.73001282423638,
+            "continued_gain_U": 44.31083607151231,
+            "forwards_after": 4,
+            "economic_committed": 5,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 11,
+            "strict_routes": 231
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 17.817552406075038,
+          "economic": -38.472667717539935,
+          "graph": 0.0,
+          "module": -38.472667717539935,
+          "at_handoff": -20.655115311464897,
+          "resume": 2.2520675599382685,
+          "final": -18.40304775152663,
+          "aligned_pre": 17.817552406075038,
+          "aligned_module": -38.472667717539935,
+          "aligned_resume": 2.2520675599382685
+        },
+        "54": {
+          "pre": 118.38840870290232,
+          "economic": 100.8902401175983,
+          "graph": 0.0,
+          "module": 100.8902401175983,
+          "at_handoff": 219.27864882050062,
+          "resume": 24.320300962451256,
+          "final": 243.59894978295188,
+          "aligned_pre": 118.38840870290232,
+          "aligned_module": 100.8902401175983,
+          "aligned_resume": 24.320300962451256
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 142.09333616310232,
+        "graph54_minus_v1": 273.0861723673231,
+        "graph45_minus_economic45": -18.40304775152663,
+        "graph54_minus_economic54": 243.59894978295188,
+        "graph54_minus_graph45": 130.9928362042208,
+        "economic54_minus_economic45": -131.0091613302577,
+        "graph_difference_in_differences": 262.0019975344785
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 97.43536585940251,
+        "54.0": -32.19202783850051,
+        "60.0": 130.9928362042208
+      }
+    },
+    {
+      "case": "xtw_n979_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73021,
+      "key": "xtw_n979_p200_73021",
+      "cpu": 9,
+      "arm_order": [
+        "v1",
+        "economic54",
+        "graph45",
+        "graph54",
+        "economic45"
+      ],
+      "arms": {
+        "v1": {
+          "U": 243123.51054802892,
+          "selected_s": 59.95256883185357,
+          "elapsed_s": 59.998572839424014,
+          "strict_states": 73,
+          "strict_routes": 3191,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 243450.74817154065,
+          "selected_s": 59.36995197273791,
+          "elapsed_s": 60.389833555556834,
+          "strict_states": 87,
+          "strict_routes": 3844,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 243187.73552173408,
+            "opened_s": 54.3760201940313,
+            "resumed_s": 55.15363334212452,
+            "committed": true,
+            "module_gain_U": 84.5953611965524,
+            "continued_gain_U": 178.4172886100132,
+            "forwards_after": 4,
+            "economic_committed": 9,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 18,
+            "strict_routes": 792
+          }
+        },
+        "graph45": {
+          "U": 243100.8049977146,
+          "selected_s": 57.73415551893413,
+          "elapsed_s": 60.32741169538349,
+          "strict_states": 102,
+          "strict_routes": 4484,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 242309.87065609513,
+            "opened_s": 46.38596023339778,
+            "resumed_s": 47.04471964202821,
+            "committed": true,
+            "module_gain_U": 425.8085045462649,
+            "continued_gain_U": 365.1258370731957,
+            "forwards_after": 9,
+            "economic_committed": 11,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 76.50742396825808,
+            "strict_states": 23,
+            "strict_routes": 1011
+          }
+        },
+        "graph54": {
+          "U": 242897.3930167687,
+          "selected_s": 55.709297145716846,
+          "elapsed_s": 60.324457322247326,
+          "strict_states": 74,
+          "strict_routes": 3265,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 242546.68073419048,
+            "opened_s": 54.37846602499485,
+            "resumed_s": 55.043338952586055,
+            "committed": true,
+            "module_gain_U": 304.85418510902673,
+            "continued_gain_U": 45.85809746920131,
+            "forwards_after": 4,
+            "economic_committed": 5,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 97.99766345822718,
+            "strict_states": 11,
+            "strict_routes": 494
+          }
+        },
+        "economic45": {
+          "U": 242211.2941058191,
+          "selected_s": 59.34977535903454,
+          "elapsed_s": 60.3412243174389,
+          "strict_states": 99,
+          "strict_routes": 4245,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 241510.50116586272,
+            "opened_s": 46.391821849159896,
+            "resumed_s": 47.168628856539726,
+            "committed": true,
+            "module_gain_U": 322.0668335087248,
+            "continued_gain_U": 378.72610644766246,
+            "forwards_after": 9,
+            "economic_committed": 13,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 26,
+            "strict_routes": 1118
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 799.369490232406,
+          "economic": 27.23424706928199,
+          "graph": 76.50742396825808,
+          "module": 103.74167103754007,
+          "at_handoff": 903.111161269946,
+          "resume": -13.600269374466734,
+          "final": 889.5108918954793,
+          "aligned_pre": 799.369490232406,
+          "aligned_module": 103.74167103754007,
+          "aligned_resume": -13.600269374466734
+        },
+        "54": {
+          "pre": -641.0547875436023,
+          "economic": 122.26116045424715,
+          "graph": 97.99766345822718,
+          "module": 220.25882391247433,
+          "at_handoff": -420.79596363112796,
+          "resume": -132.5591911408119,
+          "final": -553.3551547719399,
+          "aligned_pre": -641.0547875436023,
+          "aligned_module": 220.25882391247433,
+          "aligned_resume": -132.5591911408119
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": -22.705550314334687,
+        "graph54_minus_v1": -226.11753126021358,
+        "graph45_minus_economic45": 889.5108918954793,
+        "graph54_minus_economic54": -553.3551547719399,
+        "graph54_minus_graph45": -203.4119809458789,
+        "economic54_minus_economic45": 1239.4540657215402,
+        "graph_difference_in_differences": -1442.8660466674191
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 137.1581770812336,
+        "54.0": -453.4259742904396,
+        "60.0": -203.4119809458789
+      }
+    },
+    {
+      "case": "gh_c1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "gh_c1_6_1_p200_73022",
+      "cpu": 10,
+      "arm_order": [
+        "economic54",
+        "graph54",
+        "economic45",
+        "graph45",
+        "v1"
+      ],
+      "arms": {
+        "economic54": {
+          "U": 565347.6009243788,
+          "selected_s": 56.00560758821666,
+          "elapsed_s": 60.38628021534532,
+          "strict_states": 61,
+          "strict_routes": 5272,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565264.6694000841,
+            "opened_s": 54.38183655589819,
+            "resumed_s": 55.158160626888275,
+            "committed": true,
+            "module_gain_U": 80.80402731511276,
+            "continued_gain_U": 2.127496979665011,
+            "forwards_after": 4,
+            "economic_committed": 8,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 11,
+            "strict_routes": 997
+          }
+        },
+        "graph54": {
+          "U": 565358.9395951702,
+          "selected_s": 57.48687357455492,
+          "elapsed_s": 60.32489143498242,
+          "strict_states": 57,
+          "strict_routes": 4797,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565132.9622297374,
+            "opened_s": 54.37983536999673,
+            "resumed_s": 55.04931831173599,
+            "committed": true,
+            "module_gain_U": 157.58350509149022,
+            "continued_gain_U": 68.39386034128256,
+            "forwards_after": 4,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 84.54852626647335,
+            "strict_states": 5,
+            "strict_routes": 427
+          }
+        },
+        "economic45": {
+          "U": 565251.0781595027,
+          "selected_s": 59.44801646564156,
+          "elapsed_s": 60.39696105662733,
+          "strict_states": 54,
+          "strict_routes": 4547,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565072.5721273463,
+            "opened_s": 46.37232753261924,
+            "resumed_s": 47.149162700399756,
+            "committed": true,
+            "module_gain_U": 106.12646634271368,
+            "continued_gain_U": 72.37956581369508,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 520
+          }
+        },
+        "graph45": {
+          "U": 565440.2163549241,
+          "selected_s": 55.872438725084066,
+          "elapsed_s": 60.35326869785786,
+          "strict_states": 53,
+          "strict_routes": 4486,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565288.7536695679,
+            "opened_s": 46.38650279678404,
+            "resumed_s": 47.065642218105495,
+            "committed": true,
+            "module_gain_U": 116.75738999783061,
+            "continued_gain_U": 34.70529535843525,
+            "forwards_after": 9,
+            "economic_committed": 1,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 92.11550347076263,
+            "strict_states": 3,
+            "strict_routes": 262
+          }
+        },
+        "v1": {
+          "U": 565325.5539888174,
+          "selected_s": 58.25776316411793,
+          "elapsed_s": 59.99835224915296,
+          "strict_states": 45,
+          "strict_routes": 3870,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 216.18154222157318,
+          "economic": -81.4845798156457,
+          "graph": 92.11550347076263,
+          "module": 10.63092365511693,
+          "at_handoff": 226.8124658766901,
+          "resume": -37.67427045525983,
+          "final": 189.13819542143028,
+          "aligned_pre": 216.18154222157318,
+          "aligned_module": 10.63092365511693,
+          "aligned_resume": -37.67427045525983
+        },
+        "54": {
+          "pre": -131.7071703466354,
+          "economic": -7.769048490095884,
+          "graph": 84.54852626647335,
+          "module": 76.77947777637746,
+          "at_handoff": -54.92769257025793,
+          "resume": 66.26636336161755,
+          "final": 11.338670791359618,
+          "aligned_pre": -131.7071703466354,
+          "aligned_module": 76.77947777637746,
+          "aligned_resume": 66.26636336161755
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 114.66236610675696,
+        "graph54_minus_v1": 33.385606352821924,
+        "graph45_minus_economic45": 189.13819542143028,
+        "graph54_minus_economic54": 11.338670791359618,
+        "graph54_minus_graph45": -81.27675975393504,
+        "economic54_minus_economic45": 96.52276487613562,
+        "graph_difference_in_differences": -177.79952463007066
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -155.79143983044196,
+        "54.0": -304.5920172103215,
+        "60.0": -81.27675975393504
+      }
+    },
+    {
+      "case": "gh_c2_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "gh_c2_6_1_p200_73022",
+      "cpu": 11,
+      "arm_order": [
+        "economic45",
+        "graph45",
+        "v1",
+        "economic54",
+        "graph54"
+      ],
+      "arms": {
+        "economic45": {
+          "U": 170165.32308574318,
+          "selected_s": 59.35543654393405,
+          "elapsed_s": 60.3648391738534,
+          "strict_states": 63,
+          "strict_routes": 3045,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 169944.22045477,
+            "opened_s": 46.373872661963105,
+            "resumed_s": 47.15009008906782,
+            "committed": true,
+            "module_gain_U": 116.51437773244106,
+            "continued_gain_U": 104.58825324074132,
+            "forwards_after": 9,
+            "economic_committed": 6,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 9,
+            "strict_routes": 467
+          }
+        },
+        "graph45": {
+          "U": 170174.8917591806,
+          "selected_s": 55.842649788595736,
+          "elapsed_s": 60.28493941668421,
+          "strict_states": 50,
+          "strict_routes": 2417,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 169948.7319144037,
+            "opened_s": 46.37653477862477,
+            "resumed_s": 47.04235532414168,
+            "committed": true,
+            "module_gain_U": 137.0776178362139,
+            "continued_gain_U": 89.08222694069264,
+            "forwards_after": 9,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 120.41603379137814,
+            "strict_states": 5,
+            "strict_routes": 258
+          }
+        },
+        "v1": {
+          "U": 170020.2244258593,
+          "selected_s": 55.012121501378715,
+          "elapsed_s": 59.99837847985327,
+          "strict_states": 50,
+          "strict_routes": 2356,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 170183.75648044542,
+          "selected_s": 59.39648944232613,
+          "elapsed_s": 60.39401443116367,
+          "strict_states": 46,
+          "strict_routes": 2162,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170169.74696244358,
+            "opened_s": 54.36770209763199,
+            "resumed_s": 55.14468801766634,
+            "committed": true,
+            "module_gain_U": 13.643688162672333,
+            "continued_gain_U": 0.36582983916741796,
+            "forwards_after": 4,
+            "economic_committed": 1,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 2,
+            "strict_routes": 98
+          }
+        },
+        "graph54": {
+          "U": 170254.4887839078,
+          "selected_s": 59.3799907816574,
+          "elapsed_s": 60.183753847144544,
+          "strict_states": 59,
+          "strict_routes": 2741,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170170.53337717836,
+            "opened_s": 54.371288356371224,
+            "resumed_s": 55.03165291529149,
+            "committed": true,
+            "module_gain_U": 44.750235156330746,
+            "continued_gain_U": 39.20517157309223,
+            "forwards_after": 4,
+            "economic_committed": 4,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 20.932326836162247,
+            "strict_states": 9,
+            "strict_routes": 438
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 4.511459633708,
+          "economic": -99.8527936876053,
+          "graph": 120.41603379137814,
+          "module": 20.56324010377284,
+          "at_handoff": 25.07469973748084,
+          "resume": -15.506026300048688,
+          "final": 9.568673437432153,
+          "aligned_pre": 4.511459633708,
+          "aligned_module": 20.56324010377284,
+          "aligned_resume": -15.506026300048688
+        },
+        "54": {
+          "pre": 0.7864147347863764,
+          "economic": 10.174220157496165,
+          "graph": 20.932326836162247,
+          "module": 31.106546993658412,
+          "at_handoff": 31.89296172844479,
+          "resume": 38.83934173392481,
+          "final": 70.7323034623696,
+          "aligned_pre": 0.7864147347863764,
+          "aligned_module": 31.106546993658412,
+          "aligned_resume": 38.83934173392481
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 154.6673333212966,
+        "graph54_minus_v1": 234.2643580484728,
+        "graph45_minus_economic45": 9.568673437432153,
+        "graph54_minus_economic54": 70.7323034623696,
+        "graph54_minus_graph45": 79.59702472717618,
+        "economic54_minus_economic45": 18.43339470223873,
+        "graph_difference_in_differences": 61.16363002493745
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 17.413888952258276,
+        "54.0": 48.73127209031372,
+        "60.0": 79.59702472717618
+      }
+    },
+    {
+      "case": "gh_r1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "gh_r1_6_1_p200_73022",
+      "cpu": 12,
+      "arm_order": [
+        "economic54",
+        "graph45",
+        "economic45",
+        "v1",
+        "graph54"
+      ],
+      "arms": {
+        "economic54": {
+          "U": 564758.9818665513,
+          "selected_s": 57.59344015736133,
+          "elapsed_s": 60.51871250662953,
+          "strict_states": 52,
+          "strict_routes": 3601,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564692.1456393469,
+            "opened_s": 54.371347442269325,
+            "resumed_s": 55.14818360470235,
+            "committed": true,
+            "module_gain_U": 9.955710254027508,
+            "continued_gain_U": 56.8805169503903,
+            "forwards_after": 4,
+            "economic_committed": 1,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 2,
+            "strict_routes": 140
+          }
+        },
+        "graph45": {
+          "U": 564841.9560979604,
+          "selected_s": 57.473406347446144,
+          "elapsed_s": 60.31260731630027,
+          "strict_states": 60,
+          "strict_routes": 4273,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564375.9696167124,
+            "opened_s": 46.37740073353052,
+            "resumed_s": 47.02925539482385,
+            "committed": true,
+            "module_gain_U": 187.78781292866915,
+            "continued_gain_U": 278.1986683192663,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 118.7120594587177,
+            "strict_states": 7,
+            "strict_routes": 513
+          }
+        },
+        "economic45": {
+          "U": 564760.4245634374,
+          "selected_s": 59.372903069481254,
+          "elapsed_s": 60.33118185494095,
+          "strict_states": 73,
+          "strict_routes": 5076,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564399.015064264,
+            "opened_s": 46.38034499529749,
+            "resumed_s": 47.1594099951908,
+            "committed": true,
+            "module_gain_U": 195.3660021268297,
+            "continued_gain_U": 166.04349704657216,
+            "forwards_after": 9,
+            "economic_committed": 8,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 14,
+            "strict_routes": 995
+          }
+        },
+        "v1": {
+          "U": 564488.9251211941,
+          "selected_s": 59.95277480315417,
+          "elapsed_s": 59.998700035735965,
+          "strict_states": 50,
+          "strict_routes": 3458,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph54": {
+          "U": 565047.8954975371,
+          "selected_s": 59.263994568027556,
+          "elapsed_s": 60.32465316168964,
+          "strict_states": 77,
+          "strict_routes": 5281,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564567.4274936726,
+            "opened_s": 54.364600867033005,
+            "resumed_s": 55.03470321837813,
+            "committed": true,
+            "module_gain_U": 259.91943974175956,
+            "continued_gain_U": 220.54856412275694,
+            "forwards_after": 4,
+            "economic_committed": 6,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 62.74282203579787,
+            "strict_states": 12,
+            "strict_routes": 830
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -23.045447551528923,
+          "economic": -126.29024865687825,
+          "graph": 118.7120594587177,
+          "module": -7.578189198160544,
+          "at_handoff": -30.623636749689467,
+          "resume": 112.15517127269413,
+          "final": 81.53153452300467,
+          "aligned_pre": -23.045447551528923,
+          "aligned_module": -7.578189198160544,
+          "aligned_resume": 112.15517127269413
+        },
+        "54": {
+          "pre": -124.71814567432739,
+          "economic": 187.22090745193418,
+          "graph": 62.74282203579787,
+          "module": 249.96372948773205,
+          "at_handoff": 125.24558381340466,
+          "resume": 163.66804717236664,
+          "final": 288.9136309857713,
+          "aligned_pre": -124.71814567432739,
+          "aligned_module": 249.96372948773205,
+          "aligned_resume": 163.66804717236664
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 353.03097676625475,
+        "graph54_minus_v1": 558.9703763430007,
+        "graph45_minus_economic45": 81.53153452300467,
+        "graph54_minus_economic54": 288.9136309857713,
+        "graph54_minus_graph45": 205.93939957674593,
+        "economic54_minus_economic45": -1.4426968860207126,
+        "graph_difference_in_differences": 207.38209646276664
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 13.091898356215097,
+        "54.0": -172.4740486657247,
+        "60.0": 205.93939957674593
+      }
+    },
+    {
+      "case": "gh_r2_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "gh_r2_6_1_p200_73022",
+      "cpu": 13,
+      "arm_order": [
+        "v1",
+        "economic54",
+        "economic45",
+        "graph54",
+        "graph45"
+      ],
+      "arms": {
+        "v1": {
+          "U": 117152.85336347255,
+          "selected_s": 59.826237625442445,
+          "elapsed_s": 59.998391849920154,
+          "strict_states": 42,
+          "strict_routes": 1866,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 117424.40004658251,
+          "selected_s": 59.42137387022376,
+          "elapsed_s": 60.37813574913889,
+          "strict_states": 61,
+          "strict_routes": 2579,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117374.43606009909,
+            "opened_s": 54.36372406408191,
+            "resumed_s": 55.13969671912491,
+            "committed": true,
+            "module_gain_U": 15.819274113004212,
+            "continued_gain_U": 34.14471237041289,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 246
+          }
+        },
+        "economic45": {
+          "U": 117342.15579425405,
+          "selected_s": 57.446215032599866,
+          "elapsed_s": 60.36050904355943,
+          "strict_states": 71,
+          "strict_routes": 3001,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117095.91327319613,
+            "opened_s": 46.380613437853754,
+            "resumed_s": 47.15646581724286,
+            "committed": true,
+            "module_gain_U": 87.05136432222207,
+            "continued_gain_U": 159.19115673570195,
+            "forwards_after": 9,
+            "economic_committed": 5,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 10,
+            "strict_routes": 436
+          }
+        },
+        "graph54": {
+          "U": 117483.17993297518,
+          "selected_s": 59.26144925970584,
+          "elapsed_s": 60.31464750505984,
+          "strict_states": 63,
+          "strict_routes": 2853,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117315.23036096778,
+            "opened_s": 54.370024444535375,
+            "resumed_s": 55.029072060249746,
+            "committed": true,
+            "module_gain_U": 123.81938497266674,
+            "continued_gain_U": 44.1301870347379,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 61.85073624858342,
+            "strict_states": 7,
+            "strict_routes": 321
+          }
+        },
+        "graph45": {
+          "U": 117284.18042832364,
+          "selected_s": 59.35088079981506,
+          "elapsed_s": 60.3726500114426,
+          "strict_states": 69,
+          "strict_routes": 3021,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117148.00979059495,
+            "opened_s": 46.37819157075137,
+            "resumed_s": 47.046227040700614,
+            "committed": true,
+            "module_gain_U": 101.2964146383747,
+            "continued_gain_U": 34.874223090315354,
+            "forwards_after": 9,
+            "economic_committed": 6,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 58.06124977217405,
+            "strict_states": 12,
+            "strict_routes": 536
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 52.09651739882247,
+          "economic": -43.81619945602142,
+          "graph": 58.06124977217405,
+          "module": 14.245050316152629,
+          "at_handoff": 66.3415677149751,
+          "resume": -124.3169336453866,
+          "final": -57.9753659304115,
+          "aligned_pre": 52.09651739882247,
+          "aligned_module": 14.245050316152629,
+          "aligned_resume": -124.3169336453866
+        },
+        "54": {
+          "pre": -59.20569913131476,
+          "economic": 46.14937461107911,
+          "graph": 61.85073624858342,
+          "module": 108.00011085966253,
+          "at_handoff": 48.79441172834777,
+          "resume": 9.985474664325011,
+          "final": 58.77988639267278,
+          "aligned_pre": -59.20569913131476,
+          "aligned_module": 108.00011085966253,
+          "aligned_resume": 9.985474664325011
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 131.3270648510952,
+        "graph54_minus_v1": 330.3265695026348,
+        "graph45_minus_economic45": -57.9753659304115,
+        "graph54_minus_economic54": 58.77988639267278,
+        "graph54_minus_graph45": 198.9995046515396,
+        "economic54_minus_economic45": 82.24425232845533,
+        "graph_difference_in_differences": 116.75525232308428
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 132.51795097051945,
+        "54.0": 47.48478890443221,
+        "60.0": 198.9995046515396
+      }
+    },
+    {
+      "case": "gh_rc1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "gh_rc1_6_1_p200_73022",
+      "cpu": 14,
+      "arm_order": [
+        "v1",
+        "economic54",
+        "graph45",
+        "economic45",
+        "graph54"
+      ],
+      "arms": {
+        "v1": {
+          "U": 527908.7933033942,
+          "selected_s": 58.70573968626559,
+          "elapsed_s": 59.99836871866137,
+          "strict_states": 42,
+          "strict_routes": 2361,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 527942.6010258489,
+          "selected_s": 59.41941112373024,
+          "elapsed_s": 60.37349806074053,
+          "strict_states": 47,
+          "strict_routes": 2600,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527805.8530833096,
+            "opened_s": 54.37159485835582,
+            "resumed_s": 55.14677698444575,
+            "committed": true,
+            "module_gain_U": 124.75755812670104,
+            "continued_gain_U": 11.99038441258017,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 318
+          }
+        },
+        "graph45": {
+          "U": 528091.712643765,
+          "selected_s": 54.482055611908436,
+          "elapsed_s": 60.25822484027594,
+          "strict_states": 60,
+          "strict_routes": 3306,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527517.9948591986,
+            "opened_s": 46.37967296503484,
+            "resumed_s": 47.025950726121664,
+            "committed": true,
+            "module_gain_U": 479.8558836976299,
+            "continued_gain_U": 93.86190086882561,
+            "forwards_after": 9,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 173.1548970117001,
+            "strict_states": 15,
+            "strict_routes": 810
+          }
+        },
+        "economic45": {
+          "U": 527990.0518625414,
+          "selected_s": 59.38891887012869,
+          "elapsed_s": 60.48255594447255,
+          "strict_states": 64,
+          "strict_routes": 3593,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527573.147248703,
+            "opened_s": 46.382549106143415,
+            "resumed_s": 47.16143993102014,
+            "committed": true,
+            "module_gain_U": 313.9948692842154,
+            "continued_gain_U": 102.90974455408286,
+            "forwards_after": 9,
+            "economic_committed": 6,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 12,
+            "strict_routes": 666
+          }
+        },
+        "graph54": {
+          "U": 528112.4355417022,
+          "selected_s": 57.378972503356636,
+          "elapsed_s": 60.36632332019508,
+          "strict_states": 52,
+          "strict_routes": 2899,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527642.4763432349,
+            "opened_s": 54.390319851227105,
+            "resumed_s": 55.050435876473784,
+            "committed": true,
+            "module_gain_U": 452.3865227844799,
+            "continued_gain_U": 17.572675682837144,
+            "forwards_after": 4,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 387.3059008332202,
+            "strict_states": 5,
+            "strict_routes": 277
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -55.15238950448111,
+          "economic": -7.293882598285563,
+          "graph": 173.1548970117001,
+          "module": 165.86101441341452,
+          "at_handoff": 110.70862490893342,
+          "resume": -9.047843685257249,
+          "final": 101.66078122367617,
+          "aligned_pre": -55.15238950448111,
+          "aligned_module": 165.86101441341452,
+          "aligned_resume": -9.047843685257249
+        },
+        "54": {
+          "pre": -163.3767400747165,
+          "economic": -59.67693617544137,
+          "graph": 387.3059008332202,
+          "module": 327.62896465777885,
+          "at_handoff": 164.25222458306234,
+          "resume": 5.582291270256974,
+          "final": 169.83451585331932,
+          "aligned_pre": -163.3767400747165,
+          "aligned_module": 327.62896465777885,
+          "aligned_resume": 5.582291270256974
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 182.919340370805,
+        "graph54_minus_v1": 203.6422383079771,
+        "graph45_minus_economic45": 101.66078122367617,
+        "graph54_minus_economic54": 169.83451585331932,
+        "graph54_minus_graph45": 20.722897937172092,
+        "economic54_minus_economic45": -47.45083669247106,
+        "graph_difference_in_differences": 68.17373462964315
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 30.514449039357714,
+        "54.0": -442.7958660644945,
+        "60.0": 20.722897937172092
+      }
+    },
+    {
+      "case": "xtw_n716_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "xtw_n716_p200_73022",
+      "cpu": 15,
+      "arm_order": [
+        "graph45",
+        "v1",
+        "economic45",
+        "graph54",
+        "economic54"
+      ],
+      "arms": {
+        "graph45": {
+          "U": -12679.264222955504,
+          "selected_s": 59.366806386969984,
+          "elapsed_s": 60.19432157929987,
+          "strict_states": 89,
+          "strict_routes": 2255,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13690.555093156256,
+            "opened_s": 46.378497088328004,
+            "resumed_s": 47.04782713018358,
+            "committed": true,
+            "module_gain_U": 739.6287934567772,
+            "continued_gain_U": 271.66207674397447,
+            "forwards_after": 9,
+            "economic_committed": 11,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 1.425928029579154,
+            "strict_states": 23,
+            "strict_routes": 552
+          }
+        },
+        "v1": {
+          "U": -13377.199192667005,
+          "selected_s": 59.814143971540034,
+          "elapsed_s": 59.99842187203467,
+          "strict_states": 52,
+          "strict_routes": 1407,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic45": {
+          "U": -12877.696117688272,
+          "selected_s": 59.37242389656603,
+          "elapsed_s": 60.384642608463764,
+          "strict_states": 87,
+          "strict_routes": 2310,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -14881.889831474895,
+            "opened_s": 46.37334466166794,
+            "resumed_s": 47.15315393730998,
+            "committed": true,
+            "module_gain_U": 1654.213434143987,
+            "continued_gain_U": 349.98027964263565,
+            "forwards_after": 9,
+            "economic_committed": 13,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 26,
+            "strict_routes": 674
+          }
+        },
+        "graph54": {
+          "U": -12758.574728440693,
+          "selected_s": 57.440627394244075,
+          "elapsed_s": 60.226889616809785,
+          "strict_states": 83,
+          "strict_routes": 2162,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13257.024995016774,
+            "opened_s": 54.36411610245705,
+            "resumed_s": 55.012935407459736,
+            "committed": true,
+            "module_gain_U": 482.3819577065624,
+            "continued_gain_U": 16.06830886951866,
+            "forwards_after": 4,
+            "economic_committed": 10,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 9.54018180116509,
+            "strict_states": 21,
+            "strict_routes": 525
+          }
+        },
+        "economic54": {
+          "U": -12740.11315199029,
+          "selected_s": 59.46529737394303,
+          "elapsed_s": 60.46512876171619,
+          "strict_states": 95,
+          "strict_routes": 2402,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -12975.415547966157,
+            "opened_s": 54.37709796335548,
+            "resumed_s": 55.154496146366,
+            "committed": true,
+            "module_gain_U": 128.19478021498253,
+            "continued_gain_U": 107.10761576088407,
+            "forwards_after": 4,
+            "economic_committed": 12,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 24,
+            "strict_routes": 576
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 1191.3347383186392,
+          "economic": -916.0105687167888,
+          "graph": 1.425928029579154,
+          "module": -914.5846406872097,
+          "at_handoff": 276.7500976314295,
+          "resume": -78.31820289866118,
+          "final": 198.43189473276834,
+          "aligned_pre": 1191.3347383186392,
+          "aligned_module": -914.5846406872097,
+          "aligned_resume": -78.31820289866118
+        },
+        "54": {
+          "pre": -281.60944705061775,
+          "economic": 344.64699569041477,
+          "graph": 9.54018180116509,
+          "module": 354.18717749157986,
+          "at_handoff": 72.57773044096211,
+          "resume": -91.03930689136541,
+          "final": -18.4615764504033,
+          "aligned_pre": -281.60944705061775,
+          "aligned_module": 354.18717749157986,
+          "aligned_resume": -91.03930689136541
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 697.9349697115013,
+        "graph54_minus_v1": 618.6244642263118,
+        "graph45_minus_economic45": 198.43189473276834,
+        "graph54_minus_economic54": -18.4615764504033,
+        "graph54_minus_graph45": -79.31050548518942,
+        "economic54_minus_economic45": 137.58296569798222,
+        "graph_difference_in_differences": -216.89347118317164
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 265.54265938406934,
+        "54.0": -480.4021129331122,
+        "60.0": -79.31050548518942
+      }
+    },
+    {
+      "case": "xtw_n819_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "xtw_n819_p200_73022",
+      "cpu": 17,
+      "arm_order": [
+        "graph45",
+        "economic45",
+        "economic54",
+        "graph54",
+        "v1"
+      ],
+      "arms": {
+        "graph45": {
+          "U": -1659.8298461898305,
+          "selected_s": 59.213963486254215,
+          "elapsed_s": 60.42671725153923,
+          "strict_states": 52,
+          "strict_routes": 1225,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1721.950360737234,
+            "opened_s": 46.384115369059145,
+            "resumed_s": 47.02788264863193,
+            "committed": true,
+            "module_gain_U": 12.46286715146698,
+            "continued_gain_U": 49.657647395936465,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 7,
+            "strict_routes": 154
+          }
+        },
+        "economic45": {
+          "U": -1367.438533774703,
+          "selected_s": 57.53988210763782,
+          "elapsed_s": 60.469458379782736,
+          "strict_states": 60,
+          "strict_routes": 1372,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1593.8616301820416,
+            "opened_s": 46.38535272795707,
+            "resumed_s": 47.1649258332327,
+            "committed": true,
+            "module_gain_U": 40.74039015458197,
+            "continued_gain_U": 185.6827062527566,
+            "forwards_after": 9,
+            "economic_committed": 4,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 8,
+            "strict_routes": 168
+          }
+        },
+        "economic54": {
+          "U": -1459.450220842684,
+          "selected_s": 59.34435127489269,
+          "elapsed_s": 60.47695227712393,
+          "strict_states": 49,
+          "strict_routes": 1098,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1508.5827382178823,
+            "opened_s": 54.381819733418524,
+            "resumed_s": 55.15735280606896,
+            "committed": true,
+            "module_gain_U": 4.178140339001402,
+            "continued_gain_U": 44.954377036196774,
+            "forwards_after": 4,
+            "economic_committed": 1,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 2,
+            "strict_routes": 40
+          }
+        },
+        "graph54": {
+          "U": -1287.0860874884656,
+          "selected_s": 57.458558494225144,
+          "elapsed_s": 60.24657397437841,
+          "strict_states": 73,
+          "strict_routes": 1615,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1436.5576024962052,
+            "opened_s": 54.37699563521892,
+            "resumed_s": 55.035614317283034,
+            "committed": true,
+            "module_gain_U": 120.98628760486713,
+            "continued_gain_U": 28.485227402872397,
+            "forwards_after": 4,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 15,
+            "strict_routes": 300
+          }
+        },
+        "v1": {
+          "U": -1471.7375878183266,
+          "selected_s": 58.603839439339936,
+          "elapsed_s": 59.99922044016421,
+          "strict_states": 46,
+          "strict_routes": 1098,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -128.08873055519234,
+          "economic": -28.277523003114993,
+          "graph": 0.0,
+          "module": -28.277523003114993,
+          "at_handoff": -156.36625355830733,
+          "resume": -136.02505885682012,
+          "final": -292.39131241512746,
+          "aligned_pre": -128.08873055519234,
+          "aligned_module": -28.277523003114993,
+          "aligned_resume": -136.02505885682012
+        },
+        "54": {
+          "pre": 72.02513572167709,
+          "economic": 116.80814726586573,
+          "graph": 0.0,
+          "module": 116.80814726586573,
+          "at_handoff": 188.83328298754282,
+          "resume": -16.469149633324378,
+          "final": 172.36413335421844,
+          "aligned_pre": 72.02513572167709,
+          "aligned_module": 116.80814726586573,
+          "aligned_resume": -16.469149633324378
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": -188.09225837150393,
+        "graph54_minus_v1": 184.65150032986094,
+        "graph45_minus_economic45": -292.39131241512746,
+        "graph54_minus_economic54": 172.36413335421844,
+        "graph54_minus_graph45": 372.74375870136487,
+        "economic54_minus_economic45": -92.01168706798103,
+        "graph_difference_in_differences": 464.7554457693459
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 249.59144876369896,
+        "54.0": 237.9949833919493,
+        "60.0": 372.74375870136487
+      }
+    },
+    {
+      "case": "xtw_n979_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73022,
+      "key": "xtw_n979_p200_73022",
+      "cpu": 18,
+      "arm_order": [
+        "economic54",
+        "v1",
+        "graph45",
+        "economic45",
+        "graph54"
+      ],
+      "arms": {
+        "economic54": {
+          "U": 244173.01644055254,
+          "selected_s": 59.40670091379434,
+          "elapsed_s": 60.491913601756096,
+          "strict_states": 80,
+          "strict_routes": 3508,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 243906.38325904252,
+            "opened_s": 54.38667679950595,
+            "resumed_s": 55.16331236343831,
+            "committed": true,
+            "module_gain_U": 217.6272720642446,
+            "continued_gain_U": 49.00590944578289,
+            "forwards_after": 4,
+            "economic_committed": 7,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 14,
+            "strict_routes": 574
+          }
+        },
+        "v1": {
+          "U": 243598.7920694212,
+          "selected_s": 56.76056437846273,
+          "elapsed_s": 59.99851364828646,
+          "strict_states": 65,
+          "strict_routes": 2929,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph45": {
+          "U": 243987.41356250152,
+          "selected_s": 59.10224999114871,
+          "elapsed_s": 60.17521836142987,
+          "strict_states": 59,
+          "strict_routes": 2583,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 243623.7758862756,
+            "opened_s": 46.372457986697555,
+            "resumed_s": 47.01943029277027,
+            "committed": true,
+            "module_gain_U": 253.37180611060467,
+            "continued_gain_U": 110.26587011531228,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 97.37310766268638,
+            "strict_states": 7,
+            "strict_routes": 300
+          }
+        },
+        "economic45": {
+          "U": 243436.7990989553,
+          "selected_s": 59.3836007732898,
+          "elapsed_s": 60.47891192138195,
+          "strict_states": 78,
+          "strict_routes": 3511,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 242503.82695015246,
+            "opened_s": 46.378126783296466,
+            "resumed_s": 47.15633042808622,
+            "committed": true,
+            "module_gain_U": 491.0398465790495,
+            "continued_gain_U": 441.9323022237804,
+            "forwards_after": 9,
+            "economic_committed": 7,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 14,
+            "strict_routes": 644
+          }
+        },
+        "graph54": {
+          "U": 243731.98154300428,
+          "selected_s": 59.26151531934738,
+          "elapsed_s": 60.3740961374715,
+          "strict_states": 101,
+          "strict_routes": 4605,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 242768.79364575137,
+            "opened_s": 54.375099278986454,
+            "resumed_s": 55.02594816312194,
+            "committed": true,
+            "module_gain_U": 706.3727037203498,
+            "continued_gain_U": 256.8151935325586,
+            "forwards_after": 4,
+            "economic_committed": 11,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 132.99502812419087,
+            "strict_states": 22,
+            "strict_routes": 1010
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 1119.948936123139,
+          "economic": -335.0411481311312,
+          "graph": 97.37310766268638,
+          "module": -237.66804046844481,
+          "at_handoff": 882.2808956546942,
+          "resume": -331.66643210846814,
+          "final": 550.614463546226,
+          "aligned_pre": 1119.948936123139,
+          "aligned_module": -237.66804046844481,
+          "aligned_resume": -331.66643210846814
+        },
+        "54": {
+          "pre": -1137.589613291144,
+          "economic": 355.75040353191434,
+          "graph": 132.99502812419087,
+          "module": 488.7454316561052,
+          "at_handoff": -648.8441816350387,
+          "resume": 207.80928408677573,
+          "final": -441.03489754826296,
+          "aligned_pre": -1137.589613291144,
+          "aligned_module": 488.7454316561052,
+          "aligned_resume": 207.80928408677573
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 388.62149308031076,
+        "graph54_minus_v1": 133.18947358307196,
+        "graph45_minus_economic45": 550.614463546226,
+        "graph54_minus_economic54": -441.03489754826296,
+        "graph54_minus_graph45": -255.4320194972388,
+        "economic54_minus_economic45": 736.2173415972502,
+        "graph_difference_in_differences": -991.649361094489
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -1580.4993146845081,
+        "54.0": -1193.021969511552,
+        "60.0": -255.4320194972388
+      }
+    },
+    {
+      "case": "gh_c1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "gh_c1_6_1_p200_73023",
+      "cpu": 20,
+      "arm_order": [
+        "graph45",
+        "economic45",
+        "graph54",
+        "economic54",
+        "v1"
+      ],
+      "arms": {
+        "graph45": {
+          "U": 565288.4425953375,
+          "selected_s": 57.486052704043686,
+          "elapsed_s": 60.423368798568845,
+          "strict_states": 55,
+          "strict_routes": 4503,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 565137.1103050971,
+            "opened_s": 46.3907443061471,
+            "resumed_s": 47.041136416606605,
+            "committed": true,
+            "module_gain_U": 150.20521652221214,
+            "continued_gain_U": 1.1270737182348967,
+            "forwards_after": 9,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 137.08753416035324,
+            "strict_states": 5,
+            "strict_routes": 438
+          }
+        },
+        "economic45": {
+          "U": 565300.6598611725,
+          "selected_s": 57.549439885653555,
+          "elapsed_s": 60.455813215114176,
+          "strict_states": 67,
+          "strict_routes": 5647,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564890.3271961686,
+            "opened_s": 46.38640749454498,
+            "resumed_s": 47.16277097724378,
+            "committed": true,
+            "module_gain_U": 136.86502609972376,
+            "continued_gain_U": 273.4676389042288,
+            "forwards_after": 9,
+            "economic_committed": 5,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 10,
+            "strict_routes": 896
+          }
+        },
+        "graph54": {
+          "U": 565358.6517261851,
+          "selected_s": 55.03960374556482,
+          "elapsed_s": 60.28743795771152,
+          "strict_states": 71,
+          "strict_routes": 5940,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564980.5481899562,
+            "opened_s": 54.38868192303926,
+            "resumed_s": 55.03970248904079,
+            "committed": true,
+            "module_gain_U": 378.10353622888215,
+            "continued_gain_U": 0.0,
+            "forwards_after": 4,
+            "economic_committed": 10,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 198.71656887454446,
+            "strict_states": 18,
+            "strict_routes": 1552
+          }
+        },
+        "economic54": {
+          "U": 565058.4262176395,
+          "selected_s": 57.585029940120876,
+          "elapsed_s": 60.36938588321209,
+          "strict_states": 62,
+          "strict_routes": 5272,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564925.4598475638,
+            "opened_s": 54.373566281050444,
+            "resumed_s": 55.15008314885199,
+            "committed": true,
+            "module_gain_U": 124.76945421122946,
+            "continued_gain_U": 8.196915864478797,
+            "forwards_after": 4,
+            "economic_committed": 5,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 10,
+            "strict_routes": 882
+          }
+        },
+        "v1": {
+          "U": 565173.9953198049,
+          "selected_s": 59.96991384960711,
+          "elapsed_s": 59.999429379589856,
+          "strict_states": 50,
+          "strict_routes": 4101,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 246.78310892847367,
+          "economic": -123.74734373786487,
+          "graph": 137.08753416035324,
+          "module": 13.340190422488376,
+          "at_handoff": 260.12329935096204,
+          "resume": -272.3405651859939,
+          "final": -12.217265835031867,
+          "aligned_pre": 246.78310892847367,
+          "aligned_module": 13.340190422488376,
+          "aligned_resume": -272.3405651859939
+        },
+        "54": {
+          "pre": 55.088342392467894,
+          "economic": 54.617513143108226,
+          "graph": 198.71656887454446,
+          "module": 253.3340820176527,
+          "at_handoff": 308.4224244101206,
+          "resume": -8.196915864478797,
+          "final": 300.2255085456418,
+          "aligned_pre": 55.088342392467894,
+          "aligned_module": 253.3340820176527,
+          "aligned_resume": -8.196915864478797
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 114.44727553264238,
+        "graph54_minus_v1": 184.65640638023615,
+        "graph45_minus_economic45": -12.217265835031867,
+        "graph54_minus_economic54": 300.2255085456418,
+        "graph54_minus_graph45": 70.20913084759377,
+        "economic54_minus_economic45": -242.23364353307988,
+        "graph_difference_in_differences": 312.44277438067365
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -201.9538287827745,
+        "54.0": -306.7673316630535,
+        "60.0": 70.20913084759377
+      }
+    },
+    {
+      "case": "gh_c2_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "gh_c2_6_1_p200_73023",
+      "cpu": 21,
+      "arm_order": [
+        "economic54",
+        "graph45",
+        "economic45",
+        "v1",
+        "graph54"
+      ],
+      "arms": {
+        "economic54": {
+          "U": 170151.3532553396,
+          "selected_s": 59.340616068802774,
+          "elapsed_s": 60.524353597313166,
+          "strict_states": 58,
+          "strict_routes": 2760,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170093.40002874998,
+            "opened_s": 54.37140121497214,
+            "resumed_s": 55.14724354445934,
+            "committed": true,
+            "module_gain_U": 12.92335266750888,
+            "continued_gain_U": 45.029873922117986,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 302
+          }
+        },
+        "graph45": {
+          "U": 170191.25578541012,
+          "selected_s": 54.569566887803376,
+          "elapsed_s": 60.32103161793202,
+          "strict_states": 54,
+          "strict_routes": 2561,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 169983.8248975612,
+            "opened_s": 46.39292368385941,
+            "resumed_s": 47.045631082728505,
+            "committed": true,
+            "module_gain_U": 140.74477621293045,
+            "continued_gain_U": 66.68611163599417,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 114.52097726918873,
+            "strict_states": 7,
+            "strict_routes": 365
+          }
+        },
+        "economic45": {
+          "U": 170200.44490710532,
+          "selected_s": 59.36414820794016,
+          "elapsed_s": 60.345988573506474,
+          "strict_states": 55,
+          "strict_routes": 2608,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 170132.01553894905,
+            "opened_s": 46.37972777429968,
+            "resumed_s": 47.15748974401504,
+            "committed": true,
+            "module_gain_U": 20.484402196248993,
+            "continued_gain_U": 47.944965960021364,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 308
+          }
+        },
+        "v1": {
+          "U": 170063.0637452569,
+          "selected_s": 59.93755938857794,
+          "elapsed_s": 59.99855135940015,
+          "strict_states": 50,
+          "strict_routes": 2329,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph54": {
+          "U": 170179.41627855584,
+          "selected_s": 55.04469274543226,
+          "elapsed_s": 60.30185285769403,
+          "strict_states": 55,
+          "strict_routes": 2674,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 169771.10051092063,
+            "opened_s": 54.3817837247625,
+            "resumed_s": 55.044848727062345,
+            "committed": true,
+            "module_gain_U": 408.315767635213,
+            "continued_gain_U": 0.0,
+            "forwards_after": 4,
+            "economic_committed": 4,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 180.78824879604508,
+            "strict_states": 8,
+            "strict_routes": 441
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -148.19064138786052,
+          "economic": 5.739396747492719,
+          "graph": 114.52097726918873,
+          "module": 120.26037401668145,
+          "at_handoff": -27.93026737117907,
+          "resume": 18.741145675972803,
+          "final": -9.189121695206268,
+          "aligned_pre": -148.19064138786052,
+          "aligned_module": 120.26037401668145,
+          "aligned_resume": 18.741145675972803
+        },
+        "54": {
+          "pre": -322.2995178293495,
+          "economic": 214.60416617165902,
+          "graph": 180.78824879604508,
+          "module": 395.3924149677041,
+          "at_handoff": 73.0928971383546,
+          "resume": -45.029873922117986,
+          "final": 28.063023216236616,
+          "aligned_pre": -322.2995178293495,
+          "aligned_module": 395.3924149677041,
+          "aligned_resume": -45.029873922117986
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 128.19204015322612,
+        "graph54_minus_v1": 116.35253329895204,
+        "graph45_minus_economic45": -9.189121695206268,
+        "graph54_minus_economic54": 28.063023216236616,
+        "graph54_minus_graph45": -11.839506854274077,
+        "economic54_minus_economic45": -49.09165176571696,
+        "graph_difference_in_differences": 37.25214491144288
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -258.75743199288263,
+        "54.0": -403.2323336751724,
+        "60.0": -11.839506854274077
+      }
+    },
+    {
+      "case": "gh_r1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "gh_r1_6_1_p200_73023",
+      "cpu": 23,
+      "arm_order": [
+        "v1",
+        "graph54",
+        "economic54",
+        "economic45",
+        "graph45"
+      ],
+      "arms": {
+        "v1": {
+          "U": 564408.3987913735,
+          "selected_s": 55.217461654916406,
+          "elapsed_s": 59.999300288036466,
+          "strict_states": 48,
+          "strict_routes": 3368,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph54": {
+          "U": 564874.7338001697,
+          "selected_s": 59.314401746727526,
+          "elapsed_s": 60.2110890513286,
+          "strict_states": 71,
+          "strict_routes": 4889,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564577.8233560481,
+            "opened_s": 54.38239755574614,
+            "resumed_s": 55.043357245624065,
+            "committed": true,
+            "module_gain_U": 279.4752633504104,
+            "continued_gain_U": 17.435180771164596,
+            "forwards_after": 4,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 61.613947876146995,
+            "strict_states": 15,
+            "strict_routes": 1023
+          }
+        },
+        "economic54": {
+          "U": 564825.56849608,
+          "selected_s": 57.43878453411162,
+          "elapsed_s": 60.24159462656826,
+          "strict_states": 71,
+          "strict_routes": 5077,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564552.3269458041,
+            "opened_s": 54.37130619119853,
+            "resumed_s": 55.14835624303669,
+            "committed": true,
+            "module_gain_U": 233.33276033925358,
+            "continued_gain_U": 39.908789936685935,
+            "forwards_after": 4,
+            "economic_committed": 5,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 10,
+            "strict_routes": 722
+          }
+        },
+        "economic45": {
+          "U": 564593.9035400196,
+          "selected_s": 54.65411201212555,
+          "elapsed_s": 60.45959805697203,
+          "strict_states": 59,
+          "strict_routes": 3990,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564140.8041309669,
+            "opened_s": 46.38746209256351,
+            "resumed_s": 47.164621262811124,
+            "committed": true,
+            "module_gain_U": 327.85802636505105,
+            "continued_gain_U": 125.24138268770184,
+            "forwards_after": 9,
+            "economic_committed": 6,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 11,
+            "strict_routes": 747
+          }
+        },
+        "graph45": {
+          "U": 564939.1883582061,
+          "selected_s": 59.293051006272435,
+          "elapsed_s": 60.356308817863464,
+          "strict_states": 70,
+          "strict_routes": 4829,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 564178.9872933276,
+            "opened_s": 46.38160922750831,
+            "resumed_s": 47.03193358704448,
+            "committed": true,
+            "module_gain_U": 588.3459709263407,
+            "continued_gain_U": 171.85509395215195,
+            "forwards_after": 9,
+            "economic_committed": 6,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 197.77167359285522,
+            "strict_states": 13,
+            "strict_routes": 898
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 38.183162360684946,
+          "economic": 62.7162709684344,
+          "graph": 197.77167359285522,
+          "module": 260.4879445612896,
+          "at_handoff": 298.67110692197457,
+          "resume": 46.6137112644501,
+          "final": 345.2848181864247,
+          "aligned_pre": 38.183162360684946,
+          "aligned_module": 260.4879445612896,
+          "aligned_resume": 46.6137112644501
+        },
+        "54": {
+          "pre": 25.496410244028084,
+          "economic": -15.47144486499019,
+          "graph": 61.613947876146995,
+          "module": 46.142503011156805,
+          "at_handoff": 71.63891325518489,
+          "resume": -22.47360916552134,
+          "final": 49.16530408966355,
+          "aligned_pre": 25.496410244028084,
+          "aligned_module": 46.142503011156805,
+          "aligned_resume": -22.47360916552134
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 530.7895668325946,
+        "graph54_minus_v1": 466.33500879618805,
+        "graph45_minus_economic45": 345.2848181864247,
+        "graph54_minus_economic54": 49.16530408966355,
+        "graph54_minus_graph45": -64.45455803640652,
+        "economic54_minus_economic45": 231.6649560603546,
+        "graph_difference_in_differences": -296.1195140967611
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 116.51163009426091,
+        "54.0": -288.03210516332183,
+        "60.0": -64.45455803640652
+      }
+    },
+    {
+      "case": "gh_r2_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "gh_r2_6_1_p200_73023",
+      "cpu": 24,
+      "arm_order": [
+        "graph45",
+        "graph54",
+        "economic45",
+        "v1",
+        "economic54"
+      ],
+      "arms": {
+        "graph45": {
+          "U": 117480.21595434319,
+          "selected_s": 55.79585517011583,
+          "elapsed_s": 60.4195393146947,
+          "strict_states": 64,
+          "strict_routes": 2747,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117270.46864350353,
+            "opened_s": 46.37806630786508,
+            "resumed_s": 47.05206246674061,
+            "committed": true,
+            "module_gain_U": 148.49646481472882,
+            "continued_gain_U": 61.250846024937346,
+            "forwards_after": 9,
+            "economic_committed": 5,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 60.91866528337414,
+            "strict_states": 10,
+            "strict_routes": 433
+          }
+        },
+        "graph54": {
+          "U": 117307.3088250797,
+          "selected_s": 59.33460842259228,
+          "elapsed_s": 60.358439221046865,
+          "strict_states": 69,
+          "strict_routes": 2811,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117165.64565914165,
+            "opened_s": 54.3825945565477,
+            "resumed_s": 55.05030942428857,
+            "committed": true,
+            "module_gain_U": 137.80717729285243,
+            "continued_gain_U": 3.855988645198522,
+            "forwards_after": 4,
+            "economic_committed": 7,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 24.3663506249286,
+            "strict_states": 14,
+            "strict_routes": 569
+          }
+        },
+        "economic45": {
+          "U": 117362.89120357989,
+          "selected_s": 59.29369016457349,
+          "elapsed_s": 60.29530084691942,
+          "strict_states": 57,
+          "strict_routes": 2522,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117208.8891670358,
+            "opened_s": 46.38117595016956,
+            "resumed_s": 47.15654122363776,
+            "committed": true,
+            "module_gain_U": 59.66964037355501,
+            "continued_gain_U": 94.33239617053187,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 5,
+            "strict_routes": 221
+          }
+        },
+        "v1": {
+          "U": 117250.8122445103,
+          "selected_s": 59.83073859848082,
+          "elapsed_s": 59.99882341362536,
+          "strict_states": 47,
+          "strict_routes": 1904,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "economic54": {
+          "U": 117480.30141082266,
+          "selected_s": 59.36931929457933,
+          "elapsed_s": 60.415320351719856,
+          "strict_states": 54,
+          "strict_routes": 2267,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 117416.20389627156,
+            "opened_s": 54.37140270508826,
+            "resumed_s": 55.14923874754459,
+            "committed": true,
+            "module_gain_U": 55.23004450267763,
+            "continued_gain_U": 8.867470048426185,
+            "forwards_after": 4,
+            "economic_committed": 1,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 2,
+            "strict_routes": 80
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 61.579476467726636,
+          "economic": 27.908159157799673,
+          "graph": 60.91866528337414,
+          "module": 88.82682444117381,
+          "at_handoff": 150.40630090890045,
+          "resume": -33.08155014559452,
+          "final": 117.32475076330593,
+          "aligned_pre": 61.579476467726636,
+          "aligned_module": 88.82682444117381,
+          "aligned_resume": -33.08155014559452
+        },
+        "54": {
+          "pre": -250.55823712990968,
+          "economic": 58.2107821652462,
+          "graph": 24.3663506249286,
+          "module": 82.5771327901748,
+          "at_handoff": -167.98110433973488,
+          "resume": -5.011481403227663,
+          "final": -172.99258574296255,
+          "aligned_pre": -250.55823712990968,
+          "aligned_module": 82.5771327901748,
+          "aligned_resume": -5.011481403227663
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 229.4037098328845,
+        "graph54_minus_v1": 56.4965805693937,
+        "graph45_minus_economic45": 117.32475076330593,
+        "graph54_minus_economic54": -172.99258574296255,
+        "graph54_minus_graph45": -172.9071292634908,
+        "economic54_minus_economic45": 117.41020724277769,
+        "graph_difference_in_differences": -290.3173365062685
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -173.36600232233468,
+        "54.0": -300.0096147825825,
+        "60.0": -172.9071292634908
+      }
+    },
+    {
+      "case": "gh_rc1_6_1_p200",
+      "source": "GH",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "gh_rc1_6_1_p200_73023",
+      "cpu": 25,
+      "arm_order": [
+        "economic45",
+        "economic54",
+        "v1",
+        "graph45",
+        "graph54"
+      ],
+      "arms": {
+        "economic45": {
+          "U": 527423.2083718487,
+          "selected_s": 59.48092537652701,
+          "elapsed_s": 60.523789280094206,
+          "strict_states": 49,
+          "strict_routes": 2810,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527276.9018194607,
+            "opened_s": 46.37597923260182,
+            "resumed_s": 47.151912056840956,
+            "committed": true,
+            "module_gain_U": 41.54485566657968,
+            "continued_gain_U": 104.76169672142714,
+            "forwards_after": 9,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 336
+          }
+        },
+        "economic54": {
+          "U": 527666.9858739518,
+          "selected_s": 59.26682974584401,
+          "elapsed_s": 60.44019788969308,
+          "strict_states": 55,
+          "strict_routes": 3015,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527558.319245922,
+            "opened_s": 54.36651484016329,
+            "resumed_s": 55.14407468866557,
+            "committed": true,
+            "module_gain_U": 10.676575769903138,
+            "continued_gain_U": 97.99005225987639,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 324
+          }
+        },
+        "v1": {
+          "U": 528001.4594155859,
+          "selected_s": 56.637488131411374,
+          "elapsed_s": 59.99919054657221,
+          "strict_states": 46,
+          "strict_routes": 2531,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph45": {
+          "U": 528187.4159745364,
+          "selected_s": 59.272475653328,
+          "elapsed_s": 60.35199485998601,
+          "strict_states": 54,
+          "strict_routes": 2999,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527583.2350422657,
+            "opened_s": 46.38100708741695,
+            "resumed_s": 47.05741649586707,
+            "committed": true,
+            "module_gain_U": 194.69372535077855,
+            "continued_gain_U": 409.48720691993367,
+            "forwards_after": 9,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 121.76944526424631,
+            "strict_states": 5,
+            "strict_routes": 280
+          }
+        },
+        "graph54": {
+          "U": 528001.7495223464,
+          "selected_s": 57.37525569088757,
+          "elapsed_s": 60.277100125327706,
+          "strict_states": 60,
+          "strict_routes": 3381,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 527285.2227219635,
+            "opened_s": 54.37285004928708,
+            "resumed_s": 55.0190336657688,
+            "committed": true,
+            "module_gain_U": 644.1366602688795,
+            "continued_gain_U": 72.39014011400286,
+            "forwards_after": 4,
+            "economic_committed": 5,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 341.06971217226237,
+            "strict_states": 10,
+            "strict_routes": 540
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 306.3332228050567,
+          "economic": 31.379424419952556,
+          "graph": 121.76944526424631,
+          "module": 153.14886968419887,
+          "at_handoff": 459.4820924892556,
+          "resume": 304.7255101985065,
+          "final": 764.2076026877621,
+          "aligned_pre": 306.3332228050567,
+          "aligned_module": 153.14886968419887,
+          "aligned_resume": 304.7255101985065
+        },
+        "54": {
+          "pre": -273.09652395849116,
+          "economic": 292.390372326714,
+          "graph": 341.06971217226237,
+          "module": 633.4600844989764,
+          "at_handoff": 360.3635605404852,
+          "resume": -25.59991214587353,
+          "final": 334.76364839461166,
+          "aligned_pre": -273.09652395849116,
+          "aligned_module": 633.4600844989764,
+          "aligned_resume": -25.59991214587353
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 185.95655895059463,
+        "graph54_minus_v1": 0.29010676057077944,
+        "graph45_minus_economic45": 764.2076026877621,
+        "graph54_minus_economic54": 334.76364839461166,
+        "graph54_minus_graph45": -185.66645219002385,
+        "economic54_minus_economic45": 243.7775021031266,
+        "graph_difference_in_differences": -429.44395429315045
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -513.6076786364429,
+        "54.0": -667.8590571866371,
+        "60.0": -185.66645219002385
+      }
+    },
+    {
+      "case": "xtw_n716_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "xtw_n716_p200_73023",
+      "cpu": 26,
+      "arm_order": [
+        "v1",
+        "graph54",
+        "graph45",
+        "economic54",
+        "economic45"
+      ],
+      "arms": {
+        "v1": {
+          "U": -13557.27999391994,
+          "selected_s": 53.77213156223297,
+          "elapsed_s": 59.99858851637691,
+          "strict_states": 43,
+          "strict_routes": 1096,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph54": {
+          "U": -12864.652797905117,
+          "selected_s": 59.336377567611635,
+          "elapsed_s": 60.27509163413197,
+          "strict_states": 89,
+          "strict_routes": 2143,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13233.970579668434,
+            "opened_s": 54.36831787601113,
+            "resumed_s": 55.03467735555023,
+            "committed": true,
+            "module_gain_U": 325.38185285470354,
+            "continued_gain_U": 43.93592890861328,
+            "forwards_after": 4,
+            "economic_committed": 13,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 64.1474326097341,
+            "strict_states": 27,
+            "strict_routes": 621
+          }
+        },
+        "graph45": {
+          "U": -12738.997188143847,
+          "selected_s": 57.29047222901136,
+          "elapsed_s": 60.28599650692195,
+          "strict_states": 93,
+          "strict_routes": 2301,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13631.398962098428,
+            "opened_s": 46.381994960829616,
+            "resumed_s": 47.051333650015295,
+            "committed": true,
+            "module_gain_U": 667.7168680472532,
+            "continued_gain_U": 224.68490590732836,
+            "forwards_after": 9,
+            "economic_committed": 13,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 11.691809890517106,
+            "strict_states": 27,
+            "strict_routes": 648
+          }
+        },
+        "economic54": {
+          "U": -12733.574504046905,
+          "selected_s": 59.3845601323992,
+          "elapsed_s": 60.36618864443153,
+          "strict_states": 74,
+          "strict_routes": 1834,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -12906.09677710342,
+            "opened_s": 54.37071011029184,
+            "resumed_s": 55.14604469295591,
+            "committed": true,
+            "module_gain_U": 118.70485246773569,
+            "continued_gain_U": 53.81742058877899,
+            "forwards_after": 4,
+            "economic_committed": 8,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 16,
+            "strict_routes": 384
+          }
+        },
+        "economic45": {
+          "U": -12594.29197037411,
+          "selected_s": 58.96842332649976,
+          "elapsed_s": 60.38730470649898,
+          "strict_states": 97,
+          "strict_routes": 2337,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -13341.045908832797,
+            "opened_s": 46.388393237255514,
+            "resumed_s": 47.16644046083093,
+            "committed": true,
+            "module_gain_U": 557.246571733509,
+            "continued_gain_U": 189.50736672517814,
+            "forwards_after": 9,
+            "economic_committed": 16,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 32,
+            "strict_routes": 736
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -290.3530532656314,
+          "economic": 98.77848642322715,
+          "graph": 11.691809890517106,
+          "module": 110.47029631374426,
+          "at_handoff": -179.88275695188713,
+          "resume": 35.17753918215021,
+          "final": -144.70521776973692,
+          "aligned_pre": -290.3530532656314,
+          "aligned_module": 110.47029631374426,
+          "aligned_resume": 35.17753918215021
+        },
+        "54": {
+          "pre": -327.87380256501456,
+          "economic": 142.52956777723375,
+          "graph": 64.1474326097341,
+          "module": 206.67700038696785,
+          "at_handoff": -121.19680217804671,
+          "resume": -9.88149168016571,
+          "final": -131.07829385821242,
+          "aligned_pre": -327.87380256501456,
+          "aligned_module": 206.67700038696785,
+          "aligned_resume": -9.88149168016571
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 818.2828057760926,
+        "graph54_minus_v1": 692.6271960148224,
+        "graph45_minus_economic45": -144.70521776973692,
+        "graph54_minus_economic54": -131.07829385821242,
+        "graph54_minus_graph45": -125.65560976127017,
+        "economic54_minus_economic45": -139.28253367279467,
+        "graph_difference_in_differences": 13.6269239115245
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -335.46304143747875,
+        "54.0": -427.20886038979006,
+        "60.0": -125.65560976127017
+      }
+    },
+    {
+      "case": "xtw_n819_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "xtw_n819_p200_73023",
+      "cpu": 27,
+      "arm_order": [
+        "v1",
+        "graph54",
+        "graph45",
+        "economic45",
+        "economic54"
+      ],
+      "arms": {
+        "v1": {
+          "U": -1361.4054836739094,
+          "selected_s": 58.7203837428242,
+          "elapsed_s": 59.998629367910326,
+          "strict_states": 37,
+          "strict_routes": 862,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph54": {
+          "U": -1507.011218791538,
+          "selected_s": 57.36204006895423,
+          "elapsed_s": 60.254072272218764,
+          "strict_states": 45,
+          "strict_routes": 1056,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1539.7471659341486,
+            "opened_s": 54.375992046669126,
+            "resumed_s": 55.03548474982381,
+            "committed": false,
+            "module_gain_U": 0.0,
+            "continued_gain_U": 32.735947142610485,
+            "forwards_after": 4,
+            "economic_committed": 0,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 1,
+            "strict_routes": 21
+          }
+        },
+        "graph45": {
+          "U": -1338.3323671834603,
+          "selected_s": 54.444928424432874,
+          "elapsed_s": 60.275617288425565,
+          "strict_states": 42,
+          "strict_routes": 950,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1348.1486846605114,
+            "opened_s": 46.37679683044553,
+            "resumed_s": 47.038031382486224,
+            "committed": true,
+            "module_gain_U": 8.09837481957743,
+            "continued_gain_U": 1.7179426574737136,
+            "forwards_after": 9,
+            "economic_committed": 1,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": false,
+            "candidate_gain_U": 0.0,
+            "strict_states": 3,
+            "strict_routes": 60
+          }
+        },
+        "economic45": {
+          "U": -1280.4473339540384,
+          "selected_s": 59.396453249268234,
+          "elapsed_s": 60.38810848258436,
+          "strict_states": 47,
+          "strict_routes": 1054,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1368.4486961506568,
+            "opened_s": 46.38099894300103,
+            "resumed_s": 47.15671713184565,
+            "committed": true,
+            "module_gain_U": 23.708653560392122,
+            "continued_gain_U": 64.29270863622628,
+            "forwards_after": 9,
+            "economic_committed": 2,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 4,
+            "strict_routes": 80
+          }
+        },
+        "economic54": {
+          "U": -1316.7809094818183,
+          "selected_s": 57.53317796159536,
+          "elapsed_s": 60.38627550750971,
+          "strict_states": 54,
+          "strict_routes": 1224,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": -1333.5544800023597,
+            "opened_s": 54.38340338692069,
+            "resumed_s": 55.160913813859224,
+            "committed": true,
+            "module_gain_U": 8.238275490763726,
+            "continued_gain_U": 8.535295029777672,
+            "forwards_after": 4,
+            "economic_committed": 3,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 6,
+            "strict_routes": 120
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": 20.30001149014538,
+          "economic": -15.610278740814692,
+          "graph": 0.0,
+          "module": -15.610278740814692,
+          "at_handoff": 4.6897327493306875,
+          "resume": -62.574765978752566,
+          "final": -57.88503322942188,
+          "aligned_pre": 20.30001149014538,
+          "aligned_module": -15.610278740814692,
+          "aligned_resume": -62.574765978752566
+        },
+        "54": {
+          "pre": -206.1926859317889,
+          "economic": -8.238275490763726,
+          "graph": 0.0,
+          "module": -8.238275490763726,
+          "at_handoff": -214.43096142255263,
+          "resume": 24.200652112832813,
+          "final": -190.23030930971981,
+          "aligned_pre": -206.1926859317889,
+          "aligned_module": -8.238275490763726,
+          "aligned_resume": 24.200652112832813
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 23.073116490449138,
+        "graph54_minus_v1": -145.60573511762868,
+        "graph45_minus_economic45": -57.88503322942188,
+        "graph54_minus_economic54": -190.23030930971981,
+        "graph54_minus_graph45": -168.67885160807782,
+        "economic54_minus_economic45": -36.333575527779885,
+        "graph_difference_in_differences": -132.34527608029794
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": -218.15758219059103,
+        "54.0": -201.39880884545187,
+        "60.0": -168.67885160807782
+      }
+    },
+    {
+      "case": "xtw_n979_p200",
+      "source": "XTW",
+      "N": 200,
+      "seconds": 60,
+      "seed": 73023,
+      "key": "xtw_n979_p200_73023",
+      "cpu": 32,
+      "arm_order": [
+        "v1",
+        "graph54",
+        "economic54",
+        "economic45",
+        "graph45"
+      ],
+      "arms": {
+        "v1": {
+          "U": 243159.10478120632,
+          "selected_s": 59.84672319423407,
+          "elapsed_s": 59.998623330146074,
+          "strict_states": 65,
+          "strict_routes": 2921,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null
+        },
+        "graph54": {
+          "U": 243123.17789623202,
+          "selected_s": 55.905895289964974,
+          "elapsed_s": 60.24692195467651,
+          "strict_states": 61,
+          "strict_routes": 2666,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 242785.43848237317,
+            "opened_s": 54.38051819615066,
+            "resumed_s": 55.048340547829866,
+            "committed": true,
+            "module_gain_U": 307.6931289846834,
+            "continued_gain_U": 30.04628487417358,
+            "forwards_after": 4,
+            "economic_committed": 2,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 294.7337862618733,
+            "strict_states": 5,
+            "strict_routes": 209
+          }
+        },
+        "economic54": {
+          "U": 243884.17310263528,
+          "selected_s": 57.420431149192154,
+          "elapsed_s": 60.390985489822924,
+          "strict_states": 85,
+          "strict_routes": 3595,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 243497.71426946577,
+            "opened_s": 54.38047790899873,
+            "resumed_s": 55.15593795012683,
+            "committed": true,
+            "module_gain_U": 371.4244969652209,
+            "continued_gain_U": 15.034336204291321,
+            "forwards_after": 4,
+            "economic_committed": 7,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 14,
+            "strict_routes": 574
+          }
+        },
+        "economic45": {
+          "U": 244391.57934767252,
+          "selected_s": 59.43010695837438,
+          "elapsed_s": 60.38655780535191,
+          "strict_states": 102,
+          "strict_routes": 4391,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 243278.1304814046,
+            "opened_s": 46.38205081131309,
+            "resumed_s": 47.15830387081951,
+            "committed": true,
+            "module_gain_U": 629.9758932106488,
+            "continued_gain_U": 483.4729730572726,
+            "forwards_after": 9,
+            "economic_committed": 13,
+            "graph_status": "economic_only",
+            "timely": false,
+            "graph_accepted": false,
+            "candidate_gain_U": null,
+            "strict_states": 26,
+            "strict_routes": 1066
+          }
+        },
+        "graph45": {
+          "U": 243731.94838055375,
+          "selected_s": 58.939889311790466,
+          "elapsed_s": 60.30356464907527,
+          "strict_states": 99,
+          "strict_routes": 4414,
+          "max_error_U": 0.0,
+          "graph": null,
+          "telemetry": null,
+          "midpoint": {
+            "parent_U": 241677.88220410692,
+            "opened_s": 46.374491467140615,
+            "resumed_s": 47.022663505747914,
+            "committed": true,
+            "module_gain_U": 1187.434440348501,
+            "continued_gain_U": 866.631736098323,
+            "forwards_after": 9,
+            "economic_committed": 14,
+            "graph_status": "priced",
+            "timely": true,
+            "graph_accepted": true,
+            "candidate_gain_U": 471.2913664818334,
+            "strict_states": 28,
+            "strict_routes": 1256
+          }
+        }
+      },
+      "phase": {
+        "45": {
+          "pre": -1600.24827729768,
+          "economic": 86.1671806560189,
+          "graph": 471.2913664818334,
+          "module": 557.4585471378523,
+          "at_handoff": -1042.7897301598277,
+          "resume": 383.1587630410504,
+          "final": -659.6309671187773,
+          "aligned_pre": -1600.24827729768,
+          "aligned_module": 557.4585471378523,
+          "aligned_resume": 383.1587630410504
+        },
+        "54": {
+          "pre": -712.2757870925998,
+          "economic": -358.4651542424108,
+          "graph": 294.7337862618733,
+          "module": -63.73136798053747,
+          "at_handoff": -776.0071550731373,
+          "resume": 15.011948669882258,
+          "final": -760.995206403255,
+          "aligned_pre": -712.2757870925998,
+          "aligned_module": -63.73136798053747,
+          "aligned_resume": 15.011948669882258
+        }
+      },
+      "deltas": {
+        "graph45_minus_v1": 572.8435993474268,
+        "graph54_minus_v1": -35.92688497429481,
+        "graph45_minus_economic45": -659.6309671187773,
+        "graph54_minus_economic54": -760.995206403255,
+        "graph54_minus_graph45": -608.7704843217216,
+        "economic54_minus_economic45": -507.40624503724393,
+        "graph_difference_in_differences": -101.36423928447766
+      },
+      "common_wall_graph54_minus45": {
+        "45.0": 1058.247302119591,
+        "54.0": -747.9458683747798,
+        "60.0": -608.7704843217216
+      }
+    }
+  ]
+}

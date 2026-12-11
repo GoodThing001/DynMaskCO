@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_field/field01/verify.py", line 183, in <module>
+    references.external.torch.set_num_interop_threads(1)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_field/field01/verify.py", line 174, in main
+    
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_field/field01/verify.py", line 171, in worker
+    ready = None
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskset', '-c', '0', '/home/hzeng/envs/MASKCO_env/bin/python', '-B', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round165_field/field01/verify.py', 'lane', 'field01', '8']' died with <Signals.SIGKILL: 9>.

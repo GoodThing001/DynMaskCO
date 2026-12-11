@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy.py", line 115, in <module>
+    main()
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy.py", line 111, in main
+    run_one(a.method,row,a.budget,a.output)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy.py", line 53, in run_one
+    policy, rollout = neural.load_policy(method, binding, WORKSPACE)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy_workspace/trained_native.py", line 70, in load_policy
+    policy = policy_v2.Policy(method, torch.device('cpu'))
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy_workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/construct_policies.py", line 38, in __init__
+    m=source_module('pomo_native',self.source/'NEW_py_ver/CVRP/POMO/CVRPModel.py')
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy_workspace/C-VRP_Cold-chainVehicleRoutingProblem/scripts/comparison_methods/construct_policies.py", line 20, in source_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 879, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1016, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/final_external_20261210_attempt03/legacy_workspace/CC_Compare/models/POMO/NEW_py_ver/CVRP/POMO/CVRPModel.py'

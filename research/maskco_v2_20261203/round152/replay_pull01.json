@@ -1,0 +1,443 @@
+{
+  "mode": "pull",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "replay": true,
+      "blocks": 2,
+      "endpoints": 6,
+      "strict_states": 47,
+      "strict_routes": 611,
+      "max_error_U": 0.0,
+      "timely": {
+        "graph": 2,
+        "economic_first": 2
+      },
+      "contrasts": {},
+      "gate": {}
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "replay": true,
+      "blocks": 40,
+      "endpoints": 120,
+      "strict_states": 899,
+      "strict_routes": 12466,
+      "max_error_U": 0.0,
+      "timely": {
+        "graph": 40,
+        "economic_first": 40
+      },
+      "contrasts": {
+        "all": {
+          "parents": 40,
+          "arms": {
+            "graph": {
+              "terminal_U": 3.3884443617509534,
+              "parent_U": 0.0,
+              "module_U": 3.419276913284193,
+              "continued_U": -0.030832551533239893,
+              "wins": 16,
+              "losses": 8
+            },
+            "economic_first": {
+              "terminal_U": 2.5958813903023836,
+              "parent_U": 0.0,
+              "module_U": 4.648781656906794,
+              "continued_U": -2.0529002666044107,
+              "wins": 14,
+              "losses": 9
+            }
+          }
+        },
+        "losing_days": {
+          "parents": 30,
+          "arms": {
+            "graph": {
+              "terminal_U": 2.9462734986135426,
+              "parent_U": 0.0,
+              "module_U": 4.1332792053930465,
+              "continued_U": -1.1870057067795037,
+              "wins": 10,
+              "losses": 7
+            },
+            "economic_first": {
+              "terminal_U": 2.3131063534422234,
+              "parent_U": 0.0,
+              "module_U": 5.848867101070937,
+              "continued_U": -3.5357607476287134,
+              "wins": 8,
+              "losses": 9
+            }
+          }
+        },
+        "Belgium": {
+          "parents": 22,
+          "arms": {
+            "graph": {
+              "terminal_U": 2.3260771226341603,
+              "parent_U": 0.0,
+              "module_U": 2.862602602753296,
+              "continued_U": -0.5365254801191358,
+              "wins": 8,
+              "losses": 5
+            },
+            "economic_first": {
+              "terminal_U": 3.560295863302599,
+              "parent_U": 0.0,
+              "module_U": 4.076417450093934,
+              "continued_U": -0.5161215867913349,
+              "wins": 8,
+              "losses": 6
+            }
+          }
+        },
+        "seed72982": {
+          "parents": 20,
+          "arms": {
+            "graph": {
+              "terminal_U": 5.317107140860026,
+              "parent_U": 0.0,
+              "module_U": 1.7966740496725833,
+              "continued_U": 3.520433091187442,
+              "wins": 11,
+              "losses": 4
+            },
+            "economic_first": {
+              "terminal_U": 4.364817124747788,
+              "parent_U": 0.0,
+              "module_U": 3.7889629190045526,
+              "continued_U": 0.5758542057432351,
+              "wins": 10,
+              "losses": 3
+            }
+          }
+        },
+        "Belgium_seed72982": {
+          "parents": 10,
+          "arms": {
+            "graph": {
+              "terminal_U": 1.0970855812221998,
+              "parent_U": 0.0,
+              "module_U": -0.14775899158703396,
+              "continued_U": 1.2448445728092339,
+              "wins": 5,
+              "losses": 3
+            },
+            "economic_first": {
+              "terminal_U": 5.316693709803803,
+              "parent_U": 0.0,
+              "module_U": 1.713770072213083,
+              "continued_U": 3.6029236375907203,
+              "wins": 7,
+              "losses": 2
+            }
+          }
+        },
+        "economic_parents": {
+          "parents": 20,
+          "arms": {
+            "graph": {
+              "terminal_U": 1.4964548738273151,
+              "parent_U": 0.0,
+              "module_U": 3.0922907518681315,
+              "continued_U": -1.5958358780408162,
+              "wins": 6,
+              "losses": 4
+            },
+            "economic_first": {
+              "terminal_U": -0.45132201426313256,
+              "parent_U": 0.0,
+              "module_U": 5.012950778691447,
+              "continued_U": -5.46427279295458,
+              "wins": 4,
+              "losses": 6
+            }
+          }
+        },
+        "graph_parents": {
+          "parents": 20,
+          "arms": {
+            "graph": {
+              "terminal_U": 5.2804338496745915,
+              "parent_U": 0.0,
+              "module_U": 3.7462630747002548,
+              "continued_U": 1.5341707749743363,
+              "wins": 10,
+              "losses": 4
+            },
+            "economic_first": {
+              "terminal_U": 5.6430847948679,
+              "parent_U": 0.0,
+              "module_U": 4.284612535122141,
+              "continued_U": 1.3584722597457586,
+              "wins": 10,
+              "losses": 3
+            }
+          }
+        }
+      },
+      "gate": {}
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 40,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "replay": true,
+      "blocks": 2,
+      "endpoints": 6,
+      "strict_states": 47,
+      "strict_routes": 611,
+      "max_error_U": 0.0,
+      "timely": {
+        "graph": 2,
+        "economic_first": 2
+      },
+      "contrasts": {},
+      "gate": {}
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "replay": true,
+      "blocks": 40,
+      "endpoints": 120,
+      "strict_states": 899,
+      "strict_routes": 12466,
+      "max_error_U": 0.0,
+      "timely": {
+        "graph": 40,
+        "economic_first": 40
+      },
+      "contrasts": {
+        "all": {
+          "parents": 40,
+          "arms": {
+            "graph": {
+              "terminal_U": 3.3884443617509534,
+              "parent_U": 0.0,
+              "module_U": 3.419276913284193,
+              "continued_U": -0.030832551533239893,
+              "wins": 16,
+              "losses": 8
+            },
+            "economic_first": {
+              "terminal_U": 2.5958813903023836,
+              "parent_U": 0.0,
+              "module_U": 4.648781656906794,
+              "continued_U": -2.0529002666044107,
+              "wins": 14,
+              "losses": 9
+            }
+          }
+        },
+        "losing_days": {
+          "parents": 30,
+          "arms": {
+            "graph": {
+              "terminal_U": 2.9462734986135426,
+              "parent_U": 0.0,
+              "module_U": 4.1332792053930465,
+              "continued_U": -1.1870057067795037,
+              "wins": 10,
+              "losses": 7
+            },
+            "economic_first": {
+              "terminal_U": 2.3131063534422234,
+              "parent_U": 0.0,
+              "module_U": 5.848867101070937,
+              "continued_U": -3.5357607476287134,
+              "wins": 8,
+              "losses": 9
+            }
+          }
+        },
+        "Belgium": {
+          "parents": 22,
+          "arms": {
+            "graph": {
+              "terminal_U": 2.3260771226341603,
+              "parent_U": 0.0,
+              "module_U": 2.862602602753296,
+              "continued_U": -0.5365254801191358,
+              "wins": 8,
+              "losses": 5
+            },
+            "economic_first": {
+              "terminal_U": 3.560295863302599,
+              "parent_U": 0.0,
+              "module_U": 4.076417450093934,
+              "continued_U": -0.5161215867913349,
+              "wins": 8,
+              "losses": 6
+            }
+          }
+        },
+        "seed72982": {
+          "parents": 20,
+          "arms": {
+            "graph": {
+              "terminal_U": 5.317107140860026,
+              "parent_U": 0.0,
+              "module_U": 1.7966740496725833,
+              "continued_U": 3.520433091187442,
+              "wins": 11,
+              "losses": 4
+            },
+            "economic_first": {
+              "terminal_U": 4.364817124747788,
+              "parent_U": 0.0,
+              "module_U": 3.7889629190045526,
+              "continued_U": 0.5758542057432351,
+              "wins": 10,
+              "losses": 3
+            }
+          }
+        },
+        "Belgium_seed72982": {
+          "parents": 10,
+          "arms": {
+            "graph": {
+              "terminal_U": 1.0970855812221998,
+              "parent_U": 0.0,
+              "module_U": -0.14775899158703396,
+              "continued_U": 1.2448445728092339,
+              "wins": 5,
+              "losses": 3
+            },
+            "economic_first": {
+              "terminal_U": 5.316693709803803,
+              "parent_U": 0.0,
+              "module_U": 1.713770072213083,
+              "continued_U": 3.6029236375907203,
+              "wins": 7,
+              "losses": 2
+            }
+          }
+        },
+        "economic_parents": {
+          "parents": 20,
+          "arms": {
+            "graph": {
+              "terminal_U": 1.4964548738273151,
+              "parent_U": 0.0,
+              "module_U": 3.0922907518681315,
+              "continued_U": -1.5958358780408162,
+              "wins": 6,
+              "losses": 4
+            },
+            "economic_first": {
+              "terminal_U": -0.45132201426313256,
+              "parent_U": 0.0,
+              "module_U": 5.012950778691447,
+              "continued_U": -5.46427279295458,
+              "wins": 4,
+              "losses": 6
+            }
+          }
+        },
+        "graph_parents": {
+          "parents": 20,
+          "arms": {
+            "graph": {
+              "terminal_U": 5.2804338496745915,
+              "parent_U": 0.0,
+              "module_U": 3.7462630747002548,
+              "continued_U": 1.5341707749743363,
+              "wins": 10,
+              "losses": 4
+            },
+            "economic_first": {
+              "terminal_U": 5.6430847948679,
+              "parent_U": 0.0,
+              "module_U": 4.284612535122141,
+              "continued_U": 1.3584722597457586,
+              "wins": 10,
+              "losses": 3
+            }
+          }
+        }
+      },
+      "gate": {}
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 40,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

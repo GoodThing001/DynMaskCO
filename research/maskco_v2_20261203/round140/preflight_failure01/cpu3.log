@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "D:\PyCharm_\MASKCO-Main\research\maskco_v2_20261203\round140\actual_early.py", line 311, in <module>
+    run(parser.parse_args())
+  File "D:\PyCharm_\MASKCO-Main\research\maskco_v2_20261203\round140\actual_early.py", line 260, in run
+    block(args.output, source, case, cpu, args.smoke, i == 0)
+  File "D:\PyCharm_\MASKCO-Main\research\maskco_v2_20261203\round140\actual_early.py", line 153, in block
+    task, initial, audit = panel.task(case, 500)
+                           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\research\maskco_v2_20261203\round81\gh_full.py", line 29, in task
+    task=create(case,size)
+         ^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\research\maskco_v2_20261203\round79\gh_sizes.py", line 36, in create
+    prefix = ExposedExternalTask(case)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\PyCharm_\MASKCO-Main\research\maskco_v2_20261203\data\exposed_external.py", line 57, in __init__
+    raise ValueError(f"Frozen external projection differs for {case}")
+ValueError: Frozen external projection differs for gh_c2_6_1_p100

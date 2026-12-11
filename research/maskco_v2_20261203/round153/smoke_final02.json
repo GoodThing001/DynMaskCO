@@ -1,0 +1,97 @@
+{
+  "mode": "wait-smoke",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": null,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_round153_attempt02"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": 1,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": {
+      "cpu4.log": "_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/scale.py\", line 174, in main\n    work(args.output, args.worker)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/scale.py\", line 66, in work\n    prepared = prepare(task, native_dir, plan['smoke'])\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/native_size.py\", line 140, in prepare\n    batch = inputs(n)(task).build(initial, tuple(range(1, 11)))\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/native_size.py\", line 103, in inputs\n    return specialize(frozen.BaseInferenceInputs,\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/native_size.py\", line 24, in specialize\n    body = replace(textwrap.dedent(inspect.getsource(definition)), edits)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/inspect.py\", line 1139, in getsource\n    lines, lnum = getsourcelines(object)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/inspect.py\", line 1121, in getsourcelines\n    lines, lnum = findsource(object)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/inspect.py\", line 940, in findsource\n    file = getsourcefile(object)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/inspect.py\", line 817, in getsourcefile\n    filename = getfile(object)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/inspect.py\", line 786, in getfile\n    raise TypeError('{!r} is a built-in class'.format(object))\nTypeError: <class 'round142_frozen_base_inputs.BaseInferenceInputs'> is a built-in class\n"
+    },
+    "batch_diagnostics": null,
+    "smoke_driver": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/scale.py\", line 184, in <module>\n    main()\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round153/scale.py\", line 180, in main\n    core.batch(args.output, args.cpus, args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt02/bundle/research/maskco_v2_20261203/round142/runner.py\", line 210, in batch\n    raise RuntimeError('At least one work lane failed. See individual logs and exit receipts.')\nRuntimeError: At least one work lane failed. See individual logs and exit receipts.\n",
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

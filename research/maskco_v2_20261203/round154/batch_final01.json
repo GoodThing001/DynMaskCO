@@ -1,0 +1,146 @@
+{
+  "mode": "wait-batch",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 16,
+      "endpoints": 48,
+      "strict_states": 772,
+      "strict_routes": 111255,
+      "max_error_U": 0.0,
+      "handoff": {
+        "economic_committed": 16,
+        "graph_timely": 0,
+        "graph_accepted": 0
+      },
+      "scale": {}
+    },
+    "smoke_exit": 0,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_round154"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round154",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143",
+      "_maskco_v2_20261208/round142_round153_attempt04"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 16,
+      "endpoints": 48,
+      "strict_states": 772,
+      "strict_routes": 111255,
+      "max_error_U": 0.0,
+      "handoff": {
+        "economic_committed": 16,
+        "graph_timely": 0,
+        "graph_accepted": 0
+      },
+      "scale": {}
+    },
+    "smoke_exit": 0,
+    "formal": null,
+    "batch_exit": 1,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": {
+      "cpu1.log": "ERROR:2026-12-09 00:40:53,596:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_c1_6_1_p200_73001 {'v1': 565302.2421, 'economic': 565397.9852, 'economic_first': 565459.2143}\ngh_c1_6_1_p200_73002 {'economic_first': 565218.6041, 'v1': 565365.5546, 'economic': 565283.1171}\n",
+      "cpu13.log": "ERROR:2026-12-09 00:40:53,237:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n979_p200_73001 {'v1': 241203.7245, 'economic': 242421.5871, 'economic_first': 243336.7352}\nxtw_n979_p200_73002 {'economic': 243376.7924, 'v1': 243903.1949, 'economic_first': 243788.8474}\n",
+      "cpu14.log": "ERROR:2026-12-09 00:40:55,540:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_c1_6_1_p500_73001 {'economic': 1399315.4005, 'v1': 1388516.0411, 'economic_first': 1400622.0455}\ngh_c1_6_1_p500_73002 {'v1': 1382956.1948, 'economic': 1401869.1909, 'economic_first': 1402528.8674}\n",
+      "cpu15.log": "ERROR:2026-12-09 00:40:57,481:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_c2_6_1_p500_73001 {'economic_first': 429054.4073, 'economic': 430440.9541, 'v1': 421468.3019}\ngh_c2_6_1_p500_73002 {'economic_first': 429934.3899, 'economic': 430093.8479, 'v1': 420997.4934}\n",
+      "cpu16.log": "ERROR:2026-12-09 00:40:56,613:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_r1_6_1_p500_73001 {'economic': 1373713.2561, 'economic_first': 1380589.1554, 'v1': 1360996.6892}\ngh_r1_6_1_p500_73002 {'economic': 1378185.8224, 'v1': 1360932.6134, 'economic_first': 1381066.2821}\n",
+      "cpu17.log": "ERROR:2026-12-09 00:40:57,342:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_r2_6_1_p500_73001 {'economic': 280376.1468, 'v1': 273172.0677, 'economic_first': 280529.8858}\ngh_r2_6_1_p500_73002 {'economic': 280229.37, 'v1': 275614.7473, 'economic_first': 280511.1772}\n",
+      "cpu18.log": "ERROR:2026-12-09 00:40:55,409:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_rc1_6_1_p500_73001 {'economic': 1385017.5885, 'v1': 1379626.8599, 'economic_first': 1386356.8089}\ngh_rc1_6_1_p500_73002 {'v1': 1370834.077, 'economic': 1388307.2326, 'economic_first': 1387452.7287}\n",
+      "cpu20.log": "ERROR:2026-12-09 00:40:56,317:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n716_p500_73001 {'economic_first': -45368.3458, 'v1': -42152.952, 'economic': -41986.0658}\nxtw_n716_p500_73002 {'economic_first': -40749.3753, 'economic': -41375.3095, 'v1': -40702.1432}\n",
+      "cpu21.log": "ERROR:2026-12-09 00:40:55,381:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n819_p500_73001 {'economic_first': -7437.8126, 'economic': -6766.3402, 'v1': -7295.5733}\nxtw_n819_p500_73002 {'economic_first': -6125.7313, 'v1': -6444.7593, 'economic': -5954.2949}\n",
+      "cpu22.log": "ERROR:2026-12-09 00:40:56,678:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n979_p500_73001 {'v1': 600325.2131, 'economic': 619440.5906, 'economic_first': 618444.0276}\nxtw_n979_p500_73002 {'economic': 618477.3857, 'economic_first': 619955.8672, 'v1': 614729.6875}\n",
+      "cpu3.log": "ERROR:2026-12-09 00:40:53,538:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_c2_6_1_p200_73001 {'economic_first': 170184.5246, 'economic': 170142.998, 'v1': 170145.994}\ngh_c2_6_1_p200_73002 {'economic_first': 170125.9571, 'economic': 170166.7914, 'v1': 169974.3221}\n",
+      "cpu4.log": "ERROR:2026-12-09 00:40:53,467:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_r1_6_1_p200_73001 {'v1': 564731.7023, 'economic': 564909.768, 'economic_first': 564953.4678}\ngh_r1_6_1_p200_73002 {'v1': 564878.3231, 'economic': 564980.0318, 'economic_first': 565113.6669}\n",
+      "cpu5.log": "ERROR:2026-12-09 00:40:53,323:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_r2_6_1_p200_73001 {'v1': 117422.8571, 'economic_first': 117427.1177, 'economic': 117480.0779}\ngh_r2_6_1_p200_73002 {'economic_first': 117480.1128, 'v1': 117375.298, 'economic': 117428.2403}\n",
+      "cpu6.log": "ERROR:2026-12-09 00:40:55,937:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\ngh_rc1_6_1_p200_73001 {'economic': 527982.1301, 'v1': 527861.9013, 'economic_first': 528143.4391}\ngh_rc1_6_1_p200_73002 {'economic': 527928.6092, 'economic_first': 528096.9794, 'v1': 527998.9122}\n",
+      "cpu7.log": "ERROR:2026-12-09 00:40:56,127:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n716_p200_73001 {'economic': -12806.1597, 'v1': -13143.4896, 'economic_first': -13151.9565}\nxtw_n716_p200_73002 {'economic': -12834.6672, 'economic_first': -13379.9855, 'v1': -13177.1626}\n",
+      "cpu8.log": "ERROR:2026-12-09 00:40:53,645:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n819_p200_73001 {'v1': -1783.6593, 'economic': -1576.5543, 'economic_first': -1537.2811}\nxtw_n819_p200_73002 {'economic': -1303.2951, 'v1': -1580.0473, 'economic_first': -1472.4763}\n"
+    },
+    "smoke_driver": null,
+    "batch_driver": "search/maskco_v2_20261203/round154/run.py\", line 262, in <module>\n    main()\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py\", line 253, in main\n    audit(args.output, args.audit)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py\", line 213, in audit\n    raise ValueError('The requested native dimensions did not run')\nValueError: The requested native dimensions did not run\nTraceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py\", line 262, in <module>\n    main()\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py\", line 258, in main\n    core.batch(args.output, args.cpus, args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round142/runner.py\", line 211, in batch\n    subprocess.run(['taskset', '-c', str(cpus[0]), sys.executable, '-B', __file__, '--output', str(output),\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['taskset', '-c', '1', '/home/hzeng/envs/MASKCO_env/bin/python', '-B', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py', '--output', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/formal01', '--audit', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/formal01/summary.json']' returned non-zero exit status 1.\n",
+    "accepted_blocks": 32,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round154",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143",
+      "_maskco_v2_20261208/round142_round153_attempt04"
+    ]
+  }
+}

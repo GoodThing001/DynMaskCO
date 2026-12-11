@@ -1,0 +1,79 @@
+{
+  "mode": "pull",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": 1,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": {
+      "cpu1.log": "_range_initialize_n(_Iterator, _Sentinel, size_type) [with _Iterator = const int*; _Sentinel = const int*; _Tp = int; _Alloc = std::allocator<int>]\u2019 at /usr/include/c++/15/bits/stl_vector.h:1985:23,\n    inlined from \u2018void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const int*; _Tp = int; _Alloc = std::allocator<int>]\u2019 at /usr/include/c++/15/bits/stl_vector.h:1974:25,\n    inlined from \u2018std::vector<_Tp, _Alloc>::vector(_InputIterator, _InputIterator, const allocator_type&) [with _InputIterator = const int*; <template-parameter-2-2> = void; _Tp = int; _Alloc = std::allocator<int>]\u2019 at /usr/include/c++/15/bits/stl_vector.h:751:23,\n    inlined from \u2018double route_score(const double*, const double*, const double*, const int*, int)\u2019 at /home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/cache_build/cached.cpp:236:45:\n/usr/include/c++/15/bits/new_allocator.h:151:73: note: returned from \u2018void* operator new(std::size_t)\u2019\n  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));\n      |                                                                         ^\n{'greedy': 0.667947329595262, 'regret': 0.9173206116934953}\nTraceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py\", line 125, in <module>\n    work(args.output,args.worker)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py\", line 48, in work\n    raise ValueError('Fixed-work route scoring did not meet both speed thresholds')\nValueError: Fixed-work route scoring did not meet both speed thresholds\n"
+    },
+    "batch_diagnostics": null,
+    "smoke_driver": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py\", line 129, in <module>\n    core.batch(args.output,args.cpus,args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round142/runner.py\", line 210, in batch\n    raise RuntimeError('At least one work lane failed. See individual logs and exit receipts.')\nRuntimeError: At least one work lane failed. See individual logs and exit receipts.\n",
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": 1,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": {
+      "cpu1.log": "_range_initialize_n(_Iterator, _Sentinel, size_type) [with _Iterator = const int*; _Sentinel = const int*; _Tp = int; _Alloc = std::allocator<int>]\u2019 at /usr/include/c++/15/bits/stl_vector.h:1985:23,\n    inlined from \u2018void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const int*; _Tp = int; _Alloc = std::allocator<int>]\u2019 at /usr/include/c++/15/bits/stl_vector.h:1974:25,\n    inlined from \u2018std::vector<_Tp, _Alloc>::vector(_InputIterator, _InputIterator, const allocator_type&) [with _InputIterator = const int*; <template-parameter-2-2> = void; _Tp = int; _Alloc = std::allocator<int>]\u2019 at /usr/include/c++/15/bits/stl_vector.h:751:23,\n    inlined from \u2018double route_score(const double*, const double*, const double*, const int*, int)\u2019 at /home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/cache_build/cached.cpp:236:45:\n/usr/include/c++/15/bits/new_allocator.h:151:73: note: returned from \u2018void* operator new(std::size_t)\u2019\n  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));\n      |                                                                         ^\n{'greedy': 0.667947329595262, 'regret': 0.9173206116934953}\nTraceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py\", line 125, in <module>\n    work(args.output,args.worker)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py\", line 48, in work\n    raise ValueError('Fixed-work route scoring did not meet both speed thresholds')\nValueError: Fixed-work route scoring did not meet both speed thresholds\n"
+    },
+    "batch_diagnostics": null,
+    "smoke_driver": "Traceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py\", line 129, in <module>\n    core.batch(args.output,args.cpus,args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round142/runner.py\", line 210, in batch\n    raise RuntimeError('At least one work lane failed. See individual logs and exit receipts.')\nRuntimeError: At least one work lane failed. See individual logs and exit receipts.\n",
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "mode": "wait-smoke",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": null,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [
+      "maskco_v2_round142_round153_attempt03"
+    ],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "source": "round142 development-only bundle",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      }
+    },
+    "smoke": null,
+    "smoke_exit": 1,
+    "formal": null,
+    "batch_exit": null,
+    "smoke_diagnostics": {
+      "cpu0.log": "ERROR:2026-12-08 23:30:28,793:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()\nTraceback (most recent call last):\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax/_src/xla_bridge.py\", line 442, in discover_pjrt_plugins\n    plugin_module.initialize()\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 324, in initialize\n    _check_cuda_versions(raise_on_first_error=True)\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py\", line 281, in _check_cuda_versions\n    local_device_count = cuda_versions.cuda_device_count()\nRuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE\nxtw_n716_p200_72993 {'economic_first': -15923.2523, 'v1': -16777.4045, 'economic': -16262.758}\ngh_r1_6_1_p500_72993 {'v1': 1348524.1242, 'economic_first': 1344628.5358, 'economic': 1379034.06}\n"
+    },
+    "batch_diagnostics": null,
+    "smoke_driver": "le \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/bundle/research/maskco_v2_20261203/round153/native_size.py\", line 63, in __init__\n    model, self._evaluate = sized_evaluator(row['N'])\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/bundle/research/maskco_v2_20261203/round153/native_size.py\", line 31, in sized_evaluator\n    import profit_core\nModuleNotFoundError: No module named 'profit_core'\nTraceback (most recent call last):\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/bundle/research/maskco_v2_20261203/round153/scale.py\", line 184, in <module>\n    main()\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/bundle/research/maskco_v2_20261203/round153/scale.py\", line 180, in main\n    core.batch(args.output, args.cpus, args.smoke)\n  File \"/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/bundle/research/maskco_v2_20261203/round142/runner.py\", line 211, in batch\n    subprocess.run(['taskset', '-c', str(cpus[0]), sys.executable, '-B', __file__, '--output', str(output),\n  File \"/home/hzeng/envs/MASKCO_env/lib/python3.10/subprocess.py\", line 526, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['taskset', '-c', '0', '/home/hzeng/envs/MASKCO_env/bin/python', '-B', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/bundle/research/maskco_v2_20261203/round153/scale.py', '--output', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/smoke01', '--audit', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round153_attempt03/smoke01/summary.json']' returned non-zero exit status 1.\n",
+    "batch_driver": null,
+    "accepted_blocks": 0,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142_round153",
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_round152",
+      "_maskco_v2_20261208/round142_round151_attempt03",
+      "_maskco_v2_20261208/round142_round153_attempt03",
+      "_maskco_v2_20261208/round142_round151_attempt02",
+      "_maskco_v2_20261208/round142_round148",
+      "_maskco_v2_20261208/round142_round151",
+      "_maskco_v2_20261208/round142_round145",
+      "_maskco_v2_20261208/round142_round146",
+      "_maskco_v2_20261208/round142_round153_attempt02",
+      "_maskco_v2_20261208/round142_round150",
+      "_maskco_v2_20261208/round142_round147",
+      "_maskco_v2_20261208/round142_round144",
+      "_maskco_v2_20261208/round142_round152_online",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+In file included from /usr/include/x86_64-linux-gnu/c++/15/bits/c++allocator.h:33,
+                 from /usr/include/c++/15/bits/allocator.h:46,
+                 from /usr/include/c++/15/bits/alloc_traits.h:39,
+                 from /usr/include/c++/15/ext/alloc_traits.h:36,
+                 from /usr/include/c++/15/bits/hashtable_policy.h:39,
+                 from /usr/include/c++/15/bits/hashtable.h:37,
+                 from /usr/include/c++/15/bits/unordered_map.h:33,
+                 from /usr/include/c++/15/unordered_map:43,
+                 from /home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/cache_build/cached.cpp:1:
+In member function ‘void std::__new_allocator<_Tp>::deallocate(_Tp*, size_type) [with _Tp = int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_Tp1> >::deallocate(allocator_type&, pointer, size_type) [with _Tp = int]’ at /usr/include/c++/15/bits/alloc_traits.h:649:23,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_deallocate(pointer, std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:396:19,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::~_Vector_base() [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:375:15,
+    inlined from ‘std::vector<_Tp, _Alloc>::~vector() [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:805:7,
+    inlined from ‘double route_score(const double*, const double*, const double*, const int*, int)’ at /home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/cache_build/cached.cpp:236:26:
+/usr/include/c++/15/bits/new_allocator.h:172:66: warning: ‘void operator delete(void*, std::size_t)’ called on pointer ‘<unknown>’ with nonzero offset [4, 8589934588] [-Wfree-nonheap-object]
+  172 |         _GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+      |                                                                  ^
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_Tp1> >::allocate(allocator_type&, size_type) [with _Tp = int]’ at /usr/include/c++/15/bits/alloc_traits.h:614:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:387:33,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize_n(_Iterator, _Sentinel, size_type) [with _Iterator = const int*; _Sentinel = const int*; _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:1985:23,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_range_initialize(_ForwardIterator, _ForwardIterator, std::forward_iterator_tag) [with _ForwardIterator = const int*; _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:1974:25,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(_InputIterator, _InputIterator, const allocator_type&) [with _InputIterator = const int*; <template-parameter-2-2> = void; _Tp = int; _Alloc = std::allocator<int>]’ at /usr/include/c++/15/bits/stl_vector.h:751:23,
+    inlined from ‘double route_score(const double*, const double*, const double*, const int*, int)’ at /home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/cache_build/cached.cpp:236:45:
+/usr/include/c++/15/bits/new_allocator.h:151:73: note: returned from ‘void* operator new(std::size_t)’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                         ^
+{'greedy': 0.667947329595262, 'regret': 0.9173206116934953}
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py", line 125, in <module>
+    work(args.output,args.worker)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round147/bundle/research/maskco_v2_20261203/round147/memo_runner.py", line 48, in work
+    raise ValueError('Fixed-work route scoring did not meet both speed thresholds')
+ValueError: Fixed-work route scoring did not meet both speed thresholds

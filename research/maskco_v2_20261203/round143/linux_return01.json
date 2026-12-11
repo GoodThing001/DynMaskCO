@@ -1,0 +1,521 @@
+{
+  "mode": "pull",
+  "before": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      },
+      "source": "round142 audited Linux development-only bundle"
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 10,
+      "strict_states": 1944,
+      "strict_routes": 22421,
+      "max_error_U": 0.0,
+      "contrasts": null
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 30,
+      "endpoints": 150,
+      "strict_states": 212000,
+      "strict_routes": 2567306,
+      "max_error_U": 0.0,
+      "contrasts": {
+        "v1_minus_v2": {
+          "delta_U": -14.567143084290727,
+          "interval_95_U": [
+            -31.918010164808766,
+            1.04417603060283
+          ],
+          "country_delta_U": {
+            "BE": -22.06359373263258,
+            "NL": -7.070692435948876
+          },
+          "day_wins": 4,
+          "day_ties": 0,
+          "day_losses": 6,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": 7.696840140823042,
+            "vrppdl_be_th_2_f_p100": 2.088998657563934,
+            "vrppdl_be_tu_2_f_p100": -17.164426708957762,
+            "vrppdl_be_we_2_f_p100": -70.00826280098408,
+            "vrppdl_nl_fr_2_f_p100": 25.787575498921797,
+            "vrppdl_nl_mo_2_f_p100": 11.537396888714284,
+            "vrppdl_nl_th_2_f_p100": -49.209686979447724,
+            "vrppdl_nl_tu_2_f_p100": -5.821715381491231,
+            "vrppdl_nl_we_2_f_p100": -17.64703220644151
+          }
+        },
+        "v1_prefix_minus_v2": {
+          "delta_U": 0.7571335505708703,
+          "interval_95_U": [
+            -9.025825149035663,
+            11.80222906904528
+          ],
+          "country_delta_U": {
+            "BE": 0.20648397910117638,
+            "NL": 1.3077831220405642
+          },
+          "day_wins": 4,
+          "day_ties": 0,
+          "day_losses": 6,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 19.230220381024992,
+            "vrppdl_be_mo_2_f_p100": 6.83257125277305,
+            "vrppdl_be_th_2_f_p100": -9.418763198395027,
+            "vrppdl_be_tu_2_f_p100": -12.516559131050599,
+            "vrppdl_be_we_2_f_p100": -3.095049408846535,
+            "vrppdl_nl_fr_2_f_p100": 36.95118894267944,
+            "vrppdl_nl_mo_2_f_p100": 11.602060264587635,
+            "vrppdl_nl_th_2_f_p100": -21.08977323299041,
+            "vrppdl_nl_tu_2_f_p100": -12.417237553250743,
+            "vrppdl_nl_we_2_f_p100": -8.507322810823098
+          }
+        },
+        "earlier_suffix_minus_v2": {
+          "delta_U": -1.990887143390137,
+          "interval_95_U": [
+            -3.756262136346777,
+            -0.40224750938214127
+          ],
+          "country_delta_U": {
+            "BE": -0.9704183661116985,
+            "NL": -3.011355920668575
+          },
+          "day_wins": 1,
+          "day_ties": 4,
+          "day_losses": 5,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.0,
+            "vrppdl_be_mo_2_f_p100": 0.0,
+            "vrppdl_be_th_2_f_p100": -4.095762715325691,
+            "vrppdl_be_tu_2_f_p100": -2.531613994462532,
+            "vrppdl_be_we_2_f_p100": 1.77528487922973,
+            "vrppdl_nl_fr_2_f_p100": -1.6330729892943054,
+            "vrppdl_nl_mo_2_f_p100": -5.34405872222851,
+            "vrppdl_nl_th_2_f_p100": -8.07964789182006,
+            "vrppdl_nl_tu_2_f_p100": 0.0,
+            "vrppdl_nl_we_2_f_p100": 0.0
+          }
+        },
+        "one_layer_minus_v2": {
+          "delta_U": -1.1125356834061677,
+          "interval_95_U": [
+            -2.3945203223644054,
+            -0.08991962743457407
+          ],
+          "country_delta_U": {
+            "BE": -1.4980972519493663,
+            "NL": -0.7269741148629691
+          },
+          "day_wins": 1,
+          "day_ties": 5,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.0,
+            "vrppdl_be_mo_2_f_p100": -1.366682685824344,
+            "vrppdl_be_th_2_f_p100": 0.0,
+            "vrppdl_be_tu_2_f_p100": 0.0,
+            "vrppdl_be_we_2_f_p100": -6.123803573922487,
+            "vrppdl_nl_fr_2_f_p100": 0.0,
+            "vrppdl_nl_mo_2_f_p100": 0.10849931379198097,
+            "vrppdl_nl_th_2_f_p100": -3.2937717509339564,
+            "vrppdl_nl_tu_2_f_p100": -0.44959813717287034,
+            "vrppdl_nl_we_2_f_p100": 0.0
+          }
+        },
+        "v2_minus_v1": {
+          "delta_U": 14.567143084290727,
+          "interval_95_U": [
+            -1.4767849720401134,
+            31.849525582398705
+          ],
+          "country_delta_U": {
+            "BE": 22.06359373263258,
+            "NL": 7.070692435948876
+          },
+          "day_wins": 6,
+          "day_ties": 0,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": -7.696840140823042,
+            "vrppdl_be_th_2_f_p100": -2.088998657563934,
+            "vrppdl_be_tu_2_f_p100": 17.164426708957762,
+            "vrppdl_be_we_2_f_p100": 70.00826280098408,
+            "vrppdl_nl_fr_2_f_p100": -25.787575498921797,
+            "vrppdl_nl_mo_2_f_p100": -11.537396888714284,
+            "vrppdl_nl_th_2_f_p100": 49.209686979447724,
+            "vrppdl_nl_tu_2_f_p100": 5.821715381491231,
+            "vrppdl_nl_we_2_f_p100": 17.64703220644151
+          }
+        },
+        "v1_prefix_minus_v1": {
+          "delta_U": 15.324276634861597,
+          "interval_95_U": [
+            1.2607130600915122,
+            30.306927197573604
+          ],
+          "country_delta_U": {
+            "BE": 22.270077711733755,
+            "NL": 8.378475557989441
+          },
+          "day_wins": 7,
+          "day_ties": 0,
+          "day_losses": 3,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 52.16133833263302,
+            "vrppdl_be_mo_2_f_p100": -0.8642688880499918,
+            "vrppdl_be_th_2_f_p100": -11.507761855958961,
+            "vrppdl_be_tu_2_f_p100": 4.647867577907164,
+            "vrppdl_be_we_2_f_p100": 66.91321339213755,
+            "vrppdl_nl_fr_2_f_p100": 11.16361344375764,
+            "vrppdl_nl_mo_2_f_p100": 0.06466337587335147,
+            "vrppdl_nl_th_2_f_p100": 28.119913746457314,
+            "vrppdl_nl_tu_2_f_p100": -6.595522171759512,
+            "vrppdl_nl_we_2_f_p100": 9.13970939561841
+          }
+        },
+        "earlier_suffix_minus_v1": {
+          "delta_U": 12.576255940900591,
+          "interval_95_U": [
+            -2.874150440003723,
+            30.15180508375301
+          ],
+          "country_delta_U": {
+            "BE": 21.09317536652088,
+            "NL": 4.059336515280302
+          },
+          "day_wins": 6,
+          "day_ties": 0,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": -7.696840140823042,
+            "vrppdl_be_th_2_f_p100": -6.184761372889625,
+            "vrppdl_be_tu_2_f_p100": 14.63281271449523,
+            "vrppdl_be_we_2_f_p100": 71.78354768021381,
+            "vrppdl_nl_fr_2_f_p100": -27.420648488216102,
+            "vrppdl_nl_mo_2_f_p100": -16.881455610942794,
+            "vrppdl_nl_th_2_f_p100": 41.130039087627665,
+            "vrppdl_nl_tu_2_f_p100": 5.821715381491231,
+            "vrppdl_nl_we_2_f_p100": 17.64703220644151
+          }
+        },
+        "one_layer_minus_v1": {
+          "delta_U": 13.454607400884562,
+          "interval_95_U": [
+            -1.561283640765395,
+            29.78071761217434
+          ],
+          "country_delta_U": {
+            "BE": 20.565496480683215,
+            "NL": 6.343718321085907
+          },
+          "day_wins": 6,
+          "day_ties": 0,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": -9.063522826647386,
+            "vrppdl_be_th_2_f_p100": -2.088998657563934,
+            "vrppdl_be_tu_2_f_p100": 17.164426708957762,
+            "vrppdl_be_we_2_f_p100": 63.8844592270616,
+            "vrppdl_nl_fr_2_f_p100": -25.787575498921797,
+            "vrppdl_nl_mo_2_f_p100": -11.428897574922303,
+            "vrppdl_nl_th_2_f_p100": 45.91591522851377,
+            "vrppdl_nl_tu_2_f_p100": 5.3721172443183605,
+            "vrppdl_nl_we_2_f_p100": 17.64703220644151
+          }
+        }
+      }
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 30,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  },
+  "after": {
+    "python": "3.10.19",
+    "gxx": "/usr/bin/g++",
+    "exists": true,
+    "vendor": false,
+    "prepared": {
+      "status": "DEPLOYED",
+      "runtime": {
+        "numpy": "2.2.6",
+        "jax": "0.6.2",
+        "jaxlib": "0.6.2",
+        "flax": "0.10.4",
+        "psutil": "7.2.1"
+      },
+      "source": "round142 audited Linux development-only bundle"
+    },
+    "smoke": {
+      "status": "PASS",
+      "smoke": true,
+      "blocks": 2,
+      "endpoints": 10,
+      "strict_states": 1944,
+      "strict_routes": 22421,
+      "max_error_U": 0.0,
+      "contrasts": null
+    },
+    "smoke_exit": 0,
+    "formal": {
+      "status": "PASS",
+      "smoke": false,
+      "blocks": 30,
+      "endpoints": 150,
+      "strict_states": 212000,
+      "strict_routes": 2567306,
+      "max_error_U": 0.0,
+      "contrasts": {
+        "v1_minus_v2": {
+          "delta_U": -14.567143084290727,
+          "interval_95_U": [
+            -31.918010164808766,
+            1.04417603060283
+          ],
+          "country_delta_U": {
+            "BE": -22.06359373263258,
+            "NL": -7.070692435948876
+          },
+          "day_wins": 4,
+          "day_ties": 0,
+          "day_losses": 6,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": -32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": 7.696840140823042,
+            "vrppdl_be_th_2_f_p100": 2.088998657563934,
+            "vrppdl_be_tu_2_f_p100": -17.164426708957762,
+            "vrppdl_be_we_2_f_p100": -70.00826280098408,
+            "vrppdl_nl_fr_2_f_p100": 25.787575498921797,
+            "vrppdl_nl_mo_2_f_p100": 11.537396888714284,
+            "vrppdl_nl_th_2_f_p100": -49.209686979447724,
+            "vrppdl_nl_tu_2_f_p100": -5.821715381491231,
+            "vrppdl_nl_we_2_f_p100": -17.64703220644151
+          }
+        },
+        "v1_prefix_minus_v2": {
+          "delta_U": 0.7571335505708703,
+          "interval_95_U": [
+            -9.025825149035663,
+            11.80222906904528
+          ],
+          "country_delta_U": {
+            "BE": 0.20648397910117638,
+            "NL": 1.3077831220405642
+          },
+          "day_wins": 4,
+          "day_ties": 0,
+          "day_losses": 6,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 19.230220381024992,
+            "vrppdl_be_mo_2_f_p100": 6.83257125277305,
+            "vrppdl_be_th_2_f_p100": -9.418763198395027,
+            "vrppdl_be_tu_2_f_p100": -12.516559131050599,
+            "vrppdl_be_we_2_f_p100": -3.095049408846535,
+            "vrppdl_nl_fr_2_f_p100": 36.95118894267944,
+            "vrppdl_nl_mo_2_f_p100": 11.602060264587635,
+            "vrppdl_nl_th_2_f_p100": -21.08977323299041,
+            "vrppdl_nl_tu_2_f_p100": -12.417237553250743,
+            "vrppdl_nl_we_2_f_p100": -8.507322810823098
+          }
+        },
+        "earlier_suffix_minus_v2": {
+          "delta_U": -1.990887143390137,
+          "interval_95_U": [
+            -3.756262136346777,
+            -0.40224750938214127
+          ],
+          "country_delta_U": {
+            "BE": -0.9704183661116985,
+            "NL": -3.011355920668575
+          },
+          "day_wins": 1,
+          "day_ties": 4,
+          "day_losses": 5,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.0,
+            "vrppdl_be_mo_2_f_p100": 0.0,
+            "vrppdl_be_th_2_f_p100": -4.095762715325691,
+            "vrppdl_be_tu_2_f_p100": -2.531613994462532,
+            "vrppdl_be_we_2_f_p100": 1.77528487922973,
+            "vrppdl_nl_fr_2_f_p100": -1.6330729892943054,
+            "vrppdl_nl_mo_2_f_p100": -5.34405872222851,
+            "vrppdl_nl_th_2_f_p100": -8.07964789182006,
+            "vrppdl_nl_tu_2_f_p100": 0.0,
+            "vrppdl_nl_we_2_f_p100": 0.0
+          }
+        },
+        "one_layer_minus_v2": {
+          "delta_U": -1.1125356834061677,
+          "interval_95_U": [
+            -2.3945203223644054,
+            -0.08991962743457407
+          ],
+          "country_delta_U": {
+            "BE": -1.4980972519493663,
+            "NL": -0.7269741148629691
+          },
+          "day_wins": 1,
+          "day_ties": 5,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 0.0,
+            "vrppdl_be_mo_2_f_p100": -1.366682685824344,
+            "vrppdl_be_th_2_f_p100": 0.0,
+            "vrppdl_be_tu_2_f_p100": 0.0,
+            "vrppdl_be_we_2_f_p100": -6.123803573922487,
+            "vrppdl_nl_fr_2_f_p100": 0.0,
+            "vrppdl_nl_mo_2_f_p100": 0.10849931379198097,
+            "vrppdl_nl_th_2_f_p100": -3.2937717509339564,
+            "vrppdl_nl_tu_2_f_p100": -0.44959813717287034,
+            "vrppdl_nl_we_2_f_p100": 0.0
+          }
+        },
+        "v2_minus_v1": {
+          "delta_U": 14.567143084290727,
+          "interval_95_U": [
+            -1.4767849720401134,
+            31.849525582398705
+          ],
+          "country_delta_U": {
+            "BE": 22.06359373263258,
+            "NL": 7.070692435948876
+          },
+          "day_wins": 6,
+          "day_ties": 0,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": -7.696840140823042,
+            "vrppdl_be_th_2_f_p100": -2.088998657563934,
+            "vrppdl_be_tu_2_f_p100": 17.164426708957762,
+            "vrppdl_be_we_2_f_p100": 70.00826280098408,
+            "vrppdl_nl_fr_2_f_p100": -25.787575498921797,
+            "vrppdl_nl_mo_2_f_p100": -11.537396888714284,
+            "vrppdl_nl_th_2_f_p100": 49.209686979447724,
+            "vrppdl_nl_tu_2_f_p100": 5.821715381491231,
+            "vrppdl_nl_we_2_f_p100": 17.64703220644151
+          }
+        },
+        "v1_prefix_minus_v1": {
+          "delta_U": 15.324276634861597,
+          "interval_95_U": [
+            1.2607130600915122,
+            30.306927197573604
+          ],
+          "country_delta_U": {
+            "BE": 22.270077711733755,
+            "NL": 8.378475557989441
+          },
+          "day_wins": 7,
+          "day_ties": 0,
+          "day_losses": 3,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 52.16133833263302,
+            "vrppdl_be_mo_2_f_p100": -0.8642688880499918,
+            "vrppdl_be_th_2_f_p100": -11.507761855958961,
+            "vrppdl_be_tu_2_f_p100": 4.647867577907164,
+            "vrppdl_be_we_2_f_p100": 66.91321339213755,
+            "vrppdl_nl_fr_2_f_p100": 11.16361344375764,
+            "vrppdl_nl_mo_2_f_p100": 0.06466337587335147,
+            "vrppdl_nl_th_2_f_p100": 28.119913746457314,
+            "vrppdl_nl_tu_2_f_p100": -6.595522171759512,
+            "vrppdl_nl_we_2_f_p100": 9.13970939561841
+          }
+        },
+        "earlier_suffix_minus_v1": {
+          "delta_U": 12.576255940900591,
+          "interval_95_U": [
+            -2.874150440003723,
+            30.15180508375301
+          ],
+          "country_delta_U": {
+            "BE": 21.09317536652088,
+            "NL": 4.059336515280302
+          },
+          "day_wins": 6,
+          "day_ties": 0,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": -7.696840140823042,
+            "vrppdl_be_th_2_f_p100": -6.184761372889625,
+            "vrppdl_be_tu_2_f_p100": 14.63281271449523,
+            "vrppdl_be_we_2_f_p100": 71.78354768021381,
+            "vrppdl_nl_fr_2_f_p100": -27.420648488216102,
+            "vrppdl_nl_mo_2_f_p100": -16.881455610942794,
+            "vrppdl_nl_th_2_f_p100": 41.130039087627665,
+            "vrppdl_nl_tu_2_f_p100": 5.821715381491231,
+            "vrppdl_nl_we_2_f_p100": 17.64703220644151
+          }
+        },
+        "one_layer_minus_v1": {
+          "delta_U": 13.454607400884562,
+          "interval_95_U": [
+            -1.561283640765395,
+            29.78071761217434
+          ],
+          "country_delta_U": {
+            "BE": 20.565496480683215,
+            "NL": 6.343718321085907
+          },
+          "day_wins": 6,
+          "day_ties": 0,
+          "day_losses": 4,
+          "by_day": {
+            "vrppdl_be_fr_2_f_p100": 32.93111795160803,
+            "vrppdl_be_mo_2_f_p100": -9.063522826647386,
+            "vrppdl_be_th_2_f_p100": -2.088998657563934,
+            "vrppdl_be_tu_2_f_p100": 17.164426708957762,
+            "vrppdl_be_we_2_f_p100": 63.8844592270616,
+            "vrppdl_nl_fr_2_f_p100": -25.787575498921797,
+            "vrppdl_nl_mo_2_f_p100": -11.428897574922303,
+            "vrppdl_nl_th_2_f_p100": 45.91591522851377,
+            "vrppdl_nl_tu_2_f_p100": 5.3721172443183605,
+            "vrppdl_nl_we_2_f_p100": 17.64703220644151
+          }
+        }
+      }
+    },
+    "batch_exit": 0,
+    "smoke_diagnostics": null,
+    "batch_diagnostics": null,
+    "smoke_driver": null,
+    "batch_driver": null,
+    "accepted_blocks": 30,
+    "active": [],
+    "matching_dirs": [
+      "_maskco_v2_20261208/round142",
+      "_maskco_v2_20261208/round142_confirm01",
+      "_maskco_v2_20261208/round142_development143"
+    ]
+  }
+}

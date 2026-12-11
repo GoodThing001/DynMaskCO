@@ -1,0 +1,26 @@
+1/32 paired blocks audited
+2/32 paired blocks audited
+3/32 paired blocks audited
+4/32 paired blocks audited
+5/32 paired blocks audited
+6/32 paired blocks audited
+7/32 paired blocks audited
+8/32 paired blocks audited
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py", line 262, in <module>
+    main()
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py", line 253, in main
+    audit(args.output, args.audit)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py", line 213, in audit
+    raise ValueError('The requested native dimensions did not run')
+ValueError: The requested native dimensions did not run
+Traceback (most recent call last):
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py", line 262, in <module>
+    main()
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py", line 258, in main
+    core.batch(args.output, args.cpus, args.smoke)
+  File "/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round142/runner.py", line 211, in batch
+    subprocess.run(['taskset', '-c', str(cpus[0]), sys.executable, '-B', __file__, '--output', str(output),
+  File "/home/hzeng/envs/MASKCO_env/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskset', '-c', '1', '/home/hzeng/envs/MASKCO_env/bin/python', '-B', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/bundle/research/maskco_v2_20261203/round154/run.py', '--output', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/formal01', '--audit', '/home/hzeng/project/MASKCO-Main/_maskco_v2_20261208/round142_round154/formal01/summary.json']' returned non-zero exit status 1.
